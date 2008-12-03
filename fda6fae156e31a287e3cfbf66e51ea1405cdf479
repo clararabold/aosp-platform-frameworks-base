@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "z4f8ae7dda47a90a65086068ed74f0097",
+        "filename": "core/java/android/content/Intent.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1000471
+      },
+      "writtenOn": "2008-12-03T16:11:20Z",
+      "side": 1,
+      "message": "So really the difference is that these new intents can be declared in \u003creceiver\u003e elements in the manifest, right? It might be good to mention that.",
+      "revId": "fda6fae156e31a287e3cfbf66e51ea1405cdf479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
