@@ -73,6 +73,13 @@ void* Overlay::getBufferAddress(overlay_buffer_t buffer)
 
 void Overlay::destroy() {  
     if (mStatus != NO_ERROR) return;
+
+    if (mOverlayData) {
+        overlay_data_close(mOverlayData);
+		mOverlayData = NULL;
+        close((mOverlayRef->mOverlayHandle)->data[0]);        
+    }
+    
     mOverlayRef->mOverlayChannel->destroy();
 }
 
