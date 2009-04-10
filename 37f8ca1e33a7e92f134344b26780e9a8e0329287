@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAO3///7U\u003d",
+        "filename": "preloaded-classes.x86",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2009-04-10T19:01:49Z",
+      "side": 0,
+      "message": "The PhoneWindow classes have nothing to do with x86, the should remain preloaded.",
+      "revId": "37f8ca1e33a7e92f134344b26780e9a8e0329287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
