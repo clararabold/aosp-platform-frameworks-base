@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAX3///9E\u003d",
+        "filename": "core/java/android/app/Notification.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2009-06-10T19:57:44Z",
+      "side": 1,
+      "message": "Remove tab",
+      "revId": "bdf78247d69936b10f81f7254a24ca443e3a4285",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3///9A\u003d",
+        "filename": "core/java/android/app/Notification.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2009-06-10T19:57:44Z",
+      "side": 1,
+      "message": "Remove tab",
+      "revId": "bdf78247d69936b10f81f7254a24ca443e3a4285",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
