@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAyX///bE\u003d",
+        "filename": "core/java/android/provider/MediaStore.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2010-05-10T22:46:01Z",
+      "side": 1,
+      "message": "American English preferred, so \"signaling\".\nPlease rephrase and expand comment so it says something like \"to avoid application graphics showing up in the Gallery\", and a similar note for application sounds and Music.",
+      "revId": "89641653a7ab8843c98522aa8ac3fceee0d9f103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
