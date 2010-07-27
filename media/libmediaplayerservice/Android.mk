@@ -14,6 +14,7 @@ LOCAL_SRC_FILES:=               \
     VorbisPlayer.cpp            \
     VorbisMetadataRetriever.cpp \
     MidiMetadataRetriever.cpp 	\
+    FLACPlayer.cpp              \
     MidiFile.cpp
 
 ifeq ($(BUILD_WITH_FULL_STAGEFRIGHT),true)
@@ -46,7 +47,12 @@ LOCAL_SHARED_LIBRARIES :=     		\
 ifneq ($(BUILD_WITHOUT_PV),true)
 LOCAL_SHARED_LIBRARIES += \
 	libopencore_player    \
-	libopencore_author
+	libopencore_author    \
+	libFLAC               \
+	libmedia              \
+	libandroid_runtime    \
+	libstagefright        \
+	libstagefright_omx
 else
 LOCAL_CFLAGS += -DNO_OPENCORE
 endif
@@ -56,6 +62,8 @@ LOCAL_SHARED_LIBRARIES += libdl
 endif
 
 LOCAL_C_INCLUDES :=                                                 \
+	external/tremor/Tremor                                          \
+	external/flac/include                                           \
 	$(JNI_H_INCLUDE)                                                \
 	$(call include-path-for, graphics corecg)                       \
 	$(TOP)/external/opencore/extern_libs_v2/khronos/openmax/include \

@@ -131,6 +131,9 @@ static sp<MediaMetadataRetrieverBase> createRetriever(player_type playerType)
             LOGV("create midi metadata retriever");
             p = new MidiMetadataRetriever();
             break;
+        case FLAC_PLAYER:
+            LOGV("FLAC Metadata retrieval handled by stagefright");
+            break;
         default:
             // TODO:
             // support for TEST_PLAYER
