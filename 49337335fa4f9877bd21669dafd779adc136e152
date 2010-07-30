@@ -16,6 +16,24 @@
       "revId": "49337335fa4f9877bd21669dafd779adc136e152",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA33///3k\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/gsm/GSMPhone.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1003413
+      },
+      "writtenOn": "2010-07-30T19:32:31Z",
+      "side": 1,
+      "message": "This change goes hand-in-hand with change https://review.source.android.com/#change,16172 that I just uploaded.\n\nThese two changes have undergone considerable testing with many networks.\n\nAs per our understanding of 3GPP TS 24.083, In any interrogation procedure (not only for CW), UE need not include Basic Service Codes. Because when network responds back, it includes all the basic services for which particular SS is activated.Since some networks seem to have an issue with the current implementation, we are proposing an alternative.",
+      "parentUuid": "AAAA3n///1o\u003d",
+      "revId": "49337335fa4f9877bd21669dafd779adc136e152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
