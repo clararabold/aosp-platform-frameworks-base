@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA6X///2A\u003d",
+        "filename": "core/java/android/os/LocalPowerManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2010-08-25T13:35:17Z",
+      "side": 1,
+      "message": "typo.  this is \"Chamshcell\" here but correctly \"Clamshell\" below",
+      "revId": "852d3d653a828b8bade515f236ee3e61c3842954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6X///1w\u003d",
+        "filename": "services/java/com/android/server/PowerManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2907,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2010-08-25T13:35:17Z",
+      "side": 1,
+      "message": "opened",
+      "revId": "852d3d653a828b8bade515f236ee3e61c3842954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6X///10\u003d",
+        "filename": "services/java/com/android/server/PowerManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2909,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2010-08-25T13:35:17Z",
+      "side": 1,
+      "message": "typo: Opend -\u003e Opened",
+      "revId": "852d3d653a828b8bade515f236ee3e61c3842954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6X///18\u003d",
+        "filename": "services/java/com/android/server/PowerManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2915,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2010-08-25T13:35:17Z",
+      "side": 1,
+      "message": "trailing whitespace",
+      "revId": "852d3d653a828b8bade515f236ee3e61c3842954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6X///14\u003d",
+        "filename": "services/java/com/android/server/PowerManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2916,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2010-08-25T13:35:17Z",
+      "side": 1,
+      "message": "trailing whitespace",
+      "revId": "852d3d653a828b8bade515f236ee3e61c3842954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
