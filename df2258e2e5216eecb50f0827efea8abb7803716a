@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA6X///jM\u003d",
+        "filename": "services/java/com/android/server/PowerManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2575,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2010-08-26T22:48:02Z",
+      "side": 1,
+      "message": "Style: trailing space",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6X///jA\u003d",
+        "filename": "services/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2010-08-26T22:48:02Z",
+      "side": 1,
+      "message": "This seems to be duplicated from PowerManagerService - it\u0027d be good to share the code instead. Also, style comments in this block apply to the copy in PowerManagerService as well.",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6X///jg\u003d",
+        "filename": "services/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2010-08-26T22:48:02Z",
+      "side": 1,
+      "message": "Style: please use 8 spaces for the line continuation",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6X///jc\u003d",
+        "filename": "services/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2010-08-26T22:48:02Z",
+      "side": 1,
+      "message": "Style: please leave a comment explaining briefly why this is necessary.",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6X///jI\u003d",
+        "filename": "services/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 13742,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2010-08-26T22:48:02Z",
+      "side": 1,
+      "message": "Style: try to use 8-character continuations, and lines shorter than 100 characters (I realize that\u0027s tricky in this case).",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6X///jE\u003d",
+        "filename": "services/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 14709,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2010-08-26T22:48:02Z",
+      "side": 1,
+      "message": "This seems to be duplicated from PowerManagerService - it\u0027d be good to share it.",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
