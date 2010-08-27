@@ -70,6 +70,40 @@
     },
     {
       "key": {
+        "uuid": "AAAA6X///dk\u003d",
+        "filename": "services/java/com/android/server/PowerManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2010-08-27T15:44:32Z",
+      "side": 1,
+      "message": "I agree with Dianne that we need to call onPause when the screen closes.  Furthermore, this code here is after the CPU may have turned off, so it won\u0027t be executed until the screen tries to wake up again, or someone holds a partial wake lock.  After the mBroadcastWakeLock.release() on line 1271, you should assume that the CPU will be off, and not do any more work.\n\nYou need to test this with the device unplugged from usb, because that keeps the CPU on, which will make this code run.\n\nLastly, if you remove this state machine, the logic for the change in this file becomes much simpler.",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6X///dU\u003d",
+        "filename": "services/java/com/android/server/PowerManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2010-08-27T15:44:32Z",
+      "side": 1,
+      "message": "This check needs to be earlier in this function, because we just acquired a wake lock which we\u0027ll hold for the duration of this preventScreenOn session.",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA6X///g4\u003d",
         "filename": "services/java/com/android/server/PowerManagerService.java",
         "patchSetId": 2
@@ -115,6 +149,23 @@
       "writtenOn": "2010-08-27T05:09:08Z",
       "side": 1,
       "message": "Same concern as above.",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6X///dM\u003d",
+        "filename": "services/java/com/android/server/PowerManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2402,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2010-08-27T15:44:32Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary unless there is a bug somewhere else.  The behavior here should be exactly the same as when you slide open a G1.  I also don\u0027t think the power manager should have the specific policy knowledge about whether a device is a clamshell or not.",
       "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
