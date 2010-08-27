@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAA6X///hg\u003d",
+        "filename": "services/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1002915
+      },
+      "writtenOn": "2010-08-27T04:32:04Z",
+      "side": 1,
+      "message": "I corrected style issues. However, about the code duplication, I have no good idea to share that code ... \nI think any PowerManagerService/PhoneWindowManager/ActivityManagerService should not have the public access method to a shape field of device like the clamshell. It\u0027s my headache.",
+      "parentUuid": "AAAA6X///jA\u003d",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA6X///jg\u003d",
         "filename": "services/java/com/android/server/am/ActivityManagerService.java",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2010-08-26T22:48:02Z",
       "side": 1,
       "message": "Style: please use 8 spaces for the line continuation",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6X///hk\u003d",
+        "filename": "services/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1002915
+      },
+      "writtenOn": "2010-08-27T04:32:04Z",
+      "side": 1,
+      "message": "I corrected",
+      "parentUuid": "AAAA6X///jg\u003d",
       "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "AAAA6X///ho\u003d",
+        "filename": "services/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1002915
+      },
+      "writtenOn": "2010-08-27T04:32:04Z",
+      "side": 1,
+      "message": "I left a brief comment.",
+      "parentUuid": "AAAA6X///jc\u003d",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA6X///jI\u003d",
         "filename": "services/java/com/android/server/am/ActivityManagerService.java",
         "patchSetId": 2
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "AAAA6X///hs\u003d",
+        "filename": "services/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 13742,
+      "author": {
+        "id": 1002915
+      },
+      "writtenOn": "2010-08-27T04:32:04Z",
+      "side": 1,
+      "message": "I corrected!",
+      "parentUuid": "AAAA6X///jI\u003d",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA6X///jE\u003d",
         "filename": "services/java/com/android/server/am/ActivityManagerService.java",
         "patchSetId": 2
@@ -98,6 +170,24 @@
       "writtenOn": "2010-08-26T22:48:02Z",
       "side": 1,
       "message": "This seems to be duplicated from PowerManagerService - it\u0027d be good to share it.",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6X///hw\u003d",
+        "filename": "services/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 14709,
+      "author": {
+        "id": 1002915
+      },
+      "writtenOn": "2010-08-27T04:32:04Z",
+      "side": 1,
+      "message": "I know it, but it has already used in many files...",
+      "parentUuid": "AAAA6X///jE\u003d",
       "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
