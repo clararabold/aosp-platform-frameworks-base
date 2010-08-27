@@ -29,6 +29,7 @@ import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Proxy;
 import android.net.WebAddress;
+import android.net.wifi.WifiManager;
 import android.os.Handler;
 import android.os.Message;
 import android.os.SystemProperties;
@@ -232,11 +233,27 @@ public class RequestQueue implements RequestFeeder {
                     new BroadcastReceiver() {
                         @Override
                         public void onReceive(Context ctx, Intent intent) {
-                            setProxyConfig();
+                            String action = intent.getAction();
+                            if (Proxy.PROXY_CHANGE_ACTION.equals(action)) {
+                                setProxyConfig();
+                            } else if (WifiManager.NETWORK_STATE_CHANGED_ACTION.equals(action)) {
+                                final NetworkInfo networkInfo = (NetworkInfo)
+                                        intent.getParcelableExtra(WifiManager.EXTRA_NETWORK_INFO);
+                                if (networkInfo != null) {
+                                    if (networkInfo.isConnected()) {
+                                        // WiFi is connected, set proxy to null
+                                        mProxyHost = null;
+                                    } else {
+                                        setProxyConfig();
+                                    }
+                                }
+                            }
                         }
                     };
-            mContext.registerReceiver(mProxyChangeReceiver,
-                                      new IntentFilter(Proxy.PROXY_CHANGE_ACTION));
+            IntentFilter filter = new IntentFilter();
+            filter.addAction(Proxy.PROXY_CHANGE_ACTION);
+            filter.addAction(WifiManager.NETWORK_STATE_CHANGED_ACTION);
+            mContext.registerReceiver(mProxyChangeReceiver, filter);
         }
         // we need to resample the current proxy setup
         setProxyConfig();
