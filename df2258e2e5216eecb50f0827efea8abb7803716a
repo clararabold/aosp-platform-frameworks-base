@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAA6n////k\u003d",
+        "filename": "core/res/res/values/config.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1002915
+      },
+      "writtenOn": "2010-08-30T08:17:46Z",
+      "side": 1,
+      "message": "OK. I\u0027ll follow you. :-)",
+      "parentUuid": "AAAA6X///hE\u003d",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA6X///hI\u003d",
         "filename": "core/res/res/values/config.xml",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2010-08-27T05:09:08Z",
       "side": 1,
       "message": "There is already a configuration to have the screen orientation changed when the device lid is open -- config_lidOpenRotation.  I think this should just use the same thing.",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6n////g\u003d",
+        "filename": "core/res/res/values/config.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1002915
+      },
+      "writtenOn": "2010-08-30T08:17:46Z",
+      "side": 1,
+      "message": "Thank you for your suggestion. I\u0027ll use the mLidOpenRotation.",
+      "parentUuid": "AAAA6X///hI\u003d",
       "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAA6n////c\u003d",
+        "filename": "services/java/com/android/server/PowerManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1002915
+      },
+      "writtenOn": "2010-08-30T08:17:46Z",
+      "side": 1,
+      "message": "OK. I\u0027ll remove the emulator check code. However, please note that the standard emulator shouldn\u0027t have a clamshell value is true.",
+      "parentUuid": "AAAA6X///hA\u003d",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA6X///g8\u003d",
         "filename": "services/java/com/android/server/PowerManagerService.java",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2010-08-27T05:09:08Z",
       "side": 1,
       "message": "Why would we not pause the current activity when turning off the screen?  I think this is fundamentally wrong -- the screen is no longer off, so the activity can\u0027t be seen.  Further, at this point there are no guarantees about when the device CPU will next wake up, so we really need to tell the activity to pause so it can stop monitoring GPS, sensors, etc.",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6n////I\u003d",
+        "filename": "services/java/com/android/server/PowerManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1002915
+      },
+      "writtenOn": "2010-08-30T08:17:46Z",
+      "side": 1,
+      "message": "OK. I\u0027ll simplify codes around power management.",
+      "parentUuid": "AAAA6X///g8\u003d",
       "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAA6n////E\u003d",
+        "filename": "services/java/com/android/server/PowerManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1002915
+      },
+      "writtenOn": "2010-08-30T08:17:46Z",
+      "side": 1,
+      "message": "OK. I\u0027ll simplify codes around power management.",
+      "parentUuid": "AAAA6X///dk\u003d",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA6X///dU\u003d",
         "filename": "services/java/com/android/server/PowerManagerService.java",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2010-08-27T15:44:32Z",
       "side": 1,
       "message": "This check needs to be earlier in this function, because we just acquired a wake lock which we\u0027ll hold for the duration of this preventScreenOn session.",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6n///+8\u003d",
+        "filename": "services/java/com/android/server/PowerManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1002915
+      },
+      "writtenOn": "2010-08-30T08:17:46Z",
+      "side": 1,
+      "message": "Sorry for that. I agree with you.",
+      "parentUuid": "AAAA6X///dU\u003d",
       "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAA6n///+4\u003d",
+        "filename": "services/java/com/android/server/PowerManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1590,
+      "author": {
+        "id": 1002915
+      },
+      "writtenOn": "2010-08-30T08:17:46Z",
+      "side": 1,
+      "message": "mScreenOffLock\u003d\u003dtrue means clamshell is closed. If setScreenStateLocked(true) is called here, then screen is turned on while clamshell is closed.",
+      "parentUuid": "AAAA6X///g4\u003d",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA6X///g0\u003d",
         "filename": "services/java/com/android/server/PowerManagerService.java",
         "patchSetId": 2
@@ -132,6 +258,24 @@
       "writtenOn": "2010-08-27T05:09:08Z",
       "side": 1,
       "message": "What is the point of this?",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6n///+0\u003d",
+        "filename": "services/java/com/android/server/PowerManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1002915
+      },
+      "writtenOn": "2010-08-30T08:17:46Z",
+      "side": 1,
+      "message": "It means that do not animation screen light while clamshell is opened/closed. When clamshell is opened/closed, the light should immediately light on/off.",
+      "parentUuid": "AAAA6X///g0\u003d",
       "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -172,6 +316,24 @@
     },
     {
       "key": {
+        "uuid": "AAAA6n///+s\u003d",
+        "filename": "services/java/com/android/server/PowerManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2402,
+      "author": {
+        "id": 1002915
+      },
+      "writtenOn": "2010-08-30T08:17:46Z",
+      "side": 1,
+      "message": "When clamshell is opened/closed, the light should immediately light on/off. We have considered that screen and backlight is never turned on while the clamshell is closed. It is big differences with G1 type device.",
+      "parentUuid": "AAAA6X///dM\u003d",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA6X///gs\u003d",
         "filename": "services/java/com/android/server/PowerManagerService.java",
         "patchSetId": 2
@@ -183,6 +345,24 @@
       "writtenOn": "2010-08-27T05:09:08Z",
       "side": 1,
       "message": "This can\u0027t just compare against a magic string value.  Not only is it fragile, but apps could use that value as well and break stuff.  Whatever this is being done for needs to be formalized.",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6n///+w\u003d",
+        "filename": "services/java/com/android/server/PowerManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2565,
+      "author": {
+        "id": 1002915
+      },
+      "writtenOn": "2010-08-30T08:17:46Z",
+      "side": 1,
+      "message": "I\u0027ll remove this code.",
+      "parentUuid": "AAAA6X///gs\u003d",
       "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -206,6 +386,24 @@
     },
     {
       "key": {
+        "uuid": "AAAA6n////Y\u003d",
+        "filename": "services/java/com/android/server/PowerManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2575,
+      "author": {
+        "id": 1002915
+      },
+      "writtenOn": "2010-08-30T08:17:46Z",
+      "side": 1,
+      "message": "I\u0027ll remove.",
+      "parentUuid": "AAAA6X///jM\u003d",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA6X///gk\u003d",
         "filename": "services/java/com/android/server/PowerManagerService.java",
         "patchSetId": 2
@@ -217,6 +415,24 @@
       "writtenOn": "2010-08-27T05:09:08Z",
       "side": 1,
       "message": "This needs to be removed.",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6n////U\u003d",
+        "filename": "services/java/com/android/server/PowerManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2929,
+      "author": {
+        "id": 1002915
+      },
+      "writtenOn": "2010-08-30T08:17:46Z",
+      "side": 1,
+      "message": "I\u0027ll remove",
+      "parentUuid": "AAAA6X///gk\u003d",
       "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -269,6 +485,24 @@
       "writtenOn": "2010-08-27T05:09:08Z",
       "side": 1,
       "message": "Same comments apply here as in power manager.",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6n///+o\u003d",
+        "filename": "services/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1002915
+      },
+      "writtenOn": "2010-08-30T08:17:46Z",
+      "side": 1,
+      "message": "I\u0027ll remove all the changes in here.",
+      "parentUuid": "AAAA6X///gg\u003d",
       "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -356,6 +590,24 @@
       "writtenOn": "2010-08-27T05:09:08Z",
       "side": 1,
       "message": "This is the wrong place to do this.  Policy behavior like this goes in PhoneWindowManager, which also happens to be the thing getting the lid change event and generating this configuration change about the keyboard.",
+      "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6n///+k\u003d",
+        "filename": "services/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 13741,
+      "author": {
+        "id": 1002915
+      },
+      "writtenOn": "2010-08-30T08:17:46Z",
+      "side": 1,
+      "message": "I\u0027ll follow the original Android manner. I\u0027ll remove this code.",
+      "parentUuid": "AAAA6X///gc\u003d",
       "revId": "df2258e2e5216eecb50f0827efea8abb7803716a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
