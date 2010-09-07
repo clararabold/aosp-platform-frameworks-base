@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA7X///+g\u003d",
+        "filename": "services/java/com/android/server/BatteryService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2010-09-07T14:01:27Z",
+      "side": 1,
+      "message": "It looks like this method is now only called from within this file.  If so, could you make this a private method?",
+      "revId": "aefd4c30834b453f1027ac7fc12a36b642da3616",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA7X///+c\u003d",
+        "filename": "services/java/com/android/server/BatteryService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2010-09-07T14:01:27Z",
+      "side": 1,
+      "message": "It looks like this method never gets called.  If so, could we remove it?  That would help avoid confusion between the isPowered() and is PowerSupplyConnected() methods.",
+      "revId": "aefd4c30834b453f1027ac7fc12a36b642da3616",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
