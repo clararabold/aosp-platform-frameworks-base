@@ -1006,8 +1006,8 @@ public class Camera {
         /**
          * Gets the supported preview sizes.
          *
-         * @return a list of Size object. This method will always return a list
-         *         with at least one element.
+         * @return a list of Size object. This method will return null or
+         *         a list with at least one element.
          */
         public List<Size> getSupportedPreviewSizes() {
             String str = get(KEY_PREVIEW_SIZE + SUPPORTED_VALUES_SUFFIX);
@@ -1041,9 +1041,8 @@ public class Camera {
         /**
          * Gets the supported jpeg thumbnail sizes.
          *
-         * @return a list of Size object. This method will always return a list
-         *         with at least two elements. Size 0,0 (no thumbnail) is always
-         *         supported.
+         * @return a list of Size object. This method will return null or
+         *         a list with at least one element.
          */
         public List<Size> getSupportedJpegThumbnailSizes() {
             String str = get(KEY_JPEG_THUMBNAIL_SIZE + SUPPORTED_VALUES_SUFFIX);
@@ -1197,8 +1196,8 @@ public class Camera {
         /**
          * Gets the supported picture sizes.
          *
-         * @return a list of supported picture sizes. This method will always
-         *         return a list with at least one element.
+         * @return a list of supported picture sizes. This method will return
+         *         null or a list with at least one element.
          */
         public List<Size> getSupportedPictureSizes() {
             String str = get(KEY_PICTURE_SIZE + SUPPORTED_VALUES_SUFFIX);
