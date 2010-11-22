@@ -1924,14 +1924,19 @@ status_t MPEG4Source::read(
         if (usesDRM) {
             CHECK(mBuffer != NULL);
             mBuffer->set_range(0, size);
-
         } else {
             uint8_t *dstData = (uint8_t *)mBuffer->data();
             size_t srcOffset = 0;
             size_t dstOffset = 0;
 
             while (srcOffset < size) {
-                CHECK(srcOffset + mNALLengthSize <= size);
+                if (srcOffset + mNALLengthSize > size) {
+                    LOGE("unsupported NAL");
+                    mBuffer->release();
+                    mBuffer = NULL;
+                    return ERROR_UNSUPPORTED;
+                }
+
                 size_t nalLength = parseNALSize(&mSrcBuffer[srcOffset]);
                 srcOffset += mNALLengthSize;
 
