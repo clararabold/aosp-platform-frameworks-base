@@ -40,8 +40,6 @@ import android.util.Log;
 
 /**
  * The Calendar provider contains all calendar events.
- *
- * @hide
  */
 public final class Calendar {
 
