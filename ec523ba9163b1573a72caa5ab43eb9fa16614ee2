@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA+3///os\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003723
+      },
+      "writtenOn": "2010-12-20T19:54:28Z",
+      "side": 1,
+      "message": "to be clear, does the problem arise because a subclass may have overridden close to do additional work?",
+      "revId": "ec523ba9163b1573a72caa5ab43eb9fa16614ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3///oo\u003d",
+        "filename": "core/tests/coretests/src/android/content/ContentResolverTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1003723
+      },
+      "writtenOn": "2010-12-20T19:54:28Z",
+      "side": 1,
+      "message": "is it possible to have a test that more predictably reproduces the problem? for example, have your own class that overrides close, then loop allocating until you see close called, implying it was done by the finalizer?",
+      "revId": "ec523ba9163b1573a72caa5ab43eb9fa16614ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
