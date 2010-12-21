@@ -33,6 +33,24 @@
       "revId": "ec523ba9163b1573a72caa5ab43eb9fa16614ee2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3///jI\u003d",
+        "filename": "core/tests/coretests/src/android/content/ContentResolverTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2010-12-21T16:50:28Z",
+      "side": 1,
+      "message": "Yeah, I like that idea.",
+      "parentUuid": "AAAA+3///oo\u003d",
+      "revId": "ec523ba9163b1573a72caa5ab43eb9fa16614ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
