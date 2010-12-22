@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAA+3///c0\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003450
+      },
+      "writtenOn": "2010-12-22T07:54:09Z",
+      "side": 1,
+      "message": "The problem was that if an application never called close. Then the finalize method never called ContentResolver.this.releaseProvider(mContentProvider);\n\nThis in turn held a reference (in native) towards the acore process which in turn had ~two (?) file descriptors open for every cursor.\n\nI guess that this fix will also solve the case if the class has overridden close without calling super.close()",
+      "parentUuid": "AAAA+3///os\u003d",
+      "revId": "ec523ba9163b1573a72caa5ab43eb9fa16614ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA+3///oo\u003d",
         "filename": "core/tests/coretests/src/android/content/ContentResolverTest.java",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2010-12-21T16:50:28Z",
       "side": 1,
       "message": "Yeah, I like that idea.",
+      "parentUuid": "AAAA+3///oo\u003d",
+      "revId": "ec523ba9163b1573a72caa5ab43eb9fa16614ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3///ck\u003d",
+        "filename": "core/tests/coretests/src/android/content/ContentResolverTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1003450
+      },
+      "writtenOn": "2010-12-22T07:54:09Z",
+      "side": 1,
+      "message": "The advantage with this test case is that it tests the whole system, and is more likely to catch future added bugs.\n\nIf you want I can try to write a test case like the one you propose?\n(I feel a bit lazy this time around Christmas :) )",
       "parentUuid": "AAAA+3///oo\u003d",
       "revId": "ec523ba9163b1573a72caa5ab43eb9fa16614ee2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
