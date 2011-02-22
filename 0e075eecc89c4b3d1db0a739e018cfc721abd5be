@@ -16,6 +16,24 @@
       "revId": "0e075eecc89c4b3d1db0a739e018cfc721abd5be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//39A\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/cat/CatService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1005471
+      },
+      "writtenOn": "2011-02-22T19:19:26Z",
+      "side": 1,
+      "message": "Of course I can add explicit lock, but I think this case of lazy initialization of singleton is really valid use case for synchronized method. We do not need add any special object for this purpose. We can lock on CatService.class object, which is effectively same as having static synchronized method, but leads to less efficient runtime checking. \n\nI\u0027m simply suggesting to have as complex code as necessary, but still as simple as possible. Adding fields and synchronzed block only \"because of policy\"? \n\nAnyway, let me know your decision - if you wish explicit lock, you will get it. For me it is more important to have correct behavior and I will do what is necessary to have the change merged.",
+      "parentUuid": "AAAA+3//4BM\u003d",
+      "revId": "0e075eecc89c4b3d1db0a739e018cfc721abd5be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
