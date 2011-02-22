@@ -34,6 +34,24 @@
       "revId": "0e075eecc89c4b3d1db0a739e018cfc721abd5be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//38A\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/cat/CatService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2011-02-22T19:37:30Z",
+      "side": 1,
+      "message": "Well, our policy is very strict for public APIs... we don\u0027t allow method-level synchronized.  We had some early accidents which we can\u0027t fix now, but we don\u0027t let new ones in.\n\nFor internal APIs that are private or @hide, we don\u0027t care as much.\n\nIf you feel strongly that you want this method synchronized, that\u0027s fine... at least we can change it later, unlike public APIs.\n\nBut at least document that sInstance is guardeded by CatService.this is comments above.  Android as a whole is pretty bad about documenting locking rules (via annotations or comments) but we\u0027re trying to get better.",
+      "parentUuid": "AAAA+3//39A\u003d",
+      "revId": "0e075eecc89c4b3d1db0a739e018cfc721abd5be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
