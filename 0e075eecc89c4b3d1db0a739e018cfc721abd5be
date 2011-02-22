@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA+3//4BM\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/cat/CatService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2011-02-22T15:30:19Z",
+      "side": 1,
+      "message": "the Android project prefers not to use the synchronized keyword on a method level.  that encourages sloppy over-locking and prevents good documentation of locking rules and has often prevents us from refactoring code in the future without changing public method signatures.\n\ncould you push this locking down into the method body instead?\n\na common Android pattern is declaring something like:\n\npublic final static Object sInstanceLock \u003d new Object();\npublic static CatService sInstance;  // lazily initialized; guarded by sInstanceLock",
+      "revId": "0e075eecc89c4b3d1db0a739e018cfc721abd5be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
