@@ -1693,7 +1693,7 @@ public class GridView extends AbsListView {
      */
     public void setGravity(int gravity) {
         if (mGravity != gravity) {
-            mGravity = gravity;
+            mGravity = Gravity.resolve(gravity, mDirectionality);
             requestLayoutIfNecessary();
         }
     }

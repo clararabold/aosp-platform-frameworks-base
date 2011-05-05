@@ -42,6 +42,11 @@ public class Gravity
     /** Bits defining the vertical axis. */
     public static final int AXIS_Y_SHIFT = 4;
 
+    /** Decide the meaning of horizontal BEFORE and AFTER based on the context's
+     *  directionality, when it is available. Otherwise assume that BEFORE is
+     *  left, and AFTER is right. */
+    public static final int APPLY_DIRECTIONALITY = 1 << (AXIS_X_SHIFT + AXIS_Y_SHIFT);
+
     /** Push object to the top of its container, not changing its size. */
     public static final int TOP = (AXIS_PULL_BEFORE|AXIS_SPECIFIED)<<AXIS_Y_SHIFT;
     /** Push object to the bottom of its container, not changing its size. */
@@ -50,6 +55,12 @@ public class Gravity
     public static final int LEFT = (AXIS_PULL_BEFORE|AXIS_SPECIFIED)<<AXIS_X_SHIFT;
     /** Push object to the right of its container, not changing its size. */
     public static final int RIGHT = (AXIS_PULL_AFTER|AXIS_SPECIFIED)<<AXIS_X_SHIFT;
+    /** Push object to the beginning (which depends of the directionality of the
+     *  context) of its container, not changing its size. */
+    public static final int BEGINNING = APPLY_DIRECTIONALITY | LEFT;
+    /** Push object to the end (which depends of the directionality of the
+     *  context) of its container, not changing its size. */
+    public static final int END = APPLY_DIRECTIONALITY | RIGHT;
 
     /** Place object in the vertical center of its container, not changing its
      *  size. */
@@ -303,4 +314,35 @@ public class Gravity
     public static boolean isHorizontal(int gravity) {
         return gravity > 0 && (gravity & HORIZONTAL_GRAVITY_MASK) != 0;
     }
+
+    /**
+     * Resolves directionality dependent gravity to either left or right
+     * depending on the given directionality.
+     *
+     * @param gravity the gravity to resolve.
+     * @param directionality the directionality of the context where the gravity
+     * is being used.
+     *
+     * @return resolved gravity which has no dependency to any directionality.
+     */
+    public static int resolve(int gravity, int directionality) {
+        if ((gravity & APPLY_DIRECTIONALITY) == APPLY_DIRECTIONALITY) {
+            if (directionality == View.DIRECTIONALITY_RIGHT_TO_LEFT) {
+                switch (gravity & HORIZONTAL_GRAVITY_MASK) {
+                    case LEFT:
+                        gravity = (gravity & ~HORIZONTAL_GRAVITY_MASK) | RIGHT;
+                        break;
+                    case RIGHT:
+                        gravity = (gravity & ~HORIZONTAL_GRAVITY_MASK) | LEFT;
+                        break;
+                    default:
+                        break;
+                }
+            }
+            return gravity & ~APPLY_DIRECTIONALITY;
+        } else {
+            return gravity;
+        }
+    }
+
 }

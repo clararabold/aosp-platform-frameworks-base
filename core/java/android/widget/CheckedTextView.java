@@ -165,12 +165,9 @@ public class CheckedTextView extends TextView implements Checkable {
                     break;
             }
             
-            int right = getWidth();
-            checkMarkDrawable.setBounds(
-                    right - mCheckMarkWidth - mBasePaddingRight, 
-                    y, 
-                    right - mBasePaddingRight, 
-                    y + height);
+            final int x = mDirectionality == DIRECTIONALITY_LEFT_TO_RIGHT ?
+                    getWidth() - mBasePaddingRight - mCheckMarkWidth : mPaddingLeft;
+            checkMarkDrawable.setBounds(x, y, x + mCheckMarkWidth, y + height);
             checkMarkDrawable.draw(canvas);
         }
     }

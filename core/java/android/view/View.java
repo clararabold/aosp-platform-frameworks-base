@@ -961,6 +961,25 @@ public class View implements Drawable.Callback, KeyEvent.Callback, Accessibility
     public static final int FOCUS_DOWN = 0x00000082;
 
     /**
+     * Indicates that the horizontal flow of the view will be the same as
+     * the reading direction of the current phone language.
+     * Only valid when a view is created.
+     */
+    private static final int DIRECTIONALITY_READING_DIRECTION = 0;
+
+    /**
+     * Indicates that the horizontal flow of the view will be from left to
+     * right, independent of the current phone language.
+     */
+    public static final int DIRECTIONALITY_LEFT_TO_RIGHT = 1;
+
+    /**
+     * Indicates that the horizontal flow of the view will be from right to
+     * left, independent of the current phone language.
+     */
+    public static final int DIRECTIONALITY_RIGHT_TO_LEFT = 2;
+
+    /**
      * Base View state sets
      */
     // Singles
@@ -1020,6 +1039,12 @@ public class View implements Drawable.Callback, KeyEvent.Callback, Accessibility
      */
     protected static final int[] WINDOW_FOCUSED_STATE_SET =
             {R.attr.state_window_focused};
+    /**
+     * Indicates the view has a directionality from right to left, as opposed to
+     * the default directionality for left to right. A drawable should ensure that
+     * all visual information that has directionality conforms to this.
+     */
+    protected static final int[] MIRRORED_STATE_SET = {R.attr.state_mirrored};
     // Doubles
     /**
      * Indicates the view is enabled and has the focus.
@@ -1275,42 +1300,35 @@ public class View implements Drawable.Callback, KeyEvent.Callback, Accessibility
             stateSetUnion(PRESSED_ENABLED_FOCUSED_SELECTED_STATE_SET, WINDOW_FOCUSED_STATE_SET);
 
     /**
-     * The order here is very important to {@link #getDrawableState()}
+     * Lookup table for {@link #getDrawableState()}
      */
-    private static final int[][] VIEW_STATE_SETS = {
-        EMPTY_STATE_SET,                                           // 0 0 0 0 0
-        WINDOW_FOCUSED_STATE_SET,                                  // 0 0 0 0 1
-        SELECTED_STATE_SET,                                        // 0 0 0 1 0
-        SELECTED_WINDOW_FOCUSED_STATE_SET,                         // 0 0 0 1 1
-        FOCUSED_STATE_SET,                                         // 0 0 1 0 0
-        FOCUSED_WINDOW_FOCUSED_STATE_SET,                          // 0 0 1 0 1
-        FOCUSED_SELECTED_STATE_SET,                                // 0 0 1 1 0
-        FOCUSED_SELECTED_WINDOW_FOCUSED_STATE_SET,                 // 0 0 1 1 1
-        ENABLED_STATE_SET,                                         // 0 1 0 0 0
-        ENABLED_WINDOW_FOCUSED_STATE_SET,                          // 0 1 0 0 1
-        ENABLED_SELECTED_STATE_SET,                                // 0 1 0 1 0
-        ENABLED_SELECTED_WINDOW_FOCUSED_STATE_SET,                 // 0 1 0 1 1
-        ENABLED_FOCUSED_STATE_SET,                                 // 0 1 1 0 0
-        ENABLED_FOCUSED_WINDOW_FOCUSED_STATE_SET,                  // 0 1 1 0 1
-        ENABLED_FOCUSED_SELECTED_STATE_SET,                        // 0 1 1 1 0
-        ENABLED_FOCUSED_SELECTED_WINDOW_FOCUSED_STATE_SET,         // 0 1 1 1 1
-        PRESSED_STATE_SET,                                         // 1 0 0 0 0
-        PRESSED_WINDOW_FOCUSED_STATE_SET,                          // 1 0 0 0 1
-        PRESSED_SELECTED_STATE_SET,                                // 1 0 0 1 0
-        PRESSED_SELECTED_WINDOW_FOCUSED_STATE_SET,                 // 1 0 0 1 1
-        PRESSED_FOCUSED_STATE_SET,                                 // 1 0 1 0 0
-        PRESSED_FOCUSED_WINDOW_FOCUSED_STATE_SET,                  // 1 0 1 0 1
-        PRESSED_FOCUSED_SELECTED_STATE_SET,                        // 1 0 1 1 0
-        PRESSED_FOCUSED_SELECTED_WINDOW_FOCUSED_STATE_SET,         // 1 0 1 1 1
-        PRESSED_ENABLED_STATE_SET,                                 // 1 1 0 0 0
-        PRESSED_ENABLED_WINDOW_FOCUSED_STATE_SET,                  // 1 1 0 0 1
-        PRESSED_ENABLED_SELECTED_STATE_SET,                        // 1 1 0 1 0
-        PRESSED_ENABLED_SELECTED_WINDOW_FOCUSED_STATE_SET,         // 1 1 0 1 1
-        PRESSED_ENABLED_FOCUSED_STATE_SET,                         // 1 1 1 0 0
-        PRESSED_ENABLED_FOCUSED_WINDOW_FOCUSED_STATE_SET,          // 1 1 1 0 1
-        PRESSED_ENABLED_FOCUSED_SELECTED_STATE_SET,                // 1 1 1 1 0
-        PRESSED_ENABLED_FOCUSED_SELECTED_WINDOW_FOCUSED_STATE_SET, // 1 1 1 1 1
-    };
+    private static int[][] VIEW_STATE_SETS;
+    {
+        // Generate all possible state sets
+        // The order of the flags must correspond exactly to how the bit pattern is
+        // generated in getDrawableState()!
+        final int[] flags = new int[]{
+            R.attr.state_window_focused, R.attr.state_selected, R.attr.state_focused,
+            R.attr.state_enabled, R.attr.state_pressed, R.attr.state_mirrored
+        };
+        final int flagsLen = flags.length;
+        final int numPermutations = (1 << flagsLen) - 1;
+        VIEW_STATE_SETS = new int[numPermutations + 1][];
+        int[] tempMask = new int[flagsLen];
+        for (int i = 1; i < numPermutations; i++) {
+            int numSetFlags = 0;
+            for (int j = 0; j < flagsLen; j++) {
+                if (((i >>> j) & 1) == 1) {
+                    tempMask[numSetFlags++] = flags[j];
+                }
+            }
+            final int[] mask = new int[numSetFlags];
+            System.arraycopy(tempMask, 0, mask, 0, numSetFlags);
+            VIEW_STATE_SETS[i] = mask;
+        }
+        VIEW_STATE_SETS[0] = EMPTY_STATE_SET;
+        VIEW_STATE_SETS[numPermutations] = flags;
+    }
 
     /**
      * Used by views that contain lists of items. This state indicates that
@@ -1706,6 +1724,12 @@ public class View implements Drawable.Callback, KeyEvent.Callback, Accessibility
      */
     @ViewDebug.ExportedProperty(category = "padding")
     protected int mPaddingBottom;
+    /**
+     * The current horizontal flow of the view.
+     * {@hide}
+     */
+    @ViewDebug.ExportedProperty(category = "layout")
+    protected int mDirectionality = DIRECTIONALITY_LEFT_TO_RIGHT;
 
     /**
      * Briefly describes the view and is primarily used for accessibility support.
@@ -1713,10 +1737,11 @@ public class View implements Drawable.Callback, KeyEvent.Callback, Accessibility
     private CharSequence mContentDescription;
 
     /**
-     * Cache the paddingRight set by the user to append to the scrollbar's size.
+     * Cache the paddingLeft/Right set by the user to append to the scrollbar's size.
+     * (what side depends on the directionality of the view)
      */
     @ViewDebug.ExportedProperty(category = "padding")
-    int mUserPaddingRight;
+    int mUserPaddingHoriz;
 
     /**
      * Cache the paddingBottom set by the user to append to the scrollbar's size.
@@ -1929,6 +1954,8 @@ public class View implements Drawable.Callback, KeyEvent.Callback, Accessibility
         int topPadding = -1;
         int rightPadding = -1;
         int bottomPadding = -1;
+        int paddingBefore = -1;
+        int paddingAfter = -1;
 
         int padding = -1;
 
@@ -1964,6 +1991,21 @@ public class View implements Drawable.Callback, KeyEvent.Callback, Accessibility
                     break;
                 case com.android.internal.R.styleable.View_paddingBottom:
                     bottomPadding = a.getDimensionPixelSize(attr, -1);
+                    break;
+                case com.android.internal.R.styleable.View_paddingBefore:
+                    paddingBefore = a.getDimensionPixelSize(attr, -1);
+                    break;
+                case com.android.internal.R.styleable.View_paddingAfter:
+                    paddingAfter = a.getDimensionPixelSize(attr, -1);
+                    break;
+                case com.android.internal.R.styleable.View_directionality:
+                    int dir = a.getInt(attr, -1);
+                    if (dir == DIRECTIONALITY_READING_DIRECTION) {
+                        mDirectionality = mResources.getInteger(
+                                com.android.internal.R.integer.readingDirection);
+                    } else {
+                        mDirectionality = dir;
+                    }
                     break;
                 case com.android.internal.R.styleable.View_scrollX:
                     x = a.getDimensionPixelOffset(attr, 0);
@@ -2165,6 +2207,30 @@ public class View implements Drawable.Callback, KeyEvent.Callback, Accessibility
             topPadding = padding;
             rightPadding = padding;
             bottomPadding = padding;
+        }
+
+        // Directionality sensitive padding overrides directly specified
+        // padding since the first is considered a special case and may
+        // otherwise be shadowed by a view style.
+        switch (mDirectionality) {
+            case DIRECTIONALITY_RIGHT_TO_LEFT:
+                if (paddingAfter >= 0) {
+                    leftPadding = paddingAfter;
+                }
+                if (paddingBefore >= 0) {
+                    rightPadding = paddingBefore;
+                }
+                break;
+            case DIRECTIONALITY_LEFT_TO_RIGHT:
+                if (paddingBefore >= 0) {
+                    leftPadding = paddingBefore;
+                }
+                if (paddingAfter >= 0) {
+                    rightPadding = paddingAfter;
+                }
+                break;
+            default:
+                break;
         }
 
         // If the user specified the padding (either with android:padding or
@@ -4770,6 +4836,17 @@ public class View implements Drawable.Callback, KeyEvent.Callback, Accessibility
     }
 
     /**
+     * Return the directionality of the view, i.e. the horizontal flow
+     * direction of its contents.
+     *
+     * @return One of {@link #DIRECTIONALITY_LEFT_TO_RIGHT} and
+     * {@link #DIRECTIONALITY_RIGHT_TO_LEFT}.
+     */
+    public final int getDirectionality() {
+        return mDirectionality;
+    }
+
+    /**
      * Return the scrolled left position of this view. This is the left edge of
      * the displayed part of your view. You do not need to draw any pixels
      * farther left, since those are outside of the frame of your view on
@@ -5686,7 +5763,11 @@ public class View implements Drawable.Callback, KeyEvent.Callback, Accessibility
     }
 
     private void recomputePadding() {
-        setPadding(mPaddingLeft, mPaddingTop, mUserPaddingRight, mUserPaddingBottom);
+        if (mDirectionality == DIRECTIONALITY_LEFT_TO_RIGHT) {
+            setPadding(mPaddingLeft, mPaddingTop, mUserPaddingHoriz, mUserPaddingBottom);
+        } else {
+            setPadding(mUserPaddingHoriz, mPaddingTop, mPaddingRight, mUserPaddingBottom);
+        }
     }
     
     /**
@@ -5948,6 +6029,7 @@ public class View implements Drawable.Callback, KeyEvent.Callback, Accessibility
                 final int inside = (viewFlags & SCROLLBARS_OUTSIDE_MASK) == 0 ? ~0 : 0;
 
                 int left, top, right, bottom;
+                final boolean mirror = mDirectionality == DIRECTIONALITY_RIGHT_TO_LEFT;
                 
                 if (drawHorizontalScrollBar) {
                     scrollBar.setParameters(computeHorizontalScrollRange(),
@@ -5955,9 +6037,10 @@ public class View implements Drawable.Callback, KeyEvent.Callback, Accessibility
                                             computeHorizontalScrollExtent(), false);
                     final int verticalScrollBarGap = drawVerticalScrollBar ?
                             getVerticalScrollbarWidth() : 0;
-                    top = scrollY + height - size - (mUserPaddingBottom & inside);                         
-                    left = scrollX + (mPaddingLeft & inside);
-                    right = scrollX + width - (mUserPaddingRight & inside) - verticalScrollBarGap;
+                    left = scrollX + ((mirror ? mUserPaddingHoriz : mPaddingLeft) & inside);
+                    right = scrollX + width - ((mirror ? mPaddingRight : mUserPaddingHoriz)
+                            & inside) - verticalScrollBarGap;
+                    top = scrollY + height - size - (mUserPaddingBottom & inside);
                     bottom = top + size;
                     onDrawHorizontalScrollBar(canvas, scrollBar, left, top, right, bottom);
                     if (invalidate) {
@@ -5969,8 +6052,11 @@ public class View implements Drawable.Callback, KeyEvent.Callback, Accessibility
                     scrollBar.setParameters(computeVerticalScrollRange(),
                                             computeVerticalScrollOffset(),
                                             computeVerticalScrollExtent(), true);
-                    // TODO: Deal with RTL languages to position scrollbar on left
-                    left = scrollX + width - size - (mUserPaddingRight & inside);
+                    if (mirror) {
+                        left = scrollX + (mUserPaddingHoriz & inside);
+                    } else {
+                        left = scrollX + width - size - (mUserPaddingHoriz & inside);
+                    }
                     top = scrollY + (mPaddingTop & inside);
                     right = left + size;
                     bottom = scrollY + height - (mUserPaddingBottom & inside);
@@ -7439,7 +7525,10 @@ public class View implements Drawable.Callback, KeyEvent.Callback, Accessibility
 
         int privateFlags = mPrivateFlags;
 
-        int viewStateIndex = (((privateFlags & PRESSED) != 0) ? 1 : 0);
+        int viewStateIndex = (mDirectionality == DIRECTIONALITY_RIGHT_TO_LEFT ? 1 : 0);
+
+        viewStateIndex = (viewStateIndex << 1)
+                + (((privateFlags & PRESSED) != 0) ? 1 : 0);
 
         viewStateIndex = (viewStateIndex << 1)
                 + (((mViewFlags & ENABLED_MASK) == ENABLED) ? 1 : 0);
@@ -7655,17 +7744,22 @@ public class View implements Drawable.Callback, KeyEvent.Callback, Accessibility
     public void setPadding(int left, int top, int right, int bottom) {
         boolean changed = false;
 
-        mUserPaddingRight = right;
+        final boolean mirror = mDirectionality == DIRECTIONALITY_RIGHT_TO_LEFT;
+        mUserPaddingHoriz = mirror ? left : right;
         mUserPaddingBottom = bottom;
 
         final int viewFlags = mViewFlags;
 
         // Common case is there are no scroll bars.
         if ((viewFlags & (SCROLLBARS_VERTICAL|SCROLLBARS_HORIZONTAL)) != 0) {
-            // TODO: Deal with RTL languages to adjust left padding instead of right.
             if ((viewFlags & SCROLLBARS_VERTICAL) != 0) {
-                right += (viewFlags & SCROLLBARS_INSET_MASK) == 0
+                int extra = (viewFlags & SCROLLBARS_INSET_MASK) == 0
                         ? 0 : getVerticalScrollbarWidth();
+                if (mirror) {
+                    left += extra;
+                } else {
+                    right += extra;
+                }
             }
             if ((viewFlags & SCROLLBARS_HORIZONTAL) == 0) {
                 bottom += (viewFlags & SCROLLBARS_INSET_MASK) == 0

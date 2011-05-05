@@ -19,6 +19,7 @@ package android.widget;
 import com.android.internal.util.FastMath;
 import com.android.internal.widget.EditableInputConnection;
 
+import org.apache.harmony.text.NativeBidi;
 import org.xmlpull.v1.XmlPullParserException;
 
 import android.content.Context;
@@ -196,6 +197,7 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
     
     private static int PRIORITY = 100;
 
+    final char[] mTempChar = new char[1];
     final int[] mTempCoords = new int[2];
     Rect mTempRect;
 
@@ -505,12 +507,28 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
                 drawableLeft = a.getDrawable(attr);
                 break;
 
+            case com.android.internal.R.styleable.TextView_drawableBefore:
+                if (mDirectionality == DIRECTIONALITY_RIGHT_TO_LEFT) {
+                    drawableRight = a.getDrawable(attr);
+                } else {
+                    drawableLeft = a.getDrawable(attr);
+                }
+                break;
+
             case com.android.internal.R.styleable.TextView_drawableTop:
                 drawableTop = a.getDrawable(attr);
                 break;
 
             case com.android.internal.R.styleable.TextView_drawableRight:
                 drawableRight = a.getDrawable(attr);
+                break;
+
+            case com.android.internal.R.styleable.TextView_drawableAfter:
+                if (mDirectionality == DIRECTIONALITY_RIGHT_TO_LEFT) {
+                    drawableLeft = a.getDrawable(attr);
+                } else {
+                    drawableRight = a.getDrawable(attr);
+                }
                 break;
 
             case com.android.internal.R.styleable.TextView_drawableBottom:
@@ -2019,7 +2037,7 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
             invalidate();
         }
 
-        mGravity = gravity;
+        mGravity = Gravity.resolve(gravity, mDirectionality);
 
         if (mLayout != null && newLayout) {
             // XXX this is heavy-handed because no actual content changes.
@@ -4996,6 +5014,27 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
     }
 
     /**
+     * Check whether the given character sequence with a character that belongs to an
+     * alphabet written from left to right.
+     *
+     * @param s The character sequence to check.
+     * @return true when the first character is written LTR, false otherwise.
+     */
+    private boolean isLtr(CharSequence s) {
+        if (s.length() == 0) {
+            return false;
+        } else {
+            long bidi = NativeBidi.ubidi_open();
+            mTempChar[0] = s.charAt(0);
+            NativeBidi.ubidi_setPara(bidi, mTempChar, 1,
+                    NativeBidi.UBIDI_DEFAULT_LTR, null);
+            final int level = NativeBidi.ubidi_getParaLevel(bidi);
+            NativeBidi.ubidi_close(bidi);
+            return level % 2 == 0;
+        }
+    }
+
+    /**
      * The width passed in is now the desired layout width,
      * not the full view width with padding.
      * {@hide}
@@ -5022,11 +5061,15 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
                 break;
 
             case Gravity.RIGHT:
-                alignment = Layout.Alignment.ALIGN_OPPOSITE;
+                // Compensate for legacy API mismatch
+                alignment = isLtr(mText) ?
+                        Layout.Alignment.ALIGN_OPPOSITE : Layout.Alignment.ALIGN_NORMAL;
                 break;
 
             default:
-                alignment = Layout.Alignment.ALIGN_NORMAL;
+                // Compensate for legacy API mismatch
+                alignment = isLtr(mText) ?
+                        Layout.Alignment.ALIGN_NORMAL : Layout.Alignment.ALIGN_OPPOSITE;
         }
 
         boolean shouldEllipsize = mEllipsize != null && mInput == null;

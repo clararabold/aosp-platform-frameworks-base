@@ -1181,7 +1181,17 @@ public class LinearLayout extends ViewGroup {
             }
        }
 
-        for (int i = 0; i < count; i++) {
+        // Reverse the enumeration when the horizontal flow goes from right to left
+        final int step;
+        final int first;
+        if (mDirectionality == DIRECTIONALITY_RIGHT_TO_LEFT) {
+            step = -1;
+            first = count - 1;
+        } else {
+            step = 1;
+            first = 0;
+        }
+        for (int i = first; i < count && i >= 0; i += step) {
             final View child = getVirtualChildAt(i);
 
             if (child == null) {
@@ -1245,7 +1255,7 @@ public class LinearLayout extends ViewGroup {
                 childLeft += childWidth + lp.rightMargin +
                         getNextLocationOffset(child);
 
-                i += getChildrenSkipCount(child, i);
+                i += getChildrenSkipCount(child, i) * step;
             }
         }
     }
@@ -1298,7 +1308,7 @@ public class LinearLayout extends ViewGroup {
                 gravity |= Gravity.TOP;
             }
 
-            mGravity = gravity;
+            mGravity = Gravity.resolve(gravity, mDirectionality);
             requestLayout();
         }
     }
@@ -1323,7 +1333,7 @@ public class LinearLayout extends ViewGroup {
     
     @Override
     public LayoutParams generateLayoutParams(AttributeSet attrs) {
-        return new LinearLayout.LayoutParams(getContext(), attrs);
+        return new LinearLayout.LayoutParams(getContext(), attrs, mDirectionality);
     }
 
     /**
@@ -1396,15 +1406,26 @@ public class LinearLayout extends ViewGroup {
         /**
          * {@inheritDoc}
          */
-        public LayoutParams(Context c, AttributeSet attrs) {
-            super(c, attrs);
-            TypedArray a =
-                    c.obtainStyledAttributes(attrs, com.android.internal.R.styleable.LinearLayout_Layout);
+        public LayoutParams(Context c, AttributeSet attrs, int dir) {
+            super(c, attrs, dir);
 
-            weight = a.getFloat(com.android.internal.R.styleable.LinearLayout_Layout_layout_weight, 0);
-            gravity = a.getInt(com.android.internal.R.styleable.LinearLayout_Layout_layout_gravity, -1);
+            TypedArray a = c.obtainStyledAttributes(
+                    attrs, com.android.internal.R.styleable.LinearLayout_Layout);
+
+            weight = a.getFloat(
+                    com.android.internal.R.styleable.LinearLayout_Layout_layout_weight, 0);
+            gravity = Gravity.resolve(a.getInt(
+                    com.android.internal.R.styleable.LinearLayout_Layout_layout_gravity, -1),
+                    dir);
 
             a.recycle();
+        }
+
+        /**
+         * {@inheritDoc}
+         */
+        public LayoutParams(Context c, AttributeSet attrs) {
+            this(c, attrs, 0);
         }
 
         /**

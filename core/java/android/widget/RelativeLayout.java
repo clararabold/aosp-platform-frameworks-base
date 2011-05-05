@@ -182,7 +182,8 @@ public class RelativeLayout extends ViewGroup {
     private void initFromAttributes(Context context, AttributeSet attrs) {
         TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.RelativeLayout);
         mIgnoreGravity = a.getResourceId(R.styleable.RelativeLayout_ignoreGravity, View.NO_ID);
-        mGravity = a.getInt(R.styleable.RelativeLayout_gravity, mGravity);
+        mGravity = Gravity.resolve(a.getInt(R.styleable.RelativeLayout_gravity, mGravity),
+                mDirectionality);
         a.recycle();
     }
 
@@ -224,7 +225,7 @@ public class RelativeLayout extends ViewGroup {
                 gravity |= Gravity.TOP;
             }
 
-            mGravity = gravity;
+            mGravity = Gravity.resolve(gravity, mDirectionality);
             requestLayout();
         }
     }
@@ -1046,13 +1047,14 @@ public class RelativeLayout extends ViewGroup {
         @ViewDebug.ExportedProperty(category = "layout")
         public boolean alignWithParent;
 
-        public LayoutParams(Context c, AttributeSet attrs) {
+        public LayoutParams(Context c, AttributeSet attrs, int dir) {
             super(c, attrs);
 
             TypedArray a = c.obtainStyledAttributes(attrs,
                     com.android.internal.R.styleable.RelativeLayout_Layout);
 
             final int[] rules = mRules;
+            final boolean ltr = dir != DIRECTIONALITY_RIGHT_TO_LEFT;
 
             final int N = a.getIndexCount();
             for (int i = 0; i < N; i++) {
@@ -1067,6 +1069,12 @@ public class RelativeLayout extends ViewGroup {
                     case com.android.internal.R.styleable.RelativeLayout_Layout_layout_toRightOf:
                         rules[RIGHT_OF] = a.getResourceId(attr, 0);
                         break;
+                    case com.android.internal.R.styleable.RelativeLayout_Layout_layout_before:
+                        rules[ltr ? LEFT_OF : RIGHT_OF] = a.getResourceId(attr, 0);
+                        break;
+                    case com.android.internal.R.styleable.RelativeLayout_Layout_layout_after:
+                        rules[ltr ? RIGHT_OF : LEFT_OF] = a.getResourceId(attr, 0);
+                        break;
                     case com.android.internal.R.styleable.RelativeLayout_Layout_layout_above:
                         rules[ABOVE] = a.getResourceId(attr, 0);
                         break;
@@ -1079,11 +1087,18 @@ public class RelativeLayout extends ViewGroup {
                     case com.android.internal.R.styleable.RelativeLayout_Layout_layout_alignLeft:
                         rules[ALIGN_LEFT] = a.getResourceId(attr, 0);
                         break;
+                    case com.android.internal.R.styleable.
+                            RelativeLayout_Layout_layout_alignBeginning:
+                        rules[ltr ? ALIGN_LEFT : ALIGN_RIGHT] = a.getResourceId(attr, 0);
+                        break;
                     case com.android.internal.R.styleable.RelativeLayout_Layout_layout_alignTop:
                         rules[ALIGN_TOP] = a.getResourceId(attr, 0);
                         break;
                     case com.android.internal.R.styleable.RelativeLayout_Layout_layout_alignRight:
                         rules[ALIGN_RIGHT] = a.getResourceId(attr, 0);
+                        break;
+                    case com.android.internal.R.styleable.RelativeLayout_Layout_layout_alignEnd:
+                        rules[ltr ? ALIGN_RIGHT : ALIGN_LEFT] = a.getResourceId(attr, 0);
                         break;
                     case com.android.internal.R.styleable.RelativeLayout_Layout_layout_alignBottom:
                         rules[ALIGN_BOTTOM] = a.getResourceId(attr, 0);
@@ -1091,11 +1106,21 @@ public class RelativeLayout extends ViewGroup {
                     case com.android.internal.R.styleable.RelativeLayout_Layout_layout_alignParentLeft:
                         rules[ALIGN_PARENT_LEFT] = a.getBoolean(attr, false) ? TRUE : 0;
                         break;
+                    case com.android.internal.R.styleable.
+                            RelativeLayout_Layout_layout_alignParentBeginning:
+                        rules[ltr ? ALIGN_PARENT_LEFT : ALIGN_PARENT_RIGHT] =
+                            a.getBoolean(attr, false) ? TRUE : 0;
+                        break;
                     case com.android.internal.R.styleable.RelativeLayout_Layout_layout_alignParentTop:
                         rules[ALIGN_PARENT_TOP] = a.getBoolean(attr, false) ? TRUE : 0;
                         break;
                     case com.android.internal.R.styleable.RelativeLayout_Layout_layout_alignParentRight:
                         rules[ALIGN_PARENT_RIGHT] = a.getBoolean(attr, false) ? TRUE : 0;
+                        break;
+                    case com.android.internal.R.styleable.
+                            RelativeLayout_Layout_layout_alignParentEnd:
+                        rules[ltr ? ALIGN_PARENT_RIGHT : ALIGN_PARENT_LEFT] =
+                            a.getBoolean(attr, false) ? TRUE : 0;
                         break;
                     case com.android.internal.R.styleable.RelativeLayout_Layout_layout_alignParentBottom:
                         rules[ALIGN_PARENT_BOTTOM] = a.getBoolean(attr, false) ? TRUE : 0;
@@ -1113,6 +1138,10 @@ public class RelativeLayout extends ViewGroup {
             }
 
             a.recycle();
+        }
+
+        public LayoutParams(Context c, AttributeSet attrs) {
+            this(c, attrs, 0);
         }
 
         public LayoutParams(int w, int h) {

@@ -1276,4 +1276,19 @@
   <public type="style" name="TextAppearance.StatusBar.EventContent" id="0x01030067" />
   <public type="style" name="TextAppearance.StatusBar.EventContent.Title" id="0x01030068" />
   
+  <public type="attr" name="directionality" id="0x010102cc" />
+  <public type="attr" name="paddingBefore" id="0x010102cd" />
+  <public type="attr" name="paddingAfter" id="0x010102ce" />
+  <public type="attr" name="layout_marginBefore" id="0x010102cf" />
+  <public type="attr" name="layout_marginAfter" id="0x010102d0" />
+  <public type="attr" name="layout_before" id="0x010102d1" />
+  <public type="attr" name="layout_after" id="0x010102d2" />
+  <public type="attr" name="layout_alignBeginning" id="0x010102d3" />
+  <public type="attr" name="layout_alignEnd" id="0x010102d4" />
+  <public type="attr" name="layout_alignParentBeginning" id="0x010102d5" />
+  <public type="attr" name="layout_alignParentEnd" id="0x010102d6" />
+  <public type="attr" name="drawableBefore" id="0x010102d7" />
+  <public type="attr" name="drawableAfter" id="0x010102d8" />
+  <public type="attr" name="state_mirrored" id="0x010102d9" />
+
 </resources>

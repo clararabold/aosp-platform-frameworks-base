@@ -232,6 +232,9 @@ public abstract class AbsSeekBar extends ProgressBar {
         available += mThumbOffset * 2;
 
         int thumbPos = (int) (scale * available);
+        if (mDirectionality == DIRECTIONALITY_RIGHT_TO_LEFT) {
+            thumbPos = available - thumbPos;
+        }
 
         int topBound, bottomBound;
         if (gap == Integer.MIN_VALUE) {
@@ -322,12 +325,18 @@ public abstract class AbsSeekBar extends ProgressBar {
         int x = (int)event.getX();
         float scale;
         float progress = 0;
+        final boolean mirror = mDirectionality == DIRECTIONALITY_RIGHT_TO_LEFT;
         if (x < mPaddingLeft) {
-            scale = 0.0f;
+            scale = mirror ? 1.0f : 0.0f;
         } else if (x > width - mPaddingRight) {
-            scale = 1.0f;
+            scale = mirror ? 0.0f : 1.0f;
         } else {
-            scale = (float)(x - mPaddingLeft) / (float)available;
+            if (mirror) {
+                scale = (float)(getWidth() - x - mPaddingRight);
+            } else {
+                scale = (float)(x - mPaddingLeft);
+            }
+            scale /= (float)available;
             progress = mTouchProgressOffset;
         }
         
@@ -372,14 +381,24 @@ public abstract class AbsSeekBar extends ProgressBar {
             int progress = getProgress();
             switch (keyCode) {
                 case KeyEvent.KEYCODE_DPAD_LEFT:
-                    if (progress <= 0) break;
-                    setProgress(progress - mKeyProgressIncrement, true);
+                    if (mDirectionality == DIRECTIONALITY_RIGHT_TO_LEFT) {
+                        if (progress >= getMax()) break;
+                        setProgress(progress + mKeyProgressIncrement, true);
+                    } else {
+                        if (progress <= 0) break;
+                        setProgress(progress - mKeyProgressIncrement, true);
+                    }
                     onKeyChange();
                     return true;
             
                 case KeyEvent.KEYCODE_DPAD_RIGHT:
-                    if (progress >= getMax()) break;
-                    setProgress(progress + mKeyProgressIncrement, true);
+                    if (mDirectionality == DIRECTIONALITY_RIGHT_TO_LEFT) {
+                        if (progress >= getMax()) break;
+                        setProgress(progress + mKeyProgressIncrement, true);
+                    } else {
+                        if (progress <= 0) break;
+                        setProgress(progress - mKeyProgressIncrement, true);
+                    }
                     onKeyChange();
                     return true;
             }

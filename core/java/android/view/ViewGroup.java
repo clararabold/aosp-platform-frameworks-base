@@ -3670,8 +3670,9 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
          * @param c the application environment
          * @param attrs the set of attributes from which to extract the layout
          *              parameters' values
+         * @param dir the directionality of the parent view group
          */
-        public MarginLayoutParams(Context c, AttributeSet attrs) {
+        public MarginLayoutParams(Context c, AttributeSet attrs, int dir) {
             super();
 
             TypedArray a = c.obtainStyledAttributes(attrs, R.styleable.ViewGroup_MarginLayout);
@@ -3697,7 +3698,41 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
                         R.styleable.ViewGroup_MarginLayout_layout_marginBottom, 0);
             }
 
+            // Override specified margins with directionality dependent margins,
+            // since those are a special case and would otherwise be shadowed by
+            // e.g. a view style.
+            int marginBefore = a.getDimensionPixelSize(
+                    R.styleable.ViewGroup_MarginLayout_layout_marginBefore, -1);
+            int marginAfter = a.getDimensionPixelSize(
+                    R.styleable.ViewGroup_MarginLayout_layout_marginAfter, -1);
+            if (dir == DIRECTIONALITY_RIGHT_TO_LEFT) {
+                if (marginAfter >= 0) {
+                    leftMargin = marginAfter;
+                }
+                if (marginBefore >= 0) {
+                    rightMargin = marginBefore;
+                }
+            } else {
+                if (marginBefore >= 0) {
+                    leftMargin = marginBefore;
+                }
+                if (marginAfter >= 0) {
+                    rightMargin = marginAfter;
+                }
+            }
             a.recycle();
+        }
+
+        /**
+         * Creates a new set of layout parameters. The values are extracted from
+         * the supplied attributes set and context.
+         *
+         * @param c the application environment
+         * @param attrs the set of attributes from which to extract the layout
+         *              parameters' values
+         */
+        public MarginLayoutParams(Context c, AttributeSet attrs) {
+            this(c, attrs, 0);
         }
 
         /**

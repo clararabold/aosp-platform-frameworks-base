@@ -746,6 +746,14 @@
         <flag name="left" value="0x03" />
         <!-- Push object to the right of its container, not changing its size. -->
         <flag name="right" value="0x05" />
+        <!-- Push object to the beginning of its container, not changing its size. Whether
+             the beginning is to the left or right is decided by the directionality of the
+             context. -->
+        <flag name="beginning" value="0x103" />
+        <!-- Push object to the end of its container, not changing its size. Whether
+             the end is to the right or left is decided by the directionality of the
+             context. -->
+        <flag name="end" value="0x105" />
         <!-- Place object in the vertical center of its container, not changing its size. -->
         <flag name="center_vertical" value="0x10" />
         <!-- Grow the vertical size of the object if needed so it completely fills its container. -->
@@ -832,6 +840,21 @@
         <enum name="horizontal" value="0" />
         <!-- Defines a vertical widget. -->
         <enum name="vertical" value="1" />
+    </attr>
+
+    <!-- Sets the horizontal flow of the view, indicating in which direction items in the
+         view should be viewed by the user. This is usually directly connected to the
+         language understood by the user, e.g. English reading users expectes items to
+         appear in order from left to right, while Arabic readers would expect the same
+         items to appear from right to left. -->
+    <attr name="directionality">
+        <!-- Items flow in the same direction as the reading direction of the alphabet of
+             the language of the current locale. -->
+        <enum name="reading_direction" value="0" />
+        <!-- Items flow from left to right at all times. -->
+        <enum name="left_to_right" value="1" />
+        <!-- Items flow from right to left at all times. -->
+        <enum name="right_to_left" value="2" />
     </attr>
 
     <!-- ========================== -->
@@ -1147,6 +1170,13 @@
         <attr name="paddingRight" format="dimension" />
         <!-- Sets the padding, in pixels, of the bottom edge; see {@link android.R.attr#padding}. -->
         <attr name="paddingBottom" format="dimension" />
+        <!-- Sets the padding, in pixels, of the left or right edge, depending on the view
+             directionality; see {@link android.R.attr#directionality}. -->
+        <attr name="paddingBefore" format="dimension" />
+        <!-- Sets the padding, in pixels, of the right or left edge, depending on the view
+             directionality; see {@link android.R.attr#directionality}. -->
+        <attr name="paddingAfter" format="dimension" />
+        <attr name="directionality" />
 
         <!-- Boolean that controls whether a view can take focus.  By default the user can not
              move focus to a view; by setting this attribute to true the view is
@@ -1506,6 +1536,14 @@
         <!--  Specifies extra space on the bottom side of this view.
               This space is outside this view's bounds. -->
         <attr name="layout_marginBottom" format="dimension"  />
+        <!--  Specifies extra space before this view (which side that is on
+              is depends on the view directionality).
+              This space is outside this view's bounds. -->
+        <attr name="layout_marginBefore" format="dimension"  />
+        <!--  Specifies extra space after this view (which side that is on
+              is depends on the view directionality).
+              This space is outside this view's bounds. -->
+        <attr name="layout_marginAfter" format="dimension"  />
     </declare-styleable>
 
     <!-- Use <code>input-method</code> as the root tag of the XML resource that
@@ -2131,8 +2169,12 @@
         <attr name="drawableBottom" format="reference|color" />
         <!-- The drawable to be drawn to the left of the text. -->
         <attr name="drawableLeft" format="reference|color" />
+        <!-- The drawable to be drawn before of the text. -->
+        <attr name="drawableBefore" format="reference|color" />
         <!-- The drawable to be drawn to the right of the text. -->
         <attr name="drawableRight" format="reference|color" />
+        <!-- The drawable to be drawn after the text. -->
+        <attr name="drawableAfter" format="reference|color" />
         <!-- The padding between the drawables and the text. -->
         <attr name="drawablePadding" format="dimension" />
         <!-- Extra spacing between lines of text. -->
@@ -2374,9 +2416,17 @@
         <!-- Positions the right edge of this view to the left of the given anchor view ID.
              Accommodates right margin of this view and left margin of anchor view. -->
         <attr name="layout_toLeftOf" format="reference" />
+        <!-- Positions the beginning edge of this view after the given anchor view ID.
+            Accommodates margin after this view and margin before the anchor view.
+            All of the given positions are directionality sensitive. -->
+        <attr name="layout_before" format="reference" />
         <!-- Positions the left edge of this view to the right of the given anchor view ID.
             Accommodates left margin of this view and right margin of anchor view. -->
         <attr name="layout_toRightOf" format="reference" />
+        <!-- Positions the end edge of this view before the given anchor view ID.
+            Accommodates margin before this view and margin after the anchor view.
+            All of the given positions are directionality sensitive. -->
+        <attr name="layout_after" format="reference" />
         <!-- Positions the bottom edge of this view above the given anchor view ID.
             Accommodates bottom margin of this view and top margin of anchor view. -->
         <attr name="layout_above" format="reference" />
@@ -2388,24 +2438,36 @@
         <!-- Makes the left edge of this view match the left edge of the given anchor view ID.
             Accommodates left margin. -->
         <attr name="layout_alignLeft" format="reference" />
+        <!-- Makes the edge at the beginning of this view match the edge at the end of the given
+            anchor view ID. Accommodates margin before the view. -->
+        <attr name="layout_alignBeginning" format="reference" />
         <!-- Makes the top edge of this view match the top edge of the given anchor view ID.
             Accommodates top margin. -->
         <attr name="layout_alignTop" format="reference" />
         <!-- Makes the right edge of this view match the right edge of the given anchor view ID.
             Accommodates right margin. -->
         <attr name="layout_alignRight" format="reference" />
+        <!-- Makes the edge at the end of this view match the edge at the beginning of the given
+            anchor view ID. Accommodates margin after the view. -->
+        <attr name="layout_alignEnd" format="reference" />
         <!-- Makes the bottom edge of this view match the bottom edge of the given anchor view ID.
             Accommodates bottom margin. -->
         <attr name="layout_alignBottom" format="reference" />
         <!-- If true, makes the left edge of this view match the left edge of the parent.
             Accommodates left margin. -->
         <attr name="layout_alignParentLeft" format="boolean" />
+        <!-- If true, makes the edge at the beginning of this view match the edge at the beginning
+            of the parent. Accommodates margin before the view. -->
+        <attr name="layout_alignParentBeginning" format="boolean" />
         <!-- If true, makes the top edge of this view match the top edge of the parent.
             Accommodates top margin. -->
         <attr name="layout_alignParentTop" format="boolean" />
         <!-- If true, makes the right edge of this view match the right edge of the parent.
             Accommodates right margin. -->
         <attr name="layout_alignParentRight" format="boolean" />
+        <!-- If true, makes the edge at the end of this view match the edge at the beginning of
+            the parent. Accommodates margin after the view. -->
+        <attr name="layout_alignParentEnd" format="boolean" />
         <!-- If true, makes the bottom edge of this view match the bottom edge of the parent.
             Accommodates bottom margin. -->
         <attr name="layout_alignParentBottom" format="boolean" />
@@ -2954,6 +3016,9 @@
         <attr name="state_last" format="boolean" />
         <!--  State value for {@link android.graphics.drawable.StateListDrawable StateListDrawable}.-->
         <attr name="state_pressed" format="boolean" />
+        <!--  State value for
+              {@link android.graphics.drawable.StateListDrawable StateListDrawable}. -->
+        <attr name="state_mirrored" format="boolean" />
     </declare-styleable>
     <declare-styleable name="ViewDrawableStates">
         <attr name="state_pressed" />
@@ -2961,6 +3026,7 @@
         <attr name="state_selected" />
         <attr name="state_window_focused" />
         <attr name="state_enabled" />
+        <attr name="state_mirrored" />
     </declare-styleable>
     <!-- State array representing a menu item that is currently checked. -->
     <declare-styleable name="MenuItemCheckedState">

@@ -246,7 +246,10 @@ public abstract class CompoundButton extends Button implements Checkable {
                     break;
             }
 
-            buttonDrawable.setBounds(0, y, buttonDrawable.getIntrinsicWidth(), y + height);
+            final int width = buttonDrawable.getIntrinsicWidth();
+            final int left = mDirectionality == DIRECTIONALITY_LEFT_TO_RIGHT ?
+                    0 : getWidth() - width;
+            buttonDrawable.setBounds(left, y, left + width, y + height);
             buttonDrawable.draw(canvas);
         }
     }
