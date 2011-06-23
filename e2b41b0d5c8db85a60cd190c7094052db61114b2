@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAABDX//+6U\u003d",
+        "filename": "core/jni/android/graphics/Bitmap.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1006719
+      },
+      "writtenOn": "2011-06-23T07:53:51Z",
+      "side": 0,
+      "message": "just leave this last line untouched",
+      "revId": "e2b41b0d5c8db85a60cd190c7094052db61114b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
