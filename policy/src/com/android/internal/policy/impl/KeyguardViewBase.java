@@ -153,7 +153,7 @@ public abstract class KeyguardViewBase extends FrameLayout {
     }
 
     private boolean shouldEventKeepScreenOnWhileKeyguardShowing(KeyEvent event) {
-        if (event.getAction() != KeyEvent.ACTION_DOWN) {
+        if (event.getAction() != KeyEvent.ACTION_DOWN || event.getRepeatCount() > 0) {
             return false;
         }
         switch (event.getKeyCode()) {
