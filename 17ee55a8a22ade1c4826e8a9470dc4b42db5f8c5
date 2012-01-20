@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAACLn///7U\u003d",
+        "filename": "media/libstagefright/codecs/aacenc/src/bitbuffer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1006668
+      },
+      "writtenOn": "2012-01-20T08:39:16Z",
+      "side": 1,
+      "message": "well, why don\u0027t you just use ~0 instead of 0xFFFFFFFF?",
+      "revId": "17ee55a8a22ade1c4826e8a9470dc4b42db5f8c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
