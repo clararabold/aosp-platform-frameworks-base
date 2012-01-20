@@ -16,6 +16,24 @@
       "revId": "17ee55a8a22ade1c4826e8a9470dc4b42db5f8c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAACNX////4\u003d",
+        "filename": "media/libstagefright/codecs/aacenc/src/bitbuffer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002068
+      },
+      "writtenOn": "2012-01-20T08:42:47Z",
+      "side": 1,
+      "message": "Do you mean the other way around - why not just 0xFFFFFFFF instead of ~0? No particular reason except for less risk of typing a too short constant, I can change it to that if you prefer it. Or do you mean getting rid of both negations?",
+      "parentUuid": "AAACLn///7U\u003d",
+      "revId": "17ee55a8a22ade1c4826e8a9470dc4b42db5f8c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
