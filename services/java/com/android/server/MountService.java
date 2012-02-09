@@ -93,6 +93,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javax.crypto.SecretKey;
 import javax.crypto.SecretKeyFactory;
@@ -244,6 +245,12 @@ class MountService extends IMountService.Stub
     /** Map from raw paths to {@link ObbState}. */
     final private Map<String, ObbState> mObbPathToStateMap = new HashMap<String, ObbState>();
 
+    /**
+     * The expected volumes to be unmounted on shutdown.
+     * When all volumes unmounted the event onShutDownComplete are sent.
+     */
+    private Map<String, Object> expectedVolumesUnmount = new ConcurrentHashMap<String, Object>();
+
     class ObbState implements IBinder.DeathRecipient {
         public ObbState(String rawPath, String canonicalPath, int callingUid,
                 IObbActionListener token, int nonce) {
@@ -393,9 +400,13 @@ class MountService extends IMountService.Stub
         @Override
         void handleFinished() {
             int ret = doUnmountVolume(path, true, removeEncryption);
+            expectedVolumesUnmount.remove(path);
             if (observer != null) {
                 try {
-                    observer.onShutDownComplete(ret);
+                    // Only send shutdown complete when all media unmounted.
+                    if (expectedVolumesUnmount.size() == 0) {
+                        observer.onShutDownComplete(ret);
+                    }
                 } catch (RemoteException e) {
                     Slog.w(TAG, "RemoteException when shutting down");
                 }
@@ -1425,6 +1436,13 @@ class MountService extends IMountService.Stub
 
         Slog.i(TAG, "Shutting down");
         synchronized (mVolumesLock) {
+            // Get all volumes to be unmounted.
+            for (String path : mVolumeStates.keySet()) {
+                if (path != null) {
+                    expectedVolumesUnmount.put(path, "");
+                }
+            }
+
             for (String path : mVolumeStates.keySet()) {
                 String state = mVolumeStates.get(path);
 
@@ -1469,10 +1487,16 @@ class MountService extends IMountService.Stub
                      * sequence can continue.
                      */
                     try {
-                        observer.onShutDownComplete(StorageResultCode.OperationSucceeded);
+                        //  Only send shutdown complete when all media unmounted.
+                        expectedVolumesUnmount.remove(path);
+                        if (expectedVolumesUnmount.size() == 0) {
+                            observer.onShutDownComplete(StorageResultCode.OperationSucceeded);
+                        }
                     } catch (RemoteException e) {
                         Slog.w(TAG, "RemoteException when shutting down");
                     }
+                } else {
+                    expectedVolumesUnmount.remove(path);
                 }
             }
         }
