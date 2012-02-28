@@ -26,6 +26,7 @@ import android.database.DataSetObserver;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
+import android.util.DisplayMetrics;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -38,13 +39,13 @@ import android.view.ViewGroup;
  *
  * <p>See the <a href="{@docRoot}resources/tutorials/views/hello-spinner.html">Spinner
  * tutorial</a>.</p>
- * 
+ *
  * @attr ref android.R.styleable#Spinner_prompt
  */
 @Widget
 public class Spinner extends AbsSpinner implements OnClickListener {
     private static final String TAG = "Spinner";
-    
+
     // Only measure this many items to get a decent max width.
     private static final int MAX_ITEMS_MEASURED = 15;
 
@@ -52,7 +53,7 @@ public class Spinner extends AbsSpinner implements OnClickListener {
      * Use a dialog window for selecting spinner options.
      */
     public static final int MODE_DIALOG = 0;
-    
+
     /**
      * Use a dropdown anchored to the Spinner for selecting spinner options.
      */
@@ -524,6 +525,22 @@ public class Spinner extends AbsSpinner implements OnClickListener {
         if (background != null) {
             background.getPadding(mTempRect);
             width += mTempRect.left + mTempRect.right;
+        }
+
+        int widthLimit = mContext.getResources().getDisplayMetrics().widthPixels;
+
+        if (mPopup instanceof DropdownPopup) {
+            final Drawable popupBackground = ((DropdownPopup)mPopup).getBackground();
+            if (popupBackground != null) {
+                Rect tempRect = new Rect();
+                popupBackground.getPadding(tempRect);
+
+                widthLimit = widthLimit - tempRect.left - tempRect.right;
+            }
+        }
+
+        if (width > widthLimit) {
+            width = widthLimit;
         }
 
         return width;
