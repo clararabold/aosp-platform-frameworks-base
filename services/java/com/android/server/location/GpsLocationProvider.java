@@ -214,6 +214,14 @@ public class GpsLocationProvider implements LocationProviderInterface {
     
     // requested frequency of fixes, in milliseconds
     private int mFixInterval = 1000;
+    
+    // by default, we allow the native response in hasCapability() define if 
+    // native or platform GPS scheduling occurs.  However, due to faulty native
+    // reporting on devices that say they natively handle scheduling but then
+    // don't (effectively ignoring the app's mFixInterval request), we allow
+    // the app to force the platform to handle GPS scheduling, which sets
+    // this value to true.
+    private boolean mForcePlatformScheduling = false;
 
     // true if we started navigation
     private boolean mStarted;
@@ -932,6 +940,8 @@ public class GpsLocationProvider implements LocationProviderInterface {
                 xtraDownloadRequest();
                 result = true;
             }
+        } else if ("force_platform_scheduling".equals(command)) {
+            result = forcePlatformScheduling(extras);
         } else {
             Log.w(TAG, "sendExtraCommand: unknown command " + command);
         }
@@ -968,6 +978,23 @@ public class GpsLocationProvider implements LocationProviderInterface {
         }
 
         return false;
+    }
+    
+    private boolean forcePlatformScheduling(Bundle extras){
+    	if (extras == null) {
+    		Log.w(TAG, "Extras bundle for force_platform_scheduling command must " +
+    				"include key/boolean_value pair 'force_platform_scheduling' and true or false");
+    		return false;    		
+    	} else {
+    		if (extras.getBoolean("force_platform_scheduling")) {
+    			mForcePlatformScheduling = true;
+    			Log.d(TAG, "force_platform_scheduling = true");
+    		} else {
+    			mForcePlatformScheduling = false;
+    			Log.d(TAG, "force_platform_scheduling = false");
+    		}
+    		return true;
+    	}    	
     }
 
     private void startNavigating(boolean singleShot) {
@@ -1039,7 +1066,14 @@ public class GpsLocationProvider implements LocationProviderInterface {
     }
 
     private boolean hasCapability(int capability) {
-        return ((mEngineCapabilities & capability) != 0);
+    	if(capability == GPS_CAPABILITY_SCHEDULING && mForcePlatformScheduling){
+    		//app has requested that the platform handle GPS scheduling, 
+    		//presumably due to faulty native reporting
+    		return false;
+    	}else{
+    		//return native-reported capabilities
+    		return ((mEngineCapabilities & capability) != 0);
+    	}
     }
 
     /**
