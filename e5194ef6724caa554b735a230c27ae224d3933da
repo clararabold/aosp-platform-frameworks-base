@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAEAX////U\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1006668
+      },
+      "writtenOn": "2012-03-16T04:34:55Z",
+      "side": 1,
+      "message": "the assumption here is that these files could be open/read by drm server?",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAEAX////E\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1006668
+      },
+      "writtenOn": "2012-03-16T04:34:55Z",
+      "side": 1,
+      "message": "we just checked that inFileDesc \u003e -1. This \"if\" is not needed?",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAEAX////A\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1006668
+      },
+      "writtenOn": "2012-03-16T04:34:55Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAEAX///+8\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1006668
+      },
+      "writtenOn": "2012-03-16T04:34:55Z",
+      "side": 1,
+      "message": "convertID \u003e\u003d 0 was checked already.",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAEAX///+4\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1006668
+      },
+      "writtenOn": "2012-03-16T04:34:55Z",
+      "side": 1,
+      "message": "101 just did the check.",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAEAX///+0\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1006668
+      },
+      "writtenOn": "2012-03-16T04:34:55Z",
+      "side": 1,
+      "message": "line 109 and 110 just did the check?",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAEAX///+w\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1006668
+      },
+      "writtenOn": "2012-03-16T04:34:55Z",
+      "side": 1,
+      "message": "the check was just done?",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAEAX////c\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1006668
+      },
+      "writtenOn": "2012-03-16T04:34:55Z",
+      "side": 1,
+      "message": "why is \"(void)\" used?",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAEAX////Y\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1006668
+      },
+      "writtenOn": "2012-03-16T04:34:55Z",
+      "side": 1,
+      "message": "why is \"(void)\" used?",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAEAX////I\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1006668
+      },
+      "writtenOn": "2012-03-16T04:34:55Z",
+      "side": 1,
+      "message": "is NonDrm.mp3 available?",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAEAX////M\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1006668
+      },
+      "writtenOn": "2012-03-16T04:34:55Z",
+      "side": 1,
+      "message": "could you just use \"String8 pathFL(TESTFILE1_OUTFL);?",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAEAX////Q\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1006668
+      },
+      "writtenOn": "2012-03-16T04:34:55Z",
+      "side": 1,
+      "message": "please do not assign NULL to length, although it may be defined to be 0.",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
