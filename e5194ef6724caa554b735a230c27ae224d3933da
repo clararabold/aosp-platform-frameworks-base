@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAED3////c\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1004910
+      },
+      "writtenOn": "2012-03-19T08:06:20Z",
+      "side": 1,
+      "message": "yes that is correct.",
+      "parentUuid": "AAAEAX////U\u003d",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAEAX////E\u003d",
         "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-03-16T04:34:55Z",
       "side": 1,
       "message": "we just checked that inFileDesc \u003e -1. This \"if\" is not needed?",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAED3////8\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1004910
+      },
+      "writtenOn": "2012-03-19T08:06:20Z",
+      "side": 1,
+      "message": "This is a helper function called from many places. We don\u0027t want asserts and do therefore use the EXPECT_TRUE macro. The asserts should be in the function calling this method. The EXPECT_TRUE will help in analysing any problem and showing where something went wrong.\r\n\r\nSince we don\u0027t assert we will always check the statement on the next row.",
+      "parentUuid": "AAAEAX////E\u003d",
       "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAED3////4\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1004910
+      },
+      "writtenOn": "2012-03-19T08:06:20Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "AAAEAX////A\u003d",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAEAX///+8\u003d",
         "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2012-03-16T04:34:55Z",
       "side": 1,
       "message": "convertID \u003e\u003d 0 was checked already.",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAED3////0\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1004910
+      },
+      "writtenOn": "2012-03-19T08:06:20Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "AAAEAX///+8\u003d",
       "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAED3////w\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1004910
+      },
+      "writtenOn": "2012-03-19T08:06:20Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "AAAEAX///+4\u003d",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAEAX///+0\u003d",
         "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2012-03-16T04:34:55Z",
       "side": 1,
       "message": "line 109 and 110 just did the check?",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAED3////s\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1004910
+      },
+      "writtenOn": "2012-03-19T08:06:20Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "AAAEAX///+0\u003d",
       "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAED3////o\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1004910
+      },
+      "writtenOn": "2012-03-19T08:06:20Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "AAAEAX///+w\u003d",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAEAX////c\u003d",
         "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
         "patchSetId": 1
@@ -132,6 +258,24 @@
       "writtenOn": "2012-03-16T04:34:55Z",
       "side": 1,
       "message": "why is \"(void)\" used?",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAED3////k\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1004910
+      },
+      "writtenOn": "2012-03-19T08:06:20Z",
+      "side": 1,
+      "message": "close method returnes a int. Since we are not interrested in this we cast to void so that we don\u0027t get compiler warnings.",
+      "parentUuid": "AAAEAX////c\u003d",
       "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "AAAED3////g\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1004910
+      },
+      "writtenOn": "2012-03-19T08:06:20Z",
+      "side": 1,
+      "message": "close method returnes a int. Since we are not interrested in this we cast to void so that we don\u0027t get compiler warnings.",
+      "parentUuid": "AAAEAX////Y\u003d",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAEAX////I\u003d",
         "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
         "patchSetId": 1
@@ -166,6 +328,24 @@
       "writtenOn": "2012-03-16T04:34:55Z",
       "side": 1,
       "message": "is NonDrm.mp3 available?",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAED3////Y\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1004910
+      },
+      "writtenOn": "2012-03-19T08:06:20Z",
+      "side": 1,
+      "message": "No DRM FW will find that no DRM agent is registred to mp3 extension. No file operation will be done.",
+      "parentUuid": "AAAEAX////I\u003d",
       "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "AAAED3////U\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1004910
+      },
+      "writtenOn": "2012-03-19T08:06:20Z",
+      "side": 1,
+      "message": "I agree.",
+      "parentUuid": "AAAEAX////M\u003d",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAEAX////Q\u003d",
         "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
         "patchSetId": 1
@@ -200,6 +398,24 @@
       "writtenOn": "2012-03-16T04:34:55Z",
       "side": 1,
       "message": "please do not assign NULL to length, although it may be defined to be 0.",
+      "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAED3////Q\u003d",
+        "filename": "drm/libdrmframework/plugins/forward-lock/FwdLockEngine/test/src/fwdlockTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1004910
+      },
+      "writtenOn": "2012-03-19T08:06:20Z",
+      "side": 1,
+      "message": "I agree.",
+      "parentUuid": "AAAEAX////Q\u003d",
       "revId": "e5194ef6724caa554b735a230c27ae224d3933da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
