@@ -4680,9 +4680,9 @@ public final class ActivityThread {
                         // everyone about it.
                         if (mPendingConfiguration == null ||
                                 mPendingConfiguration.isOtherSeqNewer(newConfig)) {
-                            mPendingConfiguration = newConfig;
+                            mPendingConfiguration = new Configuration(newConfig);
                             
-                            queueOrSendMessage(H.CONFIGURATION_CHANGED, newConfig);
+                            queueOrSendMessage(H.CONFIGURATION_CHANGED, mPendingConfiguration);
                         }
                     }
                 }
