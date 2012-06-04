@@ -1567,6 +1567,14 @@
         android:description="@string/permlab_copyProtectedData"
         android:protectionLevel="signature" />
 
+    <!-- Required for one vendor specific HW button.
+         Not for use by third party apps.
+         @hide -->
+    <permission android:name="com.sonyericsson.permission.VENDOR_BUTTON"
+        android:label="@string/permlab_vendorButton"
+        android:description="@string/permdesc_vendorButton"
+        android:protectionLevel="signatureOrSystem" />
+
     <!-- Internal permission protecting access to the encryption methods
         @hide
     -->
