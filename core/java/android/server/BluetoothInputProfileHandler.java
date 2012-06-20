@@ -82,7 +82,8 @@ final class BluetoothInputProfileHandler {
     boolean connectInputDeviceInternal(BluetoothDevice device) {
         String objectPath = mBluetoothService.getObjectPathFromAddress(device.getAddress());
         handleInputDeviceStateChange(device, BluetoothInputDevice.STATE_CONNECTING);
-        if (!mBluetoothService.connectInputDeviceNative(objectPath)) {
+        boolean connected = (objectPath != null && mBluetoothService.connectInputDeviceNative(objectPath));
+        if (!connected) {
             handleInputDeviceStateChange(device, BluetoothInputDevice.STATE_DISCONNECTED);
             return false;
         }
