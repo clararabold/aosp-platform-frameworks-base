@@ -75,6 +75,7 @@ public class VibratorService extends IVibratorService.Stub
     private int mCurVibUid = -1;
 
     native static boolean vibratorExists();
+    native static void vibratorInit();
     native static void vibratorOn(long milliseconds);
     native static void vibratorOff();
 
@@ -133,6 +134,7 @@ public class VibratorService extends IVibratorService.Stub
     }
 
     VibratorService(Context context) {
+        vibratorInit();
         // Reset the hardware to a default state, in case this is a runtime
         // restart instead of a fresh boot.
         vibratorOff();
@@ -473,6 +475,9 @@ public class VibratorService extends IVibratorService.Stub
         return vibratorExists();
     }
 
+    // The vibrator module API can't guarantee what happens if vibratorOn() is
+    // called before the previous timeout has expired, since the behavior is
+    // platform dependent.
     private void doVibratorOn(long millis, int uid) {
         synchronized (mInputDeviceVibrators) {
             try {
@@ -491,6 +496,9 @@ public class VibratorService extends IVibratorService.Stub
         }
     }
 
+    // The vibrator module API can't guarantee that the vibrator will stop
+    // immediately upon calling vibratorOff() since the behavior is platform
+    // dependent.
     private void doVibratorOff() {
         synchronized (mInputDeviceVibrators) {
             if (mCurVibUid >= 0) {
