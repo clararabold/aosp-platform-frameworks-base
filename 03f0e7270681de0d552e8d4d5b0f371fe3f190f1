@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAIk3///6w\u003d",
+        "filename": "services/input/InputReader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1003957
+      },
+      "writtenOn": "2012-08-17T09:10:57Z",
+      "side": 1,
+      "message": "getTouchAffineTransformation\n\nI think I might like to have a struct TouchAffineTransformation { float x, etc... } declared instead of the bare packed float[6].",
+      "revId": "03f0e7270681de0d552e8d4d5b0f371fe3f190f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAIk3///6s\u003d",
+        "filename": "services/input/tests/InputReader_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1003957
+      },
+      "writtenOn": "2012-08-17T09:10:57Z",
+      "side": 1,
+      "message": "getTouchAffineTransformation",
+      "revId": "03f0e7270681de0d552e8d4d5b0f371fe3f190f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAIk3///6o\u003d",
+        "filename": "services/jni/com_android_server_input_InputManagerService.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1003957
+      },
+      "writtenOn": "2012-08-17T09:10:57Z",
+      "side": 1,
+      "message": "getTouchAffineTransform",
+      "revId": "03f0e7270681de0d552e8d4d5b0f371fe3f190f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAIk3///6k\u003d",
+        "filename": "services/jni/com_android_server_input_InputManagerService.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1003957
+      },
+      "writtenOn": "2012-08-17T09:10:57Z",
+      "side": 1,
+      "message": "Need to release this string before returning, otherwise the Java local reference table will overflow eventually.",
+      "revId": "03f0e7270681de0d552e8d4d5b0f371fe3f190f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAIk3///6g\u003d",
+        "filename": "services/jni/com_android_server_input_InputManagerService.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1003957
+      },
+      "writtenOn": "2012-08-17T09:10:57Z",
+      "side": 1,
+      "message": "braces around all blocks (sigh)",
+      "revId": "03f0e7270681de0d552e8d4d5b0f371fe3f190f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAIk3///6c\u003d",
+        "filename": "services/jni/com_android_server_input_InputManagerService.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1003957
+      },
+      "writtenOn": "2012-08-17T09:10:57Z",
+      "side": 1,
+      "message": "C++ style conversions not casts\n\njfloatArray(expr)",
+      "revId": "03f0e7270681de0d552e8d4d5b0f371fe3f190f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAIk3///6Y\u003d",
+        "filename": "services/jni/com_android_server_input_InputManagerService.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1003957
+      },
+      "writtenOn": "2012-08-17T09:10:57Z",
+      "side": 1,
+      "message": "So bad things will happen if this is the wrong length.  Should assert here.  Danger is that we\u0027ll let this go through and end up with an uninitialized affine transform.",
+      "revId": "03f0e7270681de0d552e8d4d5b0f371fe3f190f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
