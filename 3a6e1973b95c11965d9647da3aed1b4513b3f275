@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAALJH///+g\u003d",
+        "filename": "services/java/com/android/server/DevicePolicyManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1013433
+      },
+      "writtenOn": "2012-10-30T22:45:28Z",
+      "side": 1,
+      "message": "You dont need the \"_\", just do the assignment..\nShould the member variables start with \"m\" or not in abstract classes?",
+      "revId": "3a6e1973b95c11965d9647da3aed1b4513b3f275",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
