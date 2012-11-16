@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAALoX///Hw\u003d",
+        "filename": "packages/SettingsProvider/src/com/android/providers/settings/DatabaseHelper.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2153,
+      "author": {
+        "id": 1002609
+      },
+      "writtenOn": "2012-11-16T17:37:19Z",
+      "side": 0,
+      "message": "good catch..",
+      "revId": "e4163e96e0ee31c6e78434114cc1dcf4cd3ab5bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAALoX///HA\u003d",
+        "filename": "services/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1002609
+      },
+      "writtenOn": "2012-11-16T17:37:19Z",
+      "side": 0,
+      "message": "add a @deprecated comment to ConnectivityManager.",
+      "revId": "e4163e96e0ee31c6e78434114cc1dcf4cd3ab5bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
