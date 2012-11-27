@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAALu3//+Dc\u003d",
+        "filename": "wifi/java/android/net/wifi/p2p/WifiP2pService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1003344
+      },
+      "writtenOn": "2012-11-27T18:49:45Z",
+      "side": 1,
+      "message": "Can you please split this up like this\n\nelse if (status \u003d\u003d UNKOWN_P2P_GROUP) {\n\n} else if (status \u003d\u003d INFORMATION_IS_CURRENTLY_UNAVAILABLE) {\n\n}\n\nI would prefer duplicated code than this kind of duplicate if conditional.\n\nAlso, can you add a comment for the case of INFORMATION_IS_CURRENTLY_UNAVAILABLE and eloborate when it happens inside code",
+      "revId": "a30a1c63d1bb4acc186a71248fb0aa5ea7edc627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
