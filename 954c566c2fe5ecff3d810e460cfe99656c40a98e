@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "M1izWqE8",
+        "filename": "core/jni/android_emoji_EmojiFactory.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1014554
+      },
+      "writtenOn": "2012-12-11T15:50:33Z",
+      "side": 1,
+      "message": "replacing string8/16 class with ScopedUtfChars class",
+      "revId": "954c566c2fe5ecff3d810e460cfe99656c40a98e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
