@@ -402,7 +402,21 @@ public class DatabaseUtils {
      * @return the collation key
      */
     public static String getCollationKey(String name) {
-        byte [] arr = getCollationKeyInBytes(name);
+        byte [] arr = getCollationKeyInBytes(name,false);
+        try {
+            return new String(arr, 0, getKeyLen(arr), "ISO8859_1");
+        } catch (Exception ex) {
+            return "";
+        }
+    }
+    /**
+     * return the numeric collation key
+     * @param name
+     * @return the numeric collation key
+     */
+
+    public static String getNumericCollationKey(String name) {
+        byte [] arr = getCollationKeyInBytes(name,true);
         try {
             return new String(arr, 0, getKeyLen(arr), "ISO8859_1");
         } catch (Exception ex) {
@@ -416,7 +430,18 @@ public class DatabaseUtils {
      * @return the collation key in hex format
      */
     public static String getHexCollationKey(String name) {
-        byte [] arr = getCollationKeyInBytes(name);
+        byte [] arr = getCollationKeyInBytes(name,false);
+        char[] keys = Hex.encodeHex(arr);
+        return new String(keys, 0, getKeyLen(arr) * 2);
+    }
+
+    /**
+     * return the numeric collation key in hex format
+     * @param name
+     * @return the numeric collation key in hex format
+     */
+    public static String getNumericHexCollationKey(String name) {
+        byte [] arr = getCollationKeyInBytes(name,true);
         char[] keys = Hex.encodeHex(arr);
         return new String(keys, 0, getKeyLen(arr) * 2);
     }
@@ -430,10 +455,17 @@ public class DatabaseUtils {
         }
     }
 
-    private static byte[] getCollationKeyInBytes(String name) {
+    private static byte[] getCollationKeyInBytes(String name, boolean numeric) {
         if (mColl == null) {
             mColl = Collator.getInstance();
             mColl.setStrength(Collator.PRIMARY);
+        }
+        if (numeric) {
+            if( mColl.getNumeric() == Collator.NUMERIC_OFF ) {
+                mColl.setNumeric(Collator.NUMERIC_ON);
+            }
+        } else if (mColl.getNumeric() == Collator.NUMERIC_ON ){
+            mColl.setNumeric(Collator.NUMERIC_OFF);
         }
         return mColl.getCollationKey(name).toByteArray();
     }
