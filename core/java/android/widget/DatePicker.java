@@ -47,6 +47,7 @@ import java.util.Locale;
 import java.util.TimeZone;
 
 import libcore.icu.ICU;
+import libcore.icu.LocaleData;
 
 /**
  * This class is a widget for selecting a date. The date can be selected by a
@@ -480,11 +481,27 @@ public class DatePicker extends FrameLayout {
         mCurrentDate = getCalendarForLocale(mCurrentDate, locale);
 
         mNumberOfMonths = mTempDate.getActualMaximum(Calendar.MONTH) + 1;
-        mShortMonths = new String[mNumberOfMonths];
-        for (int i = 0; i < mNumberOfMonths; i++) {
-            mShortMonths[i] = DateUtils.getMonthString(Calendar.JANUARY + i,
-                    DateUtils.LENGTH_MEDIUM);
+
+        if (useNumericMonths()) {
+            // We're in a locale where a date should either be all-numeric, or all-text.
+            // All-text would be harder because we couldn't use NumberPickers for day and year.
+            mShortMonths = new String[mNumberOfMonths];
+            for (int i = 0; i < mNumberOfMonths; ++i) {
+                mShortMonths[i] = String.format("%d", i + 1);
+            }
+        } else {
+            // We're in a locale where the months have regular names.
+            mShortMonths = LocaleData.get(Locale.getDefault()).shortMonthNames.clone();
         }
+    }
+
+    /**
+     * Tests whether the current locale is one where there are no real month names,
+     * such as Chinese, Japanese, or Korean locales.
+     */
+    private boolean useNumericMonths() {
+        String january = LocaleData.get(Locale.getDefault()).shortMonthNames[0];
+        return Character.isDigit(january.charAt(0));
     }
 
     /**
@@ -667,7 +684,7 @@ public class DatePicker extends FrameLayout {
         mMonthSpinner.setValue(mCurrentDate.get(Calendar.MONTH));
         mDaySpinner.setValue(mCurrentDate.get(Calendar.DAY_OF_MONTH));
 
-        if (Character.isDigit(displayedValues[0].charAt(0))) {
+        if (useNumericMonths()) {
             mMonthSpinnerInput.setRawInputType(InputType.TYPE_CLASS_NUMBER);
         }
     }
