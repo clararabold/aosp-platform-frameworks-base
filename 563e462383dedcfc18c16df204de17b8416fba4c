@@ -16,6 +16,24 @@
       "revId": "563e462383dedcfc18c16df204de17b8416fba4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fed56d33_fcde5580",
+        "filename": "tools/aapt/ZipEntry.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1022430
+      },
+      "writtenOn": "2013-11-15T19:02:40Z",
+      "side": 1,
+      "message": "There should be. I can do a proper solution and paste it\u0027s patch here a bit later. To ease my nerves with this hack, I verified prior that this is how the compiler treats this code already when using a pointer dest.",
+      "parentUuid": "1ed9616f_7dbdc3eb",
+      "revId": "563e462383dedcfc18c16df204de17b8416fba4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
