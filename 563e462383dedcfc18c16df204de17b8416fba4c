@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ed9616f_7dbdc3eb",
+        "filename": "tools/aapt/ZipEntry.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2013-11-15T18:50:44Z",
+      "side": 1,
+      "message": "Even if this patch applied cleanly, it feels like suppressing the warning here is the wrong approach. Shouldn\u0027t there be some kind of field-by-field copy, rather than overwriting the function pointers?",
+      "revId": "563e462383dedcfc18c16df204de17b8416fba4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
