@@ -80,7 +80,8 @@ public abstract class SensorManager {
     /** @hide */
     protected static final String TAG = "SensorManager";
 
-    private static final float[] mTempMatrix = new float[16];
+    private static final float[] mTempMatrix_3x3 = new float[9];
+    private static final float[] mTempMatrix_4x4 = new float[16];
 
     // Cached lists of sensors by type.  Guarded by mSensorListByType.
     private final SparseArray<List<Sensor>> mSensorListByType =
@@ -1044,8 +1045,9 @@ public abstract class SensorManager {
      * to be specified.
      *
      * @param inR
-     *        the rotation matrix to be transformed. Usually it is the matrix
-     *        returned by {@link #getRotationMatrix}.
+     *        is an array of 9 or 16 floats containing the rotation matrix to be
+     *        transformed. Usually it is the matrix returned by
+     *        {@link #getRotationMatrix}. 
      *
      * @param X
      *        defines on which world axis and direction the X axis of the device
@@ -1056,8 +1058,9 @@ public abstract class SensorManager {
      *        is mapped.
      *
      * @param outR
-     *        the transformed rotation matrix. inR and outR can be the same
-     *        array, but it is not recommended for performance reason.
+     *        is an array of 9 or 16 floats holding the transformed rotation matrix.
+     *        inR and outR can be the same array, but it is not recommended for
+     *        performance reason.
      *
      * @return <code>true</code> on success. <code>false</code> if the input
      *         parameters are incorrect, for instance if X and Y define the same
@@ -1070,7 +1073,7 @@ public abstract class SensorManager {
             float[] outR)
     {
         if (inR == outR) {
-            final float[] temp = mTempMatrix;
+            final float[] temp = outR.length==16 ? mTempMatrix_4x4 : mTempMatrix_3x3;
             synchronized(temp) {
                 // we don't expect to have a lot of contention
                 if (remapCoordinateSystemImpl(inR, X, Y, temp)) {
@@ -1079,6 +1082,7 @@ public abstract class SensorManager {
                         outR[i] = temp[i];
                     return true;
                 }
+                return false;
             }
         }
         return remapCoordinateSystemImpl(inR, X, Y, outR);
