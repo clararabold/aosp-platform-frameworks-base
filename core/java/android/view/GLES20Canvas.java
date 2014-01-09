@@ -182,7 +182,7 @@ class GLES20Canvas extends HardwareCanvas {
     static native boolean nResizeLayer(int layerId, int width, int height, int[] layerInfo);
     static native void nSetOpaqueLayer(int layerId, boolean isOpaque);
     static native void nSetLayerPaint(int layerId, int nativePaint);
-    static native void nSetLayerColorFilter(int layerId, int nativeColorFilter);
+    static native void nSetLayerColorFilter(long layerId, long nativeColorFilter);
     static native void nUpdateTextureLayer(int layerId, int width, int height, boolean opaque,
             SurfaceTexture surface);
     static native void nClearLayerTexture(int layerId);
@@ -1467,7 +1467,7 @@ class GLES20Canvas extends HardwareCanvas {
     }
 
     private static native void nSetupShader(long renderer, long shader);
-    private static native void nSetupColorFilter(int renderer, int colorFilter);
+    private static native void nSetupColorFilter(long renderer, long colorFilter);
     private static native void nSetupShadow(int renderer, float radius,
             float dx, float dy, int color);
 
