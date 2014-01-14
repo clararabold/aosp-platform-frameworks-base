@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d1b3107_e02d78b0",
+        "filename": "core/java/com/android/internal/app/ProcessStats.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1000559
+      },
+      "writtenOn": "2014-01-14T00:49:11Z",
+      "side": 1,
+      "message": "I don\u0027t like the name \"forceCreate\".  The default assumed situation is that the ServiceState will be created if needed.  This should either be called something like createIfNeeded, or \"force\" used as a counter to that (forceAllowNull or something).",
+      "revId": "aa2c7b8b04c2d3541ecc9a22bac0958185d4de32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d30bd7d_bc5fa91e",
+        "filename": "services/java/com/android/server/am/ServiceRecord.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000559
+      },
+      "writtenOn": "2014-01-14T00:49:11Z",
+      "side": 1,
+      "message": "Why was this pulled out to a separate func?  It reads weird now, since it is incorrect if you call it with restartTracker null.  I\u0027d prefer this be kept in clearRestartingIfNeededLocked() unless everything including the null check can be here.",
+      "revId": "aa2c7b8b04c2d3541ecc9a22bac0958185d4de32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d1b3107_80ed9c34",
+        "filename": "services/java/com/android/server/am/ServiceRecord.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1000559
+      },
+      "writtenOn": "2014-01-14T00:49:11Z",
+      "side": 1,
+      "message": "Why is this treating persistent processes differently?",
+      "revId": "aa2c7b8b04c2d3541ecc9a22bac0958185d4de32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
