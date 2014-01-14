@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ad810d4e_3b564bb9",
+        "filename": "core/java/com/android/internal/app/ProcessStats.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1709,
+      "author": {
+        "id": 1030849
+      },
+      "writtenOn": "2014-01-14T19:30:35Z",
+      "side": 1,
+      "message": "Will change it to createIfNeeded.",
+      "range": {
+        "startLine": 1709,
+        "startChar": 37,
+        "endLine": 1709,
+        "endChar": 58
+      },
+      "revId": "aa2c7b8b04c2d3541ecc9a22bac0958185d4de32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d1b3107_e02d78b0",
         "filename": "core/java/com/android/internal/app/ProcessStats.java",
         "patchSetId": 1
@@ -13,6 +36,24 @@
       "writtenOn": "2014-01-14T00:49:11Z",
       "side": 1,
       "message": "I don\u0027t like the name \"forceCreate\".  The default assumed situation is that the ServiceState will be created if needed.  This should either be called something like createIfNeeded, or \"force\" used as a counter to that (forceAllowNull or something).",
+      "revId": "aa2c7b8b04c2d3541ecc9a22bac0958185d4de32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed294520_5a28d56b",
+        "filename": "core/java/com/android/internal/app/ProcessStats.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1030849
+      },
+      "writtenOn": "2014-01-14T19:30:35Z",
+      "side": 1,
+      "message": "Will change it to be \"createIfNeeded\".",
+      "parentUuid": "4d1b3107_e02d78b0",
       "revId": "aa2c7b8b04c2d3541ecc9a22bac0958185d4de32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -36,6 +77,24 @@
     },
     {
       "key": {
+        "uuid": "cd26414f_d9b2b317",
+        "filename": "services/java/com/android/server/am/ServiceRecord.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1030849
+      },
+      "writtenOn": "2014-01-14T19:30:35Z",
+      "side": 1,
+      "message": "The purpose was trying to keep it at the same place with \"makeRestarting\" function in this file.",
+      "parentUuid": "2d30bd7d_bc5fa91e",
+      "revId": "aa2c7b8b04c2d3541ecc9a22bac0958185d4de32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d1b3107_80ed9c34",
         "filename": "services/java/com/android/server/am/ServiceRecord.java",
         "patchSetId": 1
@@ -47,6 +106,24 @@
       "writtenOn": "2014-01-14T00:49:11Z",
       "side": 1,
       "message": "Why is this treating persistent processes differently?",
+      "revId": "aa2c7b8b04c2d3541ecc9a22bac0958185d4de32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed294520_fa8681ff",
+        "filename": "services/java/com/android/server/am/ServiceRecord.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1030849
+      },
+      "writtenOn": "2014-01-14T19:30:35Z",
+      "side": 1,
+      "message": "the restartTracker only gets set if the process is not persistent in makeRestarting function, there is no need to handle for persistent processes as restartTracker should be NULL.",
+      "parentUuid": "4d1b3107_80ed9c34",
       "revId": "aa2c7b8b04c2d3541ecc9a22bac0958185d4de32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
