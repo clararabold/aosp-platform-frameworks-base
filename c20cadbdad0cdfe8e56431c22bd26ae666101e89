@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4deed135_68f9b762",
+        "filename": "core/jni/android_os_MemoryFile.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2014-01-15T16:38:28Z",
+      "side": 1,
+      "message": "i think this is (and has always been) wrong. mmap returns MMAP_FAILURE on failure.",
+      "revId": "c20cadbdad0cdfe8e56431c22bd26ae666101e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
