@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed1f8543_84e5e602",
+        "filename": "services/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2014-01-17T01:36:46Z",
+      "side": 1,
+      "message": "Why limit this to IPv6 addresses? IPv4 link-local addresses (169.254.x.x) will have the same problem, and treating IPv6 specially complicates the code. Maybe something like this?\n\nprivate List\u003cInterfaceAddress\u003e noLinkLocal(List\u003cInterfaceAddress\u003e addresses) {\n    ArrayList\u003cInterfaceAddress\u003e filtered \u003d new ArrayList\u003cInterfaceAddress\u003e();\n    for (InterfaceAddress ia : addresses) {\n        if (!ia.getAddress().isLinkLocalAddress()) {\n            filtered.add(ia);\n        }\n    }\n    return filtered;\n}",
+      "range": {
+        "startLine": 1035,
+        "startChar": 21,
+        "endLine": 1035,
+        "endChar": 31
+      },
+      "revId": "b35f13f2cce64ee3fcc7b072f53aa716d24b8a9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
