@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5244b256_f5a4b033",
+        "filename": "services/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2014-01-18T22:53:43Z",
+      "side": 1,
+      "message": "On reflection, perhaps \"excludeLinkLocal\" would be a better name.",
+      "range": {
+        "startLine": 1027,
+        "startChar": 35,
+        "endLine": 1027,
+        "endChar": 46
+      },
+      "revId": "faf7cfcda23eafca3060fbccb0d1eaa8d28f6e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "723ff6b5_4403cea0",
+        "filename": "services/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2014-01-18T22:53:43Z",
+      "side": 1,
+      "message": "You might want to specify the initial size.\n\n\"new ArrayList\u003cInterfaceAddress\u003e()\" creates an array with an initial capacity of 10 items, which is wasteful since we\u0027ll typically only have 2 (IPv4 + IPv6 link-local) or 4 (IPv4 + IPv6 link-local+global + privacy) addresses.\n\nMaybe ... \"new ArrayList\u003cInterfaceAddress\u003e(addresses.size())\"",
+      "range": {
+        "startLine": 1028,
+        "startChar": 77,
+        "endLine": 1028,
+        "endChar": 81
+      },
+      "revId": "faf7cfcda23eafca3060fbccb0d1eaa8d28f6e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3229fe85_14d73c8f",
+        "filename": "services/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2014-01-18T22:53:43Z",
+      "side": 1,
+      "message": "Add a comment to explain why you\u0027re doing this? Maybe something like:\n\n            // Don\u0027t touch link-local routes, as link-local addresses aren\u0027t routable, and the\n            // kernel creates link-local routes on all interfaces automatically.",
+      "range": {
+        "startLine": 1045,
+        "startChar": 0,
+        "endLine": 1045,
+        "endChar": 74
+      },
+      "revId": "faf7cfcda23eafca3060fbccb0d1eaa8d28f6e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
