@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f27926b6_14eb94ce",
+        "filename": "services/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2014-01-22T04:41:04Z",
+      "side": 1,
+      "message": "Here addresses is a List\u003cInterfaceAddress\u003e, but below you\u0027re passing in interfaceAddresses, which is declared as a Collection\u003cInterfaceAddress\u003e (see line 1047).\n\nSince getInterfaceAddresses() returns a List\u003cInterfaceAddress\u003e, can you change line 1047 from Collection\u003cInterfaceAddress\u003e to List\u003cIterfaceAddress\u003e?",
+      "range": {
+        "startLine": 1027,
+        "startChar": 52,
+        "endLine": 1027,
+        "endChar": 56
+      },
+      "revId": "b1f5998fabf92dae0b4abd4c2fd36654e18209ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
