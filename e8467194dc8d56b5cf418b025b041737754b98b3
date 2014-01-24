@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12407a74_00cb288e",
+        "filename": "services/java/com/android/server/LightsService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002951
+      },
+      "writtenOn": "2014-01-24T17:58:23Z",
+      "side": 1,
+      "message": "also 7 is a rather short period.",
+      "range": {
+        "startLine": 92,
+        "startChar": 30,
+        "endLine": 92,
+        "endChar": 31
+      },
+      "revId": "e8467194dc8d56b5cf418b025b041737754b98b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
