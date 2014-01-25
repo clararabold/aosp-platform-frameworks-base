@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72b456b0_92b6b96e",
+        "filename": "services/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002609
+      },
+      "writtenOn": "2014-01-25T00:02:13Z",
+      "side": 1,
+      "message": "remove this import - I don\u0027t think it\u0027s used..",
+      "range": {
+        "startLine": 78,
+        "startChar": 7,
+        "endLine": 78,
+        "endChar": 11
+      },
+      "revId": "515a7556251bf1c24d208e3a936a6a1216adf456",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
