@@ -22,6 +22,30 @@
       "revId": "8d94a7a3ff0d81c8473f66c3f03bec307ffc7965",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2496e4f_72c358cc",
+        "filename": "services/java/com/android/server/location/GpsLocationProvider.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2014-02-06T21:29:31Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s necessary, its a trusted string",
+      "parentUuid": "b2496e4f_3260f064",
+      "range": {
+        "startLine": 513,
+        "startChar": 21,
+        "endLine": 513,
+        "endChar": 33
+      },
+      "revId": "8d94a7a3ff0d81c8473f66c3f03bec307ffc7965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
