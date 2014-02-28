@@ -62,6 +62,14 @@ typedef enum {
     INSTALL_FAILED_INTERNAL_ERROR = -110,
 } install_status_t;
 
+// A value of 0 or higher indicates success (index of the matched entry)
+// The value belo match those in PackageManager.java
+typedef enum {
+    CPUABI_NOT_FOUND = -1,
+    CPUABI_SEARCH_FAILED = -2,
+    CPUABI_NO_NATIVE_LIBRARIES = -4,
+} cpuabi_search_status_t;
+
 typedef install_status_t (*iterFunc)(JNIEnv*, void*, ZipFileRO*, ZipEntryRO, const char*);
 
 // Equivalent to isFilenameSafe
@@ -362,6 +370,96 @@ iterateOverNativeFiles(JNIEnv *env, jstring javaFilePath, jstring javaCpuAbi, js
     return INSTALL_SUCCEEDED;
 }
 
+static int
+searchCpuAbis(JNIEnv *env, jstring javaApkFilePath, jobjectArray javaCpuAbisToSearch) {
+    int status = (int) CPUABI_NO_NATIVE_LIBRARIES;
+    ScopedUtfChars filePath(env, javaApkFilePath);
+    const int cpuAbisCount = env->GetArrayLength(javaCpuAbisToSearch);
+    jstring jstringCpuAbis[cpuAbisCount];
+    char* cpuAbis[cpuAbisCount];
+
+    UniquePtr<ZipFileRO> zipFile(ZipFileRO::open(filePath.c_str()));
+    if (zipFile.get() == NULL) {
+        ALOGI("Couldn't open APK %s\n", filePath.c_str());
+        return (int) CPUABI_SEARCH_FAILED;
+    }
+
+    char fileName[PATH_MAX];
+
+    void* cookie = NULL;
+    if (!zipFile->startIteration(&cookie)) {
+        ALOGI("Couldn't iterate over APK%s\n", filePath.c_str());
+        return (int) CPUABI_SEARCH_FAILED;
+    }
+
+    // Grab a local string array from javaCpuAbisToSearch preserving the order
+    for ( int currentEntry = 0; currentEntry < cpuAbisCount; currentEntry++ ) {
+        jstringCpuAbis[currentEntry] = (jstring) env->GetObjectArrayElement(javaCpuAbisToSearch, currentEntry);
+        cpuAbis[currentEntry] = (char*) env->GetStringUTFChars(jstringCpuAbis[currentEntry], 0);
+    }
+
+    ZipEntryRO entry = NULL;
+    while ((entry = zipFile->nextEntry(cookie)) != NULL) {
+        // Make sure this entry has a filename.
+        if (zipFile->getEntryFileName(entry, fileName, sizeof(fileName))) {
+            continue;
+        }
+
+        // Make sure we're in the lib directory of the ZIP.
+        if (strncmp(fileName, APK_LIB, APK_LIB_LEN)) {
+            continue;
+        }
+
+        // So we do have some native libraries but we are yet to find a matching one
+        if (status == (int) CPUABI_NO_NATIVE_LIBRARIES) status = CPUABI_NOT_FOUND;
+
+        // Make sure the filename is at least to the minimum library name size.
+        const size_t fileNameLen = strlen(fileName);
+        static const size_t minLength = APK_LIB_LEN + 2 + LIB_PREFIX_LEN + 1 + LIB_SUFFIX_LEN;
+        if (fileNameLen < minLength) {
+            continue;
+        }
+
+        const char* lastSlash = strrchr(fileName, '/');
+        ALOG_ASSERT(lastSlash != NULL, "last slash was null somehow for %s\n", fileName);
+
+        // Check to see if this CPU ABI matches what we are looking for.
+        const char* cpuAbiOffset = fileName + APK_LIB_LEN;
+        const size_t cpuAbiRegionSize = lastSlash - cpuAbiOffset;
+
+        // Search through javaCpuAbisToSearch array for a match
+        size_t cpuAbiLength = 0;
+        for ( int currentEntry = 0; currentEntry < cpuAbisCount; currentEntry++ ) {
+            ALOGV("Comparing ABI %s versus %s\n", cpuAbis[currentEntry], cpuAbiOffset);
+            cpuAbiLength = strlen(cpuAbis[currentEntry]);
+            if (cpuAbiLength == cpuAbiRegionSize
+                    && *(cpuAbiOffset + cpuAbiLength) == '/'
+                    && !strncmp(cpuAbiOffset, cpuAbis[currentEntry], cpuAbiRegionSize)) {
+                // The entry that comes in first (i.e. with a lower index) has the higher priority
+                if ( ((currentEntry < status) && (status >= 0)) || (status < 0) ) {
+                    status = currentEntry;
+                }
+            }
+        }
+    }
+
+    zipFile->endIteration(cookie);
+
+    // Release the javaCpuAbisToSearch strings
+    for ( int currentEntry = 0; currentEntry < cpuAbisCount; currentEntry++ ) {
+        env->ReleaseStringUTFChars(jstringCpuAbis[currentEntry], cpuAbis[currentEntry]);
+    }
+
+    if (status == (int) CPUABI_NOT_FOUND) {
+        ALOGV("Package %s didn't include any of the specified ABIs\n", filePath.c_str());
+    } else if (status == (int) CPUABI_NO_NATIVE_LIBRARIES) {
+        ALOGV("Package %s does not include any native libraries\n", filePath.c_str());
+    } else if (status >= 0) {
+        ALOGV("Found a matching ABI for %s in %s\n", cpuAbis[status], filePath.c_str());
+    }
+    return status;
+}
+
 static jint
 com_android_internal_content_NativeLibraryHelper_copyNativeBinaries(JNIEnv *env, jclass clazz,
         jstring javaFilePath, jstring javaNativeLibPath, jstring javaCpuAbi, jstring javaCpuAbi2)
@@ -381,6 +479,13 @@ com_android_internal_content_NativeLibraryHelper_sumNativeBinaries(JNIEnv *env, 
     return totalSize;
 }
 
+static jint
+com_android_internal_content_NativeLibraryHelper_searchApkForCpuAbis(JNIEnv *env, jclass clazz,
+        jstring javaApkFilePath, jobjectArray javaCpuAbisToSearch)
+{
+    return (jint) searchCpuAbis(env, javaApkFilePath, javaCpuAbisToSearch);
+}
+
 static JNINativeMethod gMethods[] = {
     {"nativeCopyNativeBinaries",
             "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I",
@@ -388,6 +493,9 @@ static JNINativeMethod gMethods[] = {
     {"nativeSumNativeBinaries",
             "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)J",
             (void *)com_android_internal_content_NativeLibraryHelper_sumNativeBinaries},
+    {"nativeSearchApkForCpuAbis",
+            "(Ljava/lang/String;[Ljava/lang/String;)I",
+            (void *)com_android_internal_content_NativeLibraryHelper_searchApkForCpuAbis},
 };
 
 

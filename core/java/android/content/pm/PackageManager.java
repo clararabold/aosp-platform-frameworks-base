@@ -675,6 +675,24 @@ public abstract class PackageManager {
     public static final int INSTALL_FAILED_USER_RESTRICTED = -111;
 
     /**
+     * Searching through an .apk file has completed but not found a matching CPU ABI.
+     * @hide
+     */
+    public static final int CPUABI_NOT_FOUND = -1;
+
+    /**
+     * Searching through an .apk file for CPU ABIs has failed due to a file or I/O operation error.
+     * @hide
+     */
+    public static final int CPUABI_SEARCH_FAILED = -2;
+
+    /**
+     * The .apk file did not contain any native libraries.
+     * @hide
+     */
+    public static final int CPUABI_NO_NATIVE_LIBRARIES = -4;
+
+    /**
      * Flag parameter for {@link #deletePackage} to indicate that you don't want to delete the
      * package's data directory.
      *
