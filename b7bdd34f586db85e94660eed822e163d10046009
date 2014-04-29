@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5c37fc9_4a2b17b5",
+        "filename": "core/tests/coretests/src/android/net/UriMatcherTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1015379
+      },
+      "writtenOn": "2014-04-29T18:56:37Z",
+      "side": 1,
+      "message": "Give this a better name corresponding to what your testing.  Maybe SINGLE_SLASH.\n\nFor the second test, you can call it something like ANOTHER_SINGLE_SLASH.",
+      "range": {
+        "startLine": 42,
+        "startChar": 21,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "b7bdd34f586db85e94660eed822e163d10046009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5c37fc9_aa3f2bf8",
+        "filename": "core/tests/coretests/src/android/net/UriMatcherTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1015379
+      },
+      "writtenOn": "2014-04-29T18:56:37Z",
+      "side": 1,
+      "message": "Just add this to the above testContentUrisWithLeadingSlash() instead.\n\nAlso, you should add a slash test for two different authorities like \"/#\" test above so it raises confidence that it\u0027s independent of the authority.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 8
+      },
+      "revId": "b7bdd34f586db85e94660eed822e163d10046009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
