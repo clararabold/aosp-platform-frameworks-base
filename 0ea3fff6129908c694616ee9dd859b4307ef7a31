@@ -34,6 +34,24 @@
       "revId": "0ea3fff6129908c694616ee9dd859b4307ef7a31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a8354c4_abe919cd",
+        "filename": "tools/aapt/ResourceTable.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2014-05-02T00:35:13Z",
+      "side": 1,
+      "message": "so should we remove existing manual pseudolocalizations and make this an error?\n\nseems odd to quietly ignore it.",
+      "parentUuid": "8a8354c4_ab54b9db",
+      "revId": "0ea3fff6129908c694616ee9dd859b4307ef7a31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
