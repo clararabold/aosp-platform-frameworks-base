@@ -52,6 +52,24 @@
       "revId": "0ea3fff6129908c694616ee9dd859b4307ef7a31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa481879_2ccaf780",
+        "filename": "tools/aapt/ResourceTable.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1045708
+      },
+      "writtenOn": "2014-05-02T01:07:36Z",
+      "side": 1,
+      "message": "I agree that error is better, however my concern is timeframe when aapt with pseudolocalization is not yet available everywhere. People have to use manual pseudolocalization, then update sdk and their build crashes.",
+      "parentUuid": "8a8354c4_abe919cd",
+      "revId": "0ea3fff6129908c694616ee9dd859b4307ef7a31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
