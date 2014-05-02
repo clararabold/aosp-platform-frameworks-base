@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa481879_4922c53f",
+        "filename": "tools/aapt/ResourceTable.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2014-05-02T00:25:29Z",
+      "side": 1,
+      "message": "is this the right way round? wouldn\u0027t we want manual ones to override automatic ones?",
+      "revId": "0ea3fff6129908c694616ee9dd859b4307ef7a31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
