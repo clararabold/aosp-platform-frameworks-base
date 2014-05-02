@@ -16,6 +16,24 @@
       "revId": "0ea3fff6129908c694616ee9dd859b4307ef7a31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a8354c4_ab54b9db",
+        "filename": "tools/aapt/ResourceTable.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1045708
+      },
+      "writtenOn": "2014-05-02T00:31:47Z",
+      "side": 1,
+      "message": "I think we should not make manual overriding in this case. Translation file can be outdated and automatic pseudolocalization always up-to-date with original resources.",
+      "parentUuid": "aa481879_4922c53f",
+      "revId": "0ea3fff6129908c694616ee9dd859b4307ef7a31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
