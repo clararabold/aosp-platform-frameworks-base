@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "9f9d5828_55fcac1f",
+        "filename": "services/java/com/android/server/location/GpsLocationProvider.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2014-05-22T23:51:35Z",
+      "side": 1,
+      "message": "DEFAULT_PROPERTIES_FILE?",
+      "range": {
+        "startLine": 200,
+        "startChar": 32,
+        "endLine": 200,
+        "endChar": 47
+      },
+      "revId": "8d94a7a3ff0d81c8473f66c3f03bec307ffc7965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f9d5828_9598f422",
+        "filename": "services/java/com/android/server/location/GpsLocationProvider.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2014-05-22T23:51:35Z",
+      "side": 1,
+      "message": "I know you\u0027re just copying code, but to ensure it always closes the FD, this should be:\n\n  FileInputStream stream \u003d null;\n  try {\n    stream \u003d ...\n  } finally {\n    IoUtils.closeQuietly();\n  }",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 456,
+        "endChar": 27
+      },
+      "revId": "8d94a7a3ff0d81c8473f66c3f03bec307ffc7965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f9d5828_1584e4b9",
+        "filename": "services/java/com/android/server/location/GpsLocationProvider.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2014-05-22T23:51:35Z",
+      "side": 1,
+      "message": "You probably only want to set the host once you\u0027ve successfully parsed the port.",
+      "range": {
+        "startLine": 462,
+        "startChar": 0,
+        "endLine": 462,
+        "endChar": 67
+      },
+      "revId": "8d94a7a3ff0d81c8473f66c3f03bec307ffc7965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff965405_5b137cbb",
+        "filename": "services/java/com/android/server/location/GpsLocationProvider.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2014-05-22T23:51:35Z",
+      "side": 1,
+      "message": "Use Slog.e() in the system process.",
+      "range": {
+        "startLine": 464,
+        "startChar": 20,
+        "endLine": 464,
+        "endChar": 25
+      },
+      "revId": "8d94a7a3ff0d81c8473f66c3f03bec307ffc7965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2496e4f_3260f064",
         "filename": "services/java/com/android/server/location/GpsLocationProvider.java",
         "patchSetId": 1
@@ -66,6 +158,53 @@
         "startChar": 21,
         "endLine": 513,
         "endChar": 33
+      },
+      "revId": "8d94a7a3ff0d81c8473f66c3f03bec307ffc7965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f9d5828_95f2344c",
+        "filename": "services/java/com/android/server/location/GpsLocationProvider.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2014-05-22T23:51:35Z",
+      "side": 1,
+      "message": "Java coding style is propertiesLoaded and gpsHardware.",
+      "parentUuid": "ff965405_5b793c06",
+      "range": {
+        "startLine": 513,
+        "startChar": 21,
+        "endLine": 513,
+        "endChar": 33
+      },
+      "revId": "8d94a7a3ff0d81c8473f66c3f03bec307ffc7965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f6b28de_da9c61e5",
+        "filename": "services/java/com/android/server/location/GpsLocationProvider.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2014-05-22T23:51:35Z",
+      "side": 1,
+      "message": "!TextUtils.isEmpty()",
+      "range": {
+        "startLine": 514,
+        "startChar": 13,
+        "endLine": 514,
+        "endChar": 37
       },
       "revId": "8d94a7a3ff0d81c8473f66c3f03bec307ffc7965",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
