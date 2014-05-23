@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff965405_debd3af1",
+        "filename": "services/java/com/android/server/location/GpsLocationProvider.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2014-05-23T00:19:24Z",
+      "side": 1,
+      "message": "Consider the case where the integer parse fails; we leave the new host with the old port.\n\nOnly assign the host once we\u0027ve successfully parsed the port.  (In both cases.)\n\nIn fact, you probably want to treat \"return false\" when catching the NFE.  (If they have an invalid config, we want to fall back to the default.)",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 67
+      },
+      "revId": "0246363b223f539ad01898b8ad0093fc6a58c5a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
