@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3043104_df0affb3",
+        "filename": "core/jni/android_util_Binder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-08-18T17:37:55Z",
+      "side": 1,
+      "message": "get rid of obsolete comment about sim-eng.",
+      "revId": "c224a26b1dd78ea951d2e462099e3a68639d12ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
