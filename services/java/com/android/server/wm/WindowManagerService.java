@@ -3830,6 +3830,15 @@ public class WindowManagerService extends IWindowManager.Stub
                 mFocusedApp = newFocus;
                 if (changed) {
                     mInputMonitor.setFocusedAppLw(newFocus);
+                    setFocusedStackFrame();
+                    if (SHOW_LIGHT_TRANSACTIONS) Slog.i(TAG, ">>> OPEN TRANSACTION setFocusedApp");
+                    SurfaceControl.openTransaction();
+                    try {
+                        setFocusedStackLayer();
+                    } finally {
+                        SurfaceControl.closeTransaction();
+                        if (SHOW_LIGHT_TRANSACTIONS) Slog.i(TAG, ">>> CLOSE TRANSACTION setFocusedApp");
+                    }
                 }
             }
 
@@ -6676,6 +6685,7 @@ public class WindowManagerService extends IWindowManager.Stub
             displayInfo.getAppMetrics(mDisplayMetrics);
             mDisplayManagerService.setDisplayInfoOverrideFromWindowManager(
                     displayContent.getDisplayId(), displayInfo);
+            displayContent.mBaseDisplayRect.set(0, 0, dw, dh);
         }
         if (false) {
             Slog.i(TAG, "Set app display size: " + appWidth + " x " + appHeight);
