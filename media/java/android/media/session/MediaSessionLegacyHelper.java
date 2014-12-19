@@ -69,12 +69,13 @@ public class MediaSessionLegacyHelper {
     }
 
     public static MediaSessionLegacyHelper getHelper(Context context) {
+        Context appContext = context.getApplicationContext();
         if (DEBUG) {
-            Log.d(TAG, "Attempting to get helper with context " + context);
+            Log.d(TAG, "Attempting to get helper with context " + appContext);
         }
         synchronized (sLock) {
             if (sInstance == null) {
-                sInstance = new MediaSessionLegacyHelper(context);
+                sInstance = new MediaSessionLegacyHelper(appContext);
             }
         }
         return sInstance;
