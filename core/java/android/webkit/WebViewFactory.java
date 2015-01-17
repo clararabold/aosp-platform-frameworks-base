@@ -327,7 +327,7 @@ public final class WebViewFactory {
                         "Native library paths to the WebView RelRo process must not be null!");
             }
             int pid = LocalServices.getService(ActivityManagerInternal.class).startIsolatedProcess(
-                    RelroFileCreator.class.getName(), nativeLibraryPaths, "WebViewLoader-" + abi, abi,
+                    RelroFileCreator.class, nativeLibraryPaths, "WebViewLoader-" + abi, abi,
                     Process.SHARED_RELRO_UID, crashHandler);
             if (pid <= 0) throw new Exception("Failed to start the relro file creator process");
         } catch (Throwable t) {
@@ -337,9 +337,10 @@ public final class WebViewFactory {
         }
     }
 
-    private static class RelroFileCreator {
+    private static class RelroFileCreator extends com.android.internal.app.UnmanagedProcess {
         // Called in an unprivileged child process to create the relro file.
-        public static void main(String[] args) {
+        @Override
+        public void mainImpl(String[] args) {
             boolean result = false;
             boolean is64Bit = VMRuntime.getRuntime().is64Bit();
             try{

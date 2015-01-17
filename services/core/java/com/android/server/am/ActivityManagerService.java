@@ -2940,7 +2940,7 @@ public final class ActivityManagerService extends ActivityManagerNative
             String processName, String abiOverride, int uid, Runnable crashHandler) {
         synchronized(this) {
             ApplicationInfo info = new ApplicationInfo();
-            // In general the ApplicationInfo.uid isn't neccesarily equal to ProcessRecord.uid.
+            // In general the ApplicationInfo.uid isn't necessarily equal to ProcessRecord.uid.
             // For isolated processes, the former contains the parent's uid and the latter the
             // actual uid of the isolated process.
             // In the special case introduced by this method (which is, starting an isolated
@@ -3204,7 +3204,19 @@ public final class ActivityManagerService extends ActivityManagerNative
             // Start the process.  It will either succeed and return a result containing
             // the PID of the new process, or else throw a RuntimeException.
             boolean isActivityProcess = (entryPoint == null);
-            if (entryPoint == null) entryPoint = "android.app.ActivityThread";
+            if (isActivityProcess) {
+                entryPoint = "android.app.ActivityThread";
+            } else {
+                if (entryPointArgs == null) {
+                    entryPointArgs = new String[] { entryPoint };
+                } else {
+                    String[] args = new String[entryPointArgs.length + 1];
+                    args[0] = entryPoint;
+                    System.arraycopy(entryPointArgs, 0, args, 1, entryPointArgs.length);
+                    entryPointArgs = args;
+                }
+                entryPoint = com.android.internal.app.UnmanagedProcess.class.getName();
+            }
             checkTime(startTime, "startProcess: asking zygote to start proc");
             Process.ProcessStartResult startResult = Process.start(entryPoint,
                     app.processName, uid, uid, gids, debugFlags, mountExternal,
@@ -3234,7 +3246,7 @@ public final class ActivityManagerService extends ActivityManagerNative
             buf.append(app.processName);
             if (!isActivityProcess) {
                 buf.append(" [");
-                buf.append(entryPoint);
+                buf.append(entryPointArgs[0]);
                 buf.append("]");
             }
             buf.append(" for ");
@@ -3269,12 +3281,10 @@ public final class ActivityManagerService extends ActivityManagerNative
             checkTime(startTime, "startProcess: starting to update pids map");
             synchronized (mPidsSelfLocked) {
                 this.mPidsSelfLocked.put(startResult.pid, app);
-                if (isActivityProcess) {
-                    Message msg = mHandler.obtainMessage(PROC_START_TIMEOUT_MSG);
-                    msg.obj = app;
-                    mHandler.sendMessageDelayed(msg, startResult.usingWrapper
-                            ? PROC_START_TIMEOUT_WITH_WRAPPER : PROC_START_TIMEOUT);
-                }
+                Message msg = mHandler.obtainMessage(PROC_START_TIMEOUT_MSG);
+                msg.obj = app;
+                mHandler.sendMessageDelayed(msg, startResult.usingWrapper
+                        ? PROC_START_TIMEOUT_WITH_WRAPPER : PROC_START_TIMEOUT);
             }
             checkTime(startTime, "startProcess: done updating pids map");
         } catch (RuntimeException e) {
@@ -19074,6 +19084,48 @@ public final class ActivityManagerService extends ActivityManagerNative
         return info;
     }
 
+    @Override
+    public void attachUnmanagedProcess(final IBinder token) throws RemoteException {
+        final int pid = Binder.getCallingPid();
+        final ProcessRecord proc;
+        if (pid != MY_PID && pid > 0) {
+            synchronized (mPidsSelfLocked) {
+                proc = mPidsSelfLocked.get(pid);
+            }
+        } else {
+            proc = null;
+        }
+        if (proc == null) {
+            Slog.w(TAG, "No pending unmanaged process record for pid "
+                    + pid + "; dropping process");
+            EventLog.writeEvent(EventLogTags.AM_DROP_PROCESS, pid);
+            return;
+        }
+        EventLog.writeEvent(EventLogTags.AM_PROC_BOUND, proc.userId, proc.pid, proc.processName);
+        mHandler.removeMessages(PROC_START_TIMEOUT_MSG, proc);
+        token.linkToDeath(new DeathRecipient() {
+            @Override
+            public void binderDied() {
+                synchronized (ActivityManagerService.this) {
+                    EventLog.writeEvent(EventLogTags.AM_PROC_DIED,
+                            proc.userId, proc.pid, proc.processName);
+                    token.unlinkToDeath(this, 0);
+                    synchronized (mPidsSelfLocked) {
+                        mPidsSelfLocked.remove(proc.pid);
+                        mHandler.removeMessages(PROC_START_TIMEOUT_MSG, proc);
+                    }
+                    mProcessNames.remove(proc.info.processName, proc.uid);
+                    mIsolatedProcesses.remove(proc.uid);
+                    mBatteryStatsService.noteProcessFinish(proc.info.processName, proc.info.uid);
+                    if (proc.isolated) {
+                        mBatteryStatsService.removeIsolatedUid(proc.uid, proc.info.uid);
+                    }
+                    proc.setPid(0);
+                }
+            }
+        }, 0);
+    }
+
     private final class LocalService extends ActivityManagerInternal {
         @Override
         public void goingToSleep() {
@@ -19086,10 +19138,12 @@ public final class ActivityManagerService extends ActivityManagerNative
         }
 
         @Override
-        public int startIsolatedProcess(String entryPoint, String[] entryPointArgs,
-                String processName, String abiOverride, int uid, Runnable crashHandler) {
-            return ActivityManagerService.this.startIsolatedProcess(entryPoint, entryPointArgs,
-                    processName, abiOverride, uid, crashHandler);
+        public int startIsolatedProcess(
+                Class<? extends com.android.internal.app.UnmanagedProcess> entryClass,
+                String[] entryPointArgs, String processName, String abiOverride, int uid,
+                Runnable crashHandler) {
+            return ActivityManagerService.this.startIsolatedProcess(entryClass.getName(),
+                    entryPointArgs, processName, abiOverride, uid, crashHandler);
         }
     }
 
