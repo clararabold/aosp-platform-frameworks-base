@@ -201,7 +201,7 @@ public class StorageNotification extends SystemUI {
             intent.setClass(mContext, com.android.internal.app.ExternalMediaFormatActivity.class);
             intent.putExtra(StorageVolume.EXTRA_STORAGE_VOLUME,
                     getVolumeByPath(mStorageManager.getVolumeList(), path));
-            PendingIntent pi = PendingIntent.getActivity(mContext, 0, intent, 0);
+            PendingIntent pi = PendingIntent.getActivityAsUser(mContext, 0, intent, 0, null, UserHandle.CURRENT);
 
             setMediaStorageNotification(
                     com.android.internal.R.string.ext_media_nofs_notification_title,
@@ -217,7 +217,7 @@ public class StorageNotification extends SystemUI {
             intent.setClass(mContext, com.android.internal.app.ExternalMediaFormatActivity.class);
             intent.putExtra(StorageVolume.EXTRA_STORAGE_VOLUME,
                     getVolumeByPath(mStorageManager.getVolumeList(), path));
-            PendingIntent pi = PendingIntent.getActivity(mContext, 0, intent, 0);
+            PendingIntent pi = PendingIntent.getActivityAsUser(mContext, 0, intent, 0, null, UserHandle.CURRENT);
 
             setMediaStorageNotification(
                     com.android.internal.R.string.ext_media_unmountable_notification_title,
