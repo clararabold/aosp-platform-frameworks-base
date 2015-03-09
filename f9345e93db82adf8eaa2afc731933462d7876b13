@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "376bcc6b_6a82b700",
+        "filename": "core/java/android/util/ArraySet.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2015-03-09T15:50:01Z",
+      "side": 1,
+      "message": "PS. {@code array} (or {@link} is more idiomatic.",
+      "revId": "f9345e93db82adf8eaa2afc731933462d7876b13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
