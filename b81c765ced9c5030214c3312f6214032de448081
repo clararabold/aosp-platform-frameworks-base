@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66bd98c9_5c2fac0a",
+        "filename": "services/core/java/com/android/server/wm/WindowManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3755,
+      "author": {
+        "id": 1057059
+      },
+      "writtenOn": "2015-03-17T22:14:18Z",
+      "side": 1,
+      "message": "Some comment about this condition block would be good.",
+      "range": {
+        "startLine": 3755,
+        "startChar": 12,
+        "endLine": 3755,
+        "endChar": 45
+      },
+      "revId": "b81c765ced9c5030214c3312f6214032de448081",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66bd98c9_7cf2a81b",
+        "filename": "services/core/java/com/android/server/wm/WindowManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3762,
+      "author": {
+        "id": 1057059
+      },
+      "writtenOn": "2015-03-17T22:14:18Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be set to the orientation of the keyguard which is what is behind the window? Or, are you assuming it it taken care of when we loop through windows above?",
+      "range": {
+        "startLine": 3762,
+        "startChar": 24,
+        "endLine": 3762,
+        "endChar": 73
+      },
+      "revId": "b81c765ced9c5030214c3312f6214032de448081",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06a4dcb8_25f3c4b9",
+        "filename": "services/core/java/com/android/server/wm/WindowManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3770,
+      "author": {
+        "id": 1057059
+      },
+      "writtenOn": "2015-03-17T22:14:18Z",
+      "side": 1,
+      "message": "Should this be ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED or keyguard orientation?",
+      "range": {
+        "startLine": 3770,
+        "startChar": 24,
+        "endLine": 3770,
+        "endChar": 63
+      },
+      "revId": "b81c765ced9c5030214c3312f6214032de448081",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66bd98c9_bcb0c070",
+        "filename": "services/core/java/com/android/server/wm/WindowManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3773,
+      "author": {
+        "id": 1057059
+      },
+      "writtenOn": "2015-03-17T22:14:18Z",
+      "side": 1,
+      "message": "Add a vertical space before this comment.",
+      "range": {
+        "startLine": 3772,
+        "startChar": 9,
+        "endLine": 3773,
+        "endChar": 9
+      },
+      "revId": "b81c765ced9c5030214c3312f6214032de448081",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

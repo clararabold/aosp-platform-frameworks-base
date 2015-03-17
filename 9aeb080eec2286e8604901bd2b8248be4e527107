@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6a6e8c2_788d7583",
+        "filename": "services/core/java/com/android/server/wm/WindowManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3718,
+      "author": {
+        "id": 1057059
+      },
+      "writtenOn": "2015-03-17T22:14:18Z",
+      "side": 0,
+      "message": "Why are we no longer checking opening and closing apps?",
+      "range": {
+        "startLine": 3718,
+        "startChar": 30,
+        "endLine": 3718,
+        "endChar": 80
+      },
+      "revId": "9aeb080eec2286e8604901bd2b8248be4e527107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
