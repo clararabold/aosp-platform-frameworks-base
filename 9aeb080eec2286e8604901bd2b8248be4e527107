@@ -22,6 +22,30 @@
       "revId": "9aeb080eec2286e8604901bd2b8248be4e527107",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a671501d_2eed6bba",
+        "filename": "services/core/java/com/android/server/wm/WindowManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3718,
+      "author": {
+        "id": 1035211
+      },
+      "writtenOn": "2015-03-19T16:02:24Z",
+      "side": 0,
+      "message": "Checking mDisplayFrozen is good enough for preventing the show-when-locked apps being re-created continuously as mentioned in the comment below.\n\nIf we checks opening and closing apps while going back to keyguard from a show-when-locked app, it would skip the logic in the else section. But we need to return the keyguard\u0027s orientation at this timing, even the keyguard is not ready yet.",
+      "parentUuid": "e6a6e8c2_788d7583",
+      "range": {
+        "startLine": 3718,
+        "startChar": 30,
+        "endLine": 3718,
+        "endChar": 80
+      },
+      "revId": "9aeb080eec2286e8604901bd2b8248be4e527107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

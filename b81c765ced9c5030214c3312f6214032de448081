@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a671501d_4ee2a7c9",
+        "filename": "services/core/java/com/android/server/wm/WindowManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3755,
+      "author": {
+        "id": 1035211
+      },
+      "writtenOn": "2015-03-19T16:02:24Z",
+      "side": 1,
+      "message": "The comment would be added in the next patch set.",
+      "parentUuid": "66bd98c9_5c2fac0a",
+      "range": {
+        "startLine": 3755,
+        "startChar": 12,
+        "endLine": 3755,
+        "endChar": 45
+      },
+      "revId": "b81c765ced9c5030214c3312f6214032de448081",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66bd98c9_7cf2a81b",
         "filename": "services/core/java/com/android/server/wm/WindowManagerService.java",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2015-03-17T22:14:18Z",
       "side": 1,
       "message": "Shouldn\u0027t this be set to the orientation of the keyguard which is what is behind the window? Or, are you assuming it it taken care of when we loop through windows above?",
+      "range": {
+        "startLine": 3762,
+        "startChar": 24,
+        "endLine": 3762,
+        "endChar": 73
+      },
+      "revId": "b81c765ced9c5030214c3312f6214032de448081",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8670cc19_3335d20b",
+        "filename": "services/core/java/com/android/server/wm/WindowManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3762,
+      "author": {
+        "id": 1035211
+      },
+      "writtenOn": "2015-03-19T16:02:24Z",
+      "side": 1,
+      "message": "Yes, this should be the orientation of the keyguard. I was assuming this is the last entity deciding the orientation.\nI will change it to be the orientation of the keyguard in the next patch set.",
+      "parentUuid": "66bd98c9_7cf2a81b",
       "range": {
         "startLine": 3762,
         "startChar": 24,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a671501d_6e7da369",
+        "filename": "services/core/java/com/android/server/wm/WindowManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3770,
+      "author": {
+        "id": 1035211
+      },
+      "writtenOn": "2015-03-19T16:02:24Z",
+      "side": 1,
+      "message": "ActivityInfo.SCREEN_ORIENTATION_NOSENSOR should be the orientation of the keyguard (or be the orientation for the keyguard state without no keyguard window).\nAt this timing, keyguard (status bar) is not ready, and we don\u0027t know which window is keyguard yet. (Even we do, we still don\u0027t know its orientation. We will get SCREEN_ORIENTATION_UNSPECIFIED from the status bar, which is not we want.)",
+      "parentUuid": "06a4dcb8_25f3c4b9",
+      "range": {
+        "startLine": 3770,
+        "startChar": 24,
+        "endLine": 3770,
+        "endChar": 63
+      },
+      "revId": "b81c765ced9c5030214c3312f6214032de448081",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66bd98c9_bcb0c070",
         "filename": "services/core/java/com/android/server/wm/WindowManagerService.java",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2015-03-17T22:14:18Z",
       "side": 1,
       "message": "Add a vertical space before this comment.",
+      "range": {
+        "startLine": 3772,
+        "startChar": 9,
+        "endLine": 3773,
+        "endChar": 9
+      },
+      "revId": "b81c765ced9c5030214c3312f6214032de448081",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6764412_8fb01d71",
+        "filename": "services/core/java/com/android/server/wm/WindowManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3773,
+      "author": {
+        "id": 1035211
+      },
+      "writtenOn": "2015-03-19T16:02:24Z",
+      "side": 1,
+      "message": "This will be done in the next patch set.",
+      "parentUuid": "66bd98c9_bcb0c070",
       "range": {
         "startLine": 3772,
         "startChar": 9,
