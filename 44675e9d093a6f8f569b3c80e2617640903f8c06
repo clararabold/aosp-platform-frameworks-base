@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63758ab8_c2ca3cc7",
+        "filename": "rs/java/android/renderscript/Element.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1010056
+      },
+      "writtenOn": "2015-03-26T23:28:02Z",
+      "side": 1,
+      "message": "-dependent",
+      "range": {
+        "startLine": 117,
+        "startChar": 56,
+        "endLine": 117,
+        "endChar": 66
+      },
+      "revId": "44675e9d093a6f8f569b3c80e2617640903f8c06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
