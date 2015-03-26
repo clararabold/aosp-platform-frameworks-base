@@ -724,7 +724,7 @@ public class MediaSessionService extends SystemService implements Monitor {
                     // If we don't have a media button receiver to fall back on
                     // include non-playing sessions for dispatching
                     boolean useNotPlayingSessions = mUserRecords.get(
-                            ActivityManager.getCurrentUser()).mLastMediaButtonReceiver == null;
+                            mCurrentUserId).mLastMediaButtonReceiver == null;
                     MediaSessionRecord session = mPriorityStack
                             .getDefaultMediaButtonSession(mCurrentUserId, useNotPlayingSessions);
                     if (isVoiceKey(keyEvent.getKeyCode())) {
@@ -927,8 +927,7 @@ public class MediaSessionService extends SystemService implements Monitor {
                         mKeyEventReceiver);
             } else {
                 // Launch the last PendingIntent we had with priority
-                int userId = ActivityManager.getCurrentUser();
-                UserRecord user = mUserRecords.get(userId);
+                UserRecord user = mUserRecords.get(mCurrentUserId);
                 if (user.mLastMediaButtonReceiver != null) {
                     if (DEBUG) {
                         Log.d(TAG, "Sending media key to last known PendingIntent");
@@ -941,7 +940,7 @@ public class MediaSessionService extends SystemService implements Monitor {
                     try {
                         user.mLastMediaButtonReceiver.send(getContext(),
                                 needWakeLock ? mKeyEventReceiver.mLastTimeoutId : -1,
-                                mediaButtonIntent, mKeyEventReceiver, null);
+                                mediaButtonIntent, mKeyEventReceiver, mHandler);
                     } catch (CanceledException e) {
                         Log.i(TAG, "Error sending key event to media button receiver "
                                 + user.mLastMediaButtonReceiver, e);
