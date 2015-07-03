@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "931655ff_77e34a9f",
+        "filename": "core/java/com/android/internal/os/TransferPipe.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2015-07-03T08:56:04Z",
+      "side": 1,
+      "message": "where is this coming from ? It\u0027s generally not very good practice to catch NullPointerException like this, especially on such a large \"try {} catch ()\" block.",
+      "revId": "24626d1c5682fba53c65fd68ce583fbc195ad5eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
