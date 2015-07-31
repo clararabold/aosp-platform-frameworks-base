@@ -377,6 +377,7 @@ static void DetachDescriptors(JNIEnv* env, jintArray fdsToClose) {
     }
     close(devnull);
   }
+  env->ReleaseIntArrayElements(fdsToClose, ar, JNI_ABORT);
 }
 
 void SetThreadName(const char* thread_name) {
