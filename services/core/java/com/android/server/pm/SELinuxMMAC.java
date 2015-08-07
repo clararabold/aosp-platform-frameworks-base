@@ -58,6 +58,10 @@ public final class SELinuxMMAC {
 
     static final String TAG = "SELinuxMMAC";
 
+
+    // Match the relevant string to the attribute manifest flag and seinfo selector in seapp_contexts
+    private static final String ISOLATEDFILES_STR = "_app_isolated";
+
     private static final boolean DEBUG_POLICY = false;
     private static final boolean DEBUG_POLICY_INSTALL = DEBUG_POLICY || false;
     private static final boolean DEBUG_POLICY_ORDER = DEBUG_POLICY || false;
@@ -303,6 +307,13 @@ public final class SELinuxMMAC {
      * used. The security label is attached to the ApplicationInfo instance of the package
      * in the event that a matching policy was found.
      *
+     * If the application has opted in to pre-defined stricter policies in its manifest,
+     * then those policies are appended to the application's security label.
+     * If the application did not receive an assigned security label as described
+     * in the preceding paragraph, then its security level is "default".
+     * For example, if isolatedApplicationData
+     * is true, its security label would be set to "default_app_isolated".
+     *
      * @param pkg object representing the package to be labeled.
      */
     public static void assignSeinfoValue(PackageParser.Package pkg) {
@@ -314,6 +325,10 @@ public final class SELinuxMMAC {
                     break;
                 }
             }
+        }
+
+        if ((pkg.applicationInfo.flags & ApplicationInfo.FLAG_ISOLATED_APPLICATION_DATA) != 0) {
+            pkg.applicationInfo.seinfo += ISOLATEDFILES_STR;
         }
 
         if (DEBUG_POLICY_INSTALL) {

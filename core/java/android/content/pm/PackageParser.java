@@ -2587,6 +2587,16 @@ public class PackageParser {
                 com.android.internal.R.styleable.AndroidManifestApplication_permission, 0);
         ai.permission = (str != null && str.length() > 0) ? str.intern() : null;
 
+        if (sa.getBoolean(
+                com.android.internal.R.styleable.AndroidManifestApplication_isolatedApplicationData,
+                false)) {
+            if (owner.mSharedUserId == null) {
+                ai.flags |= ApplicationInfo.FLAG_ISOLATED_APPLICATION_DATA;
+            } else {
+                outError[0] = "sharedUserId applications cannot opt in to isolatedApplicationData.";
+            }
+        }
+
         if (owner.applicationInfo.targetSdkVersion >= Build.VERSION_CODES.FROYO) {
             str = sa.getNonConfigurationString(
                     com.android.internal.R.styleable.AndroidManifestApplication_taskAffinity,
