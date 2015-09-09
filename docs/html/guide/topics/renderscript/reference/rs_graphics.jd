@@ -599,7 +599,7 @@ depth to that found in the depth buffer.
     <span class='normal'>: Handle to a Font</span>
   </h4>
   <div class='jd-details-descr'>
-<p>A typedef of: _RS_HANDLE __attribute__((
+<p>A typedef of: _RS_OBJECT_DECL __attribute__((
 #if (defined(RS_VERSION) && (RS_VERSION >= 1))
 deprecated
 #endif
@@ -619,7 +619,7 @@ See: android.renderscript.Font
     <span class='normal'>: Handle to a Mesh</span>
   </h4>
   <div class='jd-details-descr'>
-<p>A typedef of: _RS_HANDLE __attribute__((
+<p>A typedef of: _RS_OBJECT_DECL __attribute__((
 #if (defined(RS_VERSION) && (RS_VERSION >= 1))
 deprecated
 #endif
@@ -664,7 +664,7 @@ See: android.renderscript.Mesh
     <span class='normal'>: Handle to a ProgramFragment</span>
   </h4>
   <div class='jd-details-descr'>
-<p>A typedef of: _RS_HANDLE __attribute__((
+<p>A typedef of: _RS_OBJECT_DECL __attribute__((
 #if (defined(RS_VERSION) && (RS_VERSION >= 1))
 deprecated
 #endif
@@ -684,7 +684,7 @@ See: android.renderscript.ProgramFragment
     <span class='normal'>: Handle to a ProgramRaster</span>
   </h4>
   <div class='jd-details-descr'>
-<p>A typedef of: _RS_HANDLE __attribute__((
+<p>A typedef of: _RS_OBJECT_DECL __attribute__((
 #if (defined(RS_VERSION) && (RS_VERSION >= 1))
 deprecated
 #endif
@@ -704,7 +704,7 @@ See: android.renderscript.ProgramRaster
     <span class='normal'>: Handle to a ProgramStore</span>
   </h4>
   <div class='jd-details-descr'>
-<p>A typedef of: _RS_HANDLE __attribute__((
+<p>A typedef of: _RS_OBJECT_DECL __attribute__((
 #if (defined(RS_VERSION) && (RS_VERSION >= 1))
 deprecated
 #endif
@@ -724,7 +724,7 @@ See: android.renderscript.ProgramStore
     <span class='normal'>: Handle to a ProgramVertex</span>
   </h4>
   <div class='jd-details-descr'>
-<p>A typedef of: _RS_HANDLE __attribute__((
+<p>A typedef of: _RS_OBJECT_DECL __attribute__((
 #if (defined(RS_VERSION) && (RS_VERSION >= 1))
 deprecated
 #endif

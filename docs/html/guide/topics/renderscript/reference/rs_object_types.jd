@@ -99,7 +99,7 @@ elements, and scripts.  Most of these object are created using the Java RenderSc
     <span class='normal'>: Handle to an allocation</span>
   </h4>
   <div class='jd-details-descr'>
-<p>A typedef of: _RS_HANDLE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+<p>A typedef of: _RS_OBJECT_DECL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
 <p> An opaque handle to a RenderScript allocation.
 </p>
 
@@ -253,7 +253,7 @@ as a single unit for packing and alignment purposes.
     <span class='normal'>: Handle to an element</span>
   </h4>
   <div class='jd-details-descr'>
-<p>A typedef of: _RS_HANDLE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+<p>A typedef of: _RS_OBJECT_DECL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
 <p> An opaque handle to a RenderScript element.
 </p>
 
@@ -269,7 +269,7 @@ as a single unit for packing and alignment purposes.
     <span class='normal'>: Handle to a Sampler</span>
   </h4>
   <div class='jd-details-descr'>
-<p>A typedef of: _RS_HANDLE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+<p>A typedef of: _RS_OBJECT_DECL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
 <p> An opaque handle to a RenderScript sampler object.
 </p>
 
@@ -308,7 +308,7 @@ as a single unit for packing and alignment purposes.
     <span class='normal'>: Handle to a Script</span>
   </h4>
   <div class='jd-details-descr'>
-<p>A typedef of: _RS_HANDLE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+<p>A typedef of: _RS_OBJECT_DECL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
 <p> An opaque handle to a RenderScript script object.
 </p>
 
@@ -324,7 +324,7 @@ as a single unit for packing and alignment purposes.
     <span class='normal'>: Handle to a Type</span>
   </h4>
   <div class='jd-details-descr'>
-<p>A typedef of: _RS_HANDLE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+<p>A typedef of: _RS_OBJECT_DECL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
 <p> An opaque handle to a RenderScript type.
 </p>
 
