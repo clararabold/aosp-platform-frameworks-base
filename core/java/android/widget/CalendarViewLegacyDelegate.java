@@ -26,6 +26,7 @@ import android.database.DataSetObserver;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
+import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.text.format.DateUtils;
@@ -107,6 +108,8 @@ class CalendarViewLegacyDelegate extends CalendarView.AbstractCalendarViewDelega
     private final int mWeekSeperatorLineWidth;
 
     private int mDateTextSize;
+
+    private Typeface mDateTextTypeface;
 
     private Drawable mSelectedDateVerticalBar;
 
@@ -293,7 +296,7 @@ class CalendarViewLegacyDelegate extends CalendarView.AbstractCalendarViewDelega
 
         mDateTextAppearanceResId = a.getResourceId(
                 R.styleable.CalendarView_dateTextAppearance, R.style.TextAppearance_Small);
-        updateDateTextSize();
+        updateDateTextAppearance();
 
         mWeekDayTextAppearanceResId = a.getResourceId(
                 R.styleable.CalendarView_weekDayTextAppearance,
@@ -478,7 +481,7 @@ class CalendarViewLegacyDelegate extends CalendarView.AbstractCalendarViewDelega
     public void setDateTextAppearance(int resourceId) {
         if (mDateTextAppearanceResId != resourceId) {
             mDateTextAppearanceResId = resourceId;
-            updateDateTextSize();
+            updateDateTextAppearance();
             invalidateAllWeekViews();
         }
     }
@@ -621,11 +624,18 @@ class CalendarViewLegacyDelegate extends CalendarView.AbstractCalendarViewDelega
         mMinDate = getCalendarForLocale(mMinDate, locale);
         mMaxDate = getCalendarForLocale(mMaxDate, locale);
     }
-    private void updateDateTextSize() {
+
+    private void updateDateTextAppearance() {
         TypedArray dateTextAppearance = mDelegator.getContext().obtainStyledAttributes(
                 mDateTextAppearanceResId, R.styleable.TextAppearance);
         mDateTextSize = dateTextAppearance.getDimensionPixelSize(
                 R.styleable.TextAppearance_textSize, DEFAULT_DATE_TEXT_SIZE);
+        String fontFamily = dateTextAppearance.getString(
+                R.styleable.TextAppearance_fontFamily);
+        int textStyle = dateTextAppearance.getInt(
+                R.styleable.TextAppearance_textStyle, Typeface.NORMAL);
+        mDateTextTypeface = fontFamily == null ?
+                null : Typeface.create(fontFamily, textStyle);
         dateTextAppearance.recycle();
     }
 
@@ -1275,12 +1285,14 @@ class CalendarViewLegacyDelegate extends CalendarView.AbstractCalendarViewDelega
             mDrawPaint.setFakeBoldText(false);
             mDrawPaint.setAntiAlias(true);
             mDrawPaint.setStyle(Paint.Style.FILL);
+            mDrawPaint.setTypeface(mDateTextTypeface);
 
             mMonthNumDrawPaint.setFakeBoldText(true);
             mMonthNumDrawPaint.setAntiAlias(true);
             mMonthNumDrawPaint.setStyle(Paint.Style.FILL);
             mMonthNumDrawPaint.setTextAlign(Paint.Align.CENTER);
             mMonthNumDrawPaint.setTextSize(mDateTextSize);
+            mMonthNumDrawPaint.setTypeface(mDateTextTypeface);
         }
 
         /**
