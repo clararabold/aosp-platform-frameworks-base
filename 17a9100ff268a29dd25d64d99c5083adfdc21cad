@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6a6b626_b45e6126",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1018773
+      },
+      "writtenOn": "2015-11-11T19:20:48Z",
+      "side": 1,
+      "message": "If a certificate has multiple trust anchors -\u003e If there are multiple trust anchors with the same cert, the trust anchor which overrides pins wins.",
+      "revId": "17a9100ff268a29dd25d64d99c5083adfdc21cad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b0e2f2a_e0d2b84f",
+        "filename": "core/java/android/security/net/config/NetworkSecurityConfig.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1018773
+      },
+      "writtenOn": "2015-11-11T19:20:48Z",
+      "side": 1,
+      "message": "Add a comma after \"TrustAnchors\" and after \"without\" for readability.",
+      "revId": "17a9100ff268a29dd25d64d99c5083adfdc21cad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6a6b626_746519ee",
+        "filename": "core/java/android/security/net/config/NetworkSecurityConfig.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1018773
+      },
+      "writtenOn": "2015-11-11T19:20:48Z",
+      "side": 1,
+      "message": "Simpler: must take precedence -\u003e wins.",
+      "revId": "17a9100ff268a29dd25d64d99c5083adfdc21cad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
