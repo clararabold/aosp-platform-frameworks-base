@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bbc4277e_ae80abb0",
+        "filename": "core/java/android/security/net/config/ManifestConfigSource.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1022895
+      },
+      "writtenOn": "2015-11-25T21:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbb05f0b_e7480d0a",
+      "revId": "6826fc5155238e81b83fc4c562e1861fcef17c1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b2123e5_5dcced8c",
         "filename": "core/java/android/security/net/config/ManifestConfigSource.java",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-11-25T21:12:22Z",
       "side": 1,
       "message": "Suggestion: drop this field and use mConfigSource !\u003d null as \"is initialized\".",
+      "revId": "6826fc5155238e81b83fc4c562e1861fcef17c1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b153384_c4b49343",
+        "filename": "core/java/android/security/net/config/ManifestConfigSource.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1022895
+      },
+      "writtenOn": "2015-11-25T21:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b2123e5_5dcced8c",
       "revId": "6826fc5155238e81b83fc4c562e1861fcef17c1a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9b2123e5_fddfa126",
+        "filename": "core/java/android/security/net/config/ManifestConfigSource.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1022895
+      },
+      "writtenOn": "2015-11-25T21:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bbbe3f1_07ec20e8",
+      "revId": "6826fc5155238e81b83fc4c562e1861fcef17c1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b1b2bb8_5a76b7e5",
         "filename": "core/java/android/security/net/config/ManifestConfigSource.java",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "5b1b2bb8_3a0dbb4c",
+        "filename": "core/java/android/security/net/config/ManifestConfigSource.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1022895
+      },
+      "writtenOn": "2015-11-25T21:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b1b2bb8_5a76b7e5",
+      "revId": "6826fc5155238e81b83fc4c562e1861fcef17c1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbc4277e_2eb81b90",
         "filename": "core/java/android/security/net/config/ManifestConfigSource.java",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2015-11-25T21:12:22Z",
       "side": 1,
       "message": "Suggestion: Rename to getConfigSource which returns a ConfigSource. Combined with dropping mInitialized, this will lead to neater and more obviously concurrency-safe code in getDefaultConfig and getPerDomainConfigs.",
+      "revId": "6826fc5155238e81b83fc4c562e1861fcef17c1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb2a67bd_e608b76f",
+        "filename": "core/java/android/security/net/config/ManifestConfigSource.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1022895
+      },
+      "writtenOn": "2015-11-25T21:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbc4277e_2eb81b90",
       "revId": "6826fc5155238e81b83fc4c562e1861fcef17c1a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
