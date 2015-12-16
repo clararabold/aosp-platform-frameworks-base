@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5b8863e_13df8e26",
+        "filename": "services/core/java/com/android/server/WiredAccessoryManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2015-12-16T23:59:12Z",
+      "side": 1,
+      "message": "the devPath should tell which mode is used (extcon or switch) and we should parse the rest accordingly instead of parsing each event twice",
+      "range": {
+        "startLine": 406,
+        "startChar": 23,
+        "endLine": 406,
+        "endChar": 30
+      },
+      "revId": "d72be86f8f772cdaa02af51588f1859f88e0d3b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4518aa2c_987459b3",
+        "filename": "services/core/java/com/android/server/WiredAccessoryManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2015-12-16T23:59:12Z",
+      "side": 1,
+      "message": "can we have a mix and match of extcon and switch drivers or are all drivers on a given kernel using the same method?\nIf it is consistent across drivers the class name could be common to the class, not stored for each instance",
+      "range": {
+        "startLine": 449,
+        "startChar": 40,
+        "endLine": 449,
+        "endChar": 41
+      },
+      "revId": "d72be86f8f772cdaa02af51588f1859f88e0d3b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
