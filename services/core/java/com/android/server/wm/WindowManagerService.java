@@ -7751,6 +7751,7 @@ public class WindowManagerService extends IWindowManager.Stub
         public static final int CHECK_IF_BOOT_ANIMATION_FINISHED = 37;
         public static final int RESET_ANR_MESSAGE = 38;
         public static final int WALLPAPER_DRAW_PENDING_TIMEOUT = 39;
+        public static final int SWITCH_INPUTMETHOD_TRANSITION_CHECK = 40;
 
         @Override
         public void handleMessage(Message msg) {
@@ -8279,6 +8280,17 @@ public class WindowManagerService extends IWindowManager.Stub
                             mWallpaperDrawState = WALLPAPER_DRAW_TIMEOUT;
                             if (DEBUG_APP_TRANSITIONS || DEBUG_WALLPAPER) Slog.v(TAG,
                                     "*** WALLPAPER DRAW TIMEOUT");
+                            performLayoutAndPlaceSurfacesLocked();
+                        }
+                    }
+                }
+                break;
+                case SWITCH_INPUTMETHOD_TRANSITION_CHECK : {
+                    synchronized (mWindowMap) {
+                        if (mPolicy.hasLastInputMethodWindow()) {
+                            Slog.w(TAG, "force clear the last inputmethod window");
+                            mPolicy.setLastInputMethodWindowLw(null, null);
+                            getDefaultDisplayContentLocked().layoutNeeded = true;
                             performLayoutAndPlaceSurfacesLocked();
                         }
                     }
@@ -10807,6 +10819,7 @@ public class WindowManagerService extends IWindowManager.Stub
         // clean transitions between IMEs, and if we are freezing
         // the screen then the whole world is changing behind the scenes.
         mPolicy.setLastInputMethodWindowLw(null, null);
+        mH.removeMessages(H.SWITCH_INPUTMETHOD_TRANSITION_CHECK);
 
         if (mAppTransition.isTransitionSet()) {
             mAppTransition.freeze();
@@ -11087,6 +11100,8 @@ public class WindowManagerService extends IWindowManager.Stub
             DisplayContent displayContent = getDefaultDisplayContentLocked();
             if (mInputMethodWindow != null) {
                 mPolicy.setLastInputMethodWindowLw(mInputMethodWindow, mInputMethodTarget);
+                mH.removeMessages(H.SWITCH_INPUTMETHOD_TRANSITION_CHECK);
+                mH.sendEmptyMessageDelayed(H.SWITCH_INPUTMETHOD_TRANSITION_CHECK, 1000);
             }
         }
     }

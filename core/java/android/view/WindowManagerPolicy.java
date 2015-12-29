@@ -1256,6 +1256,13 @@ public interface WindowManagerPolicy {
     public void setLastInputMethodWindowLw(WindowState ime, WindowState target);
 
     /**
+     * To get if the last input method window is saved or not
+     *
+     * @hide
+     */
+    public boolean hasLastInputMethodWindow();
+
+    /**
      * Show the recents task list app.
      * @hide
      */

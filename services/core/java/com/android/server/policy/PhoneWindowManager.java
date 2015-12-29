@@ -6809,6 +6809,11 @@ public class PhoneWindowManager implements WindowManagerPolicy {
     }
 
     @Override
+    public boolean hasLastInputMethodWindow () {
+        return mLastInputMethodWindow != null && mLastInputMethodTargetWindow != null;
+    }
+
+    @Override
     public int getInputMethodWindowVisibleHeightLw() {
         return mDockBottom - mCurBottom;
     }
