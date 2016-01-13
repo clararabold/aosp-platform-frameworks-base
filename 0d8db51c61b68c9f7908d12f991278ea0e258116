@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "676db610_9d9e8489",
+        "filename": "wifi/java/android/net/wifi/WifiSsid.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1092939
+      },
+      "writtenOn": "2016-01-13T05:10:57Z",
+      "side": 1,
+      "message": "Is variable \u0027i\u0027 accessible outside the for loop closure? Also, integer could not be used for logical judgement in Java. I think this may cause some build errors.",
+      "revId": "0d8db51c61b68c9f7908d12f991278ea0e258116",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
