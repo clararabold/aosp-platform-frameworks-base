@@ -26,10 +26,11 @@ import android.net.INetworkPolicyListener;
 import android.net.NetworkInfo;
 import android.net.NetworkPolicyManager;
 import android.os.UserHandle;
+import android.os.Handler;
 import android.util.Slog;
 
 import com.android.internal.os.BackgroundThread;
-import com.android.internal.annotations.GuardedBy;
+import com.android.server.IoThread;
 import com.android.server.job.JobSchedulerService;
 import com.android.server.job.StateChangedListener;
 
@@ -56,6 +57,7 @@ public class ConnectivityController extends StateController implements
     /** Singleton. */
     private static ConnectivityController mSingleton;
     private static Object sCreationLock = new Object();
+    private final Handler mConnectHandler;
 
     public static ConnectivityController get(JobSchedulerService jms) {
         synchronized (sCreationLock) {
@@ -78,6 +80,7 @@ public class ConnectivityController extends StateController implements
                 mConnectivityReceiver, UserHandle.SYSTEM, intentFilter, null, null);
 
         mNetPolicyManager.registerListener(mNetPolicyListener);
+        mConnectHandler = IoThread.getHandler();
     }
 
     @Override
@@ -155,7 +158,11 @@ public class ConnectivityController extends StateController implements
     private BroadcastReceiver mConnectivityReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
-            updateTrackedJobs(-1);
+            mConnectHandler.post(new Runnable() {
+                public void run() {
+                    updateTrackedJobs(-1);
+                }
+            });
         }
     };
 

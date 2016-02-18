@@ -267,6 +267,8 @@ public class NetworkPolicyManagerService extends INetworkPolicyManager.Stub {
     private static final int MSG_UPDATE_INTERFACE_QUOTA = 10;
     private static final int MSG_REMOVE_INTERFACE_QUOTA = 11;
     private static final int MSG_RESTRICT_BACKGROUND_BLACKLIST_CHANGED = 12;
+    private static final int MSG_UPDATE_UID_STATE = 13;
+    private static final int MSG_REMOVE_UID_STATE = 14;
 
     private final Context mContext;
     private final IActivityManager mActivityManager;
@@ -650,15 +652,11 @@ public class NetworkPolicyManagerService extends INetworkPolicyManager.Stub {
 
     final private IUidObserver mUidObserver = new IUidObserver.Stub() {
         @Override public void onUidStateChanged(int uid, int procState) throws RemoteException {
-            synchronized (mRulesLock) {
-                updateUidStateLocked(uid, procState);
-            }
+            mHandler.obtainMessage(MSG_UPDATE_UID_STATE, uid, procState).sendToTarget();
         }
 
         @Override public void onUidGone(int uid) throws RemoteException {
-            synchronized (mRulesLock) {
-                removeUidStateLocked(uid);
-            }
+            mHandler.obtainMessage(MSG_REMOVE_UID_STATE, uid, 0).sendToTarget();
         }
 
         @Override public void onUidActive(int uid) throws RemoteException {
@@ -3258,6 +3256,21 @@ public class NetworkPolicyManagerService extends INetworkPolicyManager.Stub {
                 }
                 case MSG_REMOVE_INTERFACE_QUOTA: {
                     removeInterfaceQuota((String) msg.obj);
+                    return true;
+                }
+                case MSG_UPDATE_UID_STATE: {
+                    int uid = msg.arg1;
+                    int procState = msg.arg2;
+                    synchronized (mRulesLock) {
+                        updateUidStateLocked(uid, procState);
+                    }
+                    return true;
+                }
+                case MSG_REMOVE_UID_STATE: {
+                    int uid = msg.arg1;
+                    synchronized (mRulesLock) {
+                        removeUidStateLocked(uid);
+                    }
                     return true;
                 }
                 default: {
