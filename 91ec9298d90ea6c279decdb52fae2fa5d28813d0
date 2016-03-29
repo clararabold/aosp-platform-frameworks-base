@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91f031de_fc064e40",
+        "filename": "wifi/java/android/net/wifi/WifiSsid.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002609
+      },
+      "writtenOn": "2016-03-29T20:31:00Z",
+      "side": 1,
+      "message": "should this be ssidbytes.length?  I realize they are related but it feels wrong to iterate along an array using something else as the limit.",
+      "range": {
+        "startLine": 205,
+        "startChar": 28,
+        "endLine": 205,
+        "endChar": 34
+      },
+      "revId": "91ec9298d90ea6c279decdb52fae2fa5d28813d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
