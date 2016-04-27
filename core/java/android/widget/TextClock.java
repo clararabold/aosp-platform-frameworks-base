@@ -549,7 +549,9 @@ public class TextClock extends TextView {
         filter.addAction(Intent.ACTION_TIME_CHANGED);
         filter.addAction(Intent.ACTION_TIMEZONE_CHANGED);
 
-        getContext().registerReceiver(mIntentReceiver, filter, null, getHandler());
+        // Register the receiver as the current user, not the one the context is for.
+        getContext().registerReceiverAsUser(mIntentReceiver,
+                android.os.Process.myUserHandle(), filter, null, getHandler());
     }
 
     private void registerObserver() {
