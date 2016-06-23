@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "639dc16f_1168cca1",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/CachedBluetoothDevice.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1058798
+      },
+      "writtenOn": "2016-06-23T20:50:20Z",
+      "side": 1,
+      "message": "This will now cause a NPE if mProfileConnectionState is null (which it could be).",
+      "range": {
+        "startLine": 339,
+        "startChar": 12,
+        "endLine": 339,
+        "endChar": 46
+      },
+      "revId": "647e49384420f1161c63e95eab7d533b25b99338",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "639dc16f_316dd0b2",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/CachedBluetoothDevice.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1058798
+      },
+      "writtenOn": "2016-06-23T20:50:20Z",
+      "side": 1,
+      "message": "Then of course, this would already have crashed before...",
+      "range": {
+        "startLine": 345,
+        "startChar": 15,
+        "endLine": 345,
+        "endChar": 52
+      },
+      "revId": "647e49384420f1161c63e95eab7d533b25b99338",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
