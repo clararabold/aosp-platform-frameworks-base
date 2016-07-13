@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fad4f82f_16121c59",
+        "filename": "services/core/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 20441,
+      "author": {
+        "id": 1101148
+      },
+      "writtenOn": "2016-07-13T05:52:00Z",
+      "side": 1,
+      "message": "Wondering, if we can extend synchronized scope here, it should solve the problem. - worth trying out unless I am missing something here..",
+      "revId": "069d20faa67f4fb964cb7836edaa5c0c4ca7b39b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
