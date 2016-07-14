@@ -16,6 +16,24 @@
       "revId": "069d20faa67f4fb964cb7836edaa5c0c4ca7b39b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fad4f82f_56241453",
+        "filename": "services/core/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 20441,
+      "author": {
+        "id": 1104348
+      },
+      "writtenOn": "2016-07-14T06:54:32Z",
+      "side": 1,
+      "message": "I am afraid that extending \"synchronized (ActivityManagerService.this)\" to below scope cannot solve the problem.\n\nSee below:\nat com.android.server.media.MediaSessionService.onStopUser(MediaSessionService.java:197)\nwaiting to lock \u003c0x238b5b8c\u003e (a java.lang.Object) held by thread 18\nat com.android.server.SystemServiceManager.stopUser(SystemServiceManager.java:176)\nat com.android.server.am.ActivityManagerService$1StoppingReceiver.performReceive(ActivityManagerService.java:19758)\nat com.android.server.am.BroadcastQueue.performReceiveLocked(BroadcastQueue.java:450)\nat com.android.server.am.BroadcastQueue.processNextBroadcast(BroadcastQueue.java:696)\nlocked \u003c0x2e256b92\u003e (a com.android.server.am.ActivityManagerService)\nat com.android.server.am.ActivityManagerService.finishReceiver(ActivityManagerService.java:16721)\n\nthe executing process has obtained the lock(ActivityManagerService.this) in function finishReceiver, and that\u0027s one of the deadlock pair. Obtain same lock again cannot fix the deadlock.\n\nActually, if no lock in finishReceiver, we will not get this issue.",
+      "parentUuid": "fad4f82f_16121c59",
+      "revId": "069d20faa67f4fb964cb7836edaa5c0c4ca7b39b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
