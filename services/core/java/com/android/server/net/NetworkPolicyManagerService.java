@@ -255,6 +255,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
@@ -3233,6 +3234,22 @@ public class NetworkPolicyManagerService extends INetworkPolicyManager.Stub {
         }
     }
 
+    private void dumpPackageNamesForUid(IndentingPrintWriter fout, int uid,
+            HashMap<Integer, String[]> uidCache) {
+        if (!uidCache.containsKey(uid)) {
+            uidCache.put(uid, mContext.getPackageManager().getPackagesForUid(uid));
+        }
+        final String[] packageNames = uidCache.get(uid);
+        if (packageNames != null) {
+            fout.print(" packageNames=");
+            for (final String packageName : packageNames) {
+                fout.print("[");
+                fout.print(packageName);
+                fout.print("]");
+            }
+        }
+    }
+
     @Override
     protected void dump(FileDescriptor fd, PrintWriter writer, String[] args) {
         if (!DumpUtils.checkDumpPermission(mContext, TAG, writer)) return;
@@ -3256,7 +3273,7 @@ public class NetworkPolicyManagerService extends INetworkPolicyManager.Stub {
                     fout.println("Cleared snooze timestamps");
                     return;
                 }
-
+                final HashMap<Integer, String[]> uidCache = new HashMap<Integer, String[]>();
                 fout.print("System ready: "); fout.println(mSystemReady);
                 fout.print("Restrict background: "); fout.println(mRestrictBackground);
                 fout.print("Restrict power: "); fout.println(mRestrictPower);
@@ -3351,8 +3368,10 @@ public class NetworkPolicyManagerService extends INetworkPolicyManager.Stub {
                     fout.println("Default restrict background whitelist uids:");
                     fout.increaseIndent();
                     for (int i = 0; i < size; i++) {
+                        final int uid = mDefaultRestrictBackgroundWhitelistUids.keyAt(i);
                         fout.print("UID=");
-                        fout.print(mDefaultRestrictBackgroundWhitelistUids.keyAt(i));
+                        fout.print(uid);
+                        dumpPackageNamesForUid(fout, uid, uidCache);
                         fout.println();
                     }
                     fout.decreaseIndent();
@@ -3409,6 +3428,7 @@ public class NetworkPolicyManagerService extends INetworkPolicyManager.Stub {
                     final int uidRules = mUidRules.get(uid, RULE_NONE);
                     fout.print(" rules=");
                     fout.print(uidRulesToString(uidRules));
+                    dumpPackageNamesForUid(fout, uid, uidCache);
                     fout.println();
                 }
                 fout.decreaseIndent();
