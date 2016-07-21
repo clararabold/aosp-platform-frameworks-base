@@ -22,6 +22,30 @@
       "revId": "cd259051a16b3a425c2ce6f0c41431d21be18bf1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6abcb797_0ac4db62",
+        "filename": "services/core/java/com/android/server/notification/NotificationManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2765,
+      "author": {
+        "id": 1102318
+      },
+      "writtenOn": "2016-07-21T03:00:05Z",
+      "side": 1,
+      "message": "Is your solution like the following?\n299    public void sendAccessibilityEvent(AccessibilityEvent event) {\n307            if (!mIsEnabled) {\n308                Log.e(LOG_TAG, \"Accessibility off. Did you forget to check that?\");\n                   return;\n309            }\n\nDo you have a commit on AOSP? or Have you fixed it on your internal branch?",
+      "parentUuid": "0aa6dbc3_8ff1f569",
+      "range": {
+        "startLine": 2761,
+        "startChar": 7,
+        "endLine": 2765,
+        "endChar": 9
+      },
+      "revId": "cd259051a16b3a425c2ce6f0c41431d21be18bf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
