@@ -585,10 +585,19 @@ public final class MediaCodecInfo {
                 // as Simple Profile does not support 1080p.
                 CodecCapabilities levelCaps = null;
                 int maxLevel = 0;
+                boolean hasLevel45 = false;
                 for (CodecProfileLevel pl : profileLevels) {
                     if (pl.profile == profile && pl.level > maxLevel) {
+                        if ( mMime.equalsIgnoreCase(MediaFormat.MIMETYPE_VIDEO_H263) &&
+                                pl.level == CodecProfileLevel.H263Level45 ) {
+                            hasLevel45 = true;
+                            continue;
+                        }
                         maxLevel = pl.level;
                     }
+                }
+                if ( maxLevel == 0 && hasLevel45 == true ) {
+                    maxLevel = CodecProfileLevel.H263Level45;
                 }
                 levelCaps = createFromProfileLevel(mMime, profile, maxLevel);
                 // remove profile from this format otherwise levelCaps.isFormatSupported will
