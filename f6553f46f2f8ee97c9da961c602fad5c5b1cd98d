@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a28505ca_bc808131",
+        "filename": "cmds/app_process/app_main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2016-09-29T23:26:47Z",
+      "side": 1,
+      "message": "put behind #if !LOG_NDEBUG",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 66
+      },
+      "revId": "f6553f46f2f8ee97c9da961c602fad5c5b1cd98d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a28505ca_9c781d54",
+        "filename": "cmds/app_process/app_main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2016-09-29T23:26:47Z",
+      "side": 1,
+      "message": "put behind #if !LOG_NDEBUG",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 85
+      },
+      "revId": "f6553f46f2f8ee97c9da961c602fad5c5b1cd98d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
