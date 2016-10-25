@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "610a305f_a3f872d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1071489
+      },
+      "writtenOn": "2016-10-25T17:53:50Z",
+      "side": 1,
+      "message": "Capitalize.",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "f88dd5f8b10004a511960ff4c31527984f04fdac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "610a305f_4324267b",
+        "filename": "core/java/android/bluetooth/BluetoothUuid.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1071489
+      },
+      "writtenOn": "2016-10-25T17:53:50Z",
+      "side": 1,
+      "message": "@link is missing the actual URL",
+      "range": {
+        "startLine": 282,
+        "startChar": 16,
+        "endLine": 282,
+        "endChar": 23
+      },
+      "revId": "f88dd5f8b10004a511960ff4c31527984f04fdac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "610a305f_637e8a5b",
+        "filename": "core/java/android/bluetooth/BluetoothUuid.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1071489
+      },
+      "writtenOn": "2016-10-25T17:53:50Z",
+      "side": 1,
+      "message": "]uuid] is not a valid Javadoc annotiation.",
+      "range": {
+        "startLine": 282,
+        "startChar": 51,
+        "endLine": 282,
+        "endChar": 57
+      },
+      "revId": "f88dd5f8b10004a511960ff4c31527984f04fdac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "610a305f_033b3e8f",
+        "filename": "core/java/android/bluetooth/BluetoothUuid.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1071489
+      },
+      "writtenOn": "2016-10-25T17:53:50Z",
+      "side": 1,
+      "message": "You need to add this to the Javadoc description as @throws",
+      "range": {
+        "startLine": 286,
+        "startChar": 22,
+        "endLine": 286,
+        "endChar": 46
+      },
+      "revId": "f88dd5f8b10004a511960ff4c31527984f04fdac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
