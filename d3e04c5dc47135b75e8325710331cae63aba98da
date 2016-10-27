@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21775881_d596bcd6",
+        "filename": "media/java/android/mtp/MtpServer.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1091002
+      },
+      "writtenOn": "2016-10-27T08:38:01Z",
+      "side": 1,
+      "message": "Please add new public wrapper function for the native fuction like #addStorage. We usually don\u0027t publish native function to others.",
+      "revId": "d3e04c5dc47135b75e8325710331cae63aba98da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
