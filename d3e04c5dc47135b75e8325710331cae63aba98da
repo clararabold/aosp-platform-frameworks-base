@@ -16,6 +16,24 @@
       "revId": "d3e04c5dc47135b75e8325710331cae63aba98da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4654620e_6cf10fc1",
+        "filename": "media/java/android/mtp/MtpServer.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1113594
+      },
+      "writtenOn": "2016-10-27T22:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21775881_d596bcd6",
+      "revId": "d3e04c5dc47135b75e8325710331cae63aba98da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
