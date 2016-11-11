@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb669bd0_77a32788",
+        "filename": "packages/SystemUI/src/com/android/systemui/statusbar/phone/QSTileHost.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1042886
+      },
+      "writtenOn": "2016-11-11T13:56:06Z",
+      "side": 1,
+      "message": "If the tile isn\u0027t available it needs to get destroyed.",
+      "range": {
+        "startLine": 336,
+        "startChar": 33,
+        "endLine": 336,
+        "endChar": 52
+      },
+      "revId": "eecc5e766e17e912656cae59bf94e9c4224bd42c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
