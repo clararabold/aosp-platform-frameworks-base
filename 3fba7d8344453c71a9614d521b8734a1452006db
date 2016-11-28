@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "103c64a3_706c2e20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1038763
+      },
+      "writtenOn": "2016-11-28T13:26:53Z",
+      "side": 1,
+      "message": "can you describe here how this is fixing it?\n\nI\u0027m not sure whether this fix is 100% correct - with that change, it seems like we don\u0027t show the front most excluded task if we are in multi-window and we navigate from an excluded task to recents, which is wrong?",
+      "revId": "3fba7d8344453c71a9614d521b8734a1452006db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
