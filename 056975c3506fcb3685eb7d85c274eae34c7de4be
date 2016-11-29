@@ -16,6 +16,24 @@
       "revId": "056975c3506fcb3685eb7d85c274eae34c7de4be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30288869_77d88fdb",
+        "filename": "core/jni/android_os_HwBinder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-29T19:00:08Z",
+      "side": 1,
+      "message": "Good catch.",
+      "parentUuid": "103c64a3_f0d3be17",
+      "revId": "056975c3506fcb3685eb7d85c274eae34c7de4be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
