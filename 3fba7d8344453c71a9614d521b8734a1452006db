@@ -16,6 +16,24 @@
       "revId": "3fba7d8344453c71a9614d521b8734a1452006db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d56a716_4bfcf94e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1077031
+      },
+      "writtenOn": "2016-11-29T11:51:15Z",
+      "side": 1,
+      "message": "Thank you for reviewing.\nYou are right. we don\u0027t show the front most excluded task in your use case.\nI reconsider this solution.",
+      "parentUuid": "103c64a3_706c2e20",
+      "revId": "3fba7d8344453c71a9614d521b8734a1452006db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
