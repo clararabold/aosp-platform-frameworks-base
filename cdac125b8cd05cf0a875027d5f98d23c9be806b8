@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdbcf3d0_f3cb5031",
+        "filename": "services/usb/java/com/android/server/usb/UsbDeviceManager.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1091002
+      },
+      "writtenOn": "2016-12-05T00:56:10Z",
+      "side": 1,
+      "message": "Please remove the return statement.",
+      "revId": "cdac125b8cd05cf0a875027d5f98d23c9be806b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
