@@ -16,6 +16,24 @@
       "revId": "cdac125b8cd05cf0a875027d5f98d23c9be806b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d159bc1_8c6391c2",
+        "filename": "services/usb/java/com/android/server/usb/UsbDeviceManager.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1113594
+      },
+      "writtenOn": "2016-12-12T22:43:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdbcf3d0_f3cb5031",
+      "revId": "cdac125b8cd05cf0a875027d5f98d23c9be806b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
