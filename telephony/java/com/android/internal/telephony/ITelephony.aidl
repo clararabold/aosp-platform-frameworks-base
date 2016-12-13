@@ -1022,7 +1022,7 @@ interface ITelephony {
      * @param slotId - device slot.
      * @param callingPackage The package making the call.
      * <p>Requires Permission:
-     *   {@link android.Manifest.permission#READ_PHONE_STATE READ_PHONE_STATE}
+     *   {@link android.Manifest.permission#READ_PRIVILEGED_PHONE_STATE READ_PRIVILEGED_PHONE_STATE}
      */
     String getImeiForSlot(int slotId, String callingPackage);
 
