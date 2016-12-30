@@ -8503,6 +8503,14 @@ public class PackageManagerService extends IPackageManager.Stub {
             adjustCpuAbisForSharedUserLPw(pkgSetting.sharedUser.packages,
                     pkg, true /* boot complete */);
         }
+        if ((scanFlags & SCAN_NO_DEX) == 0 && (scanFlags & SCAN_NEW_INSTALL) != 0) {
+            int result = mPackageDexOptimizer.performDexOpt(pkg, pkg.usesLibraryFiles,
+                    null /* instructionSets */, false /* checkProfiles */,
+                    getCompilerFilterForReason(REASON_INSTALL));
+            if (result == PackageDexOptimizer.DEX_OPT_FAILED) {
+                throw new PackageManagerException(INSTALL_FAILED_DEXOPT, "scanPackageLI");
+            }
+        }
 
         if (mFactoryTest && pkg.requestedPermissions.contains(
                 android.Manifest.permission.FACTORY_TEST)) {
@@ -15258,6 +15266,26 @@ public class PackageManagerService extends IPackageManager.Stub {
             // If this is an update of a package which used to fail to compile,
             // BDOS will remove it from its blacklist.
             BackgroundDexOptService.notifyPackageChanged(pkg.packageName);
+        }if(pkg.applicationInfo.isExternalAsec()){
+            try {
+                String abiOverride = (TextUtils.isEmpty(pkg.cpuAbiOverride) ?
+                    args.abiOverride : pkg.cpuAbiOverride);
+                derivePackageAbi(pkg, new File(pkg.codePath), abiOverride,
+                        true /* extract libs */);
+            } catch (PackageManagerException pme) {
+                Slog.e(TAG, "Error deriving external application ABI", pme);
+                res.setError(INSTALL_FAILED_INTERNAL_ERROR, "Error deriving application ABI");
+                return;
+            }
+
+            // Shared libraries for the package need to be updated.
+            synchronized (mPackages) {
+                try {
+                    updateSharedLibrariesLPw(pkg, null);
+                } catch (PackageManagerException e) {
+                    Slog.e(TAG, "updateSharedLibrariesLPw for external application failed: " + e.getMessage());
+                }
+            }
         }
 
         if (!args.doRename(res.returnCode, pkg, oldCodePath)) {
