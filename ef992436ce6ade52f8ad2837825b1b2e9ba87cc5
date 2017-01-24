@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "28f9028e_1bf0c76e",
+        "filename": "telephony/java/android/telephony/CarrierConfigManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2017-01-24T04:44:54Z",
+      "side": 1,
+      "message": "Should be:\nKEY_CONFIG_IMS_PACKAGE_OVERRIDE_STRING\nwith value:\nconfig_ims_package_override_string",
+      "range": {
+        "startLine": 243,
+        "startChar": 31,
+        "endLine": 243,
+        "endChar": 62
+      },
+      "revId": "ef992436ce6ade52f8ad2837825b1b2e9ba87cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28f9028e_3b502374",
+        "filename": "telephony/java/android/telephony/ims/feature/ImsFeature.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2017-01-24T04:44:54Z",
+      "side": 1,
+      "message": "Should this be @SystemAPI?  Or it is just used internally in your binding stuff now?  Looking at other files it seems it is the case.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "ef992436ce6ade52f8ad2837825b1b2e9ba87cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28f9028e_3516726a",
         "filename": "telephony/java/android/telephony/ims/feature/ImsFeature.java",
         "patchSetId": 2
