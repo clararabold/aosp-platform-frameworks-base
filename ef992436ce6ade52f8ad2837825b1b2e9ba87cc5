@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28f9028e_3516726a",
+        "filename": "telephony/java/android/telephony/ims/feature/ImsFeature.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1011544
+      },
+      "writtenOn": "2017-01-24T02:19:56Z",
+      "side": 1,
+      "message": "Are we keeping this as VOICE or MMTEL?",
+      "revId": "ef992436ce6ade52f8ad2837825b1b2e9ba87cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
