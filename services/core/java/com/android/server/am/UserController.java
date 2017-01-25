@@ -518,6 +518,7 @@ final class UserController {
                 // once that is done send a final ACTION_SHUTDOWN and then
                 // stop the user.
                 final Intent stoppingIntent = new Intent(Intent.ACTION_USER_STOPPING);
+                stoppingIntent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
                 stoppingIntent.addFlags(Intent.FLAG_RECEIVER_REGISTERED_ONLY);
                 stoppingIntent.putExtra(Intent.EXTRA_USER_HANDLE, userId);
                 stoppingIntent.putExtra(Intent.EXTRA_SHUTDOWN_USERSPACE_ONLY, true);
@@ -534,6 +535,7 @@ final class UserController {
                         });
                     }
                 };
+                shutdownIntent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
                 // Clear broadcast queue for the user to avoid delivering stale broadcasts
                 mService.clearBroadcastQueueForUserLocked(userId);
                 // Kick things off.
