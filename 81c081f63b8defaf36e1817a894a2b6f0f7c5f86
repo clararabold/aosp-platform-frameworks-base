@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c207d51_861d8aec",
+        "filename": "telephony/java/com/android/ims/internal/IImsServiceController.aidl",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1135613
+      },
+      "writtenOn": "2017-01-25T01:14:04Z",
+      "side": 1,
+      "message": "Should this be phoneid instead of subid?",
+      "range": {
+        "startLine": 23,
+        "startChar": 25,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "81c081f63b8defaf36e1817a894a2b6f0f7c5f86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
