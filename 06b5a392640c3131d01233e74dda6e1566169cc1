@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "907a4889_b1ff2e12",
+        "filename": "core/jni/android_hardware_Radio.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2017-01-27T00:49:50Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 36,
+        "startChar": 15,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "06b5a392640c3131d01233e74dda6e1566169cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
