@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cc011c7_818822f5",
+        "filename": "libs/hwui/tests/common/scenes/ShadowShaderAnimation.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040058
+      },
+      "writtenOn": "2017-02-03T01:18:29Z",
+      "side": 1,
+      "message": "nit: space around *",
+      "range": {
+        "startLine": 38,
+        "startChar": 30,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "021c82e56e2df8e5e3054a4cdc2805fe1284ba58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a50027c1_f444c668",
+        "filename": "libs/hwui/tests/common/scenes/ShadowShaderAnimation.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040058
+      },
+      "writtenOn": "2017-02-03T01:18:29Z",
+      "side": 1,
+      "message": "nit: Do we need empty line around the method?",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "021c82e56e2df8e5e3054a4cdc2805fe1284ba58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4daf2caf_806b67ac",
+        "filename": "libs/hwui/tests/common/scenes/ShadowShaderAnimation.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040058
+      },
+      "writtenOn": "2017-02-03T01:18:29Z",
+      "side": 1,
+      "message": "I thought we want to set it to be translucent to maximize the drawing area. Is it still true?",
+      "range": {
+        "startLine": 57,
+        "startChar": 12,
+        "endLine": 57,
+        "endChar": 17
+      },
+      "revId": "021c82e56e2df8e5e3054a4cdc2805fe1284ba58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
