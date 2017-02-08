@@ -3897,7 +3897,7 @@ public class NotificationManagerService extends SystemService {
         public void onUserSwitched(int user) {
             synchronized (mNotificationList) {
                 int i = mServices.size()-1;
-                while (i --> 0) {
+                while (i -->= 0) {
                     final ManagedServiceInfo info = mServices.get(i);
                     unregisterService(info.service, info.userid);
                 }
