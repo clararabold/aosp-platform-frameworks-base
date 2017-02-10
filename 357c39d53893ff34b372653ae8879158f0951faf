@@ -22,6 +22,30 @@
       "revId": "357c39d53893ff34b372653ae8879158f0951faf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6947ea62_09b981d0",
+        "filename": "packages/CarrierDefaultApp/src/com/android/carrierdefaultapp/CarrierDefaultBroadcastReceiver.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1121193
+      },
+      "writtenOn": "2017-02-10T20:32:50Z",
+      "side": 1,
+      "message": "the notification is not posted from framwork\nwhen we received redirection signal, we set carrier action to disable metered apns and post a notification.\nif the notification is posted from FW, then the captive portal wont work since there is no NW connection at all.",
+      "parentUuid": "7c88d087_cb48040b",
+      "range": {
+        "startLine": 39,
+        "startChar": 43,
+        "endLine": 39,
+        "endChar": 82
+      },
+      "revId": "357c39d53893ff34b372653ae8879158f0951faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
