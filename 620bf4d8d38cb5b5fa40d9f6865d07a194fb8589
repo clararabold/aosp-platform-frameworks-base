@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec2b589c_f6a8427c",
+        "filename": "services/devicepolicy/java/com/android/server/devicepolicy/DevicePolicyManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4404,
+      "author": {
+        "id": 1047684
+      },
+      "writtenOn": "2017-02-16T17:59:03Z",
+      "side": 1,
+      "message": "Feel like system cert installer should guard this, instead of DPMS. Don\u0027t have strong opinion",
+      "range": {
+        "startLine": 4404,
+        "startChar": 13,
+        "endLine": 4404,
+        "endChar": 40
+      },
+      "revId": "620bf4d8d38cb5b5fa40d9f6865d07a194fb8589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
