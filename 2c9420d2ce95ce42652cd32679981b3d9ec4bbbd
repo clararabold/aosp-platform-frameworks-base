@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a1bc627_720bf97f",
+        "filename": "wifi/java/android/net/wifi/WifiConfiguration.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1077073
+      },
+      "writtenOn": "2017-03-01T21:45:33Z",
+      "side": 1,
+      "message": "Better to be a bit more verbose.  How about  \"This flag will be {@code true} if this is a home Passpoint provider and {@code false} if it is a roaming Passpoint provider.\"",
+      "range": {
+        "startLine": 379,
+        "startChar": 27,
+        "endLine": 379,
+        "endChar": 28
+      },
+      "revId": "2c9420d2ce95ce42652cd32679981b3d9ec4bbbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
