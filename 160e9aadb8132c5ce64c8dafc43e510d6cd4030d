@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ad01ccb_c763257c",
+        "filename": "packages/CarrierDefaultApp/AndroidManifest.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002609
+      },
+      "writtenOn": "2017-03-01T01:22:35Z",
+      "side": 1,
+      "message": "I couldn\u0027t find a good system intent to let them know we were changing carriers.\n\nI think a carrier signal we send before we stop sending to this app may be useful.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 81
+      },
+      "revId": "160e9aadb8132c5ce64c8dafc43e510d6cd4030d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
