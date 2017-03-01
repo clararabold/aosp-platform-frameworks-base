@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e47a809c_71318fa4",
+        "filename": "wifi/java/android/net/wifi/WifiConfiguration.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1077073
+      },
+      "writtenOn": "2017-03-01T23:01:02Z",
+      "side": 1,
+      "message": "Remove this redundant bit at the end, or leave the \"non-Passpoint\" remark as a separate sentence.",
+      "range": {
+        "startLine": 381,
+        "startChar": 36,
+        "endLine": 381,
+        "endChar": 81
+      },
+      "revId": "9dc1bc695fa014fab69b727d4621cb888b2c9c7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
