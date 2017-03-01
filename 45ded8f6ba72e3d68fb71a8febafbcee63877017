@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7eba223d_6328330c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1038039
+      },
+      "writtenOn": "2017-03-01T11:10:25Z",
+      "side": 1,
+      "message": "I think you can put \"make -j32 droid cts checkbuild\" and \"device booted\" here.",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "45ded8f6ba72e3d68fb71a8febafbcee63877017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
