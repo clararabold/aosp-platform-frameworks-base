@@ -22,6 +22,30 @@
       "revId": "2c9420d2ce95ce42652cd32679981b3d9ec4bbbd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "662d51d0_c27eb81a",
+        "filename": "wifi/java/android/net/wifi/WifiConfiguration.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1079868
+      },
+      "writtenOn": "2017-03-01T21:51:57Z",
+      "side": 1,
+      "message": "I think this will be addition to what I had here.  Since we also want to state the expect value for non-Passpoint network as well.",
+      "parentUuid": "8a1bc627_720bf97f",
+      "range": {
+        "startLine": 379,
+        "startChar": 27,
+        "endLine": 379,
+        "endChar": 28
+      },
+      "revId": "2c9420d2ce95ce42652cd32679981b3d9ec4bbbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
