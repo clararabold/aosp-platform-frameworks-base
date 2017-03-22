@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "790673bf_aea1cc1c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-03-22T02:58:58Z",
+      "side": 1,
+      "message": "What about \"setLockdown()\", \"Enabled\" is kind of redundant with true/false parameter.\n\ni.e setLockdown(true), setLockdown(false), setLockdown(mIsLockdownEnabled) are self-documenting enough.",
+      "range": {
+        "startLine": 273,
+        "startChar": 29,
+        "endLine": 273,
+        "endChar": 47
+      },
+      "revId": "d05577636c6a26039a390deff352a5e03907bbde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72b66aef_efc6f979",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-03-22T02:58:58Z",
+      "side": 1,
+      "message": "Should this function tries to detect an edge transition and be idempotent, should it distinguish mLockdown transitions true -\u003e false and false -\u003e true.\n\nFor instance it looks like the if(mAlwaysOn) path is relevant only when lockdown is true.\n\nRelated question: are setAlwaysOnPackage and setVpnForcedLocked idempotent ?",
+      "range": {
+        "startLine": 278,
+        "startChar": 8,
+        "endLine": 284,
+        "endChar": 29
+      },
+      "revId": "d05577636c6a26039a390deff352a5e03907bbde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0affdb68_08088b5a",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-03-22T02:58:58Z",
+      "side": 1,
+      "message": "Similarly to the change in setVpnForcedWithExemptionsLocked, can you have a single call to setVpnForcedWithExemptionsLocked with the isNullOrLegacyVpn(mPackage) conditional deciding on eemptedPackages ?",
+      "range": {
+        "startLine": 1081,
+        "startChar": 12,
+        "endLine": 1081,
+        "endChar": 44
+      },
+      "revId": "d05577636c6a26039a390deff352a5e03907bbde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f62f525c_3f320f7f",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-03-22T02:58:58Z",
+      "side": 1,
+      "message": "If addedRanges is not modified below, I suggest using Collections.EMPTY_SET (probably with a type cast) as the default for addedRanges and removing the else branch.",
+      "range": {
+        "startLine": 1103,
+        "startChar": 12,
+        "endLine": 1103,
+        "endChar": 60
+      },
+      "revId": "d05577636c6a26039a390deff352a5e03907bbde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a61458fd_f5fc2496",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-03-22T02:58:58Z",
+      "side": 1,
+      "message": "type inference does not work without this ?",
+      "range": {
+        "startLine": 1103,
+        "startChar": 38,
+        "endLine": 1103,
+        "endChar": 49
+      },
+      "revId": "d05577636c6a26039a390deff352a5e03907bbde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
