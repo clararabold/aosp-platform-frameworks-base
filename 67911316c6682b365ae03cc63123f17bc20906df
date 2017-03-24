@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e610f54a_244544c5",
+        "filename": "telephony/java/android/telephony/CarrierConfigManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2017-03-24T17:21:26Z",
+      "side": 1,
+      "message": "Suggest:\nDetermines whether the Enhanced 4G LTE toggle will be shown in the settings.  When this option is {@code true}, the toggle will be hidden regardless of whether the device and carrier supports 4G LTE or not.",
+      "range": {
+        "startLine": 667,
+        "startChar": 6,
+        "endLine": 667,
+        "endChar": 63
+      },
+      "revId": "67911316c6682b365ae03cc63123f17bc20906df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
