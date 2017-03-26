@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "58110375_a49de834",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2017-03-26T23:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "790673bf_aea1cc1c",
+      "range": {
+        "startLine": 273,
+        "startChar": 29,
+        "endLine": 273,
+        "endChar": 47
+      },
+      "revId": "d05577636c6a26039a390deff352a5e03907bbde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72b66aef_efc6f979",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "af54ef1b_79bf7349",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2017-03-26T23:54:33Z",
+      "side": 1,
+      "message": "Yes, let\u0027s do that. I\u0027ve replaced the setAlwaysOnPackage with something less special cased and added a test that it\u0027s idempotent -- ie. that none of the lockdown rules change when calling this function twice in a row.\n\nNb. there isn\u0027t any callsite that should call it when mAlwaysOn \u003d\u003d true at the moment, but that could change in future if there\u0027s some one-shot lockdown setting or something.",
+      "parentUuid": "72b66aef_efc6f979",
+      "range": {
+        "startLine": 278,
+        "startChar": 8,
+        "endLine": 284,
+        "endChar": 29
+      },
+      "revId": "d05577636c6a26039a390deff352a5e03907bbde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0affdb68_08088b5a",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-03-22T02:58:58Z",
       "side": 1,
       "message": "Similarly to the change in setVpnForcedWithExemptionsLocked, can you have a single call to setVpnForcedWithExemptionsLocked with the isNullOrLegacyVpn(mPackage) conditional deciding on eemptedPackages ?",
+      "range": {
+        "startLine": 1081,
+        "startChar": 12,
+        "endLine": 1081,
+        "endChar": 44
+      },
+      "revId": "d05577636c6a26039a390deff352a5e03907bbde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb15b5bf_55744488",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2017-03-26T23:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0affdb68_08088b5a",
       "range": {
         "startLine": 1081,
         "startChar": 12,
@@ -129,6 +201,30 @@
       "side": 1,
       "message": "That is how Collections\u003cUidRange\u003e emptySet() works already, no?\n\nhttps://cs.corp.google.com/android/libcore/ojluni/src/main/java/java/util/Collections.java?rcl\u003d066e825e2fe33076897da7f88062b4156dc4c4c5\u0026l\u003d4347\n\nCan remove the \u0027else\u0027 block.",
       "parentUuid": "a61458fd_f5fc2496",
+      "range": {
+        "startLine": 1103,
+        "startChar": 38,
+        "endLine": 1103,
+        "endChar": 49
+      },
+      "revId": "d05577636c6a26039a390deff352a5e03907bbde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d138f8d_1ce39602",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2017-03-26T23:54:33Z",
+      "side": 1,
+      "message": "Removed the generic and checked it still compiles",
+      "parentUuid": "e80250e2_7a4976d5",
       "range": {
         "startLine": 1103,
         "startChar": 38,
