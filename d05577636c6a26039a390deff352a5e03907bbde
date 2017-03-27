@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "940d518e_d45daa0a",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-03-27T05:15:23Z",
+      "side": 1,
+      "message": "ok SG. Thanks.",
+      "parentUuid": "af54ef1b_79bf7349",
+      "range": {
+        "startLine": 278,
+        "startChar": 8,
+        "endLine": 284,
+        "endChar": 29
+      },
+      "revId": "d05577636c6a26039a390deff352a5e03907bbde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0affdb68_08088b5a",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 1
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "Removed the generic and checked it still compiles",
       "parentUuid": "e80250e2_7a4976d5",
+      "range": {
+        "startLine": 1103,
+        "startChar": 38,
+        "endLine": 1103,
+        "endChar": 49
+      },
+      "revId": "d05577636c6a26039a390deff352a5e03907bbde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d04dfdd6_7e67890f",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-03-27T05:15:23Z",
+      "side": 1,
+      "message": "LGTM. Thanks.",
+      "parentUuid": "6d138f8d_1ce39602",
       "range": {
         "startLine": 1103,
         "startChar": 38,
