@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9612c646_a536c610",
+        "filename": "services/core/java/com/android/server/notification/NotificationUsageStats.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1102318
+      },
+      "writtenOn": "2017-03-31T12:37:59Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "19c68bc8_e6eeb799",
+      "range": {
+        "startLine": 721,
+        "startChar": 12,
+        "endLine": 721,
+        "endChar": 85
+      },
+      "revId": "f5394c80257048834b885deccd9879fc77270add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1275d7c_968d4f72",
         "filename": "services/core/java/com/android/server/notification/NotificationUsageStats.java",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-23T12:50:23Z",
       "side": 1,
       "message": "Not related to the bug being fixed, but could you remove this space ? Thanks.",
+      "range": {
+        "startLine": 722,
+        "startChar": 23,
+        "endLine": 722,
+        "endChar": 24
+      },
+      "revId": "f5394c80257048834b885deccd9879fc77270add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee1f9de2_c48cd2cd",
+        "filename": "services/core/java/com/android/server/notification/NotificationUsageStats.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1102318
+      },
+      "writtenOn": "2017-03-31T12:37:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1275d7c_968d4f72",
       "range": {
         "startLine": 722,
         "startChar": 23,
