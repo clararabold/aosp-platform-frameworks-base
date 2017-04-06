@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dadb22d3_6c752233",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-04-06T07:12:02Z",
+      "side": 1,
+      "message": "Do you mind putting back the previous behaviour? InetAddress#toString puts \"/\" before the IP address and I find that annoying and difficult to read. Calling getHostAddress() avoids that.",
+      "range": {
+        "startLine": 768,
+        "startChar": 68,
+        "endLine": 768,
+        "endChar": 94
+      },
+      "revId": "407266a7050a21085119999c292b1afcf63fc9e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
