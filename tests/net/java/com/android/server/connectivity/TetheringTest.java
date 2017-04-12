@@ -52,6 +52,7 @@ import android.support.test.runner.AndroidJUnit4;
 import android.telephony.CarrierConfigManager;
 
 import com.android.internal.util.test.BroadcastInterceptingContext;
+import com.android.server.net.BaseNetworkObserver;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -120,6 +121,9 @@ public class TetheringTest {
         mServiceContext = new MockContext(mContext);
         mTethering = new Tethering(mServiceContext, mNMService, mStatsService, mPolicyManager,
                                    mLooper.getLooper(), mSystemProperties);
+        mLooper.dispatchAll();
+        verify(mNMService).registerObserver(any(BaseNetworkObserver.class));
+        verifyNoMoreInteractions(mNMService);
     }
 
     private void setupForRequiredProvisioning() {
