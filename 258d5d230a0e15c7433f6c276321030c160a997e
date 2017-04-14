@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "273f380d_f85917b9",
+        "filename": "packages/Keyguard/src/com/android/keyguard/KeyguardAbsKeyInputView.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1061009
+      },
+      "writtenOn": "2017-04-14T19:31:40Z",
+      "side": 1,
+      "message": "move this up one line",
+      "range": {
+        "startLine": 165,
+        "startChar": 16,
+        "endLine": 165,
+        "endChar": 33
+      },
+      "revId": "258d5d230a0e15c7433f6c276321030c160a997e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a350f534_4b205b92",
+        "filename": "packages/Keyguard/src/com/android/keyguard/KeyguardPatternView.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1061009
+      },
+      "writtenOn": "2017-04-14T19:31:40Z",
+      "side": 1,
+      "message": "move this up one line",
+      "range": {
+        "startLine": 278,
+        "startChar": 20,
+        "endLine": 278,
+        "endChar": 37
+      },
+      "revId": "258d5d230a0e15c7433f6c276321030c160a997e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
