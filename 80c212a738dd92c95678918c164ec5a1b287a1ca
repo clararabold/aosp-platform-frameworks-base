@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a4c8c56_10324d0c",
+        "filename": "core/java/android/os/VintfRuntimeInfo.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-04-28T22:00:41Z",
+      "side": 1,
+      "message": "can be a follow-up, but we should java-doc these to document the format you can expect.",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 58
+      },
+      "revId": "80c212a738dd92c95678918c164ec5a1b287a1ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "744fbda3_2607ff90",
+        "filename": "core/jni/android_os_VintfRuntimeInfo.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-04-28T22:00:41Z",
+      "side": 1,
+      "message": "these two methods are not in the .java file.",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 111
+      },
+      "revId": "80c212a738dd92c95678918c164ec5a1b287a1ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
