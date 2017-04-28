@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "bc426b3e_6e69080c",
+        "filename": "core/java/android/os/VintfRuntimeInfo.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-04-28T22:55:16Z",
+      "side": 1,
+      "message": "(well, not actually done, because I haven\u0027t specify the format. but I think the javadoc now is sufficient.)",
+      "parentUuid": "4e2a4e87_b16f56f1",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 58
+      },
+      "revId": "80c212a738dd92c95678918c164ec5a1b287a1ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "744fbda3_2607ff90",
         "filename": "core/jni/android_os_VintfRuntimeInfo.cpp",
         "patchSetId": 4
