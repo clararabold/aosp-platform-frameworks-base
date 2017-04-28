@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f9b664e_ffaf7d93",
+        "filename": "core/java/android/os/VintfRuntimeInfo.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-04-28T22:57:27Z",
+      "side": 1,
+      "message": "nit: the fact that this is stored in a sysprop is an implementation detail. Just specify the format of the string (eg X.Y or X.Y.Z or whatever it is)",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 58
+      },
+      "revId": "d88409356610e631af2eb02fce6ddd9b42236339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de95b770_ea3b48c8",
+        "filename": "core/jni/android_os_VintfRuntimeInfo.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-04-28T22:57:27Z",
+      "side": 1,
+      "message": "don\u0027t think you need this anymore now?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "d88409356610e631af2eb02fce6ddd9b42236339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5eccfb6f_2a54b281",
+        "filename": "core/jni/android_os_VintfRuntimeInfo.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-04-28T22:57:27Z",
+      "side": 1,
+      "message": "and this?",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 50
+      },
+      "revId": "d88409356610e631af2eb02fce6ddd9b42236339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
