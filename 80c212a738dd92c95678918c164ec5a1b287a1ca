@@ -45,6 +45,30 @@
       "revId": "80c212a738dd92c95678918c164ec5a1b287a1ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99382c22_47660db0",
+        "filename": "core/jni/android_os_VintfRuntimeInfo.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-04-28T22:26:30Z",
+      "side": 1,
+      "message": "Thank you for catching this!",
+      "parentUuid": "744fbda3_2607ff90",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 111
+      },
+      "revId": "80c212a738dd92c95678918c164ec5a1b287a1ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
