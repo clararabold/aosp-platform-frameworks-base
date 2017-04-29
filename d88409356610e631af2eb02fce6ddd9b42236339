@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "fb378327_d52e48de",
+        "filename": "core/jni/android_os_VintfRuntimeInfo.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-04-29T00:04:57Z",
+      "side": 1,
+      "message": "yeah. I thought it is still used.",
+      "parentUuid": "de95b770_ea3b48c8",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "d88409356610e631af2eb02fce6ddd9b42236339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5eccfb6f_2a54b281",
         "filename": "core/jni/android_os_VintfRuntimeInfo.cpp",
         "patchSetId": 5
