@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a4e023dd_254949b5",
+        "filename": "core/java/android/os/VintfRuntimeInfo.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-04-29T00:10:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f9b664e_ffaf7d93",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 58
+      },
+      "revId": "d88409356610e631af2eb02fce6ddd9b42236339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de95b770_ea3b48c8",
         "filename": "core/jni/android_os_VintfRuntimeInfo.cpp",
         "patchSetId": 5
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "yeah. I thought it is still used.",
       "parentUuid": "de95b770_ea3b48c8",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "d88409356610e631af2eb02fce6ddd9b42236339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86ecf5cf_8b57a10c",
+        "filename": "core/jni/android_os_VintfRuntimeInfo.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-04-29T00:10:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb378327_d52e48de",
       "range": {
         "startLine": 32,
         "startChar": 0,
