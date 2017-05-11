@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a0f8838_67ccba83",
+        "filename": "core/java/android/os/PerformanceCollector.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1015680
+      },
+      "writtenOn": "2017-05-11T10:32:29Z",
+      "side": 1,
+      "message": "It\u0027s used in few other places (android/app/Instrumentation \u0026 InstrumentationTestRunner), not sure if deprecation is a right choice?",
+      "revId": "5bb82f05ef19f5584bef13a4b0e6db1bbca4f2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
