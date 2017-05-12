@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd4a6a6f_5fad54e9",
+        "filename": "telephony/java/android/telephony/mbms/MbmsException.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1087703
+      },
+      "writtenOn": "2017-05-12T02:50:37Z",
+      "side": 0,
+      "message": "Changed to IllegalArgumentException",
+      "range": {
+        "startLine": 30,
+        "startChar": 28,
+        "endLine": 30,
+        "endChar": 52
+      },
+      "revId": "8023332b01dda4f4f780fc5d765089ba090fb8d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f26501d7_b371f095",
+        "filename": "telephony/java/android/telephony/mbms/MbmsException.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1087703
+      },
+      "writtenOn": "2017-05-12T02:50:37Z",
+      "side": 0,
+      "message": "Changed to IllegalStateException",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 32,
+        "endChar": 53
+      },
+      "revId": "8023332b01dda4f4f780fc5d765089ba090fb8d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9468171f_e1919fa5",
+        "filename": "telephony/java/android/telephony/mbms/MbmsException.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1087703
+      },
+      "writtenOn": "2017-05-12T02:50:37Z",
+      "side": 0,
+      "message": "Changed to a SecurityException",
+      "range": {
+        "startLine": 33,
+        "startChar": 28,
+        "endLine": 33,
+        "endChar": 61
+      },
+      "revId": "8023332b01dda4f4f780fc5d765089ba090fb8d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
