@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb9186c0_c85101d0",
+        "filename": "core/java/android/os/PerformanceCollector.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2017-05-22T14:51:49Z",
+      "side": 1,
+      "message": "would be good if the commit message could say why this was made @TestApi ?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 8
+      },
+      "revId": "9b33ef8825862000c53103be576e1c1772417475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
