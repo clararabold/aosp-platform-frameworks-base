@@ -16,6 +16,24 @@
       "revId": "5bb82f05ef19f5584bef13a4b0e6db1bbca4f2df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a16c5e77_8060dfce",
+        "filename": "core/java/android/os/PerformanceCollector.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1039338
+      },
+      "writtenOn": "2017-05-22T08:53:11Z",
+      "side": 1,
+      "message": "Ok, I will remove the deprecation.",
+      "parentUuid": "7a0f8838_67ccba83",
+      "revId": "5bb82f05ef19f5584bef13a4b0e6db1bbca4f2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
