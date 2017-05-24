@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2a2400b_5ff76382",
+        "filename": "core/java/android/nfc/cardemulation/HostNfcFService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1041663
+      },
+      "writtenOn": "2017-05-24T23:20:05Z",
+      "side": 1,
+      "message": "These are documentation changes. Please remove it from this CL.",
+      "range": {
+        "startLine": 60,
+        "startChar": 25,
+        "endLine": 82,
+        "endChar": 7
+      },
+      "revId": "b1d6d0293cfd3b36c29ee41f1a3d24a8d0d2f47a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f993e806_542a10ca",
+        "filename": "core/java/android/nfc/cardemulation/NfcFServiceInfo.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1041663
+      },
+      "writtenOn": "2017-05-24T23:20:05Z",
+      "side": 1,
+      "message": "This should be debug logs.",
+      "range": {
+        "startLine": 177,
+        "startChar": 20,
+        "endLine": 177,
+        "endChar": 29
+      },
+      "revId": "b1d6d0293cfd3b36c29ee41f1a3d24a8d0d2f47a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fa1e039_da3cbee7",
+        "filename": "core/java/android/nfc/cardemulation/NfcFServiceInfo.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1041663
+      },
+      "writtenOn": "2017-05-24T23:20:05Z",
+      "side": 1,
+      "message": "descriptive log message? null t3tPmm, setting to default?",
+      "range": {
+        "startLine": 182,
+        "startChar": 20,
+        "endLine": 182,
+        "endChar": 39
+      },
+      "revId": "b1d6d0293cfd3b36c29ee41f1a3d24a8d0d2f47a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
