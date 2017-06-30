@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "52b97375_44564263",
+        "filename": "core/java/android/nfc/cardemulation/NfcFServiceInfo.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1041663
+      },
+      "writtenOn": "2017-06-30T01:47:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11840293_25531000",
+      "range": {
+        "startLine": 177,
+        "startChar": 20,
+        "endLine": 177,
+        "endChar": 29
+      },
+      "revId": "b1d6d0293cfd3b36c29ee41f1a3d24a8d0d2f47a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fa1e039_da3cbee7",
         "filename": "core/java/android/nfc/cardemulation/NfcFServiceInfo.java",
         "patchSetId": 2
@@ -107,6 +131,30 @@
       "side": 1,
       "message": "1. We shall remove this log.\n2. in case user does not mention the T3T PMM value in app, it is required by NCI 2.0 to keep the default value.",
       "parentUuid": "7fa1e039_da3cbee7",
+      "range": {
+        "startLine": 182,
+        "startChar": 20,
+        "endLine": 182,
+        "endChar": 39
+      },
+      "revId": "b1d6d0293cfd3b36c29ee41f1a3d24a8d0d2f47a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a51b533f_841a1a73",
+        "filename": "core/java/android/nfc/cardemulation/NfcFServiceInfo.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1041663
+      },
+      "writtenOn": "2017-06-30T01:47:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e05b470_e64bac7d",
       "range": {
         "startLine": 182,
         "startChar": 20,
