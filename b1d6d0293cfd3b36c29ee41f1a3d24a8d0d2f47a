@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d5b5bd91_801b3b60",
+        "filename": "core/java/android/nfc/cardemulation/HostNfcFService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1041663
+      },
+      "writtenOn": "2017-06-30T01:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2a2400b_5ff76382",
+      "range": {
+        "startLine": 60,
+        "startChar": 25,
+        "endLine": 82,
+        "endChar": 7
+      },
+      "revId": "b1d6d0293cfd3b36c29ee41f1a3d24a8d0d2f47a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f993e806_542a10ca",
         "filename": "core/java/android/nfc/cardemulation/NfcFServiceInfo.java",
         "patchSetId": 2
