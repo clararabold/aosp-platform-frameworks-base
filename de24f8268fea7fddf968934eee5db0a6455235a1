@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bedeed73_4b3cdf9e",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-07-19T08:17:02Z",
+      "side": 1,
+      "message": "Can we just replace this with:\n\n    import android.net.util.NetdService;\n\n    mNetdService \u003d NetdService.get();\n\n?",
+      "range": {
+        "startLine": 553,
+        "startChar": 12,
+        "endLine": 553,
+        "endChar": 13
+      },
+      "revId": "de24f8268fea7fddf968934eee5db0a6455235a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
