@@ -22,6 +22,30 @@
       "revId": "de24f8268fea7fddf968934eee5db0a6455235a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fe234db_3cfb67ab",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-07-19T10:01:29Z",
+      "side": 1,
+      "message": "I suppose so. The existing code also calls isAvailable(), but I don\u0027t think it can ever happen that the service is alive and isAvailable returns false.\n\nCalling isAlive here might return false if netd crashes right after we find it (e.g., if it\u0027s crashlooping), but it does not seem robust to rely on that isAlive call for anything.",
+      "parentUuid": "bedeed73_4b3cdf9e",
+      "range": {
+        "startLine": 553,
+        "startChar": 12,
+        "endLine": 553,
+        "endChar": 13
+      },
+      "revId": "de24f8268fea7fddf968934eee5db0a6455235a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
