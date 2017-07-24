@@ -46,6 +46,30 @@
       "revId": "de24f8268fea7fddf968934eee5db0a6455235a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ac728ef_8196f108",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1204681
+      },
+      "writtenOn": "2017-07-24T02:45:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fe234db_3cfb67ab",
+      "range": {
+        "startLine": 553,
+        "startChar": 12,
+        "endLine": 553,
+        "endChar": 13
+      },
+      "revId": "de24f8268fea7fddf968934eee5db0a6455235a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
