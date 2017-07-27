@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "228845ab_c31fdac1",
+        "filename": "services/core/java/com/android/server/updates/ConfigUpdateInstallReceiver.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1010049
+      },
+      "writtenOn": "2017-07-27T18:10:40Z",
+      "side": 1,
+      "message": "Let\u0027s not change the directory permissions in the case that the parent directory already existed.",
+      "range": {
+        "startLine": 190,
+        "startChar": 12,
+        "endLine": 190,
+        "endChar": 18
+      },
+      "revId": "036838ce1043e323d1ce005c7b84aae5aeadd8ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
