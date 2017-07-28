@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f50cd473_b1602b02",
+        "filename": "core/java/android/view/ViewGroup.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1126558
+      },
+      "writtenOn": "2017-07-28T01:41:38Z",
+      "side": 1,
+      "message": "The root cause is target keep a addr, but the addr\u0027s content was reset to null.\nmFirstTouchTarget will keep valid until the TouchTarget list created by this viewgroupo are all recycled.\nSo use mFirstTouchTarget for judgement is much more reasonable.\nYou can review my gerrit, I have add you for a review.\n\ntarget !\u003d null \u0026\u0026 mFirstTouchTarget !\u003dnull",
+      "range": {
+        "startLine": 2314,
+        "startChar": 48,
+        "endLine": 2314,
+        "endChar": 53
+      },
+      "revId": "3c66dd07fe3db869be70dff964fbd423e9d751b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
