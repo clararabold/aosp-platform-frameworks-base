@@ -22,6 +22,30 @@
       "revId": "036838ce1043e323d1ce005c7b84aae5aeadd8ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "615111ef_5766288e",
+        "filename": "services/core/java/com/android/server/updates/ConfigUpdateInstallReceiver.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1071688
+      },
+      "writtenOn": "2017-07-28T10:08:59Z",
+      "side": 1,
+      "message": "sure, I will update a new patch set",
+      "parentUuid": "228845ab_c31fdac1",
+      "range": {
+        "startLine": 190,
+        "startChar": 12,
+        "endLine": 190,
+        "endChar": 18
+      },
+      "revId": "036838ce1043e323d1ce005c7b84aae5aeadd8ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
