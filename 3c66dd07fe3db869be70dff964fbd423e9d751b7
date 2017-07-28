@@ -22,6 +22,30 @@
       "revId": "3c66dd07fe3db869be70dff964fbd423e9d751b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a76583c_86253175",
+        "filename": "core/java/android/view/ViewGroup.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1106243
+      },
+      "writtenOn": "2017-07-28T09:03:35Z",
+      "side": 1,
+      "message": "Well done, the beginning of this problem, we also hope to be able to find a flag to identify the TouchTarget list being recycled.\nBut I do not think that there is a clear declaration that mFirstTouchTarget can act as this flag, although it is true from the current code.\n\nIn addition, if you use mFirstTouchTarget, to deal with the case now found, but I think from the code point of view maybe to make people confused\nBecause, we are in mFirstTouchTarget !\u003d null branch, and the first time of the cycle, target and mFirstTouchTarget the same.\nAt first glance seems to have done useless judgments.\n\nFinally, I think that any of our changes can solve this problem\nBut ultimately depends on when the google can give a reply, so far, I have been waiting for two months, LOL",
+      "parentUuid": "f50cd473_b1602b02",
+      "range": {
+        "startLine": 2314,
+        "startChar": 48,
+        "endLine": 2314,
+        "endChar": 53
+      },
+      "revId": "3c66dd07fe3db869be70dff964fbd423e9d751b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
