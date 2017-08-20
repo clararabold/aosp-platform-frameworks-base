@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "660e1b6c_b3dcd945",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1767,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-08-20T03:19:02Z",
+      "side": 1,
+      "message": "This should have been StrictMode.NETWORK_POLICY_ACCEPT. https://android-review.googlesource.com/462216 uploaded to fix.",
+      "range": {
+        "startLine": 1767,
+        "startChar": 52,
+        "endLine": 1767,
+        "endChar": 58
+      },
+      "revId": "8c253ade20827e16720c4a0d58cddfe72350e677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
