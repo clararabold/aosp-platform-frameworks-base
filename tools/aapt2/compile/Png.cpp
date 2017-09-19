@@ -547,7 +547,7 @@ static bool writePng(IDiagnostics* diag, png_structp writePtr,
     // automatically generated 9 patch outline data
     int chunkSize = sizeof(png_uint_32) * 6;
     strcpy((char*)unknowns[oIndex].name, "npOl");
-    unknowns[oIndex].data = (png_byte*)calloc(chunkSize, 1);
+    unknowns[oIndex].data = (png_byte*)calloc(chunkSize, 1);  //NOLINT
     png_byte outputData[chunkSize];
     memcpy(&outputData, &info->outlineInsetsLeft, 4 * sizeof(png_uint_32));
     ((float*)outputData)[4] = info->outlineRadius;
@@ -559,7 +559,7 @@ static bool writePng(IDiagnostics* diag, png_structp writePtr,
     if (info->haveLayoutBounds) {
       int chunkSize = sizeof(png_uint_32) * 4;
       strcpy((char*)unknowns[bIndex].name, "npLb");
-      unknowns[bIndex].data = (png_byte*)calloc(chunkSize, 1);
+      unknowns[bIndex].data = (png_byte*)calloc(chunkSize, 1);  //NOLINT
       memcpy(unknowns[bIndex].data, &info->layoutBoundsLeft, chunkSize);
       unknowns[bIndex].size = chunkSize;
     }

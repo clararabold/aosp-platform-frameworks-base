@@ -1255,7 +1255,7 @@ static void write_png(const char* imageName,
         // automatically generated 9 patch outline data
         int chunk_size = sizeof(png_uint_32) * 6;
         strcpy((char*)unknowns[o_index].name, "npOl");
-        unknowns[o_index].data = (png_byte*) calloc(chunk_size, 1);
+        unknowns[o_index].data = (png_byte*) calloc(chunk_size, 1);  //NOLINT
         png_byte outputData[chunk_size];
         memcpy(&outputData, &imageInfo.outlineInsetsLeft, 4 * sizeof(png_uint_32));
         ((float*) outputData)[4] = imageInfo.outlineRadius;
@@ -1267,7 +1267,7 @@ static void write_png(const char* imageName,
         if (imageInfo.haveLayoutBounds) {
             int chunk_size = sizeof(png_uint_32) * 4;
             strcpy((char*)unknowns[b_index].name, "npLb");
-            unknowns[b_index].data = (png_byte*) calloc(chunk_size, 1);
+            unknowns[b_index].data = (png_byte*) calloc(chunk_size, 1);  //NOLINT
             memcpy(unknowns[b_index].data, &imageInfo.layoutBoundsLeft, chunk_size);
             unknowns[b_index].size = chunk_size;
         }
