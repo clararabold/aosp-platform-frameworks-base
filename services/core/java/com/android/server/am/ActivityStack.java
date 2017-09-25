@@ -2157,7 +2157,13 @@ final class ActivityStack {
         final boolean userLeaving = mStackSupervisor.mUserLeaving;
         mStackSupervisor.mUserLeaving = false;
 
+
+        if (moveHomeActivityToFullScreenStack(prev, next)) {
+            return true;
+        }
+
         final TaskRecord prevTask = prev != null ? prev.task : null;
+
         if (next == null) {
             // There are no more activities!
             final String reason = "noMoreActivities";
@@ -5315,5 +5321,21 @@ final class ActivityStack {
         for (int taskNdx = mTaskHistory.size() - 1; taskNdx >= 0; --taskNdx) {
             mTaskHistory.get(taskNdx).setLockTaskAuth();
         }
+    }
+
+    private boolean moveHomeActivityToFullScreenStack (ActivityRecord prev, ActivityRecord nextActivity) {
+        if (null == nextActivity || !nextActivity.isHomeActivity()) {
+            return false;
+        }
+
+        try {
+            if (nextActivity.task.stack.mStackId != ActivityManager.StackId.FULLSCREEN_WORKSPACE_STACK_ID) {
+                return mStackSupervisor.moveTaskToStackLocked(nextActivity.task.taskId,
+                        ActivityManager.StackId.FULLSCREEN_WORKSPACE_STACK_ID, true, true, null, false, false);
+            }
+        } catch (NullPointerException e) {
+            e.printStackTrace();
+        }
+        return false;
     }
 }
