@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29980a42_d3b1f5ea",
+        "filename": "telephony/java/android/telephony/MbmsDownloadSession.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1087703
+      },
+      "writtenOn": "2017-10-10T19:44:13Z",
+      "side": 1,
+      "message": "clarify that this is most likely a transient error",
+      "range": {
+        "startLine": 148,
+        "startChar": 71,
+        "endLine": 148,
+        "endChar": 72
+      },
+      "revId": "1da8d6856930bd3777687ef2d436e74451af7798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fd2de43_63fb7bff",
+        "filename": "telephony/java/android/telephony/MbmsDownloadSession.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1087703
+      },
+      "writtenOn": "2017-10-10T19:44:13Z",
+      "side": 1,
+      "message": "link this",
+      "range": {
+        "startLine": 148,
+        "startChar": 15,
+        "endLine": 148,
+        "endChar": 30
+      },
+      "revId": "1da8d6856930bd3777687ef2d436e74451af7798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee17d8ac_87da297b",
+        "filename": "telephony/java/android/telephony/MbmsDownloadSession.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1087703
+      },
+      "writtenOn": "2017-10-10T19:44:13Z",
+      "side": 1,
+      "message": "link",
+      "range": {
+        "startLine": 153,
+        "startChar": 54,
+        "endLine": 153,
+        "endChar": 69
+      },
+      "revId": "1da8d6856930bd3777687ef2d436e74451af7798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fe9459e_d3f5045b",
+        "filename": "telephony/java/android/telephony/MbmsDownloadSession.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1087703
+      },
+      "writtenOn": "2017-10-10T19:44:13Z",
+      "side": 1,
+      "message": "Specify how this is different from the IO error",
+      "range": {
+        "startLine": 159,
+        "startChar": 7,
+        "endLine": 160,
+        "endChar": 13
+      },
+      "revId": "1da8d6856930bd3777687ef2d436e74451af7798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d4b4890_dc6684fb",
+        "filename": "telephony/java/android/telephony/MbmsDownloadSession.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1087703
+      },
+      "writtenOn": "2017-10-10T19:44:13Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 165,
+        "startChar": 50,
+        "endLine": 165,
+        "endChar": 73
+      },
+      "revId": "1da8d6856930bd3777687ef2d436e74451af7798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
