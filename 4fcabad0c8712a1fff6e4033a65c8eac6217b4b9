@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8b78cd9_34b31eb2",
+        "filename": "services/net/java/android/net/ip/IpClient.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-12-12T17:47:03Z",
+      "side": 1,
+      "message": "sendMessageAtFrontOfQueue is generally seen as risky/discouraged because it affects the in-order guarantees of the StateMachine and can possibly lead to starvation. Can you add comments somewhere to clarify why we use it?\n\nMight be a good thing to add a note explaining why transitioning in #enter() is not supported and whether we think we should fix that (or if we can do it safely).",
+      "range": {
+        "startLine": 1354,
+        "startChar": 16,
+        "endLine": 1354,
+        "endChar": 41
+      },
+      "revId": "4fcabad0c8712a1fff6e4033a65c8eac6217b4b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "058c9c59_16f63068",
+        "filename": "services/net/java/android/net/ip/IpClient.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1479,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-12-12T17:47:03Z",
+      "side": 1,
+      "message": "Consider refactoring this out to a per-state method (goToStoppingState?).",
+      "range": {
+        "startLine": 1479,
+        "startChar": 16,
+        "endLine": 1479,
+        "endChar": 77
+      },
+      "revId": "4fcabad0c8712a1fff6e4033a65c8eac6217b4b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
