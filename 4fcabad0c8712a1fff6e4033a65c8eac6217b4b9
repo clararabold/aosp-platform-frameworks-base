@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8bb6da28_b1a735b1",
+        "filename": "services/net/java/android/net/ip/IpClient.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1081395
+      },
+      "writtenOn": "2017-12-12T18:18:36Z",
+      "side": 1,
+      "message": "I am also curious about the not doing transitionTo in enter/exit.  I think it is explicitly mentioned in the StateMachine.java file as being supported.",
+      "parentUuid": "d8b78cd9_34b31eb2",
+      "range": {
+        "startLine": 1354,
+        "startChar": 16,
+        "endLine": 1354,
+        "endChar": 41
+      },
+      "revId": "4fcabad0c8712a1fff6e4033a65c8eac6217b4b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "058c9c59_16f63068",
         "filename": "services/net/java/android/net/ip/IpClient.java",
         "patchSetId": 5
