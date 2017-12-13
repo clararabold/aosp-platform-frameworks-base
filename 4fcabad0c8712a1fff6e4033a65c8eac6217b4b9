@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f88bb09a_c58cfbbc",
+        "filename": "services/net/java/android/net/ip/IpClient.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-12-13T03:02:54Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s safe, no.  Have a search for mTransitionInProgress in the performTransitions() that handles pending transitions. It\u0027s set to true and then the method invokes exit methods and then enter methods.\n\nInside transitionTo() at https://cs.corp.google.com/android/frameworks/base/core/java/com/android/internal/util/StateMachine.java?l\u003d1237 you\u0027ll find a Log.wtf(..., \"transitionTo called while transition already in progress...\").\n\nI conclude that it\u0027s not safe to call transitionTo() from within enter/exit (also: I encountered some of these crashes a while back, but I cn no longer recall the context).\n\nWe could just as well call deferMessage() in these enter methods since all deferred messages are moved to the front of the queue after the enter methods on the last state are run.  Maybe that will provide a better sense of ordering, since we can observe the order of deferMessage calls and know they\u0027ll get delivered in that order once the next transition is complete.  According to the documentation\u0027s example that seems maybe better.",
+      "parentUuid": "8bb6da28_b1a735b1",
+      "range": {
+        "startLine": 1354,
+        "startChar": 16,
+        "endLine": 1354,
+        "endChar": 41
+      },
+      "revId": "4fcabad0c8712a1fff6e4033a65c8eac6217b4b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "058c9c59_16f63068",
         "filename": "services/net/java/android/net/ip/IpClient.java",
         "patchSetId": 5
@@ -60,6 +84,30 @@
       "writtenOn": "2017-12-12T17:47:03Z",
       "side": 1,
       "message": "Consider refactoring this out to a per-state method (goToStoppingState?).",
+      "range": {
+        "startLine": 1479,
+        "startChar": 16,
+        "endLine": 1479,
+        "endChar": 77
+      },
+      "revId": "4fcabad0c8712a1fff6e4033a65c8eac6217b4b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "247f159a_825f30a6",
+        "filename": "services/net/java/android/net/ip/IpClient.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1479,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-12-13T03:02:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "058c9c59_16f63068",
       "range": {
         "startLine": 1479,
         "startChar": 16,
