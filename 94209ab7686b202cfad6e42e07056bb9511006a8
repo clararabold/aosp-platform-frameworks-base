@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fb7946d_0a7ea3c6",
+        "filename": "services/net/java/android/net/ip/IpClient.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-12-15T06:28:57Z",
+      "side": 1,
+      "message": "Out of curiosity, what happens to any deferred messages that were already waiting? Will they be processed in this state before this message? Could that cause any grief?",
+      "range": {
+        "startLine": 1399,
+        "startChar": 16,
+        "endLine": 1399,
+        "endChar": 28
+      },
+      "revId": "94209ab7686b202cfad6e42e07056bb9511006a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
