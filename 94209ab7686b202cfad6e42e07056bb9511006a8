@@ -22,6 +22,30 @@
       "revId": "94209ab7686b202cfad6e42e07056bb9511006a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "faaa2252_acb43e75",
+        "filename": "services/net/java/android/net/ip/IpClient.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-12-15T06:35:48Z",
+      "side": 1,
+      "message": "There\u0027s an example in the StateMachine documentation of using sendMessage in enter() methods (and NetworkMonitor does this too).  I could switch to regular sendMessage.\n\nUnfortunately, it seems this change auto-submitted.",
+      "parentUuid": "2fb7946d_0a7ea3c6",
+      "range": {
+        "startLine": 1399,
+        "startChar": 16,
+        "endLine": 1399,
+        "endChar": 28
+      },
+      "revId": "94209ab7686b202cfad6e42e07056bb9511006a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
