@@ -1212,12 +1212,21 @@ public class ServiceState implements Parcelable {
         return this.mCssIndicator ? 1 : 0;
     }
 
-    /** @hide */
+    /**
+     * Get the CDMA NID (Network identity Number), which is made up of 16 bits. 0 is used to
+     * represent base stations in a certain SID area not belonging to a specific NID area. 65535 is
+     * used to indicate a mobile user roams in the whole SID area.
+     * @return The network identity Number
+     */
     public int getNetworkId() {
         return this.mNetworkId;
     }
 
-    /** @hide */
+    /**
+     * Get the CDMA SID (System Identification Number), which is a 15 bit number transmitted by the
+     * base station that identifies a wireless system.
+     * @return The system identification number
+     */
     public int getSystemId() {
         return this.mSystemId;
     }
