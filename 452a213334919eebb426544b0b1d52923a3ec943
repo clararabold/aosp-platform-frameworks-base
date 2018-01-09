@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09a0e70a_83666175",
+        "filename": "core/java/android/widget/Toast.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1214929
+      },
+      "writtenOn": "2018-01-09T15:31:08Z",
+      "side": 1,
+      "message": "suggest: \"Remove mView here to cleanup from an exception and protect future calls to handleShow\"",
+      "range": {
+        "startLine": 499,
+        "startChar": 0,
+        "endLine": 500,
+        "endChar": 76
+      },
+      "revId": "452a213334919eebb426544b0b1d52923a3ec943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
