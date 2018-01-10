@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "755df6cf_10d25fa6",
+        "filename": "core/java/android/bluetooth/BluetoothProfile.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1076123
+      },
+      "writtenOn": "2018-01-10T17:24:24Z",
+      "side": 1,
+      "message": "According to the comment, this needs to be updated.",
+      "range": {
+        "startLine": 174,
+        "startChar": 45,
+        "endLine": 174,
+        "endChar": 47
+      },
+      "revId": "267e2076505e5e05defda30621471306becc566a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
