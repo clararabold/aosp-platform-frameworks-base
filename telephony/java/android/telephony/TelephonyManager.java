@@ -821,6 +821,16 @@ public class TelephonyManager {
     public static final String EXTRA_IS_REFRESH = "android.telephony.extra.IS_REFRESH";
 
     /**
+     * {@link android.telecom.Connection} {@link String} extra used to communicate the IMS INVITE
+     * associated with an incoming call to the {@link android.telecom.InCallService}.
+     * <p>
+     * The {@code ImsService} should set this in the {@code ImsCallProfile} extras {@link Bundle}
+     * so that it will be propagated to the {@link android.telecom.InCallService}.
+     * @hide
+     */
+    public static final String EXTRA_IMS_INVITE = "android.telephony.extra.IMS_INVITE";
+
+    /**
      * {@link android.telecom.Connection} event used to indicate that an IMS call has be
      * successfully handed over from WIFI to LTE.
      * <p>
