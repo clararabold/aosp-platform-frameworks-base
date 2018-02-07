@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b7ce261_84731ac7",
+        "filename": "services/core/java/com/android/server/connectivity/NetdEventListenerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-02-07T22:25:25Z",
+      "side": 1,
+      "message": "Also, is it reasonable to check for percent loss on small number of packets ? Maybe a network with 1 sent and 1 loss is not that clear of a signal yet ; maybe we want to only report the network as looking unhealthy if \u003e50% loss over at least 6 or 10 packets or so ?",
+      "range": {
+        "startLine": 293,
+        "startChar": 37,
+        "endLine": 293,
+        "endChar": 47
+      },
+      "revId": "2aa12b47cb7d5fd7298bc14928066018ae46ca5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df6ea004_6d0bd406",
+        "filename": "services/core/java/com/android/server/connectivity/NetdEventListenerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-02-07T22:25:25Z",
+      "side": 1,
+      "message": "I\u0027d find this easier to understand (and much faster) with either\n\n    if (sent !\u003d 0 \u0026\u0026 lost * 2 \u003e\u003d sent) {\n        return true;\n    }\n    return false;\n\n...or...\n\n    return sent !\u003d 0 \u0026\u0026 lost * 2 \u003e\u003d sent;\n\n...or...\n\n    if (sent \u003d\u003d 0) {\n        return false;\n    }\n    return lost * 2 \u003e\u003d sent;\n\n...or...\n\n    if (lost * 2 + 1 \u003e sent) {\n        return true;\n    }\n    return false;",
+      "range": {
+        "startLine": 293,
+        "startChar": 12,
+        "endLine": 293,
+        "endChar": 20
+      },
+      "revId": "2aa12b47cb7d5fd7298bc14928066018ae46ca5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
