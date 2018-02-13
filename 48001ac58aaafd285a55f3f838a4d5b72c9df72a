@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eeed7d07_252c8cf2",
+        "filename": "core/java/android/bluetooth/BluetoothHearingAid.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1058798
+      },
+      "writtenOn": "2018-02-13T00:49:40Z",
+      "side": 1,
+      "message": "Looks like this can introduce some spammy logs even if HA is not used.\nExample from below:\nif (DBG) Log.d(TAG, \"onBluetoothStateChange: up\u003d\" + up);",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 44
+      },
+      "revId": "48001ac58aaafd285a55f3f838a4d5b72c9df72a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
