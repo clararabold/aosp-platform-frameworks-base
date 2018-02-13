@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "1905c9dc_0df338c1",
+        "filename": "core/res/AndroidManifest.xml",
+        "patchSetId": 16
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1220282
+      },
+      "writtenOn": "2018-02-13T22:57:48Z",
+      "side": 1,
+      "message": "Playing audio/notification/call... Just reserve this.",
+      "parentUuid": "68b03761_121a013b",
+      "range": {
+        "startLine": 178,
+        "startChar": 66,
+        "endLine": 178,
+        "endChar": 87
+      },
+      "revId": "544ea9cc97c2e4032eacee5b38cb9c63f58578d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01af91ec_0b2593a0",
         "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/HearingAidProfile.java",
         "patchSetId": 16
@@ -53,6 +77,30 @@
       "writtenOn": "2018-02-13T22:45:44Z",
       "side": 1,
       "message": "Can this be different from A2DP?",
+      "range": {
+        "startLine": 54,
+        "startChar": 39,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "544ea9cc97c2e4032eacee5b38cb9c63f58578d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52adcc38_eafb7b28",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/HearingAidProfile.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1220282
+      },
+      "writtenOn": "2018-02-13T22:57:48Z",
+      "side": 1,
+      "message": "Yes. It must be different.",
+      "parentUuid": "01af91ec_0b2593a0",
       "range": {
         "startLine": 54,
         "startChar": 39,
@@ -122,6 +170,30 @@
       "writtenOn": "2018-02-13T22:45:44Z",
       "side": 1,
       "message": "?",
+      "range": {
+        "startLine": 133,
+        "startChar": 59,
+        "endLine": 133,
+        "endChar": 66
+      },
+      "revId": "544ea9cc97c2e4032eacee5b38cb9c63f58578d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8b74bd2_1a55dc23",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/HearingAidProfile.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1220282
+      },
+      "writtenOn": "2018-02-13T22:57:48Z",
+      "side": 1,
+      "message": ";)",
+      "parentUuid": "11c0c6cb_6f83db78",
       "range": {
         "startLine": 133,
         "startChar": 59,
