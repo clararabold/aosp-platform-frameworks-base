@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39d56024_18777024",
+        "filename": "core/res/AndroidManifest.xml",
+        "patchSetId": 13
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1220282
+      },
+      "writtenOn": "2018-02-13T00:29:35Z",
+      "side": 1,
+      "message": "Also ACTIVE_DEVICE_CHANGED.",
+      "range": {
+        "startLine": 179,
+        "startChar": 24,
+        "endLine": 180,
+        "endChar": 3
+      },
+      "revId": "a3dff5b5c4f92018b1df6997e0e8b47cceeadc3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
