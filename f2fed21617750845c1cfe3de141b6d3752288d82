@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f901db41_58cdcd87",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/HearingAidProfile.java",
+        "patchSetId": 18
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1076123
+      },
+      "writtenOn": "2018-02-13T22:47:58Z",
+      "side": 1,
+      "message": "MONAURAL or MONO?\n \nhttps://en.wikipedia.org/wiki/Monaural",
+      "range": {
+        "startLine": 198,
+        "startChar": 47,
+        "endLine": 198,
+        "endChar": 48
+      },
+      "revId": "f2fed21617750845c1cfe3de141b6d3752288d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
