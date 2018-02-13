@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8ab394bf_9d0fe239",
+        "filename": "core/java/android/bluetooth/BluetoothUuid.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1087037
+      },
+      "writtenOn": "2018-02-13T23:48:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27c84d6a_d4e43629",
+      "revId": "544ea9cc97c2e4032eacee5b38cb9c63f58578d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68b03761_121a013b",
         "filename": "core/res/AndroidManifest.xml",
         "patchSetId": 16
@@ -113,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "8f12a901_799769d4",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/HearingAidProfile.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1087037
+      },
+      "writtenOn": "2018-02-13T23:48:40Z",
+      "side": 1,
+      "message": "Why must it be different ? I can see multiple profiles with this value set to 0",
+      "parentUuid": "52adcc38_eafb7b28",
+      "range": {
+        "startLine": 54,
+        "startChar": 39,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "544ea9cc97c2e4032eacee5b38cb9c63f58578d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d60a290b_faa84d2d",
         "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/HearingAidProfile.java",
         "patchSetId": 16
@@ -136,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "115f164e_af8bfc90",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/HearingAidProfile.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1087037
+      },
+      "writtenOn": "2018-02-13T23:48:40Z",
+      "side": 1,
+      "message": "So what happens here is you just connected to new profile, and list all devices that are connected to it.\nYou find one that is connected to profile, but is not yet in CachedBluetoothDeviceManager. I don\u0027t think this is a good reason for printing errors, or even warnings, but I would prefer to keep this code as copy-paste, rather than modify this behaviour.",
+      "parentUuid": "d60a290b_faa84d2d",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 17
+      },
+      "revId": "544ea9cc97c2e4032eacee5b38cb9c63f58578d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39ac91e3_9fcc349c",
         "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/HearingAidProfile.java",
         "patchSetId": 16
@@ -147,6 +213,30 @@
       "writtenOn": "2018-02-13T22:45:44Z",
       "side": 1,
       "message": "Do we need the null check here?  Line 64 doesn\u0027t have one.",
+      "range": {
+        "startLine": 119,
+        "startChar": 12,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "544ea9cc97c2e4032eacee5b38cb9c63f58578d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bb44bc9_fe5d80d9",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/HearingAidProfile.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1087037
+      },
+      "writtenOn": "2018-02-13T23:48:40Z",
+      "side": 1,
+      "message": "We don\u0027t need this code at all. For A2DP it was responsible for disconnecting all other devices, for us this is not needed.",
+      "parentUuid": "39ac91e3_9fcc349c",
       "range": {
         "startLine": 119,
         "startChar": 12,
@@ -206,6 +296,30 @@
     },
     {
       "key": {
+        "uuid": "efd9511b_8c2323ab",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/HearingAidProfile.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1087037
+      },
+      "writtenOn": "2018-02-13T23:48:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8b74bd2_1a55dc23",
+      "range": {
+        "startLine": 133,
+        "startChar": 59,
+        "endLine": 133,
+        "endChar": 66
+      },
+      "revId": "544ea9cc97c2e4032eacee5b38cb9c63f58578d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8e67e10_14091052",
         "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/HearingAidProfile.java",
         "patchSetId": 16
@@ -217,6 +331,30 @@
       "writtenOn": "2018-02-13T22:45:44Z",
       "side": 1,
       "message": "Where can it be set to greater than PRIORITY_ON?",
+      "range": {
+        "startLine": 134,
+        "startChar": 41,
+        "endLine": 134,
+        "endChar": 42
+      },
+      "revId": "544ea9cc97c2e4032eacee5b38cb9c63f58578d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a844c1e9_7c9c05b8",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/HearingAidProfile.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1087037
+      },
+      "writtenOn": "2018-02-13T23:48:40Z",
+      "side": 1,
+      "message": "There is a PRIORITY_AUTO_CONNECT. It is never used in this file, but it was not used in A2dpProfile neither, yet they had this check. So I assume it is needed because priority is changed somewhere else.",
+      "parentUuid": "b8e67e10_14091052",
       "range": {
         "startLine": 134,
         "startChar": 41,
@@ -252,6 +390,30 @@
     },
     {
       "key": {
+        "uuid": "4ec0db3d_4d3f70b7",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/HearingAidProfile.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1087037
+      },
+      "writtenOn": "2018-02-13T23:48:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f35315cb_74b87cfa",
+      "range": {
+        "startLine": 230,
+        "startChar": 16,
+        "endLine": 230,
+        "endChar": 68
+      },
+      "revId": "544ea9cc97c2e4032eacee5b38cb9c63f58578d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83607660_2f8e93a3",
         "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/LocalBluetoothProfileManager.java",
         "patchSetId": 16
@@ -263,6 +425,24 @@
       "writtenOn": "2018-02-13T22:45:44Z",
       "side": 1,
       "message": "unrelated change",
+      "revId": "544ea9cc97c2e4032eacee5b38cb9c63f58578d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c25c47d1_b45935b1",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/LocalBluetoothProfileManager.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1087037
+      },
+      "writtenOn": "2018-02-13T23:48:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83607660_2f8e93a3",
       "revId": "544ea9cc97c2e4032eacee5b38cb9c63f58578d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
