@@ -22,6 +22,30 @@
       "revId": "48001ac58aaafd285a55f3f838a4d5b72c9df72a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d748efc0_08f4b2a9",
+        "filename": "core/java/android/bluetooth/BluetoothHearingAid.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1087037
+      },
+      "writtenOn": "2018-02-13T16:58:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeed7d07_252c8cf2",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 44
+      },
+      "revId": "48001ac58aaafd285a55f3f838a4d5b72c9df72a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
