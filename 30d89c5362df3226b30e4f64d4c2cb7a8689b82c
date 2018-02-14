@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce47ee17_2a073d46",
+        "filename": "core/java/android/bluetooth/BluetoothHearingAid.java",
+        "patchSetId": 21
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1274507
+      },
+      "writtenOn": "2018-02-14T22:06:29Z",
+      "side": 1,
+      "message": "Should it be renamed as CLIENT_ID_INVALID?",
+      "range": {
+        "startLine": 140,
+        "startChar": 28,
+        "endLine": 140,
+        "endChar": 47
+      },
+      "revId": "30d89c5362df3226b30e4f64d4c2cb7a8689b82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
