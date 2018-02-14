@@ -16,7 +16,6 @@
 
 package android.test.mock;
 
-import android.annotation.SystemApi;
 import android.app.IApplicationThread;
 import android.app.IServiceConnection;
 import android.app.Notification;
@@ -44,7 +43,6 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.UserHandle;
-import android.view.DisplayAdjustments;
 import android.view.Display;
 
 import java.io.File;
@@ -59,7 +57,7 @@ import java.io.InputStream;
  * {@link java.lang.UnsupportedOperationException}.  You can use this to inject other dependencies,
  * mocks, or monitors into the classes you are testing.
  */
-public class MockContext extends Context {
+public class MockContext extends ContextAdapter {
 
     @Override
     public AssetManager getAssets() {
@@ -359,7 +357,6 @@ public class MockContext extends Context {
     }
 
     /** @hide */
-    @SystemApi
     @Override
     public void sendBroadcast(Intent intent, String receiverPermission, Bundle options) {
         throw new UnsupportedOperationException();
@@ -385,7 +382,6 @@ public class MockContext extends Context {
     }
 
     /** @hide */
-    @SystemApi
     @Override
     public void sendOrderedBroadcast(Intent intent, String receiverPermission,
             Bundle options, BroadcastReceiver resultReceiver, Handler scheduler, int initialCode, String initialData,
@@ -413,7 +409,6 @@ public class MockContext extends Context {
     }
 
     /** @hide */
-    @SystemApi
     @Override
     public void sendBroadcastAsUser(Intent intent, UserHandle user,
             String receiverPermission, Bundle options) {
@@ -750,12 +745,6 @@ public class MockContext extends Context {
 
     /** @hide */
     @Override
-    public DisplayAdjustments getDisplayAdjustments(int displayId) {
-        throw new UnsupportedOperationException();
-    }
-
-    /** @hide */
-    @Override
     public Display getDisplay() {
         throw new UnsupportedOperationException();
     }
@@ -796,7 +785,6 @@ public class MockContext extends Context {
     }
 
     /** {@hide} */
-    @SystemApi
     @Override
     public Context createCredentialProtectedStorageContext() {
         throw new UnsupportedOperationException();
@@ -808,7 +796,6 @@ public class MockContext extends Context {
     }
 
     /** {@hide} */
-    @SystemApi
     @Override
     public boolean isCredentialProtectedStorage() {
         throw new UnsupportedOperationException();

@@ -49,7 +49,7 @@ import java.util.Map;
  * <a href="{@docRoot}guide/topics/testing/index.html">Testing</a> developer guide.</p>
  * </div>
  */
-public class MockContentResolver extends ContentResolver {
+public class MockContentResolver extends ContentResolverAdapter {
     Map<String, ContentProvider> mProviders;
 
     /**
