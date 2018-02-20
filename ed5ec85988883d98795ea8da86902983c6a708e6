@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8941fbb_31fa8deb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1042203
+      },
+      "writtenOn": "2018-02-20T19:37:05Z",
+      "side": 1,
+      "message": "Do you need the Merged-In?",
+      "revId": "ed5ec85988883d98795ea8da86902983c6a708e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
