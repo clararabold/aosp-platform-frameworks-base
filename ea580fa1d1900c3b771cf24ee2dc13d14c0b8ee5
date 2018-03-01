@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f138f8cf_16151204",
+        "filename": "core/java/android/bluetooth/BluetoothHearingAid.java",
+        "patchSetId": 22
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1220282
+      },
+      "writtenOn": "2018-03-01T03:12:33Z",
+      "side": 1,
+      "message": "Since this is not override, we can change it to void return type.",
+      "range": {
+        "startLine": 396,
+        "startChar": 4,
+        "endLine": 396,
+        "endChar": 70
+      },
+      "revId": "ea580fa1d1900c3b771cf24ee2dc13d14c0b8ee5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
