@@ -59,6 +59,7 @@ import com.android.systemui.statusbar.CommandQueue;
 import com.android.systemui.statusbar.policy.KeyguardMonitor;
 import com.android.systemui.util.NotificationChannels;
 
+import java.util.function.Consumer;
 import java.util.List;
 
 /** The clsss to show notification(s) of instant apps. This may show multiple notifications on
@@ -77,6 +78,11 @@ public class InstantAppNotifier extends SystemUI
 
     public InstantAppNotifier() {}
 
+    private final Consumer<Boolean> mDockedListener = exists -> {
+        mDockedStackExists = exists;
+        updateForegroundInstantApps();
+    };
+
     @Override
     public void start() {
         mKeyguardMonitor = Dependency.get(KeyguardMonitor.class);
@@ -91,11 +97,7 @@ public class InstantAppNotifier extends SystemUI
         SysUiServiceProvider.getComponent(mContext, CommandQueue.class).addCallback(this);
         mKeyguardMonitor.addCallback(this);
 
-        DockedStackExistsListener.register(
-                exists -> {
-                    mDockedStackExists = exists;
-                    updateForegroundInstantApps();
-                });
+        DockedStackExistsListener.register(mDockedListener);
 
         // Clear out all old notifications on startup (only present in the case where sysui dies)
         NotificationManager noMan = mContext.getSystemService(NotificationManager.class);
