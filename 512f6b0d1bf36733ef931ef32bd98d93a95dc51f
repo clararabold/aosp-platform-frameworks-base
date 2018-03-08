@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e9e1b4b_3c9db030",
+        "filename": "services/core/java/com/android/server/wm/TaskSnapshotSurface.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1038763
+      },
+      "writtenOn": "2018-03-08T16:24:44Z",
+      "side": 1,
+      "message": "do we also need to check it here?",
+      "revId": "512f6b0d1bf36733ef931ef32bd98d93a95dc51f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
