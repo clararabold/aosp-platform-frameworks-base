@@ -16,6 +16,24 @@
       "revId": "e3023a57c28d03fcaa92737618513047a8c8e979",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80287e73_7a08e72e",
+        "filename": "services/core/java/com/android/server/wm/TaskSnapshotSurface.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1105104
+      },
+      "writtenOn": "2018-03-08T17:36:26Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "0728b067_7b713022",
+      "revId": "e3023a57c28d03fcaa92737618513047a8c8e979",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

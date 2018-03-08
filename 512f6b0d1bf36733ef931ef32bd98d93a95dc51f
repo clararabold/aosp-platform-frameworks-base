@@ -16,6 +16,24 @@
       "revId": "512f6b0d1bf36733ef931ef32bd98d93a95dc51f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1154ebc2_219fcb12",
+        "filename": "services/core/java/com/android/server/wm/TaskSnapshotSurface.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1105104
+      },
+      "writtenOn": "2018-03-08T17:36:26Z",
+      "side": 1,
+      "message": "attachAndQueueBuffer() should take care of that by calling checkNotReleasedLocked on the surface.\n \npublic void attachAndQueueBuffer(GraphicBuffer buffer) {\n    synchronized (mLock) {\n        checkNotReleasedLocked();\n\n..\n}\n\nprivate void checkNotReleasedLocked() {\n    if (mNativeObject \u003d\u003d 0) {\n        throw new IllegalStateException(\"Surface has already been released.\");\n    }\n}",
+      "parentUuid": "9e9e1b4b_3c9db030",
+      "revId": "512f6b0d1bf36733ef931ef32bd98d93a95dc51f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
