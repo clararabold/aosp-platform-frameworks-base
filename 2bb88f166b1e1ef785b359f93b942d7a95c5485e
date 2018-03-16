@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e7f4c763_1dc81d0d",
+        "filename": "core/java/android/net/IpSecManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2018-03-16T07:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1ef70b9_56ab234f",
+      "range": {
+        "startLine": 309,
+        "startChar": 35,
+        "endLine": 309,
+        "endChar": 36
+      },
+      "revId": "2bb88f166b1e1ef785b359f93b942d7a95c5485e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "adcb0eb1_834e5343",
         "filename": "core/java/android/net/IpSecManager.java",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-16T04:46:45Z",
       "side": 1,
       "message": "Now that you have the @PolicyDirection annotation, I think you might not need these any more.",
+      "range": {
+        "startLine": 317,
+        "startChar": 5,
+        "endLine": 317,
+        "endChar": 99
+      },
+      "revId": "2bb88f166b1e1ef785b359f93b942d7a95c5485e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d34789a_d3ff91fc",
+        "filename": "core/java/android/net/IpSecManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2018-03-16T07:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adcb0eb1_834e5343",
       "range": {
         "startLine": 317,
         "startChar": 5,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a5944d93_105ea4a5",
+        "filename": "core/java/android/net/IpSecManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2018-03-16T07:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66060797_71cd01d4",
+      "range": {
+        "startLine": 344,
+        "startChar": 35,
+        "endLine": 344,
+        "endChar": 36
+      },
+      "revId": "2bb88f166b1e1ef785b359f93b942d7a95c5485e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cdc222e2_8c25488e",
         "filename": "core/java/android/net/IpSecManager.java",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2018-03-16T04:46:45Z",
       "side": 1,
       "message": "Remove this, since VpnService doesn\u0027t allow you to do this.",
+      "range": {
+        "startLine": 773,
+        "startChar": 66,
+        "endLine": 774,
+        "endChar": 71
+      },
+      "revId": "2bb88f166b1e1ef785b359f93b942d7a95c5485e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd139801_b9ee0c35",
+        "filename": "core/java/android/net/IpSecManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2018-03-16T07:11:00Z",
+      "side": 1,
+      "message": "I\u0027d suggest that that\u0027s why this is here, to tell people that they should be looking at VpnService instead.",
+      "parentUuid": "cdc222e2_8c25488e",
       "range": {
         "startLine": 773,
         "startChar": 66,
