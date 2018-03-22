@@ -46,6 +46,8 @@ public class AlsaCardsParser {
         public String mCardName = "";
         public String mCardDescription = "";
         public boolean mIsUsb = false;
+        public boolean mIsOutputHeadset = false;
+        public boolean mIsInputHeadset = false;
 
         public AlsaCardRecord() {}
 
@@ -93,6 +95,11 @@ public class AlsaCardsParser {
 
         public String textFormat() {
           return mCardName + " : " + mCardDescription;
+        }
+
+        private void setHeadsetStatus(boolean input, boolean output) {
+            mIsInputHeadset = input;
+            mIsOutputHeadset = output;
         }
 
         public void log(int listIndex) {
@@ -171,6 +178,13 @@ public class AlsaCardsParser {
         }
 
         return false;
+    }
+
+    public void setHeadsetStatus(int cardNum, boolean input, boolean output) {
+        for (AlsaCardRecord rec : mCardRecords) {
+            rec.mIsInputHeadset = input;
+            rec.mIsOutputHeadset = output;
+        }
     }
 
     // return -1 if none found

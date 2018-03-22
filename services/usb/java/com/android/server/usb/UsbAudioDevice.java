@@ -24,6 +24,8 @@ public final class UsbAudioDevice {
     public final int mDevice;
     public final boolean mHasPlayback;
     public final boolean mHasCapture;
+    public boolean mIsInputHeadset;
+    public boolean mIsOutputHeadset; 
 
     // Device "class" flags
     public static final int kAudioDeviceClassMask = 0x00FFFFFF;
@@ -46,6 +48,8 @@ public final class UsbAudioDevice {
         mHasPlayback = hasPlayback;
         mHasCapture = hasCapture;
         mDeviceClass = deviceClass;
+        mIsOutputHeadset = false;
+        mIsInputHeadset = false;
     }
 
     public String toString() {
@@ -71,6 +75,11 @@ public final class UsbAudioDevice {
     void setDeviceNameAndDescription(String deviceName, String deviceDescription) {
         mDeviceName = deviceName;
         mDeviceDescription = deviceDescription;
+    }
+
+    void setIsHeadset(boolean isOutputHeadset, boolean isInputHeadset) {
+        mIsOutputHeadset = isOutputHeadset;
+        mIsInputHeadset = isInputHeadset;
     }
 
 }

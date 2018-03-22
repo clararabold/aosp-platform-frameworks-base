@@ -65,9 +65,6 @@ public final class UsbAlsaManager {
     private final HashMap<UsbDevice,UsbAudioDevice>
         mAudioDevices = new HashMap<UsbDevice,UsbAudioDevice>();
 
-    private boolean mIsInputHeadset; // as reported by UsbDescriptorParser
-    private boolean mIsOutputHeadset; // as reported by UsbDescriptorParser
-
     private final HashMap<UsbDevice,UsbMidiDevice>
         mMidiDevices = new HashMap<UsbDevice,UsbMidiDevice>();
 
@@ -188,7 +185,7 @@ public final class UsbAlsaManager {
             // Playback Device
             if (audioDevice.mHasPlayback) {
                 int device;
-                if (mIsOutputHeadset) {
+                if (audioDevice.mIsOutputHeadset) {
                     device = AudioSystem.DEVICE_OUT_USB_HEADSET;
                 } else {
                     device = (audioDevice == mAccessoryAudioDevice
@@ -206,7 +203,7 @@ public final class UsbAlsaManager {
             // Capture Device
             if (audioDevice.mHasCapture) {
                 int device;
-                if (mIsInputHeadset) {
+                if (audioDevice.mIsInputHeadset) {
                     device = AudioSystem.DEVICE_IN_USB_HEADSET;
                 } else {
                     device = (audioDevice == mAccessoryAudioDevice
@@ -343,6 +340,7 @@ public final class UsbAlsaManager {
                 new UsbAudioDevice(card, device, hasPlayback, hasCapture, deviceClass);
         AlsaCardsParser.AlsaCardRecord cardRecord = mCardsParser.getCardRecordFor(card);
         audioDevice.setDeviceNameAndDescription(cardRecord.mCardName, cardRecord.mCardDescription);
+        audioDevice.setIsHeadset(cardRecord.mIsInputHeadset, cardRecord.mIsOutputHeadset);
 
         notifyDeviceState(audioDevice, true /*enabled*/);
 
@@ -362,9 +360,6 @@ public final class UsbAlsaManager {
             Slog.d(TAG, "deviceAdded(): " + usbDevice.getManufacturerName()
                     + " nm:" + usbDevice.getProductName());
         }
-
-        mIsInputHeadset = isInputHeadset;
-        mIsOutputHeadset = isOutputHeadset;
 
         // Is there an audio interface in there?
         boolean isAudioDevice = false;
@@ -387,6 +382,9 @@ public final class UsbAlsaManager {
         }
 
         int addedCard = mCardsParser.getDefaultUsbCard();
+
+        // Add headset status information to CardsParser
+        mCardsParser.setHeadsetStatus(addedCard, isInputHeadset, isOutputHeadset);
 
         // If the default isn't a USB device, let the existing "select internal mechanism"
         // handle the selection.
