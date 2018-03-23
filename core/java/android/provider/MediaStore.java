@@ -1440,8 +1440,19 @@ public final class MediaStore {
             }
 
             public static Uri getContentUriForPath(String path) {
-                return (path.startsWith(Environment.getExternalStorageDirectory().getPath()) ?
-                        EXTERNAL_CONTENT_URI : INTERNAL_CONTENT_URI);
+                // check external storages
+                String state = Environment.getExternalStorageState(new File(path));
+                if (Environment.MEDIA_MOUNTED.equals(state)
+                        || Environment.MEDIA_MOUNTED_READ_ONLY.equals(state)) {
+                    return EXTERNAL_CONTENT_URI;
+                }
+                // check internal storages
+                if (path.startsWith(Environment.getRootDirectory() + "/media")
+                        || path.startsWith(Environment.getOemDirectory() + "/media")
+                        || path.startsWith(Environment.getProductDirectory() + "/media")) {
+                    return INTERNAL_CONTENT_URI;
+                }
+                return null;
             }
 
             /**
