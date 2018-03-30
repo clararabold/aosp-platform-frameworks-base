@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7ac75d3_a3b94ade",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2018-03-30T00:16:45Z",
+      "side": 1,
+      "message": "-current has special meaning here? Since this is just to cut the circular dependency, I think we can simply drop -current here.",
+      "range": {
+        "startLine": 965,
+        "startChar": 20,
+        "endLine": 965,
+        "endChar": 28
+      },
+      "revId": "49de31439dc173d32cae40b2e861d4e06a81c4cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
