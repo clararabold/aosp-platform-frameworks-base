@@ -703,12 +703,27 @@ public class ConnectivityManager {
     @Deprecated
     public static final int TYPE_TEST = 18; // TODO: Remove this once NetworkTypes are unused.
 
-    /** {@hide} */
-    public static final int MAX_RADIO_TYPE = TYPE_TEST;
+    /**
+     * BIP PDN connection for BIP services.
+     * @deprecated Use {@link NetworkCapabilities#NET_CAPABILITY_BIP} instead.
+     * {@hide}
+     */
+    @Deprecated
+    public static final int TYPE_MOBILE_BIP = 19;
+
+    /**
+     * PDN connection to download the remote VSIM data.
+     * @deprecated Use {@link NetworkCapabilities#NET_CAPABILITY_VSIM} instead.
+     * {@hide}
+     */
+    @Deprecated
+    public static final int TYPE_MOBILE_VSIM = 20;
 
     /** {@hide} */
-    public static final int MAX_NETWORK_TYPE = TYPE_TEST;
+    public static final int MAX_RADIO_TYPE = TYPE_MOBILE_VSIM;
 
+    /** {@hide} */
+    public static final int MAX_NETWORK_TYPE = TYPE_MOBILE_VSIM;
     private static final int MIN_NETWORK_TYPE = TYPE_MOBILE;
 
     /**
