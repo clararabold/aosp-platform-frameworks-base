@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7807ed1d_d8933bd9",
+        "filename": "telecomm/java/android/telecom/Log.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1098053
+      },
+      "writtenOn": "2018-04-23T17:09:42Z",
+      "side": 1,
+      "message": "Should also check to make sure numDigitsToObfuscate \u003e\u003d NUM_DIALABLE_DIGITS_TO_LOG, if not, clamp to 0",
+      "range": {
+        "startLine": 392,
+        "startChar": 20,
+        "endLine": 392,
+        "endChar": 40
+      },
+      "revId": "9bc35116e341cb948abf73a9d13b3ebf08c6c1ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
