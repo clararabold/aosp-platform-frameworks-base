@@ -22,6 +22,30 @@
       "revId": "9bc35116e341cb948abf73a9d13b3ebf08c6c1ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6c1532e_6c9010ea",
+        "filename": "telecomm/java/android/telecom/Log.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1098053
+      },
+      "writtenOn": "2018-04-23T17:15:11Z",
+      "side": 1,
+      "message": "Never mind, it doesnt really matter if it is negative",
+      "parentUuid": "7807ed1d_d8933bd9",
+      "range": {
+        "startLine": 392,
+        "startChar": 20,
+        "endLine": 392,
+        "endChar": 40
+      },
+      "revId": "9bc35116e341cb948abf73a9d13b3ebf08c6c1ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
