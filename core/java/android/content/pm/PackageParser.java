@@ -1760,21 +1760,26 @@ public class PackageParser {
         }
     }
 
-    private static String validateName(String name, boolean requireSeparator,
+    /**
+     * @hide Exposed for unit testing only.
+     */
+    @VisibleForTesting
+    protected static String validateName(String name, boolean requireSeparator,
             boolean requireFilename) {
         final int N = name.length();
         boolean hasSep = false;
         boolean front = true;
-        for (int i=0; i<N; i++) {
+        for (int i = 0; i < N; i++) {
             final char c = name.charAt(i);
             if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) {
                 front = false;
                 continue;
             }
-            if (!front) {
-                if ((c >= '0' && c <= '9') || c == '_') {
-                    continue;
-                }
+            if (front) {
+                break;
+            }
+            if ((c >= '0' && c <= '9') || c == '_') {
+                continue;
             }
             if (c == '.') {
                 hasSep = true;
@@ -1782,6 +1787,9 @@ public class PackageParser {
                 continue;
             }
             return "bad character '" + c + "'";
+        }
+        if (front && N > 0) {
+            return "Each segment must start with a letter";
         }
         if (requireFilename && !FileUtils.isValidExtFilename(name)) {
             return "Invalid filename";

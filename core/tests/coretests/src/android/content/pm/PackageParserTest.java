@@ -16,6 +16,7 @@
 
 package android.content.pm;
 
+import static android.content.pm.PackageParser.validateName;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
@@ -446,5 +447,47 @@ public class PackageParserTest {
                         "android.permission.ACCESS_NETWORK_STATE",
                         "android.permission.READ_CONTACTS"),
                 secondChild.requestedPermissions);
+    }
+
+    @Test
+    public void testValidatePackageName() throws Exception {
+        // good ones
+        assertEquals(null, validateName("com.foo1", true, true));
+        assertEquals(null, validateName("com.foo", true, true));
+        assertEquals(null, validateName("com.foo_", true, true));
+        assertEquals(null, validateName("android", false, true));
+
+        // bad ones
+        assertEquals("must have at least one '.' separator",
+                validateName("com", true, true));
+        assertEquals("Invalid filename",
+                validateName("", true, true));
+
+        assertEquals("Each segment must start with a letter",
+                validateName(".", true, true));
+        assertEquals("Each segment must start with a letter",
+                validateName("..", true, true));
+        assertEquals("Each segment must start with a letter",
+                validateName("/com.evil", true, true));
+        assertEquals("Each segment must start with a letter",
+                validateName("com.1234.foo", true,
+                true));
+        assertEquals("Each segment must start with a letter",
+                validateName("_com..foo", true,
+                true));
+        assertEquals("Each segment must start with a letter",
+                validateName("com.foo.", true,
+                true));
+        assertEquals("Each segment must start with a letter",
+                validateName(".com.foo", true,
+                true));
+        assertEquals("Each segment must start with a letter",
+                validateName("com..foo", true,
+                true));
+
+        assertEquals("bad character '#'",
+                validateName("c#1234.foo1", true, true));
+        assertEquals("bad character '/'",
+                validateName("c1234.foo1/", true, true));
     }
 }
