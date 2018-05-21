@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46bf0d35_bea0e4b8",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2018-05-21T23:36:44Z",
+      "side": 1,
+      "message": "Will this overwrite the variables produced by the non-metalava droiddoc?",
+      "revId": "0b25e44da27479f0c2f9e4b3c1f0ca2f8e094322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
