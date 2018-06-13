@@ -38,6 +38,9 @@ import static android.net.ConnectivityManager.RESTRICT_BACKGROUND_STATUS_DISABLE
 import static android.net.ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED;
 import static android.net.ConnectivityManager.RESTRICT_BACKGROUND_STATUS_WHITELISTED;
 import static android.net.ConnectivityManager.TYPE_MOBILE;
+import static com.android.server.connectivity.Tethering.ACTION_OFFLOAD_INFO;
+import static com.android.server.connectivity.Tethering.EXTRA_OFFLOAD_RUNNING;
+import static com.android.server.connectivity.Tethering.EXTRA_UPSTREAM_SHARE;
 import static android.net.NetworkCapabilities.NET_CAPABILITY_NOT_METERED;
 import static android.net.NetworkCapabilities.NET_CAPABILITY_NOT_ROAMING;
 import static android.net.NetworkCapabilities.TRANSPORT_CELLULAR;
@@ -862,6 +865,19 @@ public class NetworkPolicyManagerService extends INetworkPolicyManager.Stub {
                             updateNetworksInternal();
                         }
                     });
+            //sync quota of data limit when offload + upstream is not share with default (Internet)
+            final IntentFilter tetherFilter = new IntentFilter(ACTION_OFFLOAD_INFO);
+            mContext.registerReceiver(
+                     new BroadcastReceiver() {
+                        @Override
+                        public void onReceive(Context context, Intent intent) {
+                            boolean isOffloadRunning = intent.getBooleanExtra(EXTRA_OFFLOAD_RUNNING,
+                                false);
+                            boolean upstreamShareInternet = intent.getBooleanExtra(
+                                EXTRA_UPSTREAM_SHARE, true);
+                            setSyncQuota(isOffloadRunning && !upstreamShareInternet);
+                        }
+                     }, tetherFilter, null, mHandler);
 
             // tell systemReady() that the service has been initialized
             initCompleteSignal.countDown();
@@ -1006,8 +1022,12 @@ public class NetworkPolicyManagerService extends INetworkPolicyManager.Stub {
             // READ_NETWORK_USAGE_HISTORY permission above.
 
             synchronized (mNetworkPoliciesSecondLock) {
-                updateNetworkEnabledNL();
-                updateNotificationsNL();
+                boolean updateNetworkRulesNeeded = updateNetworkEnabledNL();
+                //sync quota of data limit when offload + upstream is not share with default (Internet)
+                if (updateNetworkRulesNeeded) {
+                    Slog.d(TAG, "updateNetworkRulesNL from mStatsReceiver");
+                    updateNetworkRulesNL();
+                }
             }
         }
     };
@@ -1631,9 +1651,13 @@ public class NetworkPolicyManagerService extends INetworkPolicyManager.Stub {
      * Proactively control network data connections when they exceed
      * {@link NetworkPolicy#limitBytes}.
      */
-    void updateNetworkEnabledNL() {
+    boolean  updateNetworkEnabledNL() { //IKSWO-97695
         if (LOGV) Slog.v(TAG, "updateNetworkEnabledNL()");
         Trace.traceBegin(TRACE_TAG_NETWORK, "updateNetworkEnabledNL");
+        boolean updateNetworkRulesNeeded = false;
+        final String subscriberId = TelephonyManager.from(mContext).getSubscriberId();
+        final NetworkIdentity probeIdent = new NetworkIdentity(TYPE_MOBILE,
+                TelephonyManager.NETWORK_TYPE_UNKNOWN, subscriberId, null, false, true);
 
         // TODO: reset any policy-disabled networks when any policy is removed
         // completely, which is currently rare case.
@@ -1660,10 +1684,40 @@ public class NetworkPolicyManagerService extends INetworkPolicyManager.Stub {
             final boolean networkEnabled = !overLimitWithoutSnooze;
 
             setNetworkTemplateEnabled(policy.template, networkEnabled);
+            //sync quota of data limit when offload + upstream is not share with default (Internet)
+            if (!overLimitWithoutSnooze) {
+                final NetworkTemplate template = mNetworkPolicy.keyAt(i);
+                if (template.matches(probeIdent)) {
+                    long delta = totalBytes>lastTotalBytesInLimit ?
+                        totalBytes-lastTotalBytesInLimit : 0;
+                    Slog.d(TAG, "updateNetworkEnabledNL on " + subscriberId + ": " + 
+                            "bytesToSyncQuota=" + bytesToSyncQuota + 
+                            ",delta=" + delta + ",totalBytes=" + totalBytes);
+                    if (bytesToSyncQuota < 0) {
+                        lastTotalBytesInLimit = totalBytes;
+                    } else if (delta > bytesToSyncQuota) {
+                        lastTotalBytesInLimit = totalBytes;
+                        updateNetworkRulesNeeded = true;
+                    }
+                }
+            }
         }
-
         mStatLogger.logDurationStat(Stats.UPDATE_NETWORK_ENABLED, startTime);
         Trace.traceEnd(TRACE_TAG_NETWORK);
+        return updateNetworkRulesNeeded; //IKSWO-97695
+    }
+    //sync quota of data limit when offload + upstream is not share with default (Internet)
+    private long lastTotalBytesInLimit = 0;
+    private volatile long bytesToSyncQuota = -1;
+    void setSyncQuota(boolean enable) {
+        final long defaultDelta = 10*1000*1000; //10M
+        final String syncQuotaProp = "persist.data.syncquota_delta";
+        if (enable) {
+            bytesToSyncQuota = SystemProperties.getLong(syncQuotaProp, defaultDelta);
+        } else {
+            bytesToSyncQuota = -1;
+        }
+        Slog.v(TAG, "setSyncQuota:" + enable);
     }
 
     /**

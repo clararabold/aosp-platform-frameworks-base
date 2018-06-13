@@ -133,6 +133,10 @@ public class Tethering extends BaseNetworkObserver {
     private final static String TAG = Tethering.class.getSimpleName();
     private final static boolean DBG = false;
     private final static boolean VDBG = false;
+    //sync quota of data limit when offload + upstream is not share with default (Internet)
+    public static final String ACTION_OFFLOAD_INFO = "com.motorola.tether.OFFLOAD_INFO";
+    public static final String EXTRA_OFFLOAD_RUNNING = "offloadIsRunning";
+    public static final String EXTRA_UPSTREAM_SHARE = "upstreamIsShared";
 
     private static final Class[] messageClasses = {
             Tethering.class, TetherMasterSM.class, IpServer.class
@@ -546,6 +550,19 @@ public class Tethering extends BaseNetworkObserver {
         }
     }
 
+    //sync quota of data limit when offload + upstream is not share with default (Internet)
+    private boolean upstreamSharedInternet = true;
+    private void sendTetherOffloadInfoBroadcast() {
+        final Intent bcast = new Intent(ACTION_OFFLOAD_INFO);
+        bcast.putExtra(EXTRA_OFFLOAD_RUNNING, mOffloadController.started() &&
+                !mForwardedDownstreams.isEmpty());
+        bcast.putExtra(EXTRA_UPSTREAM_SHARE, upstreamSharedInternet);
+        mLog.log("sendTetherOffloadInfoBroadcast:offload.started="+
+                mOffloadController.started()+
+                ",ForwardedDownstreams=" + !mForwardedDownstreams.isEmpty() +
+                ",upstreamShared=" + upstreamSharedInternet);
+        mContext.sendStickyBroadcastAsUser(bcast, UserHandle.ALL);
+    }
     // TODO: Figure out how to update for local hotspot mode interfaces.
     private void sendTetherStateChangedBroadcast() {
         if (!mDeps.isTetheringSupported()) return;
@@ -1216,6 +1233,13 @@ public class Tethering extends BaseNetworkObserver {
                 }
             }
             mUpstreamNetworkMonitor.setCurrentUpstream((ns != null) ? ns.network : null);
+            //sync quota of data limit when offload + upstream is not share with default (Internet)
+            if (ns != null) {
+                boolean prevValue = upstreamSharedInternet;
+                upstreamSharedInternet = ns.networkCapabilities.hasCapability(
+                            NetworkCapabilities.NET_CAPABILITY_INTERNET);
+                if (prevValue != upstreamSharedInternet) sendTetherOffloadInfoBroadcast();
+            }
             setUpstreamNetwork(ns);
         }
 
@@ -1591,10 +1615,12 @@ public class Tethering extends BaseNetworkObserver {
             public void start() {
                 mOffloadController.start();
                 sendOffloadExemptPrefixes();
+                sendTetherOffloadInfoBroadcast();
             }
 
             public void stop() {
                 mOffloadController.stop();
+                sendTetherOffloadInfoBroadcast();
             }
 
             public void updateUpstreamNetworkState(NetworkState ns) {
