@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "630e6d62_f8dce9c8",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 5791,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2018-06-19T09:09:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6cbdee1_bfca2573",
+      "revId": "70d02c586d4e1e267a23fc030e0a8a30c67a3a29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23aa45ee_543f0b62",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "70d02c586d4e1e267a23fc030e0a8a30c67a3a29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7022514_9f439813",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4436,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2018-06-19T09:09:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23aa45ee_543f0b62",
+      "range": {
+        "startLine": 4436,
+        "startChar": 3,
+        "endLine": 4436,
+        "endChar": 5
+      },
+      "revId": "70d02c586d4e1e267a23fc030e0a8a30c67a3a29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
