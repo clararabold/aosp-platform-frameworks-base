@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6cbdee1_bfca2573",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 5791,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-06-19T08:08:47Z",
+      "side": 1,
+      "message": "Can you please revert this line",
+      "revId": "70d02c586d4e1e267a23fc030e0a8a30c67a3a29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23aa45ee_543f0b62",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4436,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-06-19T08:08:47Z",
+      "side": 1,
+      "message": "Style : we align stars :\n/**\n * ...\n */",
+      "range": {
+        "startLine": 4436,
+        "startChar": 3,
+        "endLine": 4436,
+        "endChar": 5
+      },
+      "revId": "70d02c586d4e1e267a23fc030e0a8a30c67a3a29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
