@@ -22,6 +22,30 @@
       "revId": "4a192e2bba63b1b13030273b9fcc92932235179f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cdb9fe1_ce0a134e",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 4500,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2018-06-21T04:40:58Z",
+      "side": 1,
+      "message": "Ok, I\u0027ll remove it in next CL along with more test cases",
+      "parentUuid": "533c2363_a48e2a61",
+      "range": {
+        "startLine": 4500,
+        "startChar": 8,
+        "endLine": 4500,
+        "endChar": 22
+      },
+      "revId": "4a192e2bba63b1b13030273b9fcc92932235179f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
