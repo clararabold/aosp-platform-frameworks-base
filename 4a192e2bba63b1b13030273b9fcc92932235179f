@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "533c2363_a48e2a61",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 4500,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-06-21T03:49:08Z",
+      "side": 1,
+      "message": "Nit: I don\u0027t think you need this given that we have the expectCallback just after it. (Also the ones at line 4512 and 4518.)",
+      "range": {
+        "startLine": 4500,
+        "startChar": 8,
+        "endLine": 4500,
+        "endChar": 22
+      },
+      "revId": "4a192e2bba63b1b13030273b9fcc92932235179f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
