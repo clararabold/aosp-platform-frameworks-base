@@ -1278,6 +1278,10 @@ public final class ViewRootImpl implements ViewParent,
                 renderer.setStopped(mStopped);
             }
             if (!mStopped) {
+                // We release our surface when stopping, so we need a relayout
+                // after resuming to acquire a new one
+                mForceNextWindowRelayout = true;
+
                 scheduleTraversals();
             } else {
                 if (renderer != null) {
@@ -3797,7 +3801,7 @@ public final class ViewRootImpl implements ViewParent,
                     mPendingVisibleInsets.set((Rect) args.arg3);
                     mPendingOutsets.set((Rect) args.arg7);
                     mPendingBackDropFrame.set((Rect) args.arg8);
-                    mForceNextWindowRelayout = args.argi1 != 0;
+                    mForceNextWindowRelayout = mForceNextWindowRelayout || args.argi1 != 0;
                     mPendingAlwaysConsumeNavBar = args.argi2 != 0;
 
                     args.recycle();
