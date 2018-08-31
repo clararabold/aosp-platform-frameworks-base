@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77e129fc_1aa4bcbd",
+        "filename": "api/current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 18530,
+      "author": {
+        "id": 1047684
+      },
+      "writtenOn": "2018-08-31T13:25:17Z",
+      "side": 1,
+      "message": "Note that some APIs are still @draft, but @stable APIs are sufficient for the new support library.",
+      "range": {
+        "startLine": 18530,
+        "startChar": 24,
+        "endLine": 18530,
+        "endChar": 31
+      },
+      "revId": "a6ba6f4beedc689f0b76e00dc41a0f129a05eee4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b616586_b53c7acd",
+        "filename": "api/current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 19248,
+      "author": {
+        "id": 1047684
+      },
+      "writtenOn": "2018-08-31T13:25:17Z",
+      "side": 1,
+      "message": "This method shouldn\u0027t be here. To be fixed by b/113652645",
+      "range": {
+        "startLine": 19248,
+        "startChar": 18,
+        "endLine": 19248,
+        "endChar": 28
+      },
+      "revId": "a6ba6f4beedc689f0b76e00dc41a0f129a05eee4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
