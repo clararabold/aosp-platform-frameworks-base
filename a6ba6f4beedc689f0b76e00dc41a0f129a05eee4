@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8865d0db_5fe0b7c5",
+        "filename": "api/current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 18530,
+      "author": {
+        "id": 1038039
+      },
+      "writtenOn": "2018-09-03T16:24:36Z",
+      "side": 1,
+      "message": "Right, so they\u0027ll come when we update to ICU63? Or we\u0027re going to backport the fact that they\u0027re stable (assuming they became stable the way they were in ICU62?)",
+      "parentUuid": "77e129fc_1aa4bcbd",
+      "range": {
+        "startLine": 18530,
+        "startChar": 24,
+        "endLine": 18530,
+        "endChar": 31
+      },
+      "revId": "a6ba6f4beedc689f0b76e00dc41a0f129a05eee4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8b616586_b53c7acd",
         "filename": "api/current.txt",
         "patchSetId": 1

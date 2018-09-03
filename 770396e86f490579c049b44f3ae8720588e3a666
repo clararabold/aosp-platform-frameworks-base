@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bddbcaf_8fb7fc04",
+        "filename": "api/current.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 57648,
+      "author": {
+        "id": 1038039
+      },
+      "writtenOn": "2018-09-03T16:24:36Z",
+      "side": 1,
+      "message": "These imply something in git may not be sync\u0027d....? I thought we\u0027d added these back in already?\nOr, the changes to remove \"synchronized\" from the signature format has landed but nobody regenerated? It shouldn\u0027t be part of this change, whatever happens.",
+      "range": {
+        "startLine": 57648,
+        "startChar": 24,
+        "endLine": 57648,
+        "endChar": 36
+      },
+      "revId": "770396e86f490579c049b44f3ae8720588e3a666",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "983ddc15_a56aefcb",
+        "filename": "api/current.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 57655,
+      "author": {
+        "id": 1038039
+      },
+      "writtenOn": "2018-09-03T16:24:36Z",
+      "side": 1,
+      "message": "And here.",
+      "range": {
+        "startLine": 57655,
+        "startChar": 35,
+        "endLine": 57655,
+        "endChar": 47
+      },
+      "revId": "770396e86f490579c049b44f3ae8720588e3a666",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
