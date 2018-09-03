@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c739317c_668b4bda",
+        "filename": "api/current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 18530,
+      "author": {
+        "id": 1047684
+      },
+      "writtenOn": "2018-09-03T17:05:45Z",
+      "side": 1,
+      "message": "Oh, sorry for my confusion note.\n\nyes, They will come and become Android API only when we update to ICU63. Currently, the @draft APIs are not in this current.txt. We don\u0027t need to backport because the current framework code doesn\u0027t seem to use it.",
+      "parentUuid": "8865d0db_5fe0b7c5",
+      "range": {
+        "startLine": 18530,
+        "startChar": 24,
+        "endLine": 18530,
+        "endChar": 31
+      },
+      "revId": "a6ba6f4beedc689f0b76e00dc41a0f129a05eee4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8b616586_b53c7acd",
         "filename": "api/current.txt",
         "patchSetId": 1
