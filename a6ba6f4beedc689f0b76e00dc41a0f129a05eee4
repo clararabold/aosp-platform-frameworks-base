@@ -45,6 +45,30 @@
       "revId": "a6ba6f4beedc689f0b76e00dc41a0f129a05eee4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b91149c_358175ea",
+        "filename": "api/current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 19248,
+      "author": {
+        "id": 1047684
+      },
+      "writtenOn": "2018-09-03T16:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b616586_b53c7acd",
+      "range": {
+        "startLine": 19248,
+        "startChar": 18,
+        "endLine": 19248,
+        "endChar": 28
+      },
+      "revId": "a6ba6f4beedc689f0b76e00dc41a0f129a05eee4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
