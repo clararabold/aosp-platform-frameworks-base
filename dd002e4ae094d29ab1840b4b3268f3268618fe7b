@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67900c0e_a7a3d9dc",
+        "filename": "core/java/android/provider/MediaStore.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1006166
+      },
+      "writtenOn": "2018-09-18T20:11:17Z",
+      "side": 1,
+      "message": "Hmm, you may need to rebase your changes here around this CL:\nhttps://android-review.googlesource.com/c/platform/frameworks/base/+/42941/2/core/java/android/provider/MediaStore.java#1352\n\n(I\u0027m wonder if this CL was based against an older copy of AOSP?)\n\nTechnically I\u0027d lean towards combine the two CLs into this logic:\n\n  if (path.startsWith(Environment.getStorageDirectory())) { return EXTERNAL; } else { return INTERNAL; }\n\nSince we\u0027ve converged on all types of external storage being mounted under /storage/.",
+      "revId": "dd002e4ae094d29ab1840b4b3268f3268618fe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
