@@ -16,6 +16,24 @@
       "revId": "dd002e4ae094d29ab1840b4b3268f3268618fe7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84370ba8_b5e0464f",
+        "filename": "core/java/android/provider/MediaStore.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1233895
+      },
+      "writtenOn": "2018-09-20T06:57:15Z",
+      "side": 1,
+      "message": "Thank you. This CL is based on \n\nhttps://android-review.googlesource.com/c/platform/frameworks/base/+/681963\n\nWe think it\u0027s better to revert 42941 once, then apply this change to clean up.\n\nTechnical part, current code was discussed with Marco in here.\n\nhttps://partner-android-review.googlesource.com/c/platform/frameworks/base/+/1078014\n\nBasically, it seems OK from our perspective.\n\n(Originally, we think that we should define internal and external strictly. Then other part should return neither internal nor external, but returns null. But it will break current CTS. So we also thought CTS should be modified (/data/user part). But it is maybe too much change. We think your suggestion is better than current. So we are OK.)",
+      "parentUuid": "67900c0e_a7a3d9dc",
+      "revId": "dd002e4ae094d29ab1840b4b3268f3268618fe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
