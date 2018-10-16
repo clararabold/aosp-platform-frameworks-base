@@ -22,6 +22,30 @@
       "revId": "b9b508241c3ebdc327f1358c5caf80b8964f90c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d57aa5a2_1670d659",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2018-10-16T12:26:35Z",
+      "side": 1,
+      "message": "With PT22, the mSystemReady could be completely removed from ConnectivityService. The impact comes to me is that Apps listen through their manifest will not able to receive the CONNECTIVITY_ACTION sent before boot. But this aligns with the description in the developer website \"Apps targeting Android 7.0 (API level 24) and higher do not receive this broadcast if they declare the broadcast receiver in their manifest.\" \nThus, it looks fine to remove it.",
+      "parentUuid": "b2900415_e11f9462",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "b9b508241c3ebdc327f1358c5caf80b8964f90c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
