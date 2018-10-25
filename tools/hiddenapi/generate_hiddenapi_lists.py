@@ -218,8 +218,6 @@ def main(argv):
     # Extract package names of members from whitelist and light greylist, which
     # are assumed to have been finalized at this point. Assign all uncategorized
     # members from the same packages to the dark greylist.
-    dark_greylist_packages = all_package_names(whitelist, light_greylist)
-    move_from_packages(dark_greylist_packages, uncategorized, dark_greylist)
 
     # Assign all uncategorized members to the blacklist.
     move_all(uncategorized, blacklist)
