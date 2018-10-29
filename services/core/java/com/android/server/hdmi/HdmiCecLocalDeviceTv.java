@@ -329,16 +329,6 @@ final class HdmiCecLocalDeviceTv extends HdmiCecLocalDevice {
             return;
         }
         setActiveSource(newActive);
-        int logicalAddress = newActive.logicalAddress;
-        if (getCecDeviceInfo(logicalAddress) != null && logicalAddress != mAddress) {
-            if (mService.pathToPortId(newActive.physicalAddress) == getActivePortId()) {
-                setPrevPortId(getActivePortId());
-            }
-            // TODO: Show the OSD banner related to the new active source device.
-        } else {
-            // TODO: If displayed, remove the OSD banner related to the previous
-            //       active source device.
-        }
     }
 
     /**
@@ -1918,5 +1908,16 @@ final class HdmiCecLocalDeviceTv extends HdmiCecLocalDevice {
             pw.println(info);
         }
         pw.decreaseIndent();
+    }
+
+    @Override
+    protected void setActivePath(int path){
+        synchronized (mLock) {
+            if (getActivePath() == path){
+                return;
+            }
+            setPrevPortId(getActivePortId());
+            super.setActivePath(path);
+        }
     }
 }

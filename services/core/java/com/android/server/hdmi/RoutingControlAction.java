@@ -129,7 +129,6 @@ final class RoutingControlAction extends HdmiCecFeatureAction {
 
     private void updateActiveInput() {
         HdmiCecLocalDeviceTv tv = tv();
-        tv.setPrevPortId(tv.getActivePortId());
         tv.updateActiveInput(mCurrentRoutingPath, mNotifyInputChange);
     }
 
