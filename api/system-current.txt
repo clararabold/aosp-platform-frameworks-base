@@ -6187,6 +6187,22 @@ package android.telephony.ims {
     method public void receiveSessionModifyResponse(int, android.telecom.VideoProfile, android.telecom.VideoProfile);
   }
 
+  public class ProvisioningManager {
+    method public void addProvisioningChangedCallback(java.util.concurrent.Executor, android.telephony.ims.ProvisioningManager.Callback);
+    method public static android.telephony.ims.ProvisioningManager createForSubscriptionId(android.content.Context, int);
+    method public int getProvisioningIntValue(int);
+    method public java.lang.String getProvisioningStringVal(int);
+    method public void removeProvisioningChangedCallback(android.telephony.ims.ProvisioningManager.Callback);
+    method public int setProvisioning(int, int);
+    method public int setProvisioning(int, java.lang.String);
+  }
+
+  public static class ProvisioningManager.Callback {
+    ctor public ProvisioningManager.Callback();
+    method public void onProvisioningChanged(int, int);
+    method public void onProvisioningChanged(int, java.lang.String);
+  }
+
 }
 
 package android.telephony.ims.feature {
