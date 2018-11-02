@@ -491,4 +491,10 @@ public class TelephonyIntents {
      */
     public static final String ACTION_CARRIER_CERTIFICATE_DOWNLOAD =
             "com.android.internal.telephony.ACTION_CARRIER_CERTIFICATE_DOWNLOAD";
+
+    /**
+     * Broadcast action to notify RIL health status.
+     */
+    public static final String ACTION_RIL_HEALTH_STATUS =
+            "com.android.internal.telephony.RIL_HEALTH_STATUS";
 }
