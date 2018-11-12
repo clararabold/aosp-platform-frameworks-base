@@ -34,6 +34,24 @@
       "revId": "c5af8eb42d5966c3c7796b8bfc06c7ed8d00bde0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "551cdfb0_5d4d20dc",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceTv.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1313092
+      },
+      "writtenOn": "2018-11-12T08:52:10Z",
+      "side": 1,
+      "message": "Thanks for your reply. I agree, it\u0027s not a good idea.",
+      "parentUuid": "acffa09a_0eab4bb4",
+      "revId": "c5af8eb42d5966c3c7796b8bfc06c7ed8d00bde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
