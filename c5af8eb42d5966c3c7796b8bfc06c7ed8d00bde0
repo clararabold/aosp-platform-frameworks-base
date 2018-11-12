@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb84ebca_d6fe8e12",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceTv.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1313092
+      },
+      "writtenOn": "2018-11-12T07:38:56Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I am right but we can reduce the if levels here, for instance:\n\nif (!mService.isPowerStandbyOrTransient() || !isPowerOnOrToggleCommand(message)) {\n   return super.handleUserControlPressed(message);\n}\n\nif (!mAutoWakeup) {\n   //Do nothing\n   return true;\n}",
+      "revId": "c5af8eb42d5966c3c7796b8bfc06c7ed8d00bde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
