@@ -16,6 +16,24 @@
       "revId": "c5af8eb42d5966c3c7796b8bfc06c7ed8d00bde0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acffa09a_0eab4bb4",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceTv.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1238642
+      },
+      "writtenOn": "2018-11-12T08:31:53Z",
+      "side": 1,
+      "message": "Thank you for your comment\n\nIt\u0027s good to reduce \"if levels\" but it requires to return super again like below.\n\nif (!mService.isPowerStandbyOrTransient() || !isPowerOnOrToggleCommand(message)) {\n   return super.handleUserControlPressed(message);\n}\n\nif (!mAutoWakeup) {\n   //Do nothing\n   return true;\n}\n\nreturn super.handleUserControlPressed(message);★\n\nI\u0027m not sure this is really nice at the view of readability.\nCould you let me know more reasons for your solution?",
+      "parentUuid": "fb84ebca_d6fe8e12",
+      "revId": "c5af8eb42d5966c3c7796b8bfc06c7ed8d00bde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
