@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af769404_7fa558a3",
+        "filename": "core/java/android/bluetooth/BluetoothAdapter.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1862,
+      "author": {
+        "id": 1152864
+      },
+      "writtenOn": "2018-11-16T01:33:42Z",
+      "side": 1,
+      "message": "Not all phones will support Hearing Aids Profile and the device vendor Android Applications will need to know if this profile is supported.",
+      "range": {
+        "startLine": 1862,
+        "startChar": 4,
+        "endLine": 1862,
+        "endChar": 50
+      },
+      "revId": "f2e6f8717e97673e126f58258a17e47ee7f320de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3565e58_9d72228f",
+        "filename": "core/java/android/bluetooth/BluetoothHearingAid.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1152864
+      },
+      "writtenOn": "2018-11-16T01:33:42Z",
+      "side": 1,
+      "message": "Vendor Apps will need to change when the Hearing Aids devices connects or disconnects.",
+      "range": {
+        "startLine": 75,
+        "startChar": 31,
+        "endLine": 75,
+        "endChar": 62
+      },
+      "revId": "f2e6f8717e97673e126f58258a17e47ee7f320de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7dc93dd9_6ec79dc6",
+        "filename": "core/java/android/bluetooth/BluetoothHearingAid.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1152864
+      },
+      "writtenOn": "2018-11-16T01:33:42Z",
+      "side": 1,
+      "message": "Vendor Apps will need to get the list of connected Hearing Aids devices.",
+      "range": {
+        "startLine": 305,
+        "startChar": 4,
+        "endLine": 305,
+        "endChar": 54
+      },
+      "revId": "f2e6f8717e97673e126f58258a17e47ee7f320de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3e89349_a6bfb67d",
+        "filename": "core/java/android/bluetooth/BluetoothHearingAid.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1152864
+      },
+      "writtenOn": "2018-11-16T01:33:42Z",
+      "side": 1,
+      "message": "Similar to getConnectedDevices(), this new API allows the vendor Apps to get list of matching connection states devices.",
+      "range": {
+        "startLine": 326,
+        "startChar": 4,
+        "endLine": 326,
+        "endChar": 81
+      },
+      "revId": "f2e6f8717e97673e126f58258a17e47ee7f320de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10b143de_6f1d66f7",
+        "filename": "core/java/android/bluetooth/BluetoothHearingAid.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1152864
+      },
+      "writtenOn": "2018-11-16T01:33:42Z",
+      "side": 1,
+      "message": "Vendor Apps to check the connection state of a Hearing Aids device.",
+      "range": {
+        "startLine": 347,
+        "startChar": 4,
+        "endLine": 347,
+        "endChar": 57
+      },
+      "revId": "f2e6f8717e97673e126f58258a17e47ee7f320de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b0c24d9_919b2c92",
+        "filename": "core/java/android/bluetooth/BluetoothProfile.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1152864
+      },
+      "writtenOn": "2018-11-16T01:33:42Z",
+      "side": 1,
+      "message": "Expose this Hearing Aids Profile ID so that Vendor Apps can get access to its proxy.",
+      "range": {
+        "startLine": 183,
+        "startChar": 8,
+        "endLine": 183,
+        "endChar": 19
+      },
+      "revId": "f2e6f8717e97673e126f58258a17e47ee7f320de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
