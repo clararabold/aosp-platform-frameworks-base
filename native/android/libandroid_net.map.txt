@@ -1,10 +1,15 @@
-# These functions have been part of the NDK since API 24.
+# These functions have been part of the NDK since API 29.
 # They are also all available to vendor code.
 LIBANDROID_NET {
   global:
     android_setsocknetwork; # vndk
     android_setprocnetwork; # vndk
     android_getaddrinfofornetwork; # vndk
+    android_res_nquery; # vndk
+    android_res_nresult; # vndk
+    android_res_nsend; # vndk
+    android_res_nrecv; # vndk
+    android_res_cancel; # vndk
   local:
     *;
 };
