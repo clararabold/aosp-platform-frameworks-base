@@ -1393,7 +1393,7 @@ public class IpClient extends StateMachine {
             // parameters (Q: is this level of dynamic updatability really
             // necessary or does reading from settings at startup suffice?).
             final int NUM_SOLICITS = 5;
-            final int INTER_SOLICIT_INTERVAL_MS = 750;
+            final int INTER_SOLICIT_INTERVAL_MS = 1000;
             setNeighborParameters(mDependencies.getNetd(), mInterfaceName,
                     NUM_SOLICITS, INTER_SOLICIT_INTERVAL_MS);
         } catch (Exception e) {
