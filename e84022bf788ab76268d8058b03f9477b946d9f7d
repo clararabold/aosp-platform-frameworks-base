@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4f1a128_a1b2b55b",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 4509,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2018-12-05T14:51:46Z",
+      "side": 1,
+      "message": "what happens if the VPN is connected? Do they switch over, or do they still stay off VPN? We should clarify that in javadoc.",
+      "range": {
+        "startLine": 4509,
+        "startChar": 51,
+        "endLine": 4509,
+        "endChar": 76
+      },
+      "revId": "e84022bf788ab76268d8058b03f9477b946d9f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecc66e0a_826c2a68",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 4528,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2018-12-05T14:51:46Z",
+      "side": 1,
+      "message": "Need Nullability annotation on all arguments.",
+      "range": {
+        "startLine": 4528,
+        "startChar": 39,
+        "endLine": 4528,
+        "endChar": 77
+      },
+      "revId": "e84022bf788ab76268d8058b03f9477b946d9f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fe61a3e_8f679605",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 4537,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2018-12-05T14:51:46Z",
+      "side": 1,
+      "message": "Does this also cover the case where lockDownWhitelist does not exist?",
+      "range": {
+        "startLine": 4537,
+        "startChar": 30,
+        "endLine": 4537,
+        "endChar": 62
+      },
+      "revId": "e84022bf788ab76268d8058b03f9477b946d9f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f039bd95_9f22b18f",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2018-12-05T14:51:46Z",
+      "side": 1,
+      "message": "\"in addition to the VPN app itself\"",
+      "range": {
+        "startLine": 199,
+        "startChar": 14,
+        "endLine": 199,
+        "endChar": 22
+      },
+      "revId": "e84022bf788ab76268d8058b03f9477b946d9f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b40418d9_8e0b581e",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2018-12-05T14:51:46Z",
+      "side": 1,
+      "message": "nit: @param javadoc.",
+      "range": {
+        "startLine": 465,
+        "startChar": 50,
+        "endLine": 465,
+        "endChar": 80
+      },
+      "revId": "e84022bf788ab76268d8058b03f9477b946d9f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "588f80eb_d16530d9",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2018-12-05T14:51:46Z",
+      "side": 1,
+      "message": "Why do we need to set the whitelist for legacy VPN?",
+      "range": {
+        "startLine": 524,
+        "startChar": 12,
+        "endLine": 524,
+        "endChar": 37
+      },
+      "revId": "e84022bf788ab76268d8058b03f9477b946d9f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13eb1c8e_10e00135",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2018-12-05T14:51:46Z",
+      "side": 1,
+      "message": "Should this be a Set instead?",
+      "range": {
+        "startLine": 526,
+        "startChar": 18,
+        "endLine": 526,
+        "endChar": 27
+      },
+      "revId": "e84022bf788ab76268d8058b03f9477b946d9f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
