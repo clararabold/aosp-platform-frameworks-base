@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e6abc4f2_58c9b6db",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 4509,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-06T16:40:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4f1a128_a1b2b55b",
+      "range": {
+        "startLine": 4509,
+        "startChar": 51,
+        "endLine": 4509,
+        "endChar": 76
+      },
+      "revId": "e84022bf788ab76268d8058b03f9477b946d9f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecc66e0a_826c2a68",
         "filename": "core/java/android/app/admin/DevicePolicyManager.java",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "e84022bf788ab76268d8058b03f9477b946d9f7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b681ba0d_70c8014e",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 4528,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-06T16:40:48Z",
+      "side": 1,
+      "message": "Done, also changed lockdownWhitelist annotation to @Nullable to allow passing nulls when removing the configuration. When setting up configuration null is treated as empty list.",
+      "parentUuid": "ecc66e0a_826c2a68",
+      "range": {
+        "startLine": 4528,
+        "startChar": 39,
+        "endLine": 4528,
+        "endChar": 77
+      },
+      "revId": "e84022bf788ab76268d8058b03f9477b946d9f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0616dbb4_c0030619",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 4537,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-06T16:40:48Z",
+      "side": 1,
+      "message": "Now it does.",
+      "parentUuid": "7fe61a3e_8f679605",
+      "range": {
+        "startLine": 4537,
+        "startChar": 30,
+        "endLine": 4537,
+        "endChar": 62
+      },
+      "revId": "e84022bf788ab76268d8058b03f9477b946d9f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f039bd95_9f22b18f",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "e84022bf788ab76268d8058b03f9477b946d9f7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d76a2205_d57e5844",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-06T16:40:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f039bd95_9f22b18f",
+      "range": {
+        "startLine": 199,
+        "startChar": 14,
+        "endLine": 199,
+        "endChar": 22
+      },
+      "revId": "e84022bf788ab76268d8058b03f9477b946d9f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "3e0afbd0_b4068ce8",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-06T16:40:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b40418d9_8e0b581e",
+      "range": {
+        "startLine": 465,
+        "startChar": 50,
+        "endLine": 465,
+        "endChar": 80
+      },
+      "revId": "e84022bf788ab76268d8058b03f9477b946d9f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "588f80eb_d16530d9",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 5
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "4dd89b29_c7bd0227",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-06T16:40:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "588f80eb_d16530d9",
+      "range": {
+        "startLine": 524,
+        "startChar": 12,
+        "endLine": 524,
+        "endChar": 37
+      },
+      "revId": "e84022bf788ab76268d8058b03f9477b946d9f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13eb1c8e_10e00135",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 5
@@ -151,6 +295,30 @@
       "writtenOn": "2018-12-05T14:51:46Z",
       "side": 1,
       "message": "Should this be a Set instead?",
+      "range": {
+        "startLine": 526,
+        "startChar": 18,
+        "endLine": 526,
+        "endChar": 27
+      },
+      "revId": "e84022bf788ab76268d8058b03f9477b946d9f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbbbf1f2_ca0aa553",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-06T16:40:48Z",
+      "side": 1,
+      "message": "It definitely can be a set, so it will be deduped - which is I think the only benefit, since it\u0027s not going to be very long.\n\nBut it will be fed into functions taking lists, e.g. createUserAndRestrictedProfilesRanges and addUserToRanges, so will need to change those to Collection\u003cString\u003e\n\nWDYT, does it add any utility? Or alternatively i can just dedup the list once it is passed to the system.",
+      "parentUuid": "13eb1c8e_10e00135",
       "range": {
         "startLine": 526,
         "startChar": 18,
