@@ -328,6 +328,30 @@
       "revId": "e84022bf788ab76268d8058b03f9477b946d9f7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "416038e6_53f87508",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2018-12-07T12:00:02Z",
+      "side": 1,
+      "message": "I see. Let\u0027s keep this method signature and just dedupe the list here then.",
+      "parentUuid": "fbbbf1f2_ca0aa553",
+      "range": {
+        "startLine": 526,
+        "startChar": 18,
+        "endLine": 526,
+        "endChar": 27
+      },
+      "revId": "e84022bf788ab76268d8058b03f9477b946d9f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
