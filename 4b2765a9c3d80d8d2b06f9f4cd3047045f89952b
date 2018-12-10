@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "533a4b71_8e28b903",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 4509,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-10T14:21:21Z",
+      "side": 1,
+      "message": "Done.\nRe: experimenting, SGTM, will check.",
+      "parentUuid": "72437f90_731e5cb5",
+      "range": {
+        "startLine": 4509,
+        "startChar": 75,
+        "endLine": 4509,
+        "endChar": 81
+      },
+      "revId": "4b2765a9c3d80d8d2b06f9f4cd3047045f89952b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "261ba27a_45f1b2ee",
         "filename": "core/java/android/app/admin/DevicePolicyManager.java",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "4b2765a9c3d80d8d2b06f9f4cd3047045f89952b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "791fba1b_16097906",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 4536,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-10T14:21:21Z",
+      "side": 1,
+      "message": "I changed it to throw IllegalArgumentException. It seems a bit hackish, but returning more complex value only to pass package name seems overkill too.\n\nAnother consideration I had is to throw IllegalArgumentException when whitelist is specified but lockdownEnabled is false, but for now I just ignore it (it is treated as empty in Vpn.java) which seems consistent with the existing handling of lockdownEnabled\u003dtrue when vpnPackage is null.",
+      "parentUuid": "261ba27a_45f1b2ee",
+      "range": {
+        "startLine": 4536,
+        "startChar": 52,
+        "endLine": 4536,
+        "endChar": 62
+      },
+      "revId": "4b2765a9c3d80d8d2b06f9f4cd3047045f89952b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b813344e_4216b7f3",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 4546,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-10T14:21:21Z",
+      "side": 1,
+      "message": "Removed. to double check: we use +8 spaces when wrapping @param, @return, and @throws, but not normal paragraphs?",
+      "parentUuid": "9a62a6b8_b0f8c044",
+      "range": {
+        "startLine": 4546,
+        "startChar": 8,
+        "endLine": 4546,
+        "endChar": 13
+      },
+      "revId": "4b2765a9c3d80d8d2b06f9f4cd3047045f89952b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06cc41e8_5fad0f77",
         "filename": "core/java/android/app/admin/DevicePolicyManager.java",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "4b2765a9c3d80d8d2b06f9f4cd3047045f89952b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45544add_a4a448c8",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 4568,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-10T14:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06cc41e8_5fad0f77",
+      "range": {
+        "startLine": 4568,
+        "startChar": 8,
+        "endLine": 4568,
+        "endChar": 13
+      },
+      "revId": "4b2765a9c3d80d8d2b06f9f4cd3047045f89952b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "45a0992f_2e93fe9d",
+        "filename": "core/java/android/net/ConnectivityManager.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-10T14:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00ab9c4d_5276e85d",
+      "range": {
+        "startLine": 994,
+        "startChar": 37,
+        "endLine": 994,
+        "endChar": 67
+      },
+      "revId": "4b2765a9c3d80d8d2b06f9f4cd3047045f89952b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28531507_883806eb",
         "filename": "core/java/android/net/ConnectivityManager.java",
         "patchSetId": 9
@@ -137,6 +257,30 @@
       "revId": "4b2765a9c3d80d8d2b06f9f4cd3047045f89952b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85d7017b_6aa01405",
+        "filename": "core/java/android/net/ConnectivityManager.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-10T14:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28531507_883806eb",
+      "range": {
+        "startLine": 1021,
+        "startChar": 7,
+        "endLine": 1021,
+        "endChar": 12
+      },
+      "revId": "4b2765a9c3d80d8d2b06f9f4cd3047045f89952b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "29670564_0105c588",
+        "filename": "core/java/android/net/ConnectivityManager.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-10T14:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "577c3168_0df5c67a",
+      "range": {
+        "startLine": 1023,
+        "startChar": 5,
+        "endLine": 1023,
+        "endChar": 8
+      },
+      "revId": "4b2765a9c3d80d8d2b06f9f4cd3047045f89952b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c9e23e9_632de4ed",
         "filename": "core/java/android/provider/Settings.java",
         "patchSetId": 9
@@ -174,6 +342,30 @@
       "writtenOn": "2018-12-07T12:00:02Z",
       "side": 1,
       "message": "We need some protection in SettingsProvider to prevent the user from changing this value via ADB, especially in PO cases.",
+      "range": {
+        "startLine": 5680,
+        "startChar": 62,
+        "endLine": 5680,
+        "endChar": 85
+      },
+      "revId": "4b2765a9c3d80d8d2b06f9f4cd3047045f89952b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "363ad99d_e8bda2b1",
+        "filename": "core/java/android/provider/Settings.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 5680,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-10T14:21:21Z",
+      "side": 1,
+      "message": "Done, UserRestrictionsUtils.isSettingRestrictedForUser() is the right place i believe (it is called from SettingsProvider).",
+      "parentUuid": "8c9e23e9_632de4ed",
       "range": {
         "startLine": 5680,
         "startChar": 62,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "7cea7c05_553ac126",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-10T14:21:21Z",
+      "side": 1,
+      "message": "Done. For some reason I thought it would be more efficient, but it will do some allocation anyway, so probably is not worth it.",
+      "parentUuid": "06b3a2a9_3277c5b1",
+      "range": {
+        "startLine": 524,
+        "startChar": 15,
+        "endLine": 524,
+        "endChar": 49
+      },
+      "revId": "4b2765a9c3d80d8d2b06f9f4cd3047045f89952b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a547dbe3_a6145644",
         "filename": "services/devicepolicy/java/com/android/server/devicepolicy/DevicePolicyManagerService.java",
         "patchSetId": 9
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "8f47a2f8_58486a62",
+        "filename": "services/devicepolicy/java/com/android/server/devicepolicy/DevicePolicyManagerService.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 5893,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-10T14:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a547dbe3_a6145644",
+      "range": {
+        "startLine": 5893,
+        "startChar": 25,
+        "endLine": 5893,
+        "endChar": 85
+      },
+      "revId": "4b2765a9c3d80d8d2b06f9f4cd3047045f89952b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a5c782e_fe05818d",
         "filename": "services/devicepolicy/java/com/android/server/devicepolicy/DevicePolicyManagerService.java",
         "patchSetId": 9
@@ -252,6 +492,30 @@
       "revId": "4b2765a9c3d80d8d2b06f9f4cd3047045f89952b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c9bed44_9f247434",
+        "filename": "services/devicepolicy/java/com/android/server/devicepolicy/DevicePolicyManagerService.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 13160,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-10T14:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a5c782e_fe05818d",
+      "range": {
+        "startLine": 13160,
+        "startChar": 12,
+        "endLine": 13160,
+        "endChar": 54
+      },
+      "revId": "4b2765a9c3d80d8d2b06f9f4cd3047045f89952b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
