@@ -1495,6 +1495,22 @@ interface ITelephony {
     int getCardIdForDefaultEuicc(int subId, String callingPackage); 
 
     /**
+     * Gets the embedded ID (EID) of the eUICC corresponding to the given card ID. If the card ID
+     * does not correspond to an eUICC or the caller does not have adequate permissions, this
+     * returns null.
+     *
+     * <p>See {@link #getCardIdForDefaultEuicc()}.
+     *
+     * <p>Requires Permission: {@link android.Manifest.permission#READ_PHONE_STATE READ_PHONE_STATE}
+     * or that the calling app has carrier privileges (see {@link #hasCarrierPrivileges}).
+     *
+     * @param cardId card ID of the eUICC
+     * @return the EID
+     * @hide
+     */
+    String getEidFromCardId(int cardId, int subId, String callingPackage);
+
+    /**
      * Get slot info for all the UICC slots.
      * @return UiccSlotInfo array.
      * @hide
