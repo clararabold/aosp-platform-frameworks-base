@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08a22e15_71dd2502",
+        "filename": "api/system-current.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 6340,
+      "author": {
+        "id": 1087703
+      },
+      "writtenOn": "2018-12-12T01:50:16Z",
+      "side": 1,
+      "message": "meant to be hidden?",
+      "range": {
+        "startLine": 6340,
+        "startChar": 35,
+        "endLine": 6340,
+        "endChar": 63
+      },
+      "revId": "dcce6ab367cc342e6c87caab805e8e074cd2372f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2560f0de_4d622441",
+        "filename": "telephony/java/android/telephony/ims/aidl/IRcsFeatureListener.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1087703
+      },
+      "writtenOn": "2018-12-12T01:50:16Z",
+      "side": 1,
+      "message": "common to all?",
+      "range": {
+        "startLine": 27,
+        "startChar": 29,
+        "endLine": 27,
+        "endChar": 37
+      },
+      "revId": "dcce6ab367cc342e6c87caab805e8e074cd2372f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aff6822_514305a0",
+        "filename": "telephony/java/android/telephony/ims/feature/ImsFeature.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1087703
+      },
+      "writtenOn": "2018-12-12T01:50:16Z",
+      "side": 1,
+      "message": "should this be intdef\u0027d?",
+      "range": {
+        "startLine": 506,
+        "startChar": 57,
+        "endLine": 506,
+        "endChar": 71
+      },
+      "revId": "dcce6ab367cc342e6c87caab805e8e074cd2372f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc2e4cac_354adfff",
+        "filename": "telephony/java/android/telephony/ims/feature/RcsFeature.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1087703
+      },
+      "writtenOn": "2018-12-12T01:50:16Z",
+      "side": 1,
+      "message": "cool",
+      "range": {
+        "startLine": 168,
+        "startChar": 12,
+        "endLine": 169,
+        "endChar": 73
+      },
+      "revId": "dcce6ab367cc342e6c87caab805e8e074cd2372f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
