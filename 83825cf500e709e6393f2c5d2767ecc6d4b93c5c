@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f93d7e95_0f310d52",
+        "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreDatabase.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2018-12-13T04:44:35Z",
+      "side": 1,
+      "message": "I\u0027m wondering if an additional index on the grouphint may be relevant. But maybe this could be added afterwards if we do end up with a lot of queries filtering on the grouphint.",
+      "range": {
+        "startLine": 62,
+        "startChar": 41,
+        "endLine": 62,
+        "endChar": 61
+      },
+      "revId": "83825cf500e709e6393f2c5d2767ecc6d4b93c5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "608a5605_b9d8178a",
+        "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreDatabase.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2018-12-13T04:44:35Z",
+      "side": 1,
+      "message": "Should there be a foreign key constraint on the NetworkAttributes table ? (with PRAGMA foreign_keys \u003d ON; in onConfigure(), and inverting the drop table calls)",
+      "range": {
+        "startLine": 87,
+        "startChar": 35,
+        "endLine": 87,
+        "endChar": 47
+      },
+      "revId": "83825cf500e709e6393f2c5d2767ecc6d4b93c5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5709bb8_eae0d58f",
+        "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2018-12-13T04:44:35Z",
+      "side": 1,
+      "message": "I\u0027d suggest documentation to say that this may constructor does I/O and may block for a while (moving the getWritableDatabase() call to some init() method could also be an option ?)",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "83825cf500e709e6393f2c5d2767ecc6d4b93c5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
