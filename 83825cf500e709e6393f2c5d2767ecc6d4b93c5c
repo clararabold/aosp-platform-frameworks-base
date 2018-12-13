@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1bb9d0b2_d0b2feaa",
+        "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreDatabase.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2018-12-13T13:51:01Z",
+      "side": 1,
+      "message": "1. Consider that we\u0027ll have multiple tables.\nIs it better if we use sub-classes and put all defines inside?\ne.g. https://cs.corp.google.com/android/frameworks/base/telephony/java/android/telephony/data/ApnSetting.java?q\u003dmakeApnSetting\u0026dr\u003dCSs\u0026l\u003d716\n\n2. like example in telehony above, column index can be obtained by cursor.getColumnIndexOrThrow(name). Maybe we don\u0027t have to define them?\n\n3. the same as above, it seems column type can be obtained by cursor.getType(index);",
+      "revId": "83825cf500e709e6393f2c5d2767ecc6d4b93c5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f93d7e95_0f310d52",
         "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreDatabase.java",
         "patchSetId": 1
