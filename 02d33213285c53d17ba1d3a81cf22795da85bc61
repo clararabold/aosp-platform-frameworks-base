@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3611015d_80a09771",
+        "filename": "startop/view_compiler/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1015378
+      },
+      "writtenOn": "2018-12-14T11:03:17Z",
+      "side": 1,
+      "message": "Why is this error aborting instead of returning an error code?",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 54
+      },
+      "revId": "02d33213285c53d17ba1d3a81cf22795da85bc61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2816d5d1_871a379d",
+        "filename": "startop/view_compiler/view_compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1015378
+      },
+      "writtenOn": "2018-12-14T11:03:17Z",
+      "side": 1,
+      "message": "Why is the file called view_compiler when it only has the validation code?",
+      "revId": "02d33213285c53d17ba1d3a81cf22795da85bc61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
