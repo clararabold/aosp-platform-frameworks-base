@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "00fbe15f_2d34246b",
+        "filename": "startop/view_compiler/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2018-12-14T17:37:56Z",
+      "side": 1,
+      "message": "Good question. I changed it to LOG(ERROR) followed by return 1.",
+      "parentUuid": "3611015d_80a09771",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 54
+      },
+      "revId": "02d33213285c53d17ba1d3a81cf22795da85bc61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2816d5d1_871a379d",
         "filename": "startop/view_compiler/view_compiler.h",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "02d33213285c53d17ba1d3a81cf22795da85bc61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07d5ac99_7ed9588c",
+        "filename": "startop/view_compiler/view_compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2018-12-14T17:37:56Z",
+      "side": 1,
+      "message": "I pulled it out of [1], where it also had view compilation code. Eventually the view compilation code will move into here as well, but it probably makes sense to keep them separate. I\u0027ll rename the file.\n\n[1]: https://android-review.googlesource.com/c/platform/frameworks/base/+/828660/7/startop/view_compiler/view_compiler.h",
+      "parentUuid": "2816d5d1_871a379d",
+      "revId": "02d33213285c53d17ba1d3a81cf22795da85bc61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
