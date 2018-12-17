@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eed332fd_ac8bf5dd",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 4509,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-12-17T15:02:23Z",
+      "side": 1,
+      "message": "This is not guaranteed. They don\u0027t switch over if the VPN app calls disallowApp() on them.",
+      "range": {
+        "startLine": 4509,
+        "startChar": 62,
+        "endLine": 4509,
+        "endChar": 73
+      },
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4f05be8_8720a1df",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 4509,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-12-17T15:02:23Z",
+      "side": 1,
+      "message": "Might want to add a note here that privileged apps can bypass the VPN, too.",
+      "range": {
+        "startLine": 4509,
+        "startChar": 80,
+        "endLine": 4509,
+        "endChar": 81
+      },
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d78f40ee_bd1d3378",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 4554,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-12-17T15:02:23Z",
+      "side": 1,
+      "message": "get...?",
+      "range": {
+        "startLine": 4554,
+        "startChar": 31,
+        "endLine": 4554,
+        "endChar": 52
+      },
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e03161fc_3efcc5a3",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 4577,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-12-17T15:02:23Z",
+      "side": 1,
+      "message": "get...?",
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "895916f6_e32077c9",
+        "filename": "core/java/android/net/ConnectivityManager.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-12-17T15:02:23Z",
+      "side": 1,
+      "message": "Why CONNECTIVITY_INTERNAL? Device policy admins should never have that permission. If this is shorthand for \"only system\", then it should be NETWORK_STACK.",
+      "range": {
+        "startLine": 1027,
+        "startChar": 52,
+        "endLine": 1027,
+        "endChar": 73
+      },
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98768e7d_36d204c4",
+        "filename": "core/java/android/provider/Settings.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 5680,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-12-17T15:02:23Z",
+      "side": 1,
+      "message": "Maybe rename to xxx_LOCKDOWN_WHITELIST, to clarify that the whitelist only applies to the lockdown?",
+      "range": {
+        "startLine": 5680,
+        "startChar": 35,
+        "endLine": 5680,
+        "endChar": 58
+      },
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02814b6e_392a68a8",
+        "filename": "services/devicepolicy/java/com/android/server/devicepolicy/DevicePolicyManagerService.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 5894,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-12-17T15:02:23Z",
+      "side": 1,
+      "message": "Looks like you\u0027re using IAE to represent NameNotFoundException because the latter is not parcelable. That\u0027s confusing, and not very extensible - what are you going to do when you get the next error code?\n\nWould suggest either changing the return type of this method from \"boolean\" to \"int\", and putting an error code there, or using ServiceSpecificException, which has an int built into it.",
+      "range": {
+        "startLine": 5894,
+        "startChar": 16,
+        "endLine": 5894,
+        "endChar": 50
+      },
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
