@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "52f853d7_7b943b43",
+        "filename": "api/system-current.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 6340,
+      "author": {
+        "id": 1098053
+      },
+      "writtenOn": "2018-12-17T21:44:00Z",
+      "side": 1,
+      "message": "No, this needs to be public because changeEnabledCapabilities and queryCapabilityConfiguration is a get/set for the same enabled capabilities. It just hasn\u0027t been exposed yet by accident.",
+      "parentUuid": "08a22e15_71dd2502",
+      "range": {
+        "startLine": 6340,
+        "startChar": 35,
+        "endLine": 6340,
+        "endChar": 63
+      },
+      "revId": "dcce6ab367cc342e6c87caab805e8e074cd2372f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2560f0de_4d622441",
         "filename": "telephony/java/android/telephony/ims/aidl/IRcsFeatureListener.aidl",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "dcce6ab367cc342e6c87caab805e8e074cd2372f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe654a6e_b1e5fb18",
+        "filename": "telephony/java/android/telephony/ims/aidl/IRcsFeatureListener.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1098053
+      },
+      "writtenOn": "2018-12-17T21:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2560f0de_4d622441",
+      "range": {
+        "startLine": 27,
+        "startChar": 29,
+        "endLine": 27,
+        "endChar": 37
+      },
+      "revId": "dcce6ab367cc342e6c87caab805e8e074cd2372f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cf345ea7_ecf6c30b",
+        "filename": "telephony/java/android/telephony/ims/feature/ImsFeature.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1098053
+      },
+      "writtenOn": "2018-12-17T21:44:00Z",
+      "side": 1,
+      "message": "No, at the ImsFeature level, the capabilities have not been defined yet. In MmTelFeature, these capabilities are defined and the intdef is also included.",
+      "parentUuid": "7aff6822_514305a0",
+      "range": {
+        "startLine": 506,
+        "startChar": 57,
+        "endLine": 506,
+        "endChar": 71
+      },
+      "revId": "dcce6ab367cc342e6c87caab805e8e074cd2372f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc2e4cac_354adfff",
         "filename": "telephony/java/android/telephony/ims/feature/RcsFeature.java",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2018-12-12T01:50:16Z",
       "side": 1,
       "message": "cool",
+      "range": {
+        "startLine": 168,
+        "startChar": 12,
+        "endLine": 169,
+        "endChar": 73
+      },
+      "revId": "dcce6ab367cc342e6c87caab805e8e074cd2372f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aed1d639_a9ffdfba",
+        "filename": "telephony/java/android/telephony/ims/feature/RcsFeature.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1098053
+      },
+      "writtenOn": "2018-12-17T21:44:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cc2e4cac_354adfff",
       "range": {
         "startLine": 168,
         "startChar": 12,
