@@ -111,6 +111,29 @@
     },
     {
       "key": {
+        "uuid": "11b0842c_e2ec9a3a",
+        "filename": "core/java/android/net/IConnectivityManager.aidl",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2018-12-18T08:48:55Z",
+      "side": 1,
+      "message": "over 100 char limit.",
+      "range": {
+        "startLine": 128,
+        "startChar": 100,
+        "endLine": 128,
+        "endChar": 117
+      },
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98768e7d_36d204c4",
         "filename": "core/java/android/provider/Settings.java",
         "patchSetId": 12
@@ -127,6 +150,75 @@
         "startChar": 35,
         "endLine": 5680,
         "endChar": 58
+      },
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40200482_dbfc5aed",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2018-12-18T08:48:55Z",
+      "side": 1,
+      "message": "It seems when always-on is true but lockdown is false, the whitelist would not be set at first place.\nAnd getLockdownWhiteList would return null.\n Is that expeceted in all cases?\nIf yes, how about check mLockdown instead of mAlwaysOn here?",
+      "range": {
+        "startLine": 574,
+        "startChar": 15,
+        "endLine": 574,
+        "endChar": 24
+      },
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daed689c_b7ca30bb",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2018-12-18T08:48:55Z",
+      "side": 1,
+      "message": "Is it better to use Arrays.asList(whitelistString.split(\",\"))?",
+      "range": {
+        "startLine": 608,
+        "startChar": 53,
+        "endLine": 608,
+        "endChar": 67
+      },
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b610207_dc0bca2f",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2018-12-18T08:48:55Z",
+      "side": 1,
+      "message": "Since \n1. there is only one caller, and\n2. getLockdownWhitelist is very similar to this function\n3. mLockdownWhitelist is not going to be set for legacy always-on vpn (?)\n Is it better if we just make list here as before (but use if else) and set that as mLockdownWhitelist.clone() + add(mPackage) ?",
+      "range": {
+        "startLine": 1381,
+        "startChar": 49,
+        "endLine": 1381,
+        "endChar": 74
       },
       "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
