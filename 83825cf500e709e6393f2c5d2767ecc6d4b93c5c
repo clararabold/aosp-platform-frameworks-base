@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "736510b6_69b5029b",
+        "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreDatabase.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-12-18T13:08:32Z",
+      "side": 1,
+      "message": "I do not expect this to be the case. The group hint is but yet another column, it does not have any particular status nor any particular priority over the other columns.",
+      "parentUuid": "f93d7e95_0f310d52",
+      "range": {
+        "startLine": 62,
+        "startChar": 41,
+        "endLine": 62,
+        "endChar": 61
+      },
+      "revId": "83825cf500e709e6393f2c5d2767ecc6d4b93c5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "608a5605_b9d8178a",
         "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreDatabase.java",
         "patchSetId": 1
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "8a07b379_e37d8c07",
+        "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreDatabase.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-12-18T13:08:32Z",
+      "side": 1,
+      "message": "I don\u0027t think so no. I don\u0027t want to prevent clients to add private data for networks we\u0027ve never connected to yet, or to require they wait until, say, IpClient has added a line to do so.",
+      "parentUuid": "608a5605_b9d8178a",
+      "range": {
+        "startLine": 87,
+        "startChar": 35,
+        "endLine": 87,
+        "endChar": 47
+      },
+      "revId": "83825cf500e709e6393f2c5d2767ecc6d4b93c5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5709bb8_eae0d58f",
         "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreService.java",
         "patchSetId": 1
@@ -85,6 +133,30 @@
       "revId": "83825cf500e709e6393f2c5d2767ecc6d4b93c5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd959ad6_3dfbe282",
+        "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-12-18T13:08:32Z",
+      "side": 1,
+      "message": "Though this will trip StrictMode, I prefer documentation for the following reason :\n\n- It makes no difference for the clients. Because the interface is one-way, the client fires and forgets the request anyway. The callback will get called eventually in any case, and the framework will wait for the service to be created for us.\n- Moving this member out of the constructor means it can be null at any given time. That means every single method will have to test for nullity and implement a way to wait to get the database. This can be done in a reasonably terse way by adding a method \"getDb()\" or something that waits on a Future that all processing will call first. I would probably use FutureTask to implement it.\n\nTherefore I\u0027m inclined to leave this as is, but please tell me if you feel strongly about the StrictMode warning and I\u0027ll implement the strategy. In the meantime, I added some comments.",
+      "parentUuid": "c5709bb8_eae0d58f",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "83825cf500e709e6393f2c5d2767ecc6d4b93c5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
