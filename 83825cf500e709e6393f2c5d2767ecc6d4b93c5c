@@ -157,6 +157,30 @@
       "revId": "83825cf500e709e6393f2c5d2767ecc6d4b93c5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15f550f6_85344e72",
+        "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2018-12-19T02:26:47Z",
+      "side": 1,
+      "message": "Comments sound good - maybe I\u0027d format it as a javadoc (just to say the constructor can block) and move explanations about the tradeoff inside the method.",
+      "parentUuid": "bd959ad6_3dfbe282",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "83825cf500e709e6393f2c5d2767ecc6d4b93c5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
