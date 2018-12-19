@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "fcc9dc41_977996c6",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 4509,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-19T17:54:03Z",
+      "side": 1,
+      "message": "Done, added \"if allowed to use that VPN\"",
+      "parentUuid": "eed332fd_ac8bf5dd",
+      "range": {
+        "startLine": 4509,
+        "startChar": 62,
+        "endLine": 4509,
+        "endChar": 73
+      },
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb86e630_b8c16515",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 4509,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-19T17:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4f05be8_8720a1df",
+      "range": {
+        "startLine": 4509,
+        "startChar": 80,
+        "endLine": 4509,
+        "endChar": 81
+      },
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d78f40ee_bd1d3378",
         "filename": "core/java/android/app/admin/DevicePolicyManager.java",
         "patchSetId": 12
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "97a7c1bf_95223f11",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 4554,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-19T17:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d78f40ee_bd1d3378",
+      "range": {
+        "startLine": 4554,
+        "startChar": 31,
+        "endLine": 4554,
+        "endChar": 52
+      },
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e03161fc_3efcc5a3",
         "filename": "core/java/android/app/admin/DevicePolicyManager.java",
         "patchSetId": 12
@@ -85,6 +157,24 @@
       "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3063ac48_f01a22cd",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 4577,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-19T17:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e03161fc_3efcc5a3",
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "cd4538a8_1b6a8aa6",
+        "filename": "core/java/android/net/ConnectivityManager.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-19T17:54:03Z",
+      "side": 1,
+      "message": "OK, I was confused because getAlwaysOnVpnPackageForUser above is not annotated but the implementation in ConnectivityService is checking CONNECTIVITY_INTERNAL (although it is called from the same places + from Settings.\n\nChanged all three to require NETWORK_STACK in annotation and in the implementation.",
+      "parentUuid": "895916f6_e32077c9",
+      "range": {
+        "startLine": 1027,
+        "startChar": 52,
+        "endLine": 1027,
+        "endChar": 73
+      },
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11b0842c_e2ec9a3a",
         "filename": "core/java/android/net/IConnectivityManager.aidl",
         "patchSetId": 12
@@ -131,6 +245,30 @@
       "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1db7ba9b_6c2814e1",
+        "filename": "core/java/android/net/IConnectivityManager.aidl",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-19T17:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11b0842c_e2ec9a3a",
+      "range": {
+        "startLine": 128,
+        "startChar": 100,
+        "endLine": 128,
+        "endChar": 117
+      },
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "7941209e_957d1e39",
+        "filename": "core/java/android/provider/Settings.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 5680,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-19T17:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98768e7d_36d204c4",
+      "range": {
+        "startLine": 5680,
+        "startChar": 35,
+        "endLine": 5680,
+        "endChar": 58
+      },
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40200482_dbfc5aed",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 12
@@ -177,6 +339,30 @@
       "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b66cd6c0_e0a4143e",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-19T17:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40200482_dbfc5aed",
+      "range": {
+        "startLine": 574,
+        "startChar": 15,
+        "endLine": 574,
+        "endChar": 24
+      },
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "686efa5c_0f2f67ba",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-19T17:54:03Z",
+      "side": 1,
+      "message": "Done. In addition I check for empty string because \"\".split(\",\") gives a list with of one empty string.",
+      "parentUuid": "daed689c_b7ca30bb",
+      "range": {
+        "startLine": 608,
+        "startChar": 53,
+        "endLine": 608,
+        "endChar": 67
+      },
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b610207_dc0bca2f",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 12
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "ffde9452_d09dd63e",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-19T17:54:03Z",
+      "side": 1,
+      "message": "Done. I used copy ctor instead of .clone() to avoid casting and unsafe warnings.",
+      "parentUuid": "4b610207_dc0bca2f",
+      "range": {
+        "startLine": 1381,
+        "startChar": 49,
+        "endLine": 1381,
+        "endChar": 74
+      },
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02814b6e_392a68a8",
         "filename": "services/devicepolicy/java/com/android/server/devicepolicy/DevicePolicyManagerService.java",
         "patchSetId": 12
@@ -246,6 +480,30 @@
       "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db058e86_52499eef",
+        "filename": "services/devicepolicy/java/com/android/server/devicepolicy/DevicePolicyManagerService.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 5894,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2018-12-19T17:54:03Z",
+      "side": 1,
+      "message": "I agree that it is confusing, but if some package check fails, I need to pass it\u0027s name, so returning an error code won\u0027t be sufficient.\nI changed it to use ServiceSpecificException. It still feels like an abuse of .getMessage() to use it for package name, but creating a parcelable pair seems overkill.",
+      "parentUuid": "02814b6e_392a68a8",
+      "range": {
+        "startLine": 5894,
+        "startChar": 16,
+        "endLine": 5894,
+        "endChar": 50
+      },
+      "revId": "226472e0362c91603bb142c590f69b22b43e4bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
