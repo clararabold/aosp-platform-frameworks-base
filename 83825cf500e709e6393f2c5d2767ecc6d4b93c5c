@@ -181,6 +181,29 @@
       "revId": "83825cf500e709e6393f2c5d2767ecc6d4b93c5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "989a6e4d_6e92a377",
+        "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2018-12-19T07:48:10Z",
+      "side": 1,
+      "message": "Do we want to try to catch the possible exception here?\nAs the document noted, it will throw SQLiteException if the database cannot be opened for writing.\nOr we prefer to have this service crash as well if database cannot be opened?",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 43
+      },
+      "revId": "83825cf500e709e6393f2c5d2767ecc6d4b93c5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
