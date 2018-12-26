@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8035376b_e43d0f62",
+        "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreDatabase.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-12-26T09:51:44Z",
+      "side": 1,
+      "message": "1. I am not sure what you mean by point 1. (the link you provide is relevant to point 2 but I don\u0027t see at all any \"sub-classes with defines inside\", even looking through the related code ; closest is Telephony.Carrier and its friends).\nIs this about sharing common columns ? If that\u0027s the case, I see very little point in that because there will be at most 1 column and it\u0027s not shared in principle, only in practice.\nOr did I miss your point ?\n\n2. Yes, that makes sense. What I\u0027m doing here is reasonable when you want to convert objects with functors, where you\u0027d have to call the expensive getColumnIndex repeatedly, but that\u0027s probably not going to happen in this case. Removed the indices.\n\n3. The type is used in defining the table (see l.60~64 and 87~95). I can\u0027t think of a way of removing it ; I have to tell SQLite somehow. Also, I don\u0027t anticipate this being used anywhere out of the CREATE TABLE instruction.",
+      "parentUuid": "1bb9d0b2_d0b2feaa",
+      "revId": "83825cf500e709e6393f2c5d2767ecc6d4b93c5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f93d7e95_0f310d52",
         "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreDatabase.java",
         "patchSetId": 1
@@ -184,6 +202,30 @@
     },
     {
       "key": {
+        "uuid": "2bb4e1cc_3e0cc004",
+        "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-12-26T09:51:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15f550f6_85344e72",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "83825cf500e709e6393f2c5d2767ecc6d4b93c5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "989a6e4d_6e92a377",
         "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreService.java",
         "patchSetId": 1
@@ -204,6 +246,30 @@
       "revId": "83825cf500e709e6393f2c5d2767ecc6d4b93c5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5590cd32_dedbfb48",
+        "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-12-26T09:51:44Z",
+      "side": 1,
+      "message": "You are right, we need to catch it. It\u0027s possible storage is full for example. We can\u0027t just crash everything in this eventuality.\nWhat that means is the mDb member needs to be nullable final, and all methods should test for that upfront. It\u0027s a bit annoying (especially because of the try{}catch(RemoteException) dance) but I don\u0027t think there is an alternative.",
+      "parentUuid": "989a6e4d_6e92a377",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 43
+      },
+      "revId": "83825cf500e709e6393f2c5d2767ecc6d4b93c5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
