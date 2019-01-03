@@ -1,0 +1,234 @@
+// Signature format: 2.0
+package com.android.server.pm.permission {
+
+  public class Allowassociation {
+    ctor public Allowassociation();
+    method public String getAllowed();
+    method public String getTarget();
+    method public void setAllowed(String);
+    method public void setTarget(String);
+  }
+
+  public class Allowimplicitbroadcast {
+    ctor public Allowimplicitbroadcast();
+    method public String getAction();
+    method public void setAction(String);
+  }
+
+  public class Allowindatausagesave {
+    ctor public Allowindatausagesave();
+    method public String get_package();
+    method public void set_package(String);
+  }
+
+  public class Allowinpowersave {
+    ctor public Allowinpowersave();
+    method public String get_package();
+    method public void set_package(String);
+  }
+
+  public class Allowinpowersaveexceptidle {
+    ctor public Allowinpowersaveexceptidle();
+    method public String get_package();
+    method public void set_package(String);
+  }
+
+  public class Allowunthrottledlocation {
+    ctor public Allowunthrottledlocation();
+    method public String get_package();
+    method public void set_package(String);
+  }
+
+  public class Applink {
+    ctor public Applink();
+    method public String get_package();
+    method public void set_package(String);
+  }
+
+  public class Assignpermission {
+    ctor public Assignpermission();
+    method public String getName();
+    method public int getUid();
+    method public void setName(String);
+    method public void setUid(int);
+  }
+
+  public class Backuptransportwhitelistedservice {
+    ctor public Backuptransportwhitelistedservice();
+    method public String getService();
+    method public void setService(String);
+  }
+
+  public class Defaultenabledvrapp {
+    ctor public Defaultenabledvrapp();
+    method public String get_class();
+    method public String get_package();
+    method public void set_class(String);
+    method public void set_package(String);
+  }
+
+  public class Disableduntilusedpreinstalledcarrierapp {
+    ctor public Disableduntilusedpreinstalledcarrierapp();
+    method public String get_package();
+    method public void set_package(String);
+  }
+
+  public class Disableduntilusedpreinstalledcarrierassociatedapp {
+    ctor public Disableduntilusedpreinstalledcarrierassociatedapp();
+    method public String getCarrierAppPackage();
+    method public String get_package();
+    method public void setCarrierAppPackage(String);
+    method public void set_package(String);
+  }
+
+  public class Feature {
+    ctor public Feature();
+    method public String getName();
+    method public String getNotLowRam();
+    method public void setName(String);
+    method public void setNotLowRam(String);
+  }
+
+  public class Group {
+    ctor public Group();
+    method public int getGid();
+    method public void setGid(int);
+  }
+
+  public class Hiddenapiwhitelistedapp {
+    ctor public Hiddenapiwhitelistedapp();
+    method public String get_package();
+    method public void set_package(String);
+  }
+
+  public class Library {
+    ctor public Library();
+    method public String getDependency();
+    method public String getFile();
+    method public String getName();
+    method public void setDependency(String);
+    method public void setFile(String);
+    method public void setName(String);
+  }
+
+  public class Oempermissions {
+    ctor public Oempermissions();
+    method public java.util.List<com.android.server.pm.permission.Oempermissions.Denypermission> getDenypermission();
+    method public java.util.List<com.android.server.pm.permission.Oempermissions.Permission> getPermission();
+    method public String get_package();
+    method public void set_package(String);
+  }
+
+  public static class Oempermissions.Denypermission {
+    ctor public Oempermissions.Denypermission();
+    method public String getName();
+    method public void setName(String);
+  }
+
+  public static class Oempermissions.Permission {
+    ctor public Oempermissions.Permission();
+    method public String getName();
+    method public void setName(String);
+  }
+
+  public class Permission {
+    ctor public Permission();
+    method public String getName();
+    method public void setName(String);
+  }
+
+  public class Permissions {
+    ctor public Permissions();
+    method public java.util.List<com.android.server.pm.permission.Allowassociation> getAllowassociation();
+    method public java.util.List<com.android.server.pm.permission.Allowimplicitbroadcast> getAllowimplicitbroadcast();
+    method public java.util.List<com.android.server.pm.permission.Allowindatausagesave> getAllowindatausagesave();
+    method public java.util.List<com.android.server.pm.permission.Allowinpowersave> getAllowinpowersave();
+    method public java.util.List<com.android.server.pm.permission.Allowinpowersaveexceptidle> getAllowinpowersaveexceptidle();
+    method public java.util.List<com.android.server.pm.permission.Allowunthrottledlocation> getAllowunthrottledlocation();
+    method public java.util.List<com.android.server.pm.permission.Applink> getApplink();
+    method public java.util.List<com.android.server.pm.permission.Assignpermission> getAssignpermission();
+    method public java.util.List<com.android.server.pm.permission.Backuptransportwhitelistedservice> getBackuptransportwhitelistedservice();
+    method public java.util.List<com.android.server.pm.permission.Defaultenabledvrapp> getDefaultenabledvrapp();
+    method public java.util.List<com.android.server.pm.permission.Disableduntilusedpreinstalledcarrierapp> getDisableduntilusedpreinstalledcarrierapp();
+    method public java.util.List<com.android.server.pm.permission.Disableduntilusedpreinstalledcarrierassociatedapp> getDisableduntilusedpreinstalledcarrierassociatedapp();
+    method public java.util.List<com.android.server.pm.permission.Feature> getFeature();
+    method public java.util.List<com.android.server.pm.permission.Group> getGroup();
+    method public java.util.List<com.android.server.pm.permission.Hiddenapiwhitelistedapp> getHiddenapiwhitelistedapp();
+    method public java.util.List<com.android.server.pm.permission.Library> getLibrary();
+    method public java.util.List<com.android.server.pm.permission.Oempermissions> getOempermissions();
+    method public java.util.List<com.android.server.pm.permission.Permission> getPermission();
+    method public java.util.List<com.android.server.pm.permission.Privapppermissions> getPrivapppermissions();
+    method public java.util.List<com.android.server.pm.permission.Splitpermission> getSplitpermission();
+    method public java.util.List<com.android.server.pm.permission.Systemuserblacklistedapp> getSystemuserblacklistedapp();
+    method public java.util.List<com.android.server.pm.permission.Systemuserwhitelistedapp> getSystemuserwhitelistedapp();
+    method public String getTargetlevel();
+    method public String getType();
+    method public java.util.List<com.android.server.pm.permission.Unavailablefeature> getUnavailablefeature();
+    method public String getVersion();
+    method public void setTargetlevel(String);
+    method public void setType(String);
+    method public void setVersion(String);
+  }
+
+  public class Privapppermissions {
+    ctor public Privapppermissions();
+    method public java.util.List<com.android.server.pm.permission.Privapppermissions.Denypermission> getDenypermission();
+    method public java.util.List<com.android.server.pm.permission.Privapppermissions.Permission> getPermission();
+    method public String get_package();
+    method public void set_package(String);
+  }
+
+  public static class Privapppermissions.Denypermission {
+    ctor public Privapppermissions.Denypermission();
+    method public String getName();
+    method public void setName(String);
+  }
+
+  public static class Privapppermissions.Permission {
+    ctor public Privapppermissions.Permission();
+    method public String getName();
+    method public void setName(String);
+  }
+
+  public class Splitpermission {
+    ctor public Splitpermission();
+    method public java.util.List<com.android.server.pm.permission.Splitpermission.Library> getLibrary();
+    method public String getName();
+    method public int getTargetSdk();
+    method public void setName(String);
+    method public void setTargetSdk(int);
+  }
+
+  public static class Splitpermission.Library {
+    ctor public Splitpermission.Library();
+    method public String getName();
+    method public void setName(String);
+  }
+
+  public class Systemuserblacklistedapp {
+    ctor public Systemuserblacklistedapp();
+    method public String get_package();
+    method public void set_package(String);
+  }
+
+  public class Systemuserwhitelistedapp {
+    ctor public Systemuserwhitelistedapp();
+    method public String get_package();
+    method public void set_package(String);
+  }
+
+  public class Unavailablefeature {
+    ctor public Unavailablefeature();
+    method public String getName();
+    method public void setName(String);
+  }
+
+  public class XmlParser {
+    ctor public XmlParser();
+    method public static com.android.server.pm.permission.Permissions read(java.io.InputStream) throws javax.xml.datatype.DatatypeConfigurationException, java.io.IOException, org.xmlpull.v1.XmlPullParserException;
+    method public static String readText(org.xmlpull.v1.XmlPullParser) throws java.io.IOException, org.xmlpull.v1.XmlPullParserException;
+    method public static void skip(org.xmlpull.v1.XmlPullParser) throws java.io.IOException, org.xmlpull.v1.XmlPullParserException;
+  }
+
+}
+
