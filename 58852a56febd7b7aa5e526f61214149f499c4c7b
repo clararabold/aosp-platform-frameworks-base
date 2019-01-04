@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "523e9bb1_20cd97a2",
+        "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreDatabase.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2019-01-04T03:53:04Z",
+      "side": 1,
+      "message": "Do we need to use setIdleConnectionTimeout() to close idle connections for memory optimization?\n\nRefer to b/63398887 and \nhttps://cs.corp.google.com/aosp-master/packages/providers/TelephonyProvider/src/com/android/providers/telephony/TelephonyProvider.java?q\u003dSQLiteOpenHelper\u0026sq\u003dpackage:aosp*\u0026dr\u003dC\u0026l\u003d479",
+      "range": {
+        "startLine": 111,
+        "startChar": 12,
+        "endLine": 111,
+        "endChar": 68
+      },
+      "revId": "58852a56febd7b7aa5e526f61214149f499c4c7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39e31609_a609f7a8",
+        "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreService.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2019-01-04T03:53:04Z",
+      "side": 1,
+      "message": "Will it impact boot up time? But we may able to evaluate it until interacting with whole system and see if we need to consider this.",
+      "range": {
+        "startLine": 56,
+        "startChar": 71,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "58852a56febd7b7aa5e526f61214149f499c4c7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
