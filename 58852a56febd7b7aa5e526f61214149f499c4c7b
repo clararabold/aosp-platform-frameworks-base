@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d0ed3182_8c0662ed",
+        "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreDatabase.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-01-09T11:05:02Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "523e9bb1_20cd97a2",
+      "range": {
+        "startLine": 111,
+        "startChar": 12,
+        "endLine": 111,
+        "endChar": 68
+      },
+      "revId": "58852a56febd7b7aa5e526f61214149f499c4c7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39e31609_a609f7a8",
         "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreService.java",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "58852a56febd7b7aa5e526f61214149f499c4c7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b083761c_5ce8d6a1",
+        "filename": "services/ipmemorystore/java/com/android/server/net/ipmemorystore/IpMemoryStoreService.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-01-09T11:05:02Z",
+      "side": 1,
+      "message": "Yes, it will for the time being. But this effect goes away when the IPMS moves to the network stack app.\nAlso, if it\u0027s any problem at all our boot time regression checks will catch it. I say it\u0027s fine for now.",
+      "parentUuid": "39e31609_a609f7a8",
+      "range": {
+        "startLine": 56,
+        "startChar": 71,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "58852a56febd7b7aa5e526f61214149f499c4c7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
