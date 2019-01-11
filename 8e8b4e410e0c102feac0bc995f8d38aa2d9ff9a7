@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5a204e2_c686bf32",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 4497,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-01-11T14:41:23Z",
+      "side": 1,
+      "message": "Anything wrong with just making the body of this :\n\n  setAlwaysOnVpnPackage(admin, vpnPcakage, lockdownEnabled, Collections.emptyList());\n\n?",
+      "range": {
+        "startLine": 4497,
+        "startChar": 16,
+        "endLine": 4497,
+        "endChar": 37
+      },
+      "revId": "8e8b4e410e0c102feac0bc995f8d38aa2d9ff9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5256b95c_925dbc35",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-01-11T14:41:23Z",
+      "side": 1,
+      "message": "Make a defensive copy ? Possibly with Collections.immutableList since you\u0027re also returning it from getLockdownWhitelist",
+      "range": {
+        "startLine": 466,
+        "startChar": 18,
+        "endLine": 466,
+        "endChar": 35
+      },
+      "revId": "8e8b4e410e0c102feac0bc995f8d38aa2d9ff9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dea5ba1a_76f561b5",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-01-11T14:41:23Z",
+      "side": 1,
+      "message": "Why move this into this if() ? Won\u0027t that change behavior in an adverse way ?",
+      "range": {
+        "startLine": 470,
+        "startChar": 12,
+        "endLine": 470,
+        "endChar": 30
+      },
+      "revId": "8e8b4e410e0c102feac0bc995f8d38aa2d9ff9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1171256a_9e4d4308",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-01-11T14:41:23Z",
+      "side": 1,
+      "message": "from",
+      "range": {
+        "startLine": 494,
+        "startChar": 44,
+        "endLine": 494,
+        "endChar": 48
+      },
+      "revId": "8e8b4e410e0c102feac0bc995f8d38aa2d9ff9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90d5ccf7_4b534598",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-01-11T14:41:23Z",
+      "side": 1,
+      "message": "Is there any possible attack (or simply bug) where the device owner could send a list where an item contains a comma ?",
+      "range": {
+        "startLine": 513,
+        "startChar": 37,
+        "endLine": 513,
+        "endChar": 55
+      },
+      "revId": "8e8b4e410e0c102feac0bc995f8d38aa2d9ff9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
