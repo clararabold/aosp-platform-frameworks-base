@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f438cad7_a4312c17",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 4497,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2019-01-14T18:44:05Z",
+      "side": 1,
+      "message": "Done, somehow it didn\u0027t appear to me, thanks",
+      "parentUuid": "c5a204e2_c686bf32",
+      "range": {
+        "startLine": 4497,
+        "startChar": 16,
+        "endLine": 4497,
+        "endChar": 37
+      },
+      "revId": "8e8b4e410e0c102feac0bc995f8d38aa2d9ff9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5256b95c_925dbc35",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 15
@@ -45,6 +69,30 @@
       "revId": "8e8b4e410e0c102feac0bc995f8d38aa2d9ff9a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c946f76a_82d65c63",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2019-01-14T18:44:05Z",
+      "side": 1,
+      "message": "There is ImmutableList in guava, but I don\u0027t see guava usage in the framework. In java collections AFAICT you can only create limited inline immutable lists with List.of(...).\nSo I create a defensive copy and wrap it with Collections.unmodifiableList when returning from getter.",
+      "parentUuid": "5256b95c_925dbc35",
+      "range": {
+        "startLine": 466,
+        "startChar": 18,
+        "endLine": 466,
+        "endChar": 35
+      },
+      "revId": "8e8b4e410e0c102feac0bc995f8d38aa2d9ff9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d894d88c_c2a831bd",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2019-01-14T18:44:05Z",
+      "side": 1,
+      "message": "prepareInternal() calls it anyway, so it shouldn\u0027t affect the behavior at all. Moved it to if() to avoid recalculating uids the second time.",
+      "parentUuid": "dea5ba1a_76f561b5",
+      "range": {
+        "startLine": 470,
+        "startChar": 12,
+        "endLine": 470,
+        "endChar": 30
+      },
+      "revId": "8e8b4e410e0c102feac0bc995f8d38aa2d9ff9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1171256a_9e4d4308",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 15
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "71c3b2e7_c9a96563",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2019-01-14T18:44:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1171256a_9e4d4308",
+      "range": {
+        "startLine": 494,
+        "startChar": 44,
+        "endLine": 494,
+        "endChar": 48
+      },
+      "revId": "8e8b4e410e0c102feac0bc995f8d38aa2d9ff9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90d5ccf7_4b534598",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 15
@@ -114,6 +210,30 @@
       "revId": "8e8b4e410e0c102feac0bc995f8d38aa2d9ff9a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b6cfac2_6bd1f4b1",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2019-01-14T18:44:05Z",
+      "side": 1,
+      "message": "in DevicePolicyManagerService we check that all packages are actually installed, so invalid package names shall not pass.",
+      "parentUuid": "90d5ccf7_4b534598",
+      "range": {
+        "startLine": 513,
+        "startChar": 37,
+        "endLine": 513,
+        "endChar": 55
+      },
+      "revId": "8e8b4e410e0c102feac0bc995f8d38aa2d9ff9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
