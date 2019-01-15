@@ -17287,6 +17287,25 @@ public class PackageManagerService extends IPackageManager.Stub
             }
         }
 
+        // Check that the system has all the features.
+        boolean hasAllFeatures = true;
+        if (pkg.reqFeatures != null) {
+            for (FeatureInfo feature : pkg.reqFeatures) {
+                if (feature.name != null && !hasSystemFeature(feature.name, 0) &&
+                        (feature.flags & FeatureInfo.FLAG_REQUIRED) != 0) {
+                    Slog.w(TAG, "System does not have required feature: " + feature +
+                            " for " + installerPackageName);
+                    hasAllFeatures = false;
+                }
+            }
+        }
+
+        if (!hasAllFeatures) {
+            res.setError(INSTALL_FAILED_NON_ALL_FEATURE,
+                    "System must has all features");
+                return;
+        }
+
         if (pkg.applicationInfo.isStaticSharedLibrary()) {
             // Static shared libraries have synthetic package names
             renameStaticSharedLibraryPackage(pkg);
