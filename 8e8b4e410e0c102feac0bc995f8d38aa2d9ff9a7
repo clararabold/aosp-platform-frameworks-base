@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "d848d031_7a6f1e5f",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2019-01-15T16:58:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eb92ae6_0d6b61a2",
+      "range": {
+        "startLine": 466,
+        "startChar": 18,
+        "endLine": 466,
+        "endChar": 35
+      },
+      "revId": "8e8b4e410e0c102feac0bc995f8d38aa2d9ff9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dea5ba1a_76f561b5",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 15
@@ -179,6 +203,54 @@
       "side": 1,
       "message": "I see, thanks. Can you update the comment in l.472 then ?",
       "parentUuid": "d894d88c_c2a831bd",
+      "range": {
+        "startLine": 470,
+        "startChar": 12,
+        "endLine": 470,
+        "endChar": 30
+      },
+      "revId": "8e8b4e410e0c102feac0bc995f8d38aa2d9ff9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8b67541_06f181aa",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2019-01-15T16:58:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "820a14b6_596ca54b",
+      "range": {
+        "startLine": 470,
+        "startChar": 12,
+        "endLine": 470,
+        "endChar": 30
+      },
+      "revId": "8e8b4e410e0c102feac0bc995f8d38aa2d9ff9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a29add9f_f4d26903",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2019-01-15T16:58:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "820a14b6_596ca54b",
       "range": {
         "startLine": 470,
         "startChar": 12,
