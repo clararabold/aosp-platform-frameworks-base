@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "9eb92ae6_0d6b61a2",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-01-15T00:05:44Z",
+      "side": 1,
+      "message": "Mostly that\u0027s what I meant, thanks. I\u0027d suggest you wrap it here instead of the getter though, for three reasons :\n1. It makes it clear the contents are not supposed to be mutated even inside this class\n2. It protects any client that relies on the getter to return something unmodifiable from a future implementer who just modifies the list inside this class (well until they remove the wrapper, but at least it\u0027s supposed to make them think)\n3. It creates less wrappers",
+      "parentUuid": "c946f76a_82d65c63",
+      "range": {
+        "startLine": 466,
+        "startChar": 18,
+        "endLine": 466,
+        "endChar": 35
+      },
+      "revId": "8e8b4e410e0c102feac0bc995f8d38aa2d9ff9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dea5ba1a_76f561b5",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 15
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "prepareInternal() calls it anyway, so it shouldn\u0027t affect the behavior at all. Moved it to if() to avoid recalculating uids the second time.",
       "parentUuid": "dea5ba1a_76f561b5",
+      "range": {
+        "startLine": 470,
+        "startChar": 12,
+        "endLine": 470,
+        "endChar": 30
+      },
+      "revId": "8e8b4e410e0c102feac0bc995f8d38aa2d9ff9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "820a14b6_596ca54b",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-01-15T00:05:44Z",
+      "side": 1,
+      "message": "I see, thanks. Can you update the comment in l.472 then ?",
+      "parentUuid": "d894d88c_c2a831bd",
       "range": {
         "startLine": 470,
         "startChar": 12,
@@ -225,6 +273,30 @@
       "side": 1,
       "message": "in DevicePolicyManagerService we check that all packages are actually installed, so invalid package names shall not pass.",
       "parentUuid": "90d5ccf7_4b534598",
+      "range": {
+        "startLine": 513,
+        "startChar": 37,
+        "endLine": 513,
+        "endChar": 55
+      },
+      "revId": "8e8b4e410e0c102feac0bc995f8d38aa2d9ff9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e538fdc1_4e4d18de",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-01-15T00:05:44Z",
+      "side": 1,
+      "message": "But what if there is some other client than DPMS in the future ? DPMS is very remote from here and it sounds like we might want to have more local guarantees. While it\u0027s true that as VPNs go this is a kind of safer place as the brick risk is low, but it still sounds like there should be some validation in this class.",
+      "parentUuid": "3b6cfac2_6bd1f4b1",
       "range": {
         "startLine": 513,
         "startChar": 37,
