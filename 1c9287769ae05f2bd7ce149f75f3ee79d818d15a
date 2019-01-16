@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b95f1d7f_5a22d572",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 18
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-01-16T11:33:03Z",
+      "side": 1,
+      "message": "nit : go/avoidwe\n\n(no need to address here if your change is already ready and treehugged, it\u0027s just for your future reference)",
+      "range": {
+        "startLine": 483,
+        "startChar": 51,
+        "endLine": 483,
+        "endChar": 53
+      },
+      "revId": "1c9287769ae05f2bd7ce149f75f3ee79d818d15a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
