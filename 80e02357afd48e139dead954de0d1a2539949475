@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "29641455_ca7d34d2",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 4507,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2019-01-17T19:29:04Z",
+      "side": 1,
+      "message": "Added a paragraph about it (although with less scary language).\n\nWhat kind of attack do you think possible? I\u0027d rather handle it automatically, e.g. by removing a package from the whitelist when it is uninstalled. ConnectivityService already listens to VPN package removal, shouldn\u0027t be hard to include whitelist updates in a follow-up CL.",
+      "parentUuid": "c1899f5e_1811a3a6",
+      "range": {
+        "startLine": 4507,
+        "startChar": 44,
+        "endLine": 4507,
+        "endChar": 45
+      },
+      "revId": "80e02357afd48e139dead954de0d1a2539949475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b51fbb0_77f9e795",
         "filename": "core/java/android/net/ConnectivityManager.java",
         "patchSetId": 19
@@ -45,6 +69,30 @@
       "revId": "80e02357afd48e139dead954de0d1a2539949475",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a2e87cc_ab72949a",
+        "filename": "core/java/android/net/ConnectivityManager.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2019-01-17T19:29:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b51fbb0_77f9e795",
+      "range": {
+        "startLine": 1006,
+        "startChar": 62,
+        "endLine": 1006,
+        "endChar": 63
+      },
+      "revId": "80e02357afd48e139dead954de0d1a2539949475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "094ee2ef_fcfba6d3",
+        "filename": "core/java/android/net/ConnectivityManager.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2019-01-17T19:29:04Z",
+      "side": 1,
+      "message": "Introduced signature-only CONTROL_ALWAYS_ON_VPN (for consistency with CONTROL_VPN), it is now required for these four methods:\nsetAlwaysOnVpnPackageForUser\ngetAlwaysOnVpnPackageForUser\nisVpnLockdownEnabled\ngetVpnLockdownWhitelist",
+      "parentUuid": "169f39d0_32239292",
+      "range": {
+        "startLine": 1044,
+        "startChar": 52,
+        "endLine": 1044,
+        "endChar": 65
+      },
+      "revId": "80e02357afd48e139dead954de0d1a2539949475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4803a607_22d56fb6",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 19
@@ -85,6 +157,24 @@
       "revId": "80e02357afd48e139dead954de0d1a2539949475",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c56c378_5428589c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2019-01-17T19:29:04Z",
+      "side": 1,
+      "message": "Done.\nNot sure if \",\" is worth mentioning though - it\u0027s not allowed in android packages anyway.",
+      "parentUuid": "4803a607_22d56fb6",
+      "revId": "80e02357afd48e139dead954de0d1a2539949475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "859d54b3_bb31fff9",
+        "filename": "services/devicepolicy/java/com/android/server/devicepolicy/DevicePolicyManagerService.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 5906,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2019-01-17T19:29:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afaa9a3a_dcc69760",
+      "range": {
+        "startLine": 5906,
+        "startChar": 50,
+        "endLine": 5906,
+        "endChar": 67
+      },
+      "revId": "80e02357afd48e139dead954de0d1a2539949475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d47efe11_6041f155",
         "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
         "patchSetId": 19
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "a7b16510_25e59e1b",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2019-01-17T19:29:04Z",
+      "side": 1,
+      "message": "PKG_UIDS[1] \u003d 77 and PKG_UIDS[2] \u003d 78 are consecutive, so range #2 is empty.",
+      "parentUuid": "d47efe11_6041f155",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 69
+      },
+      "revId": "80e02357afd48e139dead954de0d1a2539949475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42bf99b8_b2a9d6d0",
         "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
         "patchSetId": 19
@@ -148,6 +286,24 @@
       "revId": "80e02357afd48e139dead954de0d1a2539949475",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a88f0f8e_5bf16f2a",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2019-01-17T19:29:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42bf99b8_b2a9d6d0",
+      "revId": "80e02357afd48e139dead954de0d1a2539949475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
