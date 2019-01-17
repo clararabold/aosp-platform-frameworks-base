@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1899f5e_1811a3a6",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 4507,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-01-17T14:58:12Z",
+      "side": 1,
+      "message": "Mention that in order for this method to be secure then it needs to be called every time an app is installed or uninstalled, because otherwise the whitelist is not updated?",
+      "range": {
+        "startLine": 4507,
+        "startChar": 44,
+        "endLine": 4507,
+        "endChar": 45
+      },
+      "revId": "80e02357afd48e139dead954de0d1a2539949475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b51fbb0_77f9e795",
+        "filename": "core/java/android/net/ConnectivityManager.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-01-17T14:58:12Z",
+      "side": 1,
+      "message": "Presumably these packages must all currently be installed, and this method must be called every time an app is installed or uninstalled, right? if so, that should be documented here.",
+      "range": {
+        "startLine": 1006,
+        "startChar": 62,
+        "endLine": 1006,
+        "endChar": 63
+      },
+      "revId": "80e02357afd48e139dead954de0d1a2539949475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "169f39d0_32239292",
+        "filename": "core/java/android/net/ConnectivityManager.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-01-17T14:58:12Z",
+      "side": 1,
+      "message": "If this is to be used by something outside the network stack (DevicePolicyManagerService), then it probably shouldn\u0027t only require NETWORK_STACK. Otherwise, if in the future we discover a use case for this outside the network stack, we might be forced to grant NETWORK_STACK to that use case. How about defining a new signature permission? MANAGE_LOCKDOWN_VPN?",
+      "range": {
+        "startLine": 1044,
+        "startChar": 52,
+        "endLine": 1044,
+        "endChar": 65
+      },
+      "revId": "80e02357afd48e139dead954de0d1a2539949475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4803a607_22d56fb6",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-01-17T14:58:12Z",
+      "side": 1,
+      "message": "Add JavaDoc for the whitelist. Mention that it is only used if lockdown is true and that none of the packages in it may contain the character \",\".",
+      "revId": "80e02357afd48e139dead954de0d1a2539949475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afaa9a3a_dcc69760",
+        "filename": "services/devicepolicy/java/com/android/server/devicepolicy/DevicePolicyManagerService.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 5906,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-01-17T14:58:12Z",
+      "side": 1,
+      "message": "Might want to mention that if one of the whitelisted packages is uninstalled while the loop above is running, then we might pass a non-existent package name to setAlwaysOnVpnPackageForUser, but that\u0027s OK because it\u0027s just ignored.",
+      "range": {
+        "startLine": 5906,
+        "startChar": 50,
+        "endLine": 5906,
+        "endChar": 67
+      },
+      "revId": "80e02357afd48e139dead954de0d1a2539949475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d47efe11_6041f155",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-01-17T14:58:12Z",
+      "side": 1,
+      "message": "This is supposed to exclude PKG_UIDS[1] and PKG_UIDS[2] from lockdown, right? If so, then I would have expected it to create three ranges, not two:\n\nRange #1: start, start + PKG_UIDS[1] - 1\nRange #2: start + PKG_UIDS[1] + 1, start + PKG_UIDS[2] - 1\nRange #3: PKG_UIDS[2] + 1, stop\n\nWhat am I missing?",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 69
+      },
+      "revId": "80e02357afd48e139dead954de0d1a2539949475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42bf99b8_b2a9d6d0",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-01-17T14:58:12Z",
+      "side": 1,
+      "message": "Add a test for non-existent package names in the whitelist?",
+      "revId": "80e02357afd48e139dead954de0d1a2539949475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
