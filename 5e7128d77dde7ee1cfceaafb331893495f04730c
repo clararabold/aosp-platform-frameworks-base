@@ -22,6 +22,30 @@
       "revId": "5e7128d77dde7ee1cfceaafb331893495f04730c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dca7102_702ef74c",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-01-21T03:48:07Z",
+      "side": 1,
+      "message": "I\u0027ll do that in later patches, thanks for pointing out.",
+      "parentUuid": "ddabcc83_f40aca36",
+      "range": {
+        "startLine": 194,
+        "startChar": 16,
+        "endLine": 194,
+        "endChar": 35
+      },
+      "revId": "5e7128d77dde7ee1cfceaafb331893495f04730c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
