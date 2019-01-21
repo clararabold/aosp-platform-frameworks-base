@@ -44,6 +44,9 @@ import android.net.ipmemorystore.Utils;
 import android.os.RemoteException;
 import android.util.Log;
 
+import com.android.server.LocalServices;
+
+import java.io.File;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -112,6 +115,9 @@ public class IpMemoryStoreService extends IIpMemoryStore.Stub {
         // with judicious subclassing of ThreadPoolExecutor, but that's a lot of dangerous
         // complexity for little benefit in this case.
         mExecutor = Executors.newWorkStealingPool(MAX_CONCURRENT_THREADS);
+        // Expose private service for system components to use.
+        LocalServices.addService(IpMemoryStoreServiceInternal.class,
+                new IpMemoryStoreServiceInternalImpl());
     }
 
     /**
@@ -126,6 +132,14 @@ public class IpMemoryStoreService extends IIpMemoryStore.Stub {
         // guarantee the threads can be terminated in any given amount of time.
         mExecutor.shutdownNow();
         if (mDb != null) mDb.close();
+        RegularMaintenanceJobService.unschedule(mContext);
+    }
+
+    /**
+     * System is ready, scheduling regular maintenance through JobScheduler.
+     */
+    public void systemReady() {
+        RegularMaintenanceJobService.schedule(mContext);
     }
 
     /** Helper function to make a status object */
@@ -394,5 +408,70 @@ public class IpMemoryStoreService extends IIpMemoryStore.Stub {
                 // Client at the other end died
             }
         });
+    }
+
+    /** Check if db size is met the threshold. */
+    private boolean isDbSizeMetThreshold() {
+        final long threshold = 10 * 1024 * 1024; //10MB
+        final File dbFile = new File(mDb.getPath());
+        long dbSize;
+        try {
+            dbSize = dbFile.length();
+        } catch (SecurityException e) {
+            if (DBG) Log.e(TAG, "Read db size access deny.", e);
+            // Set db size to limit if can't get exact disk usage.
+            dbSize = threshold;
+        }
+        return dbSize <= threshold ? true : false;
+    }
+
+    /** Implement ImMemoryStoreServiceInternal class. */
+    final class IpMemoryStoreServiceInternalImpl extends IpMemoryStoreServiceInternal {
+        @Override
+        public void fullMaintenance(@NonNull final IOnStatusListener listener) {
+            mExecutor.execute(() -> {
+                try {
+                    if (null == mDb) {
+                        listener.onComplete(makeStatus(ERROR_DATABASE_CANNOT_BE_OPENED));
+                        return;
+                    }
+
+                    int result = SUCCESS;
+                    try {
+                        // Drop all records whose relevance has decayed to zero.
+                        // This is the first step to decrease memory store size.
+                        result = IpMemoryStoreDatabase.dropAllExpiredRecords(mDb);
+                    } catch (Exception e) {
+                        if (DBG) Log.e(TAG, "Drop all zero relevance failed.", e);
+                        listener.onComplete(makeStatus(ERROR_DATABASE_CANNOT_BE_OPENED));
+                        return;
+                    }
+
+
+                    // Aggregate historical data in passes
+                    // TODO : Waiting for historical data implement.
+
+                    // Check if db size is met the storage goal(10MB).
+                    // If not, keep dropping the lowest relevance records and aggregate historical
+                    // data until the storage goal is met.
+                    while (!isDbSizeMetThreshold()) {
+                        try {
+                            // Drop the lowest relevance
+                            result = IpMemoryStoreDatabase.dropLowestRelevanceRecord(mDb);
+                        } catch (Exception e) {
+                            if (DBG) Log.e(TAG, "Drop lowest relevance failed.", e);
+                            listener.onComplete(makeStatus(ERROR_DATABASE_CANNOT_BE_OPENED));
+                            return;
+                        }
+
+                        // Aggregate historical data
+                        // TODO : Waiting for historical data implement.
+                    }
+                    listener.onComplete(makeStatus(result));
+                } catch (final RemoteException e) {
+                    // Client at the other end died
+                }
+            });
+        }
     }
 }
