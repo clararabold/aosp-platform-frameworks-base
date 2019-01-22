@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3b3acda_5837fbb0",
+        "filename": "core/java/android/bluetooth/BluetoothHearingAid.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1051483
+      },
+      "writtenOn": "2019-01-22T22:55:02Z",
+      "side": 1,
+      "message": "naming consistency: is it Android hearing aid profile, ASHA hearing aid profile, or hearing aid profile?",
+      "range": {
+        "startLine": 41,
+        "startChar": 54,
+        "endLine": 41,
+        "endChar": 61
+      },
+      "revId": "1986e23df7d29fa344cd74babaef356db8e01be7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
