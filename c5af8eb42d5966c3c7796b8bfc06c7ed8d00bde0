@@ -75,6 +75,30 @@
       "revId": "c5af8eb42d5966c3c7796b8bfc06c7ed8d00bde0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2a80d28_5f1e689c",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceTv.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1238642
+      },
+      "writtenOn": "2019-01-23T11:41:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7907620f_a136b8e9",
+      "range": {
+        "startLine": 603,
+        "startChar": 16,
+        "endLine": 603,
+        "endChar": 29
+      },
+      "revId": "c5af8eb42d5966c3c7796b8bfc06c7ed8d00bde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
