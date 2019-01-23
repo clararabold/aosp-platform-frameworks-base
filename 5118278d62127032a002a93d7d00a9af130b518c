@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05e6843a_3e22177a",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 22
+      },
+      "lineNbr": 1873,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-01-23T09:18:23Z",
+      "side": 1,
+      "message": "Nit: if you could use enforceCallingPermission instead of enforceCallingOrSelfPermission, that would be safer. Doesn\u0027t need to be in this CL.",
+      "range": {
+        "startLine": 1873,
+        "startChar": 17,
+        "endLine": 1873,
+        "endChar": 47
+      },
+      "revId": "5118278d62127032a002a93d7d00a9af130b518c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
