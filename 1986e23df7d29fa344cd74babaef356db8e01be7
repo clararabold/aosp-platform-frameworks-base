@@ -22,6 +22,30 @@
       "revId": "1986e23df7d29fa344cd74babaef356db8e01be7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa8b3c7c_7b69572a",
+        "filename": "core/java/android/bluetooth/BluetoothHearingAid.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1152864
+      },
+      "writtenOn": "2019-01-23T01:01:56Z",
+      "side": 1,
+      "message": "Just make it \"Hearing Aid Profile\" then.",
+      "parentUuid": "d3b3acda_5837fbb0",
+      "range": {
+        "startLine": 41,
+        "startChar": 54,
+        "endLine": 41,
+        "endChar": 61
+      },
+      "revId": "1986e23df7d29fa344cd74babaef356db8e01be7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
