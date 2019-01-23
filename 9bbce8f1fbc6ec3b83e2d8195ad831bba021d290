@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c98b6f5d_76012ddb",
+        "filename": "core/java/android/net/NetworkUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-01-23T08:58:18Z",
+      "side": 1,
+      "message": "Why not remove this ? You removed the others and this does not have @UnsupportedAppUsage. Is it because it\u0027s used elsewhere and would make the patch much bigger ?\n(if so that\u0027s a fine reason)\n\nLikewise with the methods below.",
+      "range": {
+        "startLine": 164,
+        "startChar": 22,
+        "endLine": 164,
+        "endChar": 38
+      },
+      "revId": "9bbce8f1fbc6ec3b83e2d8195ad831bba021d290",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b715672e_4595a81f",
+        "filename": "core/java/android/net/NetworkUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-01-23T08:58:18Z",
+      "side": 1,
+      "message": "seem to",
+      "range": {
+        "startLine": 201,
+        "startChar": 47,
+        "endLine": 201,
+        "endChar": 54
+      },
+      "revId": "9bbce8f1fbc6ec3b83e2d8195ad831bba021d290",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57385970_0b26200a",
+        "filename": "packages/NetworkStack/src/android/net/util/NetworkStackUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-01-23T08:58:18Z",
+      "side": 1,
+      "message": "Oh no, not from here that\u0027s for sure :)",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "9bbce8f1fbc6ec3b83e2d8195ad831bba021d290",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72b68511_4224b8e0",
+        "filename": "packages/NetworkStack/src/android/net/util/NetworkStackUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-01-23T08:58:18Z",
+      "side": 1,
+      "message": "While I\u0027m happy to see the framework lose getImplicitNetmask, is it a good idea to deprive it of getBroadcastAddress ? This seems generally useful.",
+      "range": {
+        "startLine": 53,
+        "startChar": 31,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "revId": "9bbce8f1fbc6ec3b83e2d8195ad831bba021d290",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

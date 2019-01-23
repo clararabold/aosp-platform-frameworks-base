@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1e302b0_7cd18b3f",
+        "filename": "core/java/android/net/NetworkUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-01-23T08:58:18Z",
+      "side": 0,
+      "message": "I don\u0027t think you can do this : you will break some apps. You probably need to keep this method here.",
+      "range": {
+        "startLine": 377,
+        "startChar": 22,
+        "endLine": 377,
+        "endChar": 40
+      },
+      "revId": "c6304b87416882a9ed71069de0572fb3181c734c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
