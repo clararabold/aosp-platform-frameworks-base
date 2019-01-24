@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17ef98fe_c3d40673",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3231,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2019-01-24T17:37:19Z",
+      "side": 1,
+      "message": "If this is the case, adding @NonNull",
+      "range": {
+        "startLine": 3231,
+        "startChar": 52,
+        "endLine": 3231,
+        "endChar": 99
+      },
+      "revId": "8911845e420bee2986745be610c98ec038a0bfea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
