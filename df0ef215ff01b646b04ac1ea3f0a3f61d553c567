@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a8dfe73_d03b93e2",
+        "filename": "cmds/statsd/src/atoms.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 2380,
+      "author": {
+        "id": 1258293
+      },
+      "writtenOn": "2019-01-24T06:58:01Z",
+      "side": 1,
+      "message": "4 character indentation",
+      "range": {
+        "startLine": 2255,
+        "startChar": 0,
+        "endLine": 2380,
+        "endChar": 35
+      },
+      "revId": "df0ef215ff01b646b04ac1ea3f0a3f61d553c567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
