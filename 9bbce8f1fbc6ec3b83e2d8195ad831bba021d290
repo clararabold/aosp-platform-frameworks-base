@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "01dd1739_838e1949",
+        "filename": "core/java/android/net/NetworkUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2019-01-24T14:08:53Z",
+      "side": 1,
+      "message": "Yes this is used by WiFi in particular",
+      "parentUuid": "c98b6f5d_76012ddb",
+      "range": {
+        "startLine": 164,
+        "startChar": 22,
+        "endLine": 164,
+        "endChar": 38
+      },
+      "revId": "9bbce8f1fbc6ec3b83e2d8195ad831bba021d290",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b715672e_4595a81f",
         "filename": "core/java/android/net/NetworkUtils.java",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "fa71c8fa_10f8e917",
+        "filename": "core/java/android/net/NetworkUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2019-01-24T14:08:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b715672e_4595a81f",
+      "range": {
+        "startLine": 201,
+        "startChar": 47,
+        "endLine": 201,
+        "endChar": 54
+      },
+      "revId": "9bbce8f1fbc6ec3b83e2d8195ad831bba021d290",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57385970_0b26200a",
         "filename": "packages/NetworkStack/src/android/net/util/NetworkStackUtils.java",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "9bbce8f1fbc6ec3b83e2d8195ad831bba021d290",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "907c5575_e0b621cd",
+        "filename": "packages/NetworkStack/src/android/net/util/NetworkStackUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2019-01-24T14:08:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57385970_0b26200a",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "9bbce8f1fbc6ec3b83e2d8195ad831bba021d290",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
