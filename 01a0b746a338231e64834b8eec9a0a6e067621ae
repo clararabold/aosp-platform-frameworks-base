@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aadc789d_9c9b5917",
+        "filename": "core/java/android/net/shared/Inet4AddressUtils.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-01-25T03:02:43Z",
+      "side": 1,
+      "message": "Still not.\n\nSorry I did non mean I didn\u0027t like it where you put it before. I meant there is no way this has unsupported app usage because it\u0027s a new method, so this annotation is putting a useless maintenance burden on us. This is still true in this location.",
+      "range": {
+        "startLine": 134,
+        "startChar": 5,
+        "endLine": 134,
+        "endChar": 24
+      },
+      "revId": "01a0b746a338231e64834b8eec9a0a6e067621ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
