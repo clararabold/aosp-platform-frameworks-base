@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "175642e0_84c9b429",
+        "filename": "api/system-current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 6293,
+      "author": {
+        "id": 1121193
+      },
+      "writtenOn": "2019-01-31T03:18:46Z",
+      "side": 1,
+      "message": "oh no... this is a bad merge, I will fix that in the next patch",
+      "parentUuid": "07f013a2_074ee49c",
+      "range": {
+        "startLine": 6287,
+        "startChar": 4,
+        "endLine": 6293,
+        "endChar": 43
+      },
+      "revId": "5a6c06437370549bfd69f18aaf931d71d21dff0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f63ab57_76d156f3",
         "filename": "telephony/java/android/telephony/TelephonyManager.java",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-01-31T03:11:57Z",
       "side": 1,
       "message": "Do we really want to allow this to be run via reflection?",
+      "range": {
+        "startLine": 6490,
+        "startChar": 4,
+        "endLine": 6490,
+        "endChar": 24
+      },
+      "revId": "5a6c06437370549bfd69f18aaf931d71d21dff0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9868f822_f28fd7de",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 6490,
+      "author": {
+        "id": 1121193
+      },
+      "writtenOn": "2019-01-31T03:18:46Z",
+      "side": 1,
+      "message": "we should disallow reflection given we have an alternative. but this is a CP from mpq@ CL, I think I will address this in a separate CL",
+      "parentUuid": "9f63ab57_76d156f3",
       "range": {
         "startLine": 6490,
         "startChar": 4,
