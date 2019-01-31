@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07f013a2_074ee49c",
+        "filename": "api/system-current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 6293,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2019-01-31T03:11:57Z",
+      "side": 1,
+      "message": "Is your AOSP branch really old?  The annotations shouldn\u0027t get removed.",
+      "range": {
+        "startLine": 6287,
+        "startChar": 4,
+        "endLine": 6293,
+        "endChar": 43
+      },
+      "revId": "5a6c06437370549bfd69f18aaf931d71d21dff0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f63ab57_76d156f3",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 6490,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2019-01-31T03:11:57Z",
+      "side": 1,
+      "message": "Do we really want to allow this to be run via reflection?",
+      "range": {
+        "startLine": 6490,
+        "startChar": 4,
+        "endLine": 6490,
+        "endChar": 24
+      },
+      "revId": "5a6c06437370549bfd69f18aaf931d71d21dff0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
