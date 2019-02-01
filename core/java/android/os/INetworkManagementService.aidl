@@ -46,6 +46,16 @@ interface INetworkManagementService
     void unregisterObserver(INetworkManagementEventObserver obs);
 
     /**
+     * Add a listener to receive events from Netd.
+     */
+    void registerNetdEventListener(IBinder listener);
+
+    /**
+     * Unregister a listener receiving events from Netd.
+     */
+    void unregisterNetdEventListener(IBinder listener);
+
+    /**
      * Returns a list of currently known network interfaces
      */
     String[] listInterfaces();

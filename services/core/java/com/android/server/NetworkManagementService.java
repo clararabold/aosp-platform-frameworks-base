@@ -67,6 +67,7 @@ import android.os.BatteryStats;
 import android.os.Binder;
 import android.os.Handler;
 import android.os.IBinder;
+import android.os.IInterface;
 import android.os.INetworkActivityListener;
 import android.os.INetworkManagementService;
 import android.os.PowerManager;
@@ -214,6 +215,8 @@ public class NetworkManagementService extends INetworkManagementService.Stub
     private CountDownLatch mConnectedSignal = new CountDownLatch(1);
 
     private final RemoteCallbackList<INetworkManagementEventObserver> mObservers =
+            new RemoteCallbackList<>();
+    private final RemoteCallbackList<INetdUnsolicitedEventListener> mNetdListeners =
             new RemoteCallbackList<>();
 
     private final NetworkStatsFactory mStatsFactory = new NetworkStatsFactory();
@@ -403,30 +406,51 @@ public class NetworkManagementService extends INetworkManagementService.Stub
         mObservers.unregister(observer);
     }
 
-    @FunctionalInterface
-    private interface NetworkManagementEventCallback {
-        public void sendCallback(INetworkManagementEventObserver o) throws RemoteException;
+    @Override
+    public void registerNetdEventListener(IBinder listener) {
+        mContext.enforceCallingOrSelfPermission(CONNECTIVITY_INTERNAL, TAG);
+        mNetdListeners.register(INetdUnsolicitedEventListener.Stub.asInterface(listener));
     }
 
-    private void invokeForAllObservers(NetworkManagementEventCallback eventCallback) {
-        final int length = mObservers.beginBroadcast();
+    @Override
+    public void unregisterNetdEventListener(IBinder listener) {
+        mContext.enforceCallingOrSelfPermission(CONNECTIVITY_INTERNAL, TAG);
+        mNetdListeners.unregister(INetdUnsolicitedEventListener.Stub.asInterface(listener));
+    }
+
+    @FunctionalInterface
+    private interface EventCallback<ObserverType extends IInterface> {
+        void sendCallback(ObserverType o) throws RemoteException;
+    }
+
+    private static <T extends IInterface> void invokeForAllObservers(
+            RemoteCallbackList<T> observers, EventCallback<T> eventCallback) {
+        final int length = observers.beginBroadcast();
         try {
             for (int i = 0; i < length; i++) {
                 try {
-                    eventCallback.sendCallback(mObservers.getBroadcastItem(i));
+                    eventCallback.sendCallback(observers.getBroadcastItem(i));
                 } catch (RemoteException | RuntimeException e) {
                 }
             }
         } finally {
-            mObservers.finishBroadcast();
+            observers.finishBroadcast();
         }
+    }
+
+    private void invokeForNMObservers(EventCallback<INetworkManagementEventObserver> callback) {
+        invokeForAllObservers(mObservers, callback);
+    }
+
+    private void invokeForNetdObservers(EventCallback<INetdUnsolicitedEventListener> callback) {
+        invokeForAllObservers(mNetdListeners, callback);
     }
 
     /**
      * Notify our observers of an interface status change
      */
     private void notifyInterfaceStatusChanged(String iface, boolean up) {
-        invokeForAllObservers(o -> o.interfaceStatusChanged(iface, up));
+        invokeForNMObservers(o -> o.interfaceStatusChanged(iface, up));
     }
 
     /**
@@ -434,14 +458,14 @@ public class NetworkManagementService extends INetworkManagementService.Stub
      * (typically, an Ethernet cable has been plugged-in or unplugged).
      */
     private void notifyInterfaceLinkStateChanged(String iface, boolean up) {
-        invokeForAllObservers(o -> o.interfaceLinkStateChanged(iface, up));
+        invokeForNMObservers(o -> o.interfaceLinkStateChanged(iface, up));
     }
 
     /**
      * Notify our observers of an interface addition.
      */
     private void notifyInterfaceAdded(String iface) {
-        invokeForAllObservers(o -> o.interfaceAdded(iface));
+        invokeForNMObservers(o -> o.interfaceAdded(iface));
     }
 
     /**
@@ -452,14 +476,14 @@ public class NetworkManagementService extends INetworkManagementService.Stub
         // our sanity-checking state.
         mActiveAlerts.remove(iface);
         mActiveQuotas.remove(iface);
-        invokeForAllObservers(o -> o.interfaceRemoved(iface));
+        invokeForNMObservers(o -> o.interfaceRemoved(iface));
     }
 
     /**
      * Notify our observers of a limit reached.
      */
     private void notifyLimitReached(String limitName, String iface) {
-        invokeForAllObservers(o -> o.limitReached(limitName, iface));
+        invokeForNMObservers(o -> o.limitReached(limitName, iface));
     }
 
     /**
@@ -507,7 +531,7 @@ public class NetworkManagementService extends INetworkManagementService.Stub
             // have previously seen change reports from the radio.  In that case only
             // the radio is the authority for the current state.
             final boolean active = isActive;
-            invokeForAllObservers(o -> o.interfaceClassDataActivityChanged(
+            invokeForNMObservers(o -> o.interfaceClassDataActivityChanged(
                     Integer.toString(type), active, tsNanos));
         }
 
@@ -696,21 +720,21 @@ public class NetworkManagementService extends INetworkManagementService.Stub
      * Notify our observers of a new or updated interface address.
      */
     private void notifyAddressUpdated(String iface, LinkAddress address) {
-        invokeForAllObservers(o -> o.addressUpdated(iface, address));
+        invokeForNMObservers(o -> o.addressUpdated(iface, address));
     }
 
     /**
      * Notify our observers of a deleted interface address.
      */
     private void notifyAddressRemoved(String iface, LinkAddress address) {
-        invokeForAllObservers(o -> o.addressRemoved(iface, address));
+        invokeForNMObservers(o -> o.addressRemoved(iface, address));
     }
 
     /**
      * Notify our observers of DNS server information received.
      */
     private void notifyInterfaceDnsServerInfo(String iface, long lifetime, String[] addresses) {
-        invokeForAllObservers(o -> o.interfaceDnsServerInfo(iface, lifetime, addresses));
+        invokeForNMObservers(o -> o.interfaceDnsServerInfo(iface, lifetime, addresses));
     }
 
     /**
@@ -718,9 +742,9 @@ public class NetworkManagementService extends INetworkManagementService.Stub
      */
     private void notifyRouteChange(boolean updated, RouteInfo route) {
         if (updated) {
-            invokeForAllObservers(o -> o.routeUpdated(route));
+            invokeForNMObservers(o -> o.routeUpdated(route));
         } else {
-            invokeForAllObservers(o -> o.routeRemoved(route));
+            invokeForNMObservers(o -> o.routeRemoved(route));
         }
     }
 
@@ -728,6 +752,8 @@ public class NetworkManagementService extends INetworkManagementService.Stub
         @Override
         public void onInterfaceClassActivityChanged(boolean isActive,
                 int label, long timestamp, int uid) throws RemoteException {
+            invokeForNetdObservers(o -> o.onInterfaceClassActivityChanged(
+                    isActive, label, timestamp, uid));
             final long timestampNanos;
             if (timestamp <= 0) {
                 timestampNanos = SystemClock.elapsedRealtimeNanos();
@@ -741,18 +767,21 @@ public class NetworkManagementService extends INetworkManagementService.Stub
         @Override
         public void onQuotaLimitReached(String alertName, String ifName)
                 throws RemoteException {
+            invokeForNetdObservers(o -> o.onQuotaLimitReached(alertName, ifName));
             mDaemonHandler.post(() -> notifyLimitReached(alertName, ifName));
         }
 
         @Override
         public void onInterfaceDnsServerInfo(String ifName,
                 long lifetime, String[] servers) throws RemoteException {
+            invokeForNetdObservers(o -> o.onInterfaceDnsServerInfo(ifName, lifetime, servers));
             mDaemonHandler.post(() -> notifyInterfaceDnsServerInfo(ifName, lifetime, servers));
         }
 
         @Override
         public void onInterfaceAddressUpdated(String addr,
                 String ifName, int flags, int scope) throws RemoteException {
+            invokeForNetdObservers(o -> o.onInterfaceAddressUpdated(addr, ifName, flags, scope));
             final LinkAddress address = new LinkAddress(addr, flags, scope);
             mDaemonHandler.post(() -> notifyAddressUpdated(ifName, address));
         }
@@ -760,35 +789,41 @@ public class NetworkManagementService extends INetworkManagementService.Stub
         @Override
         public void onInterfaceAddressRemoved(String addr,
                 String ifName, int flags, int scope) throws RemoteException {
+            invokeForNetdObservers(o -> o.onInterfaceAddressRemoved(addr, ifName, flags, scope));
             final LinkAddress address = new LinkAddress(addr, flags, scope);
             mDaemonHandler.post(() -> notifyAddressRemoved(ifName, address));
         }
 
         @Override
         public void onInterfaceAdded(String ifName) throws RemoteException {
+            invokeForNetdObservers(o -> o.onInterfaceAdded(ifName));
             mDaemonHandler.post(() -> notifyInterfaceAdded(ifName));
         }
 
         @Override
         public void onInterfaceRemoved(String ifName) throws RemoteException {
+            invokeForNetdObservers(o -> o.onInterfaceRemoved(ifName));
             mDaemonHandler.post(() -> notifyInterfaceRemoved(ifName));
         }
 
         @Override
         public void onInterfaceChanged(String ifName, boolean up)
                 throws RemoteException {
+            invokeForNetdObservers(o -> o.onInterfaceChanged(ifName, up));
             mDaemonHandler.post(() -> notifyInterfaceStatusChanged(ifName, up));
         }
 
         @Override
         public void onInterfaceLinkStateChanged(String ifName, boolean up)
                 throws RemoteException {
+            invokeForNetdObservers(o -> o.onInterfaceLinkStateChanged(ifName, up));
             mDaemonHandler.post(() -> notifyInterfaceLinkStateChanged(ifName, up));
         }
 
         @Override
         public void onRouteChanged(boolean updated,
                 String route, String gateway, String ifName) throws RemoteException {
+            invokeForNetdObservers(o -> o.onRouteChanged(updated, route, gateway, ifName));
             final RouteInfo processRoute = new RouteInfo(new IpPrefix(route),
                     ("".equals(gateway)) ? null : InetAddresses.parseNumericAddress(gateway),
                     ifName);
@@ -797,6 +832,7 @@ public class NetworkManagementService extends INetworkManagementService.Stub
 
         @Override
         public void onStrictCleartextDetected(int uid, String hex) throws RemoteException {
+            invokeForNetdObservers(o -> o.onStrictCleartextDetected(uid, hex));
             // Don't need to post to mDaemonHandler because the only thing
             // that notifyCleartextNetwork does is post to a handler
             ActivityManager.getService().notifyCleartextNetwork(uid,

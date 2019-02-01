@@ -32,10 +32,12 @@ import android.net.dhcp.IDhcpServerCallbacks;
 import android.net.ip.IIpClientCallbacks;
 import android.os.Binder;
 import android.os.IBinder;
+import android.os.INetworkManagementService;
 import android.os.Process;
 import android.os.RemoteException;
 import android.os.ServiceManager;
 import android.os.UserHandle;
+import android.util.Log;
 import android.util.Slog;
 
 import com.android.internal.annotations.GuardedBy;
@@ -165,6 +167,22 @@ public class NetworkStack {
         }
     }
 
+    private static void registerNetdUnsolicitedEventListener(Class networkStackService)
+            throws NoSuchMethodException, InvocationTargetException, IllegalAccessException {
+        final IBinder eventListener =
+                (IBinder) networkStackService.getMethod("getNetdUnsolicitedEventListener")
+                        .invoke(null);
+
+        final INetworkManagementService nmService = INetworkManagementService.Stub.asInterface(
+                ServiceManager.getService(Context.NETWORKMANAGEMENT_SERVICE));
+
+        try {
+            nmService.registerNetdEventListener(eventListener);
+        } catch (RemoteException e) {
+            Log.e(TAG, "Error registering network stack with netd", e);
+        }
+    }
+
     /**
      * Start the network stack. Should be called only once on device startup.
      *
@@ -185,6 +203,7 @@ public class NetworkStack {
                     context.getClassLoader());
             connector = (IBinder) service.getMethod("makeConnector", Context.class)
                     .invoke(null, context);
+            registerNetdUnsolicitedEventListener(service);
         } catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException e) {
             Slog.wtf(TAG, "Could not create network stack connector from NetworkStackService");
             // TODO: crash/reboot system here ?

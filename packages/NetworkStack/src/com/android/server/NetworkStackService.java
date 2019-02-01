@@ -31,6 +31,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.ConnectivityManager;
 import android.net.INetd;
+import android.net.INetdUnsolicitedEventListener;
 import android.net.INetworkMonitor;
 import android.net.INetworkMonitorCallbacks;
 import android.net.INetworkStackConnector;
@@ -69,23 +70,41 @@ public class NetworkStackService extends Service {
     private static final String TAG = NetworkStackService.class.getSimpleName();
     private static NetworkStackConnector sConnector;
 
+    private static synchronized IBinder makeConnector(Context context, boolean inProcess) {
+        if (sConnector == null) {
+            sConnector = new NetworkStackConnector(context, inProcess);
+        }
+        return sConnector;
+    }
+
     /**
      * Create a binder connector for the system server to communicate with the network stack.
      *
      * <p>On platforms where the network stack runs in the system server process, this method may
-     * be called directly instead of obtaining the connector by binding to the service.
+     * be called instead of obtaining the connector by binding to the service.
      */
     public static synchronized IBinder makeConnector(Context context) {
+        return makeConnector(context, true);
+    }
+
+    /**
+     * Get the {@link INetdUnsolicitedEventListener} that the NetworkStack uses to listen to netd
+     * events.
+     *
+     * <p>Callers using the NetworkStack in-process must register this listener themselves to
+     * receive events from netd.
+     */
+    public static synchronized IBinder getNetdUnsolicitedEventListener() {
         if (sConnector == null) {
-            sConnector = new NetworkStackConnector(context);
+            return null;
         }
-        return sConnector;
+        return sConnector.mObserverRegistry;
     }
 
     @NonNull
     @Override
     public IBinder onBind(Intent intent) {
-        return makeConnector(this);
+        return makeConnector(this, false);
     }
 
     private static class NetworkStackConnector extends INetworkStackConnector.Stub {
@@ -112,16 +131,18 @@ public class NetworkStackService extends Service {
             return log;
         }
 
-        NetworkStackConnector(Context context) {
+        NetworkStackConnector(Context context, boolean inProcess) {
             mContext = context;
             mNetd = (INetd) context.getSystemService(Context.NETD_SERVICE);
             mObserverRegistry = new NetworkObserverRegistry();
             mCm = context.getSystemService(ConnectivityManager.class);
 
-            try {
-                mObserverRegistry.register(mNetd);
-            } catch (RemoteException e) {
-                mLog.e("Error registering observer on Netd", e);
+            if (!inProcess) {
+                try {
+                    mObserverRegistry.register(mNetd);
+                } catch (RemoteException e) {
+                    mLog.e("Error registering observer on Netd", e);
+                }
             }
         }
 
