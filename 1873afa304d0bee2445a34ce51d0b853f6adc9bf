@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52cc4d30_6f346577",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 3385,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2019-02-26T08:50:54Z",
+      "side": 1,
+      "message": "I think there is no need to setData and setClassName if we just want to redirect to WIFI Settings.\nIs there any reasons that we should call these?",
+      "range": {
+        "startLine": 3383,
+        "startChar": 12,
+        "endLine": 3385,
+        "endChar": 70
+      },
+      "revId": "1873afa304d0bee2445a34ce51d0b853f6adc9bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
