@@ -71,6 +71,7 @@ import android.net.INetworkMonitorCallbacks;
 import android.net.INetworkPolicyListener;
 import android.net.INetworkPolicyManager;
 import android.net.INetworkStatsService;
+import android.net.ITetheringEventListener;
 import android.net.InetAddresses;
 import android.net.IpPrefix;
 import android.net.LinkProperties;
@@ -3763,6 +3764,22 @@ public class ConnectivityService extends IConnectivityManager.Stub
             boolean showEntitlementUi, String callerPkg) {
         ConnectivityManager.enforceTetherChangePermission(mContext, callerPkg);
         mTethering.getLatestTetheringEntitlementValue(type, receiver, showEntitlementUi);
+    }
+
+    /** Register tethering event listener. */
+    @Override
+    public void registerTetheringEventListener(ITetheringEventListener listener,
+            String callerPkg) {
+        ConnectivityManager.enforceTetherChangePermission(mContext, callerPkg);
+        mTethering.registerTetheringEventListener(listener);
+    }
+
+    /** Unregister tethering event listener. */
+    @Override
+    public void unregisterTetheringEventListener(ITetheringEventListener listener,
+            String callerPkg) {
+        ConnectivityManager.enforceTetherChangePermission(mContext, callerPkg);
+        mTethering.unregisterTetheringEventListener(listener);
     }
 
     // Called when we lose the default network and have no replacement yet.
