@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d7cb6ab_2dd5bd59",
+        "filename": "telephony/java/android/telephony/ims/RcsControllerCall.java",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1318036
+      },
+      "writtenOn": "2019-02-27T18:32:33Z",
+      "side": 1,
+      "message": "should this be private?",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "acc7e5691d6995881170739f51337a2fec6937a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02310225_8e133827",
+        "filename": "telephony/java/android/telephony/ims/RcsFileTransferPart.java",
+        "patchSetId": 11
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1318036
+      },
+      "writtenOn": "2019-02-27T18:32:33Z",
+      "side": 1,
+      "message": "can it be final?",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 11
+      },
+      "revId": "acc7e5691d6995881170739f51337a2fec6937a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
