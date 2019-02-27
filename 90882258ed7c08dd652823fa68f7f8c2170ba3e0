@@ -22,6 +22,30 @@
       "revId": "90882258ed7c08dd652823fa68f7f8c2170ba3e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58e48c57_87794c31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2019-02-27T09:43:58Z",
+      "side": 1,
+      "message": "You could use following command to verify it.\n\n$javadoc -doclet com.google.doclava.Doclava -docletpath  doclava.jar -package android.net \u003cfile_path\u003e/ConnectivityManager.java",
+      "parentUuid": "5b9cf473_0b4a01dd",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "90882258ed7c08dd652823fa68f7f8c2170ba3e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
