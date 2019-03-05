@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "bbcd88c7_28d68d70",
+        "filename": "core/java/android/net/NetworkCapabilities.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-03-05T06:32:20Z",
+      "side": 1,
+      "message": "Adding this will trigger an update to the callbacks when it changes. Considering this is @hide it will look spurious to apps. I know there is precedent, but still this is not great.\n\nSo in this change, you have this flag, and a boolean in NAI, and then the URL passed through a callback and only stored in the extras of a notification, ensuring that if we ever need it later we\u0027ll have to make a new change to store it again.\n\nHow about either :\n\n- Just store a Url object in NAI (or better, NetworkMisc) instead. Don\u0027t touch capabilities as apparently you\u0027re just not using them in any place where you couldn\u0027t use NetworkMisc.\n- Store a Url here in NetworkCapabilities, if I missed something and you need some other app to be updated asynchronously (then you\u0027d have the same issue that there is a spurious-looking callback). If we go that road, is there anything wrong with just making it public ?",
+      "range": {
+        "startLine": 304,
+        "startChar": 28,
+        "endLine": 304,
+        "endChar": 53
+      },
+      "revId": "1873afa304d0bee2445a34ce51d0b853f6adc9bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f77b609c_270db5bd",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 3384,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-03-05T06:32:20Z",
+      "side": 1,
+      "message": "This sounds really dangerous, but it\u0027s already like this in l.3417 :/\n\nAt least please create constants",
+      "range": {
+        "startLine": 3384,
+        "startChar": 32,
+        "endLine": 3384,
+        "endChar": 54
+      },
+      "revId": "1873afa304d0bee2445a34ce51d0b853f6adc9bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "52cc4d30_6f346577",
         "filename": "services/core/java/com/android/server/ConnectivityService.java",
         "patchSetId": 3
@@ -22,6 +68,52 @@
       "revId": "1873afa304d0bee2445a34ce51d0b853f6adc9bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a99e74f6_ce47b9a6",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-03-05T06:32:20Z",
+      "side": 1,
+      "message": "While you\u0027re here and added Captor, how about @Captor\u0027ing this guy too ?",
+      "range": {
+        "startLine": 259,
+        "startChar": 4,
+        "endLine": 259,
+        "endChar": 11
+      },
+      "revId": "1873afa304d0bee2445a34ce51d0b853f6adc9bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea2e38dd_ec14d5ce",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-03-05T06:32:20Z",
+      "side": 1,
+      "message": "Not feeling very strongly but it does look a bit weird that this is in setUp(). Normally setUp() is to set up an environment for tests, but captors are part of what specific methods are tested so it feels a bit strange.",
+      "range": {
+        "startLine": 1161,
+        "startChar": 33,
+        "endLine": 1161,
+        "endChar": 44
+      },
+      "revId": "1873afa304d0bee2445a34ce51d0b853f6adc9bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
