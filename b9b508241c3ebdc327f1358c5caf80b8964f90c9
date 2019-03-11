@@ -46,6 +46,30 @@
       "revId": "b9b508241c3ebdc327f1358c5caf80b8964f90c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fbe68c5_0e283cd9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-03-11T09:33:23Z",
+      "side": 1,
+      "message": "Added the reasoning in the cover comment. In essence, this is simply a cleanup because this broadcast is not useful any more ; I found it was not while trying to simplify other things and this broadcast was a large headache to think about with respect to other things.",
+      "parentUuid": "d57aa5a2_1670d659",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "b9b508241c3ebdc327f1358c5caf80b8964f90c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
