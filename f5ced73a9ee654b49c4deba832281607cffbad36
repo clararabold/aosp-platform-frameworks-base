@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10cb06e8_77465efc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2019-03-12T22:38:53Z",
+      "side": 1,
+      "message": "This CL has more changes than this, correct? Do you intend for it to be that way?",
+      "revId": "f5ced73a9ee654b49c4deba832281607cffbad36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
