@@ -16,6 +16,24 @@
       "revId": "f5ced73a9ee654b49c4deba832281607cffbad36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0eb2da3_2973366f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1396528
+      },
+      "writtenOn": "2019-03-15T17:23:40Z",
+      "side": 1,
+      "message": "I updated the commit message to more accurately reflect the changes made in this commit.\n\nThe intent of this CL was to only include work required to inject the instance of RcsControllerCall. That included splitting up some of the classes into the API classes and parcelable descriptors. There should be no functional change in this commit, is there are that is an issue.\n\nHowever, even the splitting of those classes could be in a separate commit, and it would probably be cleaner. If I was starting over, I would have separated those out better. I submitted as is to avoid doing the split and resolving it across the other packages, but I would be happy to split this commit up if you would prefer.",
+      "parentUuid": "10cb06e8_77465efc",
+      "revId": "f5ced73a9ee654b49c4deba832281607cffbad36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
