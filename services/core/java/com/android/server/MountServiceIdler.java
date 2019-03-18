@@ -26,6 +26,7 @@ import android.app.job.JobService;
 import android.content.ComponentName;
 import android.content.Context;
 import android.os.RemoteException;
+import java.util.concurrent.TimeUnit;
 import android.util.Slog;
 
 public class MountServiceIdler extends JobService {
@@ -48,7 +49,7 @@ public class MountServiceIdler extends JobService {
                     mStarted = false;
                 }
             }
-            // ... and try again tomorrow
+            // ... and try again in 10 minutes
             scheduleIdlePass(MountServiceIdler.this);
         }
     };
@@ -98,24 +99,10 @@ public class MountServiceIdler extends JobService {
     public static void scheduleIdlePass(Context context) {
         JobScheduler tm = (JobScheduler) context.getSystemService(Context.JOB_SCHEDULER_SERVICE);
 
-        Calendar calendar = tomorrowMidnight();
-        final long timeToMidnight = calendar.getTimeInMillis() - System.currentTimeMillis();
-
         JobInfo.Builder builder = new JobInfo.Builder(MOUNT_JOB_ID, sIdleService);
         builder.setRequiresDeviceIdle(true);
         builder.setRequiresCharging(true);
-        builder.setMinimumLatency(timeToMidnight);
+        builder.setMinimumLatency(TimeUnit.MINUTES.toMillis(10));
         tm.schedule(builder.build());
-    }
-
-    private static Calendar tomorrowMidnight() {
-        Calendar calendar = Calendar.getInstance();
-        calendar.setTimeInMillis(System.currentTimeMillis());
-        calendar.set(Calendar.HOUR_OF_DAY, 3);
-        calendar.set(Calendar.MINUTE, 0);
-        calendar.set(Calendar.SECOND, 0);
-        calendar.set(Calendar.MILLISECOND, 0);
-        calendar.add(Calendar.DAY_OF_MONTH, 1);
-        return calendar;
     }
 }
