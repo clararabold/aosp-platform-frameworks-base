@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df0ce2e5_dd4040a8",
+        "filename": "telephony/java/android/telephony/ims/RcsMessage.java",
+        "patchSetId": 20
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2019-03-19T16:45:11Z",
+      "side": 1,
+      "message": "protected?\n\nnit: leave a line after.",
+      "revId": "e5914b7dd8e79a38b16b75ca66c53811ba119d17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

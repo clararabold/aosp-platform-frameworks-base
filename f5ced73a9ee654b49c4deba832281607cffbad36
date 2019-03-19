@@ -34,6 +34,24 @@
       "revId": "f5ced73a9ee654b49c4deba832281607cffbad36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9564039_c45521f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2019-03-19T16:45:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c0eb2da3_2973366f",
+      "revId": "f5ced73a9ee654b49c4deba832281607cffbad36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
