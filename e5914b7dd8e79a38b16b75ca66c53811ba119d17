@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "daaacb67_ae83da0f",
+        "filename": "telephony/java/android/telephony/ims/RcsControllerCall.java",
+        "patchSetId": 20
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1396528
+      },
+      "writtenOn": "2019-03-20T20:25:11Z",
+      "side": 1,
+      "message": ":-)",
+      "parentUuid": "1d5c7fa9_38640f0f",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 24
+      },
+      "revId": "e5914b7dd8e79a38b16b75ca66c53811ba119d17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df0ce2e5_dd4040a8",
         "filename": "telephony/java/android/telephony/ims/RcsMessage.java",
         "patchSetId": 20
@@ -39,6 +63,24 @@
       "revId": "e5914b7dd8e79a38b16b75ca66c53811ba119d17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6bda023_faece538",
+        "filename": "telephony/java/android/telephony/ims/RcsMessage.java",
+        "patchSetId": 20
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1396528
+      },
+      "writtenOn": "2019-03-20T20:25:11Z",
+      "side": 1,
+      "message": "Did and added hide to match mId. Also applied this change to RcsThread that had similar situation.",
+      "parentUuid": "df0ce2e5_dd4040a8",
+      "revId": "e5914b7dd8e79a38b16b75ca66c53811ba119d17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
