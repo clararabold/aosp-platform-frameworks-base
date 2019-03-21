@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bc7d39a_b741f07d",
+        "filename": "packages/NetworkStack/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-03-21T11:51:11Z",
+      "side": 1,
+      "message": "Idea : maybe \"Common\" is a more evocative term for this role than \"defaults\", WDYT ?",
+      "range": {
+        "startLine": 41,
+        "startChar": 26,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "54f6892a8c9ae0276c19b7ba5a40e923b05752f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d75f190b_2584d6ed",
+        "filename": "packages/NetworkStack/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-03-21T11:51:11Z",
+      "side": 1,
+      "message": "Is this really the term we want to settle on ? Has that boat sailed already ?",
+      "range": {
+        "startLine": 54,
+        "startChar": 17,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "revId": "54f6892a8c9ae0276c19b7ba5a40e923b05752f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
