@@ -93,6 +93,30 @@
       "revId": "54f6892a8c9ae0276c19b7ba5a40e923b05752f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d524882c_fe9a376c",
+        "filename": "packages/NetworkStack/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-03-22T10:20:08Z",
+      "side": 1,
+      "message": "So what about the rule names and manifest file name ? Do we want to keep InProcess there ?",
+      "parentUuid": "5f4a1e94_296f613b",
+      "range": {
+        "startLine": 54,
+        "startChar": 17,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "revId": "54f6892a8c9ae0276c19b7ba5a40e923b05752f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
