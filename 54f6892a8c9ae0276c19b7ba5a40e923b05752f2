@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "252c437d_da2acc53",
+        "filename": "packages/NetworkStack/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2019-03-22T06:23:34Z",
+      "side": 1,
+      "message": "I don\u0027t have a good preference here but \"Common\" sounds fine: updated.",
+      "parentUuid": "9bc7d39a_b741f07d",
+      "range": {
+        "startLine": 41,
+        "startChar": 26,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "54f6892a8c9ae0276c19b7ba5a40e923b05752f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d75f190b_2584d6ed",
         "filename": "packages/NetworkStack/Android.bp",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "54f6892a8c9ae0276c19b7ba5a40e923b05752f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f4a1e94_296f613b",
+        "filename": "packages/NetworkStack/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2019-03-22T06:23:34Z",
+      "side": 1,
+      "message": "Err no, I just took a bad habit: updated.",
+      "parentUuid": "d75f190b_2584d6ed",
+      "range": {
+        "startLine": 54,
+        "startChar": 17,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "revId": "54f6892a8c9ae0276c19b7ba5a40e923b05752f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
