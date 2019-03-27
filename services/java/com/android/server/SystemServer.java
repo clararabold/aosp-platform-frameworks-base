@@ -113,7 +113,7 @@ import com.android.server.pm.OtaDexoptService;
 import com.android.server.pm.PackageManagerService;
 import com.android.server.pm.ShortcutService;
 import com.android.server.pm.UserManagerService;
-import com.android.server.policy.PhoneWindowManager;
+import com.android.server.policy.WindowManagerPolicy;
 import com.android.server.power.PowerManagerService;
 import com.android.server.power.ShutdownThread;
 import com.android.server.restrictions.RestrictionsManagerService;
@@ -900,7 +900,7 @@ public final class SystemServer {
             mSensorServiceStart = null;
             wm = WindowManagerService.main(context, inputManager,
                     mFactoryTestMode != FactoryTest.FACTORY_TEST_LOW_LEVEL,
-                    !mFirstBoot, mOnlyCore, new PhoneWindowManager());
+                    !mFirstBoot, mOnlyCore, createWindowManagerPolicy());
             ServiceManager.addService(Context.WINDOW_SERVICE, wm, /* allowIsolated= */ false,
                     DUMP_FLAG_PRIORITY_CRITICAL | DUMP_FLAG_PROTO);
             ServiceManager.addService(Context.INPUT_SERVICE, inputManager,
@@ -2003,6 +2003,23 @@ public final class SystemServer {
         //Slog.d(TAG, "Starting service: " + intent);
         context.startServiceAsUser(intent, UserHandle.SYSTEM);
         windowManager.onSystemUiStarted();
+    }
+
+    private WindowManagerPolicy createWindowManagerPolicy() {
+        WindowManagerPolicy wmp = null;
+        final String clsName = mSystemContext.getString(R.string.config_windowManagerPolicyComponent);
+        Class<?> cls = null;
+        try {
+            cls = mSystemContext.getClassLoader().loadClass(clsName);
+        } catch (Throwable e) {
+            reportWtf("Error loading WindowManagerPolicy component: ", e);
+        }
+        try {
+            wmp = (WindowManagerPolicy) cls.newInstance();
+        } catch (Throwable e) {
+            reportWtf("Error creating WindowManagerPolicy component: ", e);
+        }
+        return wmp;
     }
 
     private static void traceBeginAndSlog(@NonNull String name) {

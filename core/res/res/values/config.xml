@@ -3129,6 +3129,9 @@
     -->
     <bool name="config_strongAuthRequiredOnBoot">true</bool>
 
+    <!-- Class name of WindowManagerPolicy. -->
+    <string name="config_windowManagerPolicyComponent" translatable="false">com.android.server.policy.PhoneWindowManager</string>
+
     <!-- Wallpaper cropper package. Used as the default cropper if the active launcher doesn't
          handle wallpaper cropping.
     -->
