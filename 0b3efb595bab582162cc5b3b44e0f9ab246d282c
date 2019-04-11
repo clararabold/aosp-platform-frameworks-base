@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "312b6714_4cbf2edd",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceTv.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1060286
+      },
+      "writtenOn": "2019-04-11T17:51:49Z",
+      "side": 1,
+      "message": "This setting is for responding powering on when  \u003cText/Image View On\u003e is sent.\n\nPower keys should still be respected.",
+      "range": {
+        "startLine": 604,
+        "startChar": 17,
+        "endLine": 604,
+        "endChar": 28
+      },
+      "revId": "0b3efb595bab582162cc5b3b44e0f9ab246d282c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
