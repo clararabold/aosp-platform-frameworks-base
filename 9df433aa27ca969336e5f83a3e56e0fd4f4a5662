@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a48d694_9bb4b304",
+        "filename": "media/java/android/media/ExifInterface.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3813,
+      "author": {
+        "id": 1061057
+      },
+      "writtenOn": "2019-04-12T10:25:50Z",
+      "side": 1,
+      "message": "According to the SDK contract, \"if no byte is available because the end of the stream has been reached, the value -1 is returned.\"",
+      "range": {
+        "startLine": 3811,
+        "startChar": 12,
+        "endLine": 3813,
+        "endChar": 13
+      },
+      "revId": "9df433aa27ca969336e5f83a3e56e0fd4f4a5662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
