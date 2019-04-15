@@ -46,6 +46,30 @@
       "revId": "0b3efb595bab582162cc5b3b44e0f9ab246d282c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ab9b079_210d2f2d",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceTv.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1060286
+      },
+      "writtenOn": "2019-04-15T17:46:39Z",
+      "side": 1,
+      "message": "That changes the semantics of the the setting.\nAuto wake up is basically ONE TOUCH PLAY.\n\nResponding to the power key is different, and in my mind \"explicit\" \nIf this is really needed perhaps we should have a seperate setting like\n\"Allow other CEC devices to turn this device on or off\"\n\nLet me defer to the relevant Product Manager.\n\n+toys@google.com . What is your thought.",
+      "parentUuid": "3cba366f_8f80018e",
+      "range": {
+        "startLine": 604,
+        "startChar": 17,
+        "endLine": 604,
+        "endChar": 28
+      },
+      "revId": "0b3efb595bab582162cc5b3b44e0f9ab246d282c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
