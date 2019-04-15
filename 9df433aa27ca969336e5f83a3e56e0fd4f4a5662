@@ -46,6 +46,30 @@
       "revId": "9df433aa27ca969336e5f83a3e56e0fd4f4a5662",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19d2601f_8cfe4d83",
+        "filename": "media/java/android/media/ExifInterface.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3813,
+      "author": {
+        "id": 1061057
+      },
+      "writtenOn": "2019-04-15T05:44:29Z",
+      "side": 1,
+      "message": "Revised in patchset 4.",
+      "parentUuid": "25faa61f_f8d53fdc",
+      "range": {
+        "startLine": 3811,
+        "startChar": 12,
+        "endLine": 3813,
+        "endChar": 13
+      },
+      "revId": "9df433aa27ca969336e5f83a3e56e0fd4f4a5662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
