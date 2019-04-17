@@ -22,6 +22,30 @@
       "revId": "9900c52689e876c5e10ca95c49092387231c725e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9663476_b93f529f",
+        "filename": "core/java/android/widget/DatePickerCalendarDelegate.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-04-17T10:59:08Z",
+      "side": 1,
+      "message": "PS. Looking further, it looks like the Calendar instance already exists (in mCurrentDate), so perhaps the caller of this method should just be refactored to make use of calendar.getMaximum(Calendar.DAY_OF_MONTH), and this method deleted.\n\nNote that the code depends on Calendar.getInstance(locale) always returning a Gregorian calendar, which is currently the case but seems like a fragile assumption. The fact that mCurrentDate is a mutable field in the abstract base class also makes this code fragile. :/",
+      "parentUuid": "5b84cd3a_c795d17c",
+      "range": {
+        "startLine": 584,
+        "startChar": 0,
+        "endLine": 584,
+        "endChar": 60
+      },
+      "revId": "9900c52689e876c5e10ca95c49092387231c725e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
