@@ -46,6 +46,30 @@
       "revId": "9900c52689e876c5e10ca95c49092387231c725e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de2444d3_74913515",
+        "filename": "core/java/android/widget/DatePickerCalendarDelegate.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1038039
+      },
+      "writtenOn": "2019-04-17T14:49:34Z",
+      "side": 1,
+      "message": "Yeah, see the bug regarding GregorianCalendar - I made a similar suggestion. I\u0027m deliberately making this a MVP. GregorianCalendar roll-over logic can be tricky.\n\nI\u0027m only doing it because bug 28784177 was autoclosing and it is sufficiently simple to resolve by inspection. Anything else would probably involve back-filling UI tests.",
+      "parentUuid": "d9663476_b93f529f",
+      "range": {
+        "startLine": 584,
+        "startChar": 0,
+        "endLine": 584,
+        "endChar": 60
+      },
+      "revId": "9900c52689e876c5e10ca95c49092387231c725e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
