@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b84cd3a_c795d17c",
+        "filename": "core/java/android/widget/DatePickerCalendarDelegate.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-04-17T10:51:27Z",
+      "side": 1,
+      "message": "nit: For a follow-up CL, consider reimplementing this method on top of GregorianCalendar?\n\nSomething like (untested):\n\nif (month \u003c Calendar.JANUARY \u0026\u0026 month \u003e Calendar.DECEMBER) {\n  throw new IllegalArgumentException(\"Invalid month: \" + month);\n}\nCalendar calendar \u003d new GregorianCalendar();\ncalendar.set(year, month, 1);\nreturn calendar.getMaximum(Calendar.DAY_OF_MONTH);",
+      "range": {
+        "startLine": 584,
+        "startChar": 0,
+        "endLine": 584,
+        "endChar": 60
+      },
+      "revId": "9900c52689e876c5e10ca95c49092387231c725e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
