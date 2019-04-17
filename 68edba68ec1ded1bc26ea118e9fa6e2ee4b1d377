@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae8811c4_8a0180e0",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-04-17T06:26:30Z",
+      "side": 1,
+      "message": "I don\u0027t think this is really what this is testing : l.147 is explicitly testing for the app holding the appropriate permission.\n\nKeep in mind the ART reflection restrictions are not absolute. If this comment was accurate and an app could actually come here just by calling a non-public API, then this would be a security issue.",
+      "range": {
+        "startLine": 285,
+        "startChar": 23,
+        "endLine": 285,
+        "endChar": 53
+      },
+      "revId": "68edba68ec1ded1bc26ea118e9fa6e2ee4b1d377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ed8bd09_5544c496",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-04-17T06:26:30Z",
+      "side": 1,
+      "message": "Optional (up to your tastes) : maybe this might be more readable as :\n\nif (mPrivileged) return SUCCESS;\nif (mEncapSocketResourceId \u003d\u003d INVALID_RESOURCE_ID) return ERROR_INVALID_SOCKET;\n\n...but if you prefer the current code please keep it.",
+      "range": {
+        "startLine": 291,
+        "startChar": 11,
+        "endLine": 291,
+        "endChar": 13
+      },
+      "revId": "68edba68ec1ded1bc26ea118e9fa6e2ee4b1d377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9db9d2b_b92d9b61",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-04-17T06:26:30Z",
+      "side": 1,
+      "message": "s/is not registered/is registered/",
+      "range": {
+        "startLine": 293,
+        "startChar": 66,
+        "endLine": 293,
+        "endChar": 83
+      },
+      "revId": "68edba68ec1ded1bc26ea118e9fa6e2ee4b1d377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97fc0a0a_a64fb7c7",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-04-17T06:26:30Z",
+      "side": 1,
+      "message": "It doesn\u0027t look to me like the code can throw this. Instead it throws SecurityException.",
+      "range": {
+        "startLine": 315,
+        "startChar": 21,
+        "endLine": 315,
+        "endChar": 45
+      },
+      "revId": "68edba68ec1ded1bc26ea118e9fa6e2ee4b1d377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76515a2d_1334bcc2",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-04-17T06:26:30Z",
+      "side": 1,
+      "message": "Suggest having some kind of precondition asserting .type is NATT, in prevision of future bugs",
+      "range": {
+        "startLine": 422,
+        "startChar": 57,
+        "endLine": 422,
+        "endChar": 58
+      },
+      "revId": "68edba68ec1ded1bc26ea118e9fa6e2ee4b1d377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
