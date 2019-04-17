@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "a775da37_a84f01d1",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2019-04-17T17:57:47Z",
+      "side": 1,
+      "message": "suggest: \"Stores the NATT keepalive resource ID...\"\n\nAlso, spelling :)",
+      "range": {
+        "startLine": 122,
+        "startChar": 22,
+        "endLine": 122,
+        "endChar": 29
+      },
+      "revId": "68edba68ec1ded1bc26ea118e9fa6e2ee4b1d377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b714c88_a8dde8c7",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2019-04-17T17:57:47Z",
+      "side": 1,
+      "message": "Suggestion: It seems like this is tracking the NATT keepalive resource ID?\n\nPerhaps mKeepaliveResourceId might be clearer?",
+      "range": {
+        "startLine": 166,
+        "startChar": 12,
+        "endLine": 166,
+        "endChar": 28
+      },
+      "revId": "68edba68ec1ded1bc26ea118e9fa6e2ee4b1d377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae8811c4_8a0180e0",
         "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
         "patchSetId": 2
