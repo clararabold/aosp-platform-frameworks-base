@@ -70,6 +70,30 @@
       "revId": "9900c52689e876c5e10ca95c49092387231c725e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5aae8e0_d6f8f60d",
+        "filename": "core/java/android/widget/DatePickerCalendarDelegate.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-04-17T14:50:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "de2444d3_74913515",
+      "range": {
+        "startLine": 584,
+        "startChar": 0,
+        "endLine": 584,
+        "endChar": 60
+      },
+      "revId": "9900c52689e876c5e10ca95c49092387231c725e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
