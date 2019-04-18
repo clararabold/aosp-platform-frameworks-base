@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3bba9bd8_07da63b5",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-04-18T07:12:02Z",
+      "side": 1,
+      "message": "Ah, thanks",
+      "parentUuid": "a775da37_a84f01d1",
+      "range": {
+        "startLine": 122,
+        "startChar": 22,
+        "endLine": 122,
+        "endChar": 29
+      },
+      "revId": "68edba68ec1ded1bc26ea118e9fa6e2ee4b1d377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b714c88_a8dde8c7",
         "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-17T17:57:47Z",
       "side": 1,
       "message": "Suggestion: It seems like this is tracking the NATT keepalive resource ID?\n\nPerhaps mKeepaliveResourceId might be clearer?",
+      "range": {
+        "startLine": 166,
+        "startChar": 12,
+        "endLine": 166,
+        "endChar": 28
+      },
+      "revId": "68edba68ec1ded1bc26ea118e9fa6e2ee4b1d377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96fd4016_97dd7f1e",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-04-18T07:12:02Z",
+      "side": 1,
+      "message": "Given that it will only be used for NATT Keepalive, and it is already inside the keepaliveInfo.\nMaybe one of the following?\n1. mNattResourceId\n2. mNattKeepaliveResourceId\n3. mNattIpsecResourceId\n4. mIpsecResourceId\n\nalso +jchalard@, any preference?",
+      "parentUuid": "9b714c88_a8dde8c7",
       "range": {
         "startLine": 166,
         "startChar": 12,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8f575987_f8dc0792",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-04-18T07:12:02Z",
+      "side": 1,
+      "message": "right, removed.",
+      "parentUuid": "ae8811c4_8a0180e0",
+      "range": {
+        "startLine": 285,
+        "startChar": 23,
+        "endLine": 285,
+        "endChar": 53
+      },
+      "revId": "68edba68ec1ded1bc26ea118e9fa6e2ee4b1d377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ed8bd09_5544c496",
         "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2019-04-17T06:26:30Z",
       "side": 1,
       "message": "Optional (up to your tastes) : maybe this might be more readable as :\n\nif (mPrivileged) return SUCCESS;\nif (mEncapSocketResourceId \u003d\u003d INVALID_RESOURCE_ID) return ERROR_INVALID_SOCKET;\n\n...but if you prefer the current code please keep it.",
+      "range": {
+        "startLine": 291,
+        "startChar": 11,
+        "endLine": 291,
+        "endChar": 13
+      },
+      "revId": "68edba68ec1ded1bc26ea118e9fa6e2ee4b1d377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c673ac87_c6aafe65",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-04-18T07:12:02Z",
+      "side": 1,
+      "message": "Hmm, I\u0027d like to keep this since if resource id is not equal to invalid maybe we want to verify it.\nJust in case if someone tries do something funny with resource id.",
+      "parentUuid": "3ed8bd09_5544c496",
       "range": {
         "startLine": 291,
         "startChar": 11,
@@ -114,6 +210,30 @@
       "revId": "68edba68ec1ded1bc26ea118e9fa6e2ee4b1d377",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26639772_70803053",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-04-18T07:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9db9d2b_b92d9b61",
+      "range": {
+        "startLine": 293,
+        "startChar": 66,
+        "endLine": 293,
+        "endChar": 83
+      },
+      "revId": "68edba68ec1ded1bc26ea118e9fa6e2ee4b1d377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -175,6 +295,30 @@
       "writtenOn": "2019-04-17T06:26:30Z",
       "side": 1,
       "message": "Suggest having some kind of precondition asserting .type is NATT, in prevision of future bugs",
+      "range": {
+        "startLine": 422,
+        "startChar": 57,
+        "endLine": 422,
+        "endChar": 58
+      },
+      "revId": "68edba68ec1ded1bc26ea118e9fa6e2ee4b1d377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "336e8efa_3ff247b9",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-04-18T07:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76515a2d_1334bcc2",
       "range": {
         "startLine": 422,
         "startChar": 57,
