@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "ca2005fe_62620983",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-04-19T07:31:09Z",
+      "side": 1,
+      "message": "Not really, but if you want me to decide I\u0027d choose mNattIpsecResourceId.\n\n(grounds being exactly both of your objections ; mEncapResourceId does not say what kind of resource it is for IpSec, but mKeepaliveResourceId does not say that it is for Natt or IpSec, and this name says all best IMO)",
+      "parentUuid": "96fd4016_97dd7f1e",
+      "range": {
+        "startLine": 166,
+        "startChar": 12,
+        "endLine": 166,
+        "endChar": 28
+      },
+      "revId": "68edba68ec1ded1bc26ea118e9fa6e2ee4b1d377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae8811c4_8a0180e0",
         "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
         "patchSetId": 2
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "Hmm, I\u0027d like to keep this since if resource id is not equal to invalid maybe we want to verify it.\nJust in case if someone tries do something funny with resource id.",
       "parentUuid": "3ed8bd09_5544c496",
+      "range": {
+        "startLine": 291,
+        "startChar": 11,
+        "endLine": 291,
+        "endChar": 13
+      },
+      "revId": "68edba68ec1ded1bc26ea118e9fa6e2ee4b1d377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca072ca3_f2a044a2",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-04-19T07:31:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c673ac87_c6aafe65",
       "range": {
         "startLine": 291,
         "startChar": 11,

@@ -22,6 +22,29 @@
       "revId": "9a6d601117dc90862890dba13bd57e98c5940f24",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c1b15cf_91a14e1d",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-04-19T07:31:09Z",
+      "side": 1,
+      "message": "Ah sorry that\u0027s not what I meant. I meant something like :\n\n  if (mEncapResourceId !\u003d INVALID_RESOURCE_ID) {\n    if (mType !\u003d TYPE_NATT) Log.wtf()",
+      "range": {
+        "startLine": 421,
+        "startChar": 56,
+        "endLine": 421,
+        "endChar": 78
+      },
+      "revId": "9a6d601117dc90862890dba13bd57e98c5940f24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
