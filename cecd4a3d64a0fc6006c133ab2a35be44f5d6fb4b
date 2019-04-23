@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9823617_4b2d1488",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-04-23T07:34:15Z",
+      "side": 1,
+      "message": "Nit : you could have fit this on this line by just saying\n\n  ...keepalive \" + toString());\n\n(maybe don\u0027t bother with this now)",
+      "range": {
+        "startLine": 425,
+        "startChar": 27,
+        "endLine": 425,
+        "endChar": 46
+      },
+      "revId": "cecd4a3d64a0fc6006c133ab2a35be44f5d6fb4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
