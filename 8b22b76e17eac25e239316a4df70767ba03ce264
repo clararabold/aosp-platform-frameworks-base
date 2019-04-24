@@ -22,6 +22,30 @@
       "revId": "8b22b76e17eac25e239316a4df70767ba03ce264",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e26e09f_f976fed4",
+        "filename": "telephony/java/android/telephony/UiccCardInfo.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2019-04-24T22:20:09Z",
+      "side": 1,
+      "message": "Oh I misunderstood the intent of the bug. Let\u0027s just leave it how it is then.",
+      "parentUuid": "73f8b031_3d1be0b6",
+      "range": {
+        "startLine": 129,
+        "startChar": 16,
+        "endLine": 129,
+        "endChar": 24
+      },
+      "revId": "8b22b76e17eac25e239316a4df70767ba03ce264",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
