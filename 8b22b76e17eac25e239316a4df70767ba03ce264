@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73f8b031_3d1be0b6",
+        "filename": "telephony/java/android/telephony/UiccCardInfo.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2019-04-24T22:18:43Z",
+      "side": 1,
+      "message": "If this is public I would rather not add the term physical because all references to slotIdx are eventually going to mean physical slotIdx. Currently it is added only in TelephonyManager AFAICT because that file has references to both logical as well as physical slot.\n\nIf needed we can add it as a comment to the member variable above.",
+      "range": {
+        "startLine": 129,
+        "startChar": 16,
+        "endLine": 129,
+        "endChar": 24
+      },
+      "revId": "8b22b76e17eac25e239316a4df70767ba03ce264",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
