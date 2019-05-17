@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f21539ce_736bc382",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 4000,
+      "author": {
+        "id": 1022843
+      },
+      "writtenOn": "2019-05-17T16:20:21Z",
+      "side": 1,
+      "message": "For concern about \"overwrites the value several times might not be a good design, where it might\n   hard to understand and debug over time.\"\n\nI think the overwriting way clearly match following \"Second step: apply bw changes based on change of state.\": \nfirst, handle TEMPORARY_ALLOW.\nsecond, handle REJECT for blacklist\nthird, handle ALLOW for whitelist.\n\nso, I think the overwriting with comment is better than original if/else/if...",
+      "range": {
+        "startLine": 4000,
+        "startChar": 14,
+        "endLine": 4000,
+        "endChar": 85
+      },
+      "revId": "b708854333ab3884610a11cb88d17e03c62fb96c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb7e880c_46e9265a",
         "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
         "patchSetId": 1
@@ -13,6 +36,24 @@
       "writtenOn": "2019-05-17T12:27:19Z",
       "side": 1,
       "message": "I think the real problem is here.\noldRule\u003dALLOW_METERED -\u003e newRule\u003dNONE, isWhitelisted \u003d true\nbut we still setMeteredNetworkWhitelist(uid, true)\nWhere the setMeteredNetworkWhitelist is out of sync with newRule\n\nIIUC, the code change above changes the transition to avoid it this case.\nBut we may run into the same bug in other scenarios, right?",
+      "revId": "b708854333ab3884610a11cb88d17e03c62fb96c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bee87854_f3f04ba2",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 4073,
+      "author": {
+        "id": 1022843
+      },
+      "writtenOn": "2019-05-17T16:20:21Z",
+      "side": 1,
+      "message": "my code change is to sync iptables rule with User setting.\nWhen User set app in whitelist, Fwk immediately add it to happy_box, regardless of restrictedBgData state.\nWhen User remove app from whitelist, Fwk immediately remove it from happy_box.\nsame logic to blacklist.\n\nFor \"we may run into the same bug in other scenarios, right?\", Could you give me a case ?\n\nThanks",
+      "parentUuid": "cb7e880c_46e9265a",
       "revId": "b708854333ab3884610a11cb88d17e03c62fb96c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
