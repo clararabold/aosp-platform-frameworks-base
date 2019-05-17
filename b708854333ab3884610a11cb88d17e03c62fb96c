@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb7e880c_46e9265a",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 4073,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-05-17T12:27:19Z",
+      "side": 1,
+      "message": "I think the real problem is here.\noldRule\u003dALLOW_METERED -\u003e newRule\u003dNONE, isWhitelisted \u003d true\nbut we still setMeteredNetworkWhitelist(uid, true)\nWhere the setMeteredNetworkWhitelist is out of sync with newRule\n\nIIUC, the code change above changes the transition to avoid it this case.\nBut we may run into the same bug in other scenarios, right?",
+      "revId": "b708854333ab3884610a11cb88d17e03c62fb96c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
