@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "085489fe_5547eb23",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 6509,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-05-20T13:13:49Z",
+      "side": 1,
+      "message": "Can we make this code simpler by making the agent a real agent, and permanently putting it in state BLOCKED? That way we\u0027d never enter this if.\n\nThat would hopefully allow us to remove forLockdown in NetworkMisc.",
+      "range": {
+        "startLine": 6509,
+        "startChar": 16,
+        "endLine": 6509,
+        "endChar": 56
+      },
+      "revId": "aa0c509296995eebddf0dc1f440b5413381c6e79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e1ce7dc6_c87b3b97",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 1
@@ -64,6 +87,29 @@
         "startChar": 27,
         "endLine": 179,
         "endChar": 41
+      },
+      "revId": "aa0c509296995eebddf0dc1f440b5413381c6e79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a65ea448_1f9c0214",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-05-20T13:13:49Z",
+      "side": 1,
+      "message": "If we remove the connected parameter, this can just be \"mLockdownAgent !\u003d null\".",
+      "range": {
+        "startLine": 989,
+        "startChar": 20,
+        "endLine": 989,
+        "endChar": 33
       },
       "revId": "aa0c509296995eebddf0dc1f440b5413381c6e79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -133,6 +179,29 @@
         "startChar": 23,
         "endLine": 1034,
         "endChar": 25
+      },
+      "revId": "aa0c509296995eebddf0dc1f440b5413381c6e79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecc45c5b_243fe5f6",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1479,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-05-20T13:13:49Z",
+      "side": 1,
+      "message": "Per discussion on chat: this looks like one of the few places - maybe the only place - that links together the networkagent and the fake networkagent. This makes the lifecycle of the fake agent hard to understand because it depends on mNetworkInfo.isConnected.\n\nFortunately, it looks like the blocked rules actually have a completely different lifecycle from the VPN networkagent: they don\u0027t go away when the real networkagent is created, they are only ever created when the VPN goes into lockdown mode, and only ever deleted when the VPN goes out of lockdown mode.\n\nTherefore, I think it would be possible to simplify this code further by just keeping the two networkagents independent of each other.",
+      "range": {
+        "startLine": 1479,
+        "startChar": 37,
+        "endLine": 1479,
+        "endChar": 63
       },
       "revId": "aa0c509296995eebddf0dc1f440b5413381c6e79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
