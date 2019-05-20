@@ -125,6 +125,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 public class Vpn {
     private static final String NETWORKTYPE = "VPN";
+    private static final String LOCKDOWN_NETWORKTYPE = "LOCKDOWN";
     private static final String TAG = "Vpn";
     private static final boolean LOGD = true;
 
@@ -172,9 +173,16 @@ public class Vpn {
     private volatile boolean mEnableTeardown = true;
     private final INetworkManagementService mNetd;
     @VisibleForTesting
-    protected VpnConfig mConfig;
+    @Nullable protected VpnConfig mConfig;
+
+    // This is non-null iff this VPN is the currently prepared VPN for this user and VPN
+    // lockdown is enabled.
+    @Nullable NetworkAgent mLockdownAgent;
+
+    // This is non-null iff this VPN is established.
     @VisibleForTesting
     protected NetworkAgent mNetworkAgent;
+
     private final Looper mLooper;
     @VisibleForTesting
     protected final NetworkCapabilities mNetworkCapabilities;
@@ -234,8 +242,7 @@ public class Vpn {
             Log.wtf(TAG, "Problem registering observer", e);
         }
 
-        mNetworkInfo = new NetworkInfo(ConnectivityManager.TYPE_VPN, 0 /* subtype */, NETWORKTYPE,
-                "" /* subtypeName */);
+        mNetworkInfo = makeVpnNetworkInfo(NETWORKTYPE);
         mNetworkCapabilities = new NetworkCapabilities();
         mNetworkCapabilities.addTransportType(NetworkCapabilities.TRANSPORT_VPN);
         mNetworkCapabilities.removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN);
@@ -899,6 +906,11 @@ public class Vpn {
         return lp;
     }
 
+    private static @NonNull NetworkInfo makeVpnNetworkInfo(@NonNull String logTag) {
+        return new NetworkInfo(ConnectivityManager.TYPE_VPN, 0 /* subtype */, logTag,
+                "" /* subtypeName */);
+    }
+
     /**
      * Attempt to perform a seamless handover of VPNs by only updating LinkProperties without
      * registering a new NetworkAgent. This is not always possible if the new VPN configuration
@@ -921,6 +933,50 @@ public class Vpn {
 
         agent.sendLinkProperties(makeLinkProperties());
         return true;
+    }
+
+    /**
+     * Bring up a fake {@link NetworkAgent} that is only used when lockdown VPN is enabled. This
+     * agent provide the list of blocked uids and necessary initializations, and the lifecycle of
+     * the agent is entirely independent from the lifecycle of any VPN on the system. If the agent
+     * already exists, update the given blockedUsers in the {@link NetworkCapabilities}.
+     */
+    @VisibleForTesting
+    protected synchronized void bringUpOrUpdateLockdownAgentPrivileged(
+            @Nullable Set<UidRange> blockedUsers) {
+        // Update NetworkCapabilities
+        // TODO: consider refactoring with agentConnect below.
+        final NetworkCapabilities networkCapabilities = new NetworkCapabilities();
+        networkCapabilities.addTransportType(NetworkCapabilities.TRANSPORT_VPN);
+        networkCapabilities.removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN);
+        networkCapabilities.setEstablishingVpnAppUid(mOwnerUID);
+        networkCapabilities.setUids(blockedUsers);
+
+        // NetworkAgent exists, just update its NetworkCapabilities.
+        if (mLockdownAgent != null) {
+            mLockdownAgent.sendNetworkCapabilities(networkCapabilities);
+            return;
+        }
+
+        // If not, register a new NetworkAgent.
+        final LinkProperties lp = new LinkProperties();
+
+        // Update NetworkInfo
+        NetworkInfo networkInfo = makeVpnNetworkInfo(LOCKDOWN_NETWORKTYPE);
+        networkInfo.setDetailedState(DetailedState.CONNECTING, null, null);
+
+        final NetworkMisc networkMisc = new NetworkMisc();
+        networkMisc.forLockdown = true;
+
+        mLockdownAgent = new NetworkAgent(mLooper, mContext, LOCKDOWN_NETWORKTYPE /* logtag */,
+                networkInfo, networkCapabilities, lp,
+                ConnectivityConstants.VPN_DEFAULT_SCORE, networkMisc,
+                NetworkFactory.SerialNumber.VPN) {
+            @Override
+            public void unwanted() {
+                // This agent is user controlled, not driven by NetworkRequest.
+            }
+        };
     }
 
     private void agentConnect() {
@@ -952,7 +1008,7 @@ public class Vpn {
                     NetworkFactory.SerialNumber.VPN) {
                             @Override
                             public void unwanted() {
-                                // We are user controlled, not driven by NetworkRequest.
+                                // This agent is user controlled, not driven by NetworkRequest.
                             }
                         };
         } finally {
@@ -971,9 +1027,10 @@ public class Vpn {
         }
     }
 
-    private void agentDisconnect(NetworkAgent networkAgent) {
+    @VisibleForTesting
+    void agentDisconnect(@Nullable NetworkAgent networkAgent, @NonNull String logTag) {
         if (networkAgent != null) {
-            NetworkInfo networkInfo = new NetworkInfo(mNetworkInfo);
+            NetworkInfo networkInfo = makeVpnNetworkInfo(logTag);
             networkInfo.setIsAvailable(false);
             networkInfo.setDetailedState(DetailedState.DISCONNECTED, null, null);
             networkAgent.sendNetworkInfo(networkInfo);
@@ -1081,7 +1138,7 @@ public class Vpn {
                 // Remove the old tun's user forwarding rules
                 // The new tun's user rules have already been added above so they will take over
                 // as rules are deleted. This prevents data leakage as the rules are moved over.
-                agentDisconnect(oldNetworkAgent);
+                agentDisconnect(oldNetworkAgent, NETWORKTYPE);
             }
 
             if (oldConnection != null) {
@@ -1360,8 +1417,23 @@ public class Vpn {
             addedRanges.removeAll(mBlockedUsers);
         }
 
+        // TODO: consider rely on lockdown agent to setup lockdown rules.
         setAllowOnlyVpnForUids(false, removedRanges);
         setAllowOnlyVpnForUids(true, addedRanges);
+
+        Log.v(TAG, "setVpnForcedLocked(" + enforce + ") removed:" + removedRanges
+                + " added:" + addedRanges + " blocked:" + mBlockedUsers);
+
+        // Calling multiple times with enforce = true is possible, in that case mBlockedUsers might
+        // contain ranges that were previously blocked. Thus, calling this only after mBlockedUsers
+        // has been updated by setAllowOnlyVpnForUids.
+        if (enforce) {
+            Binder.withCleanCallingIdentity(
+                    () -> bringUpOrUpdateLockdownAgentPrivileged(mBlockedUsers));
+        } else {
+            agentDisconnect(mLockdownAgent, LOCKDOWN_NETWORKTYPE);
+            mLockdownAgent = null;
+        }
     }
 
     /**
