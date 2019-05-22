@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3050c954_bddf2187",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-05-22T03:12:59Z",
+      "side": 1,
+      "message": "Who is this ?\n• The call chain leading here is always through setVpnForcedLocked(true) → updateLockdownAgent(true)\n• But setVpnForcedLocked can be called from a large variety of places. The simplest ones are in onUserAdded and onUserRemoved, which are called by the system server (maybe ultimately it\u0027s the Settings app identity ?)\n\nEither this is meant to keep the UID of the VPN app, in which case I think this is wrong most of the time, or this is meant to keep the UID of the system server anyway, in which case I\u0027d much prefer it was a constant.\n\nAm I missing something ?",
+      "range": {
+        "startLine": 1010,
+        "startChar": 60,
+        "endLine": 1010,
+        "endChar": 73
+      },
+      "revId": "c790eb8379774090fd9108d37f133b1e155754db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8aeb891_e61dd366",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-05-22T03:12:59Z",
+      "side": 1,
+      "message": "Suggest for clarity to pass this instead of reading it from the member. What you get out of this scheme is that it\u0027s clear the list of blocked users must be up-to-date before this is called.",
+      "range": {
+        "startLine": 1011,
+        "startChar": 36,
+        "endLine": 1011,
+        "endChar": 49
+      },
+      "revId": "c790eb8379774090fd9108d37f133b1e155754db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac7b4da5_e9dd6b6c",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-05-22T03:12:59Z",
+      "side": 1,
+      "message": "Do you want to also test in CSTest that the agent has actually been brought up ?",
+      "range": {
+        "startLine": 488,
+        "startChar": 30,
+        "endLine": 488,
+        "endChar": 50
+      },
+      "revId": "c790eb8379774090fd9108d37f133b1e155754db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

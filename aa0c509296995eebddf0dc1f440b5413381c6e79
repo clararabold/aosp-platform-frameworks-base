@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3e6e8342_4b419133",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3063,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-05-22T03:12:59Z",
+      "side": 1,
+      "message": "Then you want a comment I think.",
+      "parentUuid": "75e8479c_697a7b61",
+      "range": {
+        "startLine": 3063,
+        "startChar": 16,
+        "endLine": 3063,
+        "endChar": 23
+      },
+      "revId": "aa0c509296995eebddf0dc1f440b5413381c6e79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "085489fe_5547eb23",
         "filename": "services/core/java/com/android/server/ConnectivityService.java",
         "patchSetId": 1
@@ -271,6 +295,30 @@
       "side": 1,
       "message": "Done, but still using if(enforce) in case mLockdownAgent is out of sync.\n\n// Things may go wrong if mLockdownAgent is out of sync.\nif(mLockdownAgent !\u003d null)\n   agentDisconnect()\nelse\n   bringupLockdownAgent()",
       "parentUuid": "a65ea448_1f9c0214",
+      "range": {
+        "startLine": 989,
+        "startChar": 20,
+        "endLine": 989,
+        "endChar": 33
+      },
+      "revId": "aa0c509296995eebddf0dc1f440b5413381c6e79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c0a2341_0ea95a48",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-05-22T03:12:59Z",
+      "side": 1,
+      "message": "Do you fear something specific or is this a generic fear ?\nWhat I\u0027m getting at is, ISTM we rely on mLockdownAgent being in sync all the time, and if that assumption is wrong then a lot of things will blow up.\n• Is this assumption wrong ? If so, do you know to what extent we can rely on it, and do we want to file a bug to clarify or fix ?\n• Do you know of any specific case where mLockdownAgent is out of sync ?\n• Do you know what the cost of mLockdownAgent being wrong would be ?",
+      "parentUuid": "bd9c956d_5fcc25a7",
       "range": {
         "startLine": 989,
         "startChar": 20,
