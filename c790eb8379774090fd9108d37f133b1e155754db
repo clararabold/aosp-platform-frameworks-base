@@ -163,6 +163,30 @@
       "revId": "c790eb8379774090fd9108d37f133b1e155754db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0576d299_b0e1882f",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-05-27T12:29:23Z",
+      "side": 1,
+      "message": "Makes sense. You\u0027ll probably need to use the CTS that brings up a real VPN agent.\n\nMaybe there is a way to mock enough stuff in CSTest to test this behavior.\n\nIn any case, it\u0027s fine to do it in a followup.",
+      "parentUuid": "7ae86411_cdbb3f75",
+      "range": {
+        "startLine": 488,
+        "startChar": 30,
+        "endLine": 488,
+        "endChar": 50
+      },
+      "revId": "c790eb8379774090fd9108d37f133b1e155754db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
