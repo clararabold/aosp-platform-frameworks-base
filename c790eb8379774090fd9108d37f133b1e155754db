@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7d542227_845a6edf",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 5883,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-05-27T03:10:13Z",
+      "side": 1,
+      "message": "tracking lockdown vpn only",
+      "range": {
+        "startLine": 5883,
+        "startChar": 36,
+        "endLine": 5883,
+        "endChar": 76
+      },
+      "revId": "c790eb8379774090fd9108d37f133b1e155754db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3050c954_bddf2187",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 4
@@ -22,6 +45,30 @@
       "revId": "c790eb8379774090fd9108d37f133b1e155754db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbf955f8_da3df23b",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-05-27T03:10:13Z",
+      "side": 1,
+      "message": "Thanks, in CS this is used for finding the agents that applies to queried uid.\nSo it has to be the same with VPN agent.",
+      "parentUuid": "3050c954_bddf2187",
+      "range": {
+        "startLine": 1010,
+        "startChar": 60,
+        "endLine": 1010,
+        "endChar": 73
+      },
+      "revId": "c790eb8379774090fd9108d37f133b1e155754db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -48,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "928f879c_846bcbb8",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-05-27T03:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8aeb891_e61dd366",
+      "range": {
+        "startLine": 1011,
+        "startChar": 36,
+        "endLine": 1011,
+        "endChar": 49
+      },
+      "revId": "c790eb8379774090fd9108d37f133b1e155754db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac7b4da5_e9dd6b6c",
         "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
         "patchSetId": 4
@@ -59,6 +130,30 @@
       "writtenOn": "2019-05-22T03:12:59Z",
       "side": 1,
       "message": "Do you want to also test in CSTest that the agent has actually been brought up ?",
+      "range": {
+        "startLine": 488,
+        "startChar": 30,
+        "endLine": 488,
+        "endChar": 50
+      },
+      "revId": "c790eb8379774090fd9108d37f133b1e155754db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ae86411_cdbb3f75",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-05-27T03:10:13Z",
+      "side": 1,
+      "message": "Not sure, I\u0027ve got no CONTROL_VPN permission in CSTest when calling vpn.setAlwaysOnPackage.\nNeed more time to dig it, so maybe fix this in follow-up changes?",
+      "parentUuid": "ac7b4da5_e9dd6b6c",
       "range": {
         "startLine": 488,
         "startChar": 30,

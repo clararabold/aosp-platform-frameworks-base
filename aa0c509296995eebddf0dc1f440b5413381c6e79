@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "6582b8bf_6cbc61bf",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3063,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-05-27T03:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e6e8342_4b419133",
+      "range": {
+        "startLine": 3063,
+        "startChar": 16,
+        "endLine": 3063,
+        "endChar": 23
+      },
+      "revId": "aa0c509296995eebddf0dc1f440b5413381c6e79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "085489fe_5547eb23",
         "filename": "services/core/java/com/android/server/ConnectivityService.java",
         "patchSetId": 1
@@ -117,6 +141,30 @@
       "revId": "aa0c509296995eebddf0dc1f440b5413381c6e79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5ba9587_a5d5fc38",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 6509,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-05-27T03:10:13Z",
+      "side": 1,
+      "message": "By offline chat, keeps the flag for now.\nWe could revisit if this is suitable when we see aosp/970486",
+      "parentUuid": "01bb9e71_64552445",
+      "range": {
+        "startLine": 6509,
+        "startChar": 16,
+        "endLine": 6509,
+        "endChar": 56
+      },
+      "revId": "aa0c509296995eebddf0dc1f440b5413381c6e79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -328,6 +376,30 @@
       "revId": "aa0c509296995eebddf0dc1f440b5413381c6e79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "136e9ea4_5fdc0c4a",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-05-27T03:10:13Z",
+      "side": 1,
+      "message": "1. Yes, if someone repeatly calls setVpnForcedLocked with unexpected times.\nOr calls setVpnForcedLocked(false) when it is already false. Then it will be out of sync, right?\ne.g.\nat com.android.server.connectivity.Vpn.bringupLockdownAgent(Vpn.java:1006)\nat com.android.server.connectivity.Vpn.setVpnForcedLocked(Vpn.java:1459)\nat com.android.server.connectivity.Vpn.setAlwaysOnPackageInternal(Vpn.java:522)\nat com.android.server.connectivity.Vpn.loadAlwaysOnPackage(Vpn.java:586)\nat com.android.server.connectivity.Vpn.\u003cinit\u003e(Vpn.java:248)\nat com.android.server.connectivity.VpnTest.createVpn(VpnTest.java:664)\n\n2. Given it is a simple if else now and it only has 1 caller, moves the content inline to the caller, but not sure if it is better.",
+      "parentUuid": "4c0a2341_0ea95a48",
+      "range": {
+        "startLine": 989,
+        "startChar": 20,
+        "endLine": 989,
+        "endChar": 33
+      },
+      "revId": "aa0c509296995eebddf0dc1f440b5413381c6e79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
