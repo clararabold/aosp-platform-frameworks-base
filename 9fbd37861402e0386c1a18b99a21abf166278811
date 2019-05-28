@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a05e761a_9b71e316",
+        "filename": "core/java/android/net/NetworkMisc.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-05-28T07:40:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "633f050a_10d065d0",
+      "range": {
+        "startLine": 81,
+        "startChar": 58,
+        "endLine": 81,
+        "endChar": 59
+      },
+      "revId": "9fbd37861402e0386c1a18b99a21abf166278811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a982291_ad35492b",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-27T12:29:23Z",
       "side": 1,
       "message": "s/are needed to/must/\n\nAlternatively just remove this line. I think the fact that it\u0027s passed as an argument to the method makes it plenty clear. But if you feel it\u0027s still useful, correct it and keep it.",
+      "range": {
+        "startLine": 1450,
+        "startChar": 18,
+        "endLine": 1450,
+        "endChar": 32
+      },
+      "revId": "9fbd37861402e0386c1a18b99a21abf166278811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44193118_4971190c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-05-28T07:40:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a982291_ad35492b",
       "range": {
         "startLine": 1450,
         "startChar": 18,

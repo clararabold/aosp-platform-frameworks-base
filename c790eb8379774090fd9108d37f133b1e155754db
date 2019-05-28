@@ -187,6 +187,30 @@
       "revId": "c790eb8379774090fd9108d37f133b1e155754db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abd0b8b2_95960c93",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-05-28T07:40:32Z",
+      "side": 1,
+      "message": "yes, working on CTS now.",
+      "parentUuid": "0576d299_b0e1882f",
+      "range": {
+        "startLine": 488,
+        "startChar": 30,
+        "endLine": 488,
+        "endChar": 50
+      },
+      "revId": "c790eb8379774090fd9108d37f133b1e155754db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
