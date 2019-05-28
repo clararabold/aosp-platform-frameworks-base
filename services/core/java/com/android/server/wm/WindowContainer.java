@@ -74,6 +74,12 @@ class WindowContainer<E extends WindowContainer> extends ConfigurationContainer<
      */
     static final int ANIMATION_LAYER_HOME = 2;
 
+    /**
+     * One task maybe has some animationleashs
+     * when last children of task do animation leash, we need do rebuild zorder of the task.
+     */
+    static final int LAST_CHILD_LEASH_DESTORY = 1;
+
     @IntDef(prefix = { "ANIMATION_LAYER_" }, value = {
             ANIMATION_LAYER_STANDARD,
             ANIMATION_LAYER_BOOSTED,
@@ -120,6 +126,12 @@ class WindowContainer<E extends WindowContainer> extends ConfigurationContainer<
 
     /** Total number of elements in this subtree, including our own hierarchy element. */
     private int mTreeWeight = 1;
+
+    /**
+     * Number of childrens for this task needszboost flag.
+     * when children animationleash destory, we need rebuild once.
+     */
+    private int mRemainderNeedsZBoostOfChildrens = 0;
 
     /**
      * Indicates whether we are animating and have committed the transaction to reparent our 
@@ -1009,6 +1021,15 @@ class WindowContainer<E extends WindowContainer> extends ConfigurationContainer<
                 wc.assignLayer(t, layer++);
             }
         }
+
+        if (mRemainderNeedsZBoostOfChildrens == LAST_CHILD_LEASH_DESTORY) {
+            layer = 0;
+            for (int j = 0; j < mChildren.size(); ++j) {
+                final WindowContainer wc = mChildren.get(j);
+                wc.assignLayer(t, layer++);
+            }
+            mRemainderNeedsZBoostOfChildrens = 0;
+        }
     }
 
     void assignChildLayers() {
@@ -1023,6 +1044,15 @@ class WindowContainer<E extends WindowContainer> extends ConfigurationContainer<
             }
         }
         return false;
+    }
+
+    void needsZBoostCounts() {
+        mRemainderNeedsZBoostOfChildrens = 0;
+        for (int i = 0; i < mChildren.size(); i++) {
+            if (mChildren.get(i).needsZBoost()) {
+                mRemainderNeedsZBoostOfChildrens++;
+            }
+        }
     }
 
     /**
@@ -1187,6 +1217,13 @@ class WindowContainer<E extends WindowContainer> extends ConfigurationContainer<
         }
     }
 
+    void rebuildNeedsZBoost() {
+        final WindowContainer parent = getParent();
+        if (parent != null) {
+            parent.needsZBoostCounts();
+        }
+    }
+
     @Override
     public void onAnimationLeashCreated(Transaction t, SurfaceControl leash) {
         mLastLayer = -1;
@@ -1196,6 +1233,7 @@ class WindowContainer<E extends WindowContainer> extends ConfigurationContainer<
     @Override
     public void onAnimationLeashDestroyed(Transaction t) {
         mLastLayer = -1;
+        rebuildNeedsZBoost();
         reassignLayer(t);
     }
 
