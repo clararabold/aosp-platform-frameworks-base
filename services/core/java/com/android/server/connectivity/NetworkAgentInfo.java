@@ -282,6 +282,26 @@ public class NetworkAgentInfo implements Comparable<NetworkAgentInfo> {
     }
 
     /**
+     * Inform NetworkAgentInfo that the NetworkMonitor has been/will be destroyed.
+     *
+     * This is an unfortunate necessity to get this object garbage-collected, because the binder
+     * GC system is not smart enough to detect loops, and there is one in which this object is
+     * involved :
+     *     System server             |        NetworkStack
+     *                               |
+     * NetworkMonitorCallbacks  ←----|--- NetworkMonitorCallbacks$Stub$Proxy
+     *          ↓                    |           ↑
+     *   NetworkAgentInfo            |      NetworkMonitor
+     *          ↓                    |           ↑
+     * NetworkMonitor$Stub$Proxy ----|---→ NetworkMonitorImpl
+     *
+     * This method is used to break the loop by nulling out the ref to mNetworkMonitor.
+     */
+    public void onNetworkMonitorDestroyed() {
+        mNetworkMonitor = null;
+    }
+
+    /**
      * Set the NetworkCapabilities on this NetworkAgentInfo. Also attempts to notify NetworkMonitor
      * of the new capabilities, if NetworkMonitor has been created.
      *

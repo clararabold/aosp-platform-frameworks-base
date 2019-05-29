@@ -3023,6 +3023,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
         }
         try {
             nai.networkMonitor().notifyNetworkDisconnected();
+            nai.onNetworkMonitorDestroyed();
         } catch (RemoteException e) {
             e.rethrowAsRuntimeException();
         }
