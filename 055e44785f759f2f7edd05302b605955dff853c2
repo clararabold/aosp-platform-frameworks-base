@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7ab38be0_f24971dd",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 5884,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-05-31T14:45:31Z",
+      "side": 1,
+      "message": "Good point.\nBut it will invalidate lots of existing unit test code that needs to be rewritten.\nby offline chat, I\u0027ll do this in a separate CL.",
+      "parentUuid": "3f8743a0_cb10a272",
+      "range": {
+        "startLine": 5884,
+        "startChar": 8,
+        "endLine": 5884,
+        "endChar": 48
+      },
+      "revId": "055e44785f759f2f7edd05302b605955dff853c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bdc899cf_f6bb669e",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "03aaabac_f62d3a30",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-05-31T14:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdc899cf_f6bb669e",
+      "range": {
+        "startLine": 130,
+        "startChar": 56,
+        "endLine": 130,
+        "endChar": 68
+      },
+      "revId": "055e44785f759f2f7edd05302b605955dff853c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3111efb5_7cd99174",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 7
@@ -68,6 +116,30 @@
       "revId": "055e44785f759f2f7edd05302b605955dff853c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9645e474_8f6f8f1e",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-05-31T14:45:31Z",
+      "side": 1,
+      "message": "Done, Refer to javadoc of bringupLockdownAgent",
+      "parentUuid": "3111efb5_7cd99174",
+      "range": {
+        "startLine": 1450,
+        "startChar": 72,
+        "endLine": 1450,
+        "endChar": 73
+      },
+      "revId": "055e44785f759f2f7edd05302b605955dff853c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
