@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17e9be18_cc7fbeb6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1149384
+      },
+      "writtenOn": "2019-06-12T21:35:07Z",
+      "side": 1,
+      "message": "I think you also need to specify:\nMerged-In: If751f7264eebdedd9a23f8dbb33e1cc1fab00951\n\nto prevent this from merging into master. Likewise for the other 2 patches.",
+      "revId": "4caec6ecf95b1e2c7d00c34d1a3df0bcc50075fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
