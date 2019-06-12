@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea19d7f3_f1cbc59d",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 11
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-06-12T09:24:02Z",
+      "side": 1,
+      "message": "There are now three copies of this code, maybe you want to make a makeVpnNetworkInfo(tag) helper ?",
+      "range": {
+        "startLine": 1057,
+        "startChar": 38,
+        "endLine": 1057,
+        "endChar": 53
+      },
+      "revId": "e464c0f4e82a5f34042542b29a7db7e8749af5dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
