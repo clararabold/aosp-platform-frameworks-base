@@ -1150,7 +1150,8 @@ public class Vpn {
         return tun;
     }
 
-    private boolean isRunningLocked() {
+    @VisibleForTesting
+    protected boolean isRunningLocked() {
         return mNetworkAgent != null && mInterface != null;
     }
 

@@ -95,6 +95,7 @@ import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
 import android.annotation.NonNull;
+import android.annotation.Nullable;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
@@ -1009,6 +1010,12 @@ public class ConnectivityServiceTest {
         }
 
         @Override
+        protected boolean isRunningLocked() {
+            // Same as isCallerEstablishedOwnerLocked, except does not enforce caller to be VPN UID.
+            return mConnected;
+        }
+
+        @Override
         protected boolean isCallerEstablishedOwnerLocked() {
             return mConnected;  // Similar trickery
         }
@@ -1306,6 +1313,8 @@ public class ConnectivityServiceTest {
         setCaptivePortalMode(Settings.Global.CAPTIVE_PORTAL_MODE_PROMPT);
         setAlwaysOnNetworks(false);
         setPrivateDnsSettings(PRIVATE_DNS_MODE_OFF, "ignored.example.com");
+
+        NetworkStatsFactory.updateVpnInfos(new VpnInfo[0]);
     }
 
     @After
@@ -1324,6 +1333,7 @@ public class ConnectivityServiceTest {
             mEthernetNetworkAgent = null;
         }
         FakeSettingsProvider.clearSettingsProvider();
+        NetworkStatsFactory.updateVpnInfos(new VpnInfo[0]);
     }
 
     private void mockDefaultPackages() throws Exception {
@@ -5671,6 +5681,70 @@ public class ConnectivityServiceTest {
                 && !caps.hasTransport(TRANSPORT_CELLULAR) && !caps.hasTransport(TRANSPORT_WIFI)
                 && !caps.hasCapability(NET_CAPABILITY_NOT_METERED),
                 vpnNetworkAgent);
+
+        mMockVpn.disconnect();
+    }
+
+    private void verifyVpnInfoContains(@Nullable String underlyingNetwork) {
+        final VpnInfo[] vpnInfos = NetworkStatsFactory.getVpnInfos();
+        assertEquals(1, vpnInfos.length);
+        final VpnInfo vpnInfo = vpnInfos[0];
+        assertEquals(1, vpnInfo.underlyingIfaces.length);
+        assertEquals(underlyingNetwork, vpnInfo.underlyingIfaces[0]);
+    }
+
+    @Test
+    public void vpnWithNullUnderlyingNetworks_updatesVpnInfo() {
+        final int uid = Process.myUid();
+
+        final MockNetworkAgent vpnNetworkAgent = new MockNetworkAgent(TRANSPORT_VPN);
+        final ArraySet<UidRange> ranges = new ArraySet<>();
+        ranges.add(new UidRange(uid, uid));
+        mMockVpn.setNetworkAgent(vpnNetworkAgent);
+        mMockVpn.connect();
+        mMockVpn.setUids(ranges);
+        vpnNetworkAgent.connect(true /* validated */, false /* hasInternet */);
+        waitForIdle();
+
+        // Since VPN has no underlying networks, VpnInfo should be empty at this point.
+        assertEquals(new VpnInfo[0], NetworkStatsFactory.getVpnInfos());
+
+        // Connect to Cell; Cell is the default network.
+        mCellNetworkAgent = new MockNetworkAgent(TRANSPORT_CELLULAR);
+        mCellNetworkAgent.connect(true);
+        final LinkProperties cellLp = new LinkProperties();
+        cellLp.setInterfaceName(MOBILE_IFNAME);
+        mCellNetworkAgent.sendLinkProperties(cellLp);
+        waitForIdle();
+
+        // Cell should now be the underlying network.
+        verifyVpnInfoContains(MOBILE_IFNAME);
+
+        // Connect to WiFi; WiFi is the new default.
+        mWiFiNetworkAgent = new MockNetworkAgent(TRANSPORT_WIFI);
+        mWiFiNetworkAgent.addCapability(NET_CAPABILITY_NOT_METERED);
+        mWiFiNetworkAgent.connect(true);
+        final LinkProperties wifiLp = new LinkProperties();
+        wifiLp.setInterfaceName(WIFI_IFNAME);
+        mWiFiNetworkAgent.sendLinkProperties(wifiLp);
+        waitForIdle();
+
+        // WiFi should now be the underlying network.
+        verifyVpnInfoContains(WIFI_IFNAME);
+
+        // Disconnect Cell. The default network did not change, so there shouldn't be any changes in
+        // the capabilities.
+        mCellNetworkAgent.disconnect();
+        waitForIdle();
+
+        verifyVpnInfoContains(WIFI_IFNAME);
+
+        // Disconnect wifi too. Now there is no default network.
+        mWiFiNetworkAgent.disconnect();
+        waitForIdle();
+
+        // And thus, VPN should have no underlying networks.
+        assertEquals(new VpnInfo[0], NetworkStatsFactory.getVpnInfos());
 
         mMockVpn.disconnect();
     }
