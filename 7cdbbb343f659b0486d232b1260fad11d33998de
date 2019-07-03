@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbd1da0c_7dd4777b",
+        "filename": "core/java/android/net/NetworkMisc.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-07-03T04:35:50Z",
+      "side": 1,
+      "message": "Do we actually need this boolean? What was the reason we can\u0027t just look at the state and check if the state is BLOCKED? Maybe add TODOs for it.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "7cdbbb343f659b0486d232b1260fad11d33998de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69426563_cf70b4a9",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 6479,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-07-03T04:35:50Z",
+      "side": 1,
+      "message": "Nit: looks like this should be indented further and not aligned with the previous line, because it\u0027s inside the parentheses that start with \"state \u003d\u003d NetworkInfo.State.CONNECTING \u0026\u0026 networkAgent.isVPN()\".",
+      "range": {
+        "startLine": 6479,
+        "startChar": 16,
+        "endLine": 6479,
+        "endChar": 56
+      },
+      "revId": "7cdbbb343f659b0486d232b1260fad11d33998de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d8264f1_e5cc650a",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-07-03T04:35:50Z",
+      "side": 1,
+      "message": "Might want to add a comment explaining that this object is non-null iff this VPN is the current prepared VPN for this user and VPN lockdown is enabled.\n\n(assuming that\u0027s correct)",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 42
+      },
+      "revId": "7cdbbb343f659b0486d232b1260fad11d33998de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c428acce_1d84a31b",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-07-03T04:35:50Z",
+      "side": 1,
+      "message": "... and that this one is non-null iff this VPN is established.\n\n(assuming that\u0027s correct)",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 181,
+        "endChar": 41
+      },
+      "revId": "7cdbbb343f659b0486d232b1260fad11d33998de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ed0501e_d28c435c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-07-03T04:35:50Z",
+      "side": 1,
+      "message": "already exists",
+      "range": {
+        "startLine": 970,
+        "startChar": 7,
+        "endLine": 970,
+        "endChar": 23
+      },
+      "revId": "7cdbbb343f659b0486d232b1260fad11d33998de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19a8e864_a01ed186",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-07-03T04:35:50Z",
+      "side": 1,
+      "message": "Nit: bringUp? (Generally, \"bringup\" seems to be used a noun; \"bring up\" is a verb)",
+      "range": {
+        "startLine": 973,
+        "startChar": 32,
+        "endLine": 973,
+        "endChar": 39
+      },
+      "revId": "7cdbbb343f659b0486d232b1260fad11d33998de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef362129_a45729fe",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-07-03T04:35:50Z",
+      "side": 1,
+      "message": "Looks like a fair bit of the code in this method already exists in agentConnect just below. Suggest refactoring or adding a TODO to refactor.",
+      "range": {
+        "startLine": 975,
+        "startChar": 0,
+        "endLine": 979,
+        "endChar": 50
+      },
+      "revId": "7cdbbb343f659b0486d232b1260fad11d33998de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bd1ccdf_53c747eb",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-07-03T04:35:50Z",
+      "side": 1,
+      "message": "Suggest adding a blank line and a comment.\n\n    // We have an existing NetworkAgent. Just update its NetworkCapabilities.",
+      "range": {
+        "startLine": 980,
+        "startChar": 0,
+        "endLine": 983,
+        "endChar": 9
+      },
+      "revId": "7cdbbb343f659b0486d232b1260fad11d33998de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a96288e_80f97258",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-07-03T04:35:50Z",
+      "side": 1,
+      "message": "// If not, register a new NetworkAgent.\n\nISTM that the \"// Update LinkProperties\" comment is not correct, because the LinkProperties are not being updated, they are being created from scratch. (and they are empty anyway).",
+      "range": {
+        "startLine": 985,
+        "startChar": 8,
+        "endLine": 985,
+        "endChar": 32
+      },
+      "revId": "7cdbbb343f659b0486d232b1260fad11d33998de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff801c62_237ac178",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-07-03T04:35:50Z",
+      "side": 1,
+      "message": "Is it wise to run only this code with calling identity cleared, and not the rest of the method? The code looks correct today but if someone adds code to it later they might run it with the caller\u0027s identity. I wonder if it\u0027s worth renaming this function to bringupOrUpdateLockdownAgentPrivileged and run all of it with a clean calling identity?",
+      "range": {
+        "startLine": 995,
+        "startChar": 8,
+        "endLine": 995,
+        "endChar": 47
+      },
+      "revId": "7cdbbb343f659b0486d232b1260fad11d33998de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aa9df97_706b23f9",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-07-03T04:35:50Z",
+      "side": 1,
+      "message": "It\u0027s really not obvious why (or even if) mBlockedUsers is correct here.\n\nWhen I first looked at this, the question I had was: the UID ranges of the lockdown NetworkAgent should be the UIDs that cannot use networking, right? If so, then isn\u0027t that \"addedRanges\", not \"mBlockedUsers\"? Or are \"addedRanges\" and \"mBlockedUsers\" the same?\n\nThe reason for this is that mBlockedUsers does not appear to be modified by this method. You have to look carefully to see that it\u0027s modified by calling setAllowOnlyVpnForUids. We should add a comment here to explain.",
+      "range": {
+        "startLine": 1453,
+        "startChar": 41,
+        "endLine": 1453,
+        "endChar": 54
+      },
+      "revId": "7cdbbb343f659b0486d232b1260fad11d33998de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
