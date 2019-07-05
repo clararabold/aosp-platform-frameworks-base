@@ -252,6 +252,29 @@
       "revId": "7cdbbb343f659b0486d232b1260fad11d33998de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b03c961_578c9234",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-07-05T04:00:02Z",
+      "side": 1,
+      "message": "Given that Vpn is the actual class under test here, using a spy and modifying the behaviour of the object seems dangerous because it could hide bugs. Particularly, it could make things very difficult to test in the future if bringupOrUpdateLockdownAgent modifies class state.\n\nIdeally, the test would just mock (or spy) out the *dependencies* of the VPN class, not the class itself. Is it feasible to do this? I see that this method calls \"new NetworkAgent\". Can we mock this out by ensuring that when mContext.getSystemService(eq(Context.CONNECTIVITY_SERVICE)) is called, it returns a mock ConnectivityManager?",
+      "range": {
+        "startLine": 653,
+        "startChar": 0,
+        "endLine": 655,
+        "endChar": 76
+      },
+      "revId": "7cdbbb343f659b0486d232b1260fad11d33998de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
