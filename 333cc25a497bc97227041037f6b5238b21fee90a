@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9591d6b3_f3e065f9",
+        "filename": "telephony/java/android/telephony/SmsManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2019-07-11T00:24:50Z",
+      "side": 1,
+      "message": "Actually I take my earlier comment back. What is the usecase of this API? Who would be the caller? Depending on that we can decide if this really needs to be a public API.\n\nEither way, this requires the SMS permission and that should be documented.",
+      "revId": "333cc25a497bc97227041037f6b5238b21fee90a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
