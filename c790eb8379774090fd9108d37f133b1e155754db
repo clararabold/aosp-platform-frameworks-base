@@ -211,6 +211,30 @@
       "revId": "c790eb8379774090fd9108d37f133b1e155754db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "442271bb_60393e2a",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-07-11T06:51:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abd0b8b2_95960c93",
+      "range": {
+        "startLine": 488,
+        "startChar": 30,
+        "endLine": 488,
+        "endChar": 50
+      },
+      "revId": "c790eb8379774090fd9108d37f133b1e155754db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
