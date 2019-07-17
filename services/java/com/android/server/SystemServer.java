@@ -1671,6 +1671,21 @@ public final class SystemServer {
         mSystemServiceManager.startService(StatsCompanionService.Lifecycle.class);
         traceEnd();
 
+        // In safemode, inform ActivityManager and PackageManager of information
+        // Additionally disable the JIT for the system_server process
+        if (safeMode) {
+            traceBeginAndSlog("EnterSafeModeAndDisableJitCompilation");
+            mActivityManagerService.enterSafeMode();
+            // Disable the JIT for the system_server process
+            VMRuntime.getRuntime().disableJitCompilation();
+            traceEnd();
+        } else {
+            // Enable the JIT for the system_server process
+            traceBeginAndSlog("StartJitCompilation");
+            VMRuntime.getRuntime().startJitCompilation();
+            traceEnd();
+        }
+
         // MMS service broker
         traceBeginAndSlog("StartMmsService");
         mmsService = mSystemServiceManager.startService(MmsServiceBroker.class);
