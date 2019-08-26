@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29a91f4f_25b18d35",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-08-26T05:59:53Z",
+      "side": 1,
+      "message": "currently",
+      "range": {
+        "startLine": 180,
+        "startChar": 44,
+        "endLine": 180,
+        "endChar": 51
+      },
+      "revId": "3aef145af7061759d9b77466bee4635a5f15bb4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bf9630f_f9a7bab4",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-08-26T05:59:53Z",
+      "side": 1,
+      "message": "contain ranges that were previously",
+      "range": {
+        "startLine": 1462,
+        "startChar": 11,
+        "endLine": 1462,
+        "endChar": 33
+      },
+      "revId": "3aef145af7061759d9b77466bee4635a5f15bb4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
