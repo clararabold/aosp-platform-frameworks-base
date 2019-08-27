@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33d437f0_68e8d7b5",
+        "filename": "core/java/android/net/MacAddress.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-08-27T06:06:16Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s a good idea to remove the test, and I still think this should be factored with the above code. I suggest something like this :\n\ncreateRandomUnicastAddress() {\n  createRandomUnicastAddress(null, new SecureRandom());\n}\n\ncreateRandomUnicastAddress(MacAddress base, Random r) {\n  long addr;\n  if (null \u003d\u003d base) {\n    addr \u003d r.nextLong() \u0026 VALID_LONG_MASK;\n  } else {\n    addr \u003d masked stuff\n  }\n  addr |\u003d ...\n  addr \u0026\u003d ...\n  if (equals) return createRandomUnicastAddres(base, r);\n  return mac;\n}",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 46
+      },
+      "revId": "83a72f59f80b3e7b686bf0d1cef8bbff2a5e05be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
