@@ -520,6 +520,30 @@
     },
     {
       "key": {
+        "uuid": "349ab9c4_5658b254",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-08-30T14:26:23Z",
+      "side": 1,
+      "message": "Not sure how to proceed this one,\nFor 1, I\u0027m not sure if I can trust all code that calls new NetworkAgent.\nFor 2, If I read this correctly, looks like some binder call paths don\u0027t go through prepare(), e.g. setAlwaysOnPackage -\u003e setAlwaysOnPackageInternal -\u003e setVpnForcedLocked -\u003e bringupOrUpdateLockdownAgent.\n\nThus I\u0027m slightly prefer lorenzo\u0027s suggestion.\nSee if the new patch works for you.",
+      "parentUuid": "ef8d1bb8_437fb2ac",
+      "range": {
+        "startLine": 995,
+        "startChar": 8,
+        "endLine": 995,
+        "endChar": 47
+      },
+      "revId": "7cdbbb343f659b0486d232b1260fad11d33998de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1aa9df97_706b23f9",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 12
@@ -588,6 +612,30 @@
       "revId": "7cdbbb343f659b0486d232b1260fad11d33998de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98ab4ddd_d45dc841",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-08-30T14:26:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe8a4b60_bf8a6f88",
+      "range": {
+        "startLine": 1453,
+        "startChar": 41,
+        "endLine": 1453,
+        "endChar": 54
+      },
+      "revId": "7cdbbb343f659b0486d232b1260fad11d33998de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
