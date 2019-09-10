@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7a1d241_8c00f56d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2019-09-10T01:46:03Z",
+      "side": 1,
+      "message": "Nit: could we put more content here to explain why this happened? I mean we put the notification in current position for certain reason but looks that it\u0027s not a right place. I understand it\u0027s better to notify with the updated code to fix the flaky issue. Is that possible to maybe explain more?\nFeel free to ignore this if it\u0027s a trivial question.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 1
+      },
+      "revId": "b96bb9c785615789c6bd82aa1c00ef0691c038b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a88cf2ee_2ecda5c6",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2019-09-10T01:46:03Z",
+      "side": 1,
+      "message": "Why do not not put the reason as parameter of cleanupStoppedKeepalive like \nprivate void cleanupStoppedKeepalive(NetworkAgentInfo nai, int slot, int reason)?\nLook that it\u0027s used only inside cleanupStoppedKeepalive() it should be fine to send it into the function? We do not need to store that.",
+      "range": {
+        "startLine": 377,
+        "startChar": 20,
+        "endLine": 377,
+        "endChar": 43
+      },
+      "revId": "b96bb9c785615789c6bd82aa1c00ef0691c038b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8eec4e3_8f016ed3",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2019-09-10T01:46:03Z",
+      "side": 1,
+      "message": "When we put the notification logic here, we will trigger two notifications for each ki from handleStopAllKeepalives() for NOT_STARTED case?(One from ki.stop, the other from cleanupStoppedKeepalive()) Is that expected or I miss something?",
+      "range": {
+        "startLine": 481,
+        "startChar": 17,
+        "endLine": 481,
+        "endChar": 40
+      },
+      "revId": "b96bb9c785615789c6bd82aa1c00ef0691c038b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
