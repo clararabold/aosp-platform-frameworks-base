@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c2052e56_2f66c803",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-09-10T05:51:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7a1d241_8c00f56d",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 1
+      },
+      "revId": "b96bb9c785615789c6bd82aa1c00ef0691c038b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a88cf2ee_2ecda5c6",
         "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b4ee1502_3ee2cf38",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-09-10T05:51:40Z",
+      "side": 1,
+      "message": "Because for async events, the reason we get in handleEventSocketKeepalive is the stop result (SUCCESS/FAIL) but not the reason of why we stop.\nAnd the reason of why we stop is already lost at that time, that is why I need to store it.",
+      "parentUuid": "a88cf2ee_2ecda5c6",
+      "range": {
+        "startLine": 377,
+        "startChar": 20,
+        "endLine": 377,
+        "endChar": 43
+      },
+      "revId": "b96bb9c785615789c6bd82aa1c00ef0691c038b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e8eec4e3_8f016ed3",
         "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2019-09-10T01:46:03Z",
       "side": 1,
       "message": "When we put the notification logic here, we will trigger two notifications for each ki from handleStopAllKeepalives() for NOT_STARTED case?(One from ki.stop, the other from cleanupStoppedKeepalive()) Is that expected or I miss something?",
+      "range": {
+        "startLine": 481,
+        "startChar": 17,
+        "endLine": 481,
+        "endChar": 40
+      },
+      "revId": "b96bb9c785615789c6bd82aa1c00ef0691c038b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90aa6c14_c08e2ab6",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-09-10T05:51:40Z",
+      "side": 1,
+      "message": "Yes but no, it will be silently discarded since the binder is no longer exist after we triggered the first notification.\nIt is possible to filter like this:\nfor (KeepaliveInfo ki : kalist) {\n      ki.stop(reason);\n      if(ki.mStartedState \u003d\u003d NOT_STARTED) continue;\n      cleanupStoppedKeepalive(nai, ki.mSlot);\n}\n\nBut it would be ugly, hence I\u0027ll keep the code as is.\nFeel free to raise concern.",
+      "parentUuid": "e8eec4e3_8f016ed3",
       "range": {
         "startLine": 481,
         "startChar": 17,
