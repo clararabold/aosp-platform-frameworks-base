@@ -50,11 +50,20 @@ public class TcpKeepalivePacketData extends KeepalivePacketData implements Parce
     /** TCP RCV window scale. */
     public final int tcpWndScale;
 
-    /** IP TOS. */
+    /** IPv4 TOS. */
     public final int ipTos;
 
-    /** IP TTL. */
+    /** IPv4 TTL. */
     public final int ipTtl;
+
+    /** IPv6 Traffic class */
+    public final int ip6TClass;
+
+    /** IPv6 Flow label */
+    public final int ip6FlowLabel;
+
+    /** IPv6 Hop limit */
+    public final int ip6HLimit;
 
     private static final int IPV4_HEADER_LENGTH = 20;
     private static final int IPV6_HEADER_LENGTH = 40;
@@ -73,6 +82,9 @@ public class TcpKeepalivePacketData extends KeepalivePacketData implements Parce
         tcpWndScale = tcpDetails.rcvWndScale;
         ipTos = tcpDetails.tos;
         ipTtl = tcpDetails.ttl;
+        ip6TClass = tcpDetails.tClass;
+        ip6FlowLabel = tcpDetails.flowLabel;
+        ip6HLimit = tcpDetails.hLimit;
     }
 
     /**
@@ -87,18 +99,16 @@ public class TcpKeepalivePacketData extends KeepalivePacketData implements Parce
                     && (tcpDetails.dstAddress.length == 4 /* V4 IP length */)) {
                 packet = buildV4Packet(tcpDetails);
             } else {
-                // TODO: support ipv6
-                throw new InvalidPacketException(ERROR_INVALID_IP_ADDRESS);
+                packet = buildV6Packet(tcpDetails);
             }
             return new TcpKeepalivePacketData(tcpDetails, packet);
         } catch (UnknownHostException e) {
             throw new InvalidPacketException(ERROR_INVALID_IP_ADDRESS);
         }
-
     }
 
     /**
-     * Build ipv4 tcp keepalive packet, not including the link-layer header.
+     * Build IPv4 tcp keepalive packet, not including the link-layer header.
      */
     // TODO : if this code is ever moved to the network stack, factorize constants with the ones
     // over there.
@@ -134,7 +144,36 @@ public class TcpKeepalivePacketData extends KeepalivePacketData implements Parce
         return buf.array();
     }
 
-    // TODO: add buildV6Packet.
+    /**
+     * Build IPv6 tcp keepalive packet, not including the link-layer header.
+     */
+    private static byte[] buildV6Packet(TcpKeepalivePacketDataParcelable tcpDetails) {
+        final int length = IPV6_HEADER_LENGTH + TCP_HEADER_LENGTH;
+        ByteBuffer buf = ByteBuffer.allocate(length);
+        buf.order(ByteOrder.BIG_ENDIAN);
+        buf.putInt((0x6 & 0xf) << 28 | (tcpDetails.tClass & 0xff) << 20
+                | (tcpDetails.flowLabel & 0xfffff));
+        buf.putShort((short) TCP_HEADER_LENGTH);         // Payload length
+        buf.put((byte) OsConstants.IPPROTO_TCP);         // Next header
+        buf.put((byte) tcpDetails.hLimit);               // Hop limit
+        buf.put(tcpDetails.srcAddress);
+        buf.put(tcpDetails.dstAddress);
+        buf.putShort((short) tcpDetails.srcPort);
+        buf.putShort((short) tcpDetails.dstPort);
+        buf.putInt(tcpDetails.seq);                      // Sequence number
+        buf.putInt(tcpDetails.ack);                      // ACK
+        buf.putShort((short) 0x5010);                    // hlen=5, flags=ACK
+        buf.putShort((short) (tcpDetails.rcvWnd >> tcpDetails.rcvWndScale));    // Window size
+        final int tcpChecksumOffset = buf.position();
+        buf.putShort((short) 0);                         // TCP checksum
+        // URG is not set therefore the urgent pointer is zero.
+        buf.putShort((short) 0);                         // Urgent pointer
+
+        buf.putShort(tcpChecksumOffset, IpUtils.tcpChecksum(
+                buf, 0, IPV6_HEADER_LENGTH, TCP_HEADER_LENGTH));
+
+        return buf.array();
+    }
 
     @Override
     public boolean equals(@Nullable final Object o) {
@@ -149,13 +188,16 @@ public class TcpKeepalivePacketData extends KeepalivePacketData implements Parce
                 && this.tcpWnd == other.tcpWnd
                 && this.tcpWndScale == other.tcpWndScale
                 && this.ipTos == other.ipTos
-                && this.ipTtl == other.ipTtl;
+                && this.ipTtl == other.ipTtl
+                && this.ip6TClass == other.ip6TClass
+                && this.ip6FlowLabel == other.ip6FlowLabel
+                && this.ip6HLimit == other.ip6HLimit;
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(srcAddress, dstAddress, srcPort, dstPort, tcpAck, tcpSeq, tcpWnd,
-                tcpWndScale, ipTos, ipTtl);
+                tcpWndScale, ipTos, ipTtl, ip6TClass, ip6FlowLabel, ip6HLimit);
     }
 
     /**
@@ -177,6 +219,9 @@ public class TcpKeepalivePacketData extends KeepalivePacketData implements Parce
         out.writeInt(tcpWndScale);
         out.writeInt(ipTos);
         out.writeInt(ipTtl);
+        out.writeInt(ip6TClass);
+        out.writeInt(ip6FlowLabel);
+        out.writeInt(ip6HLimit);
     }
 
     private TcpKeepalivePacketData(Parcel in) {
@@ -187,6 +232,9 @@ public class TcpKeepalivePacketData extends KeepalivePacketData implements Parce
         tcpWndScale = in.readInt();
         ipTos = in.readInt();
         ipTtl = in.readInt();
+        ip6TClass = in.readInt();
+        ip6FlowLabel = in.readInt();
+        ip6HLimit = in.readInt();
     }
 
     /** Parcelable Creator. */
@@ -217,6 +265,9 @@ public class TcpKeepalivePacketData extends KeepalivePacketData implements Parce
         parcel.rcvWndScale = tcpWndScale;
         parcel.tos = ipTos;
         parcel.ttl = ipTtl;
+        parcel.tClass = ip6TClass;
+        parcel.flowLabel = ip6FlowLabel;
+        parcel.hLimit = ip6HLimit;
         return parcel;
     }
 

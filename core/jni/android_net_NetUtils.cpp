@@ -354,6 +354,28 @@ static jobject android_net_utils_getTcpRepairWindow(JNIEnv *env, jobject thiz, j
             trw.rcv_wnd, trw.rcv_wup, tcpinfo.tcpi_rcv_wscale);
 }
 
+static jint android_net_utils_getIpV6FlowLabel(JNIEnv *env, jobject thiz, jobject javaFd) {
+    if (javaFd == NULL) {
+        jniThrowNullPointerException(env, NULL);
+        return -1;
+    }
+
+    int fd = jniGetFDFromFileDescriptor(env, javaFd);
+    sockaddr_storage ss;
+    sockaddr* sa = reinterpret_cast<sockaddr*>(&ss);
+    socklen_t len = sizeof(ss);
+    memset(&ss, 0, len);
+
+    int rc = getsockname(fd, sa, &len);
+    if (rc == -1) {
+        throwErrnoException(env, "getsockopt : ", errno);
+        return rc;
+    }
+    struct sockaddr_in6 *sin = (struct sockaddr_in6 *)sa;
+    int flow_label = sin->sin6_flowinfo;
+    return flow_label;
+}
+
 // ----------------------------------------------------------------------------
 
 /*
@@ -376,6 +398,7 @@ static const JNINativeMethod gNetworkUtilMethods[] = {
     { "resNetworkResult", "(Ljava/io/FileDescriptor;)Landroid/net/DnsResolver$DnsResponse;", (void*) android_net_utils_resNetworkResult },
     { "resNetworkCancel", "(Ljava/io/FileDescriptor;)V", (void*) android_net_utils_resNetworkCancel },
     { "getDnsNetwork", "()Landroid/net/Network;", (void*) android_net_utils_getDnsNetwork },
+    { "getIpV6FlowLabel", "(Ljava/io/FileDescriptor;)I", (void*) android_net_utils_getIpV6FlowLabel },
 };
 
 int register_android_net_NetworkUtils(JNIEnv* env)

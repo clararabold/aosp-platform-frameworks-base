@@ -27,4 +27,7 @@ parcelable TcpKeepalivePacketDataParcelable {
     int rcvWndScale;
     int tos;
     int ttl;
+    int tClass;
+    int flowLabel;
+    int hLimit;
 }

@@ -95,6 +95,12 @@ public class TcpKeepaliveController {
     private static final int SIOCINQ = FIONREAD;
     private static final int SIOCOUTQ = TIOCOUTQ;
 
+    // Reference include/linux/socket.h
+    private static final int SOL_IPV6 = 41;
+    // Reference include/uapi/linux/in6.h
+    private static final int IPV6_TCLASS = 67;
+    private static final int IPV6_UNICAST_HOPS = 16;
+
     /**
      * Keeps track of packet listeners.
      * Key: slot number of keepalive offload.
@@ -201,6 +207,13 @@ public class TcpKeepaliveController {
                 tcpDetails.tos = Os.getsockoptInt(fd, IPPROTO_IP, IP_TOS);
                 // Query TTL.
                 tcpDetails.ttl = Os.getsockoptInt(fd, IPPROTO_IP, IP_TTL);
+            } else {
+                // Query traffic class
+                tcpDetails.tClass = Os.getsockoptInt(fd, SOL_IPV6, IPV6_TCLASS);
+                // Query hop limit
+                tcpDetails.hLimit = Os.getsockoptInt(fd, SOL_IPV6, IPV6_UNICAST_HOPS);
+                // Query flow label
+                tcpDetails.flowLabel = NetworkUtils.getIpV6FlowLabel(fd);
             }
         } catch (ErrnoException e) {
             Log.e(TAG, "Exception reading TCP state from socket", e);

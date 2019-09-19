@@ -172,6 +172,14 @@ public class NetworkUtils {
             throws ErrnoException;
 
     /**
+     * Get IPv6 flow label field with the {@code fd}.
+     *
+     * @param fd the tcp socket's {@link FileDescriptor}.
+     * @return the value of flow label.
+     */
+    public static native int getIpV6FlowLabel(FileDescriptor fd)
+            throws ErrnoException;
+    /**
      * @see Inet4AddressUtils#intToInet4AddressHTL(int)
      * @deprecated Use either {@link Inet4AddressUtils#intToInet4AddressHTH(int)}
      *             or {@link Inet4AddressUtils#intToInet4AddressHTL(int)}
