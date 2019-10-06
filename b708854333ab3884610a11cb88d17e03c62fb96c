@@ -25,6 +25,98 @@
     },
     {
       "key": {
+        "uuid": "c12c26ed_7c9c1561",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 4015,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2019-10-06T09:40:45Z",
+      "side": 1,
+      "message": "This can be rewritten as:\n\nif (isRestrictedByAdmin) {\n    newRule \u003d RULE_REJECT_METERED;\n} else if (isForeground \u0026\u0026 (isBlacklisted || (mRestrictBackground \u0026\u0026 !isWhitelisted))) {\n    newRule \u003d RULE_TEMPORARY_ALLOW_METERED;\n} else if (isBlacklisted) {\n    newRule \u003d RULE_REJECT_METERED;\n} else if (isWhitelisted) {\n    newRule \u003d RULE_ALLOW_METERED;\n} else {\n    newRule \u003d RULE_NONE;\n}",
+      "range": {
+        "startLine": 4015,
+        "startChar": 8,
+        "endLine": 4015,
+        "endChar": 9
+      },
+      "revId": "b708854333ab3884610a11cb88d17e03c62fb96c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcb4e43f_e5f648b5",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 4046,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2019-10-06T09:40:45Z",
+      "side": 1,
+      "message": "is this comment missing a negation?",
+      "range": {
+        "startLine": 4046,
+        "startChar": 54,
+        "endLine": 4046,
+        "endChar": 67
+      },
+      "revId": "b708854333ab3884610a11cb88d17e03c62fb96c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a19bf37_906bf71e",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 4055,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2019-10-06T09:40:45Z",
+      "side": 1,
+      "message": "again, missing negation in comment?",
+      "range": {
+        "startLine": 4055,
+        "startChar": 54,
+        "endLine": 4055,
+        "endChar": 67
+      },
+      "revId": "b708854333ab3884610a11cb88d17e03c62fb96c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba200798_fe4ead62",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 4056,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2019-10-06T09:40:45Z",
+      "side": 1,
+      "message": "perhaps this should be isBlacklisted || isRestrictedByAdmin",
+      "range": {
+        "startLine": 4056,
+        "startChar": 54,
+        "endLine": 4056,
+        "endChar": 67
+      },
+      "revId": "b708854333ab3884610a11cb88d17e03c62fb96c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb7e880c_46e9265a",
         "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
         "patchSetId": 1
