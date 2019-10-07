@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "989f1481_ed4249ec",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 4015,
+      "author": {
+        "id": 1022843
+      },
+      "writtenOn": "2019-10-07T19:18:58Z",
+      "side": 1,
+      "message": "above if/else if/else if.. can provide same result as my change.\nIf don\u0027t like overwriting, I can accept this way.",
+      "parentUuid": "c12c26ed_7c9c1561",
+      "range": {
+        "startLine": 4015,
+        "startChar": 8,
+        "endLine": 4015,
+        "endChar": 9
+      },
+      "revId": "b708854333ab3884610a11cb88d17e03c62fb96c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dcb4e43f_e5f648b5",
         "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
         "patchSetId": 1
