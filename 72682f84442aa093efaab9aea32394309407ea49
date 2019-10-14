@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9582b02b_1b4376fd",
+        "filename": "libs/hwui/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1058860
+      },
+      "writtenOn": "2019-10-14T17:49:20Z",
+      "side": 1,
+      "message": "Aside: Seems like this can now be removed - the upstream bug has been fixed for over a year.\n\nI\u0027ll do that in a followup CL.",
+      "revId": "72682f84442aa093efaab9aea32394309407ea49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
