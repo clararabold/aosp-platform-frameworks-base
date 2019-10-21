@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b7a2603_4eb97c1d",
+        "filename": "api/system-current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 4122,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-10-21T12:55:16Z",
+      "side": 1,
+      "message": "As API shape, okay as it\u0027s needed and I don\u0027t think we can wiggle out of this one.\n\nHowever : you need to add CTS for all these methods.",
+      "range": {
+        "startLine": 4116,
+        "startChar": 0,
+        "endLine": 4122,
+        "endChar": 59
+      },
+      "revId": "b126b731592db69e967c0e4e266e9cc42eb4e2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
