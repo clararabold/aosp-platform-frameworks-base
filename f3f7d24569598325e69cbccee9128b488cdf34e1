@@ -22,6 +22,30 @@
       "revId": "f3f7d24569598325e69cbccee9128b488cdf34e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b52f4399_573b9f0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1326377
+      },
+      "writtenOn": "2019-10-25T21:05:31Z",
+      "side": 1,
+      "message": "These are the java doc fixes",
+      "parentUuid": "cf822d57_adcdbfb5",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 52
+      },
+      "revId": "f3f7d24569598325e69cbccee9128b488cdf34e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
