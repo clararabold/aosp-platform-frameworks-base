@@ -46,6 +46,30 @@
       "revId": "f3f7d24569598325e69cbccee9128b488cdf34e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc2dfc88_51c9350e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1326377
+      },
+      "writtenOn": "2019-10-25T21:29:52Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "b52f4399_573b9f0f",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 52
+      },
+      "revId": "f3f7d24569598325e69cbccee9128b488cdf34e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
