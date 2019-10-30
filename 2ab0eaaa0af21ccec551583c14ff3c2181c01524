@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8e3556e_f7509522",
+        "filename": "services/core/java/com/android/server/wm/ActivityStack.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4100,
+      "author": {
+        "id": 1038763
+      },
+      "writtenOn": "2019-10-30T11:38:10Z",
+      "side": 1,
+      "message": "nit single space",
+      "range": {
+        "startLine": 4100,
+        "startChar": 83,
+        "endLine": 4100,
+        "endChar": 85
+      },
+      "revId": "2ab0eaaa0af21ccec551583c14ff3c2181c01524",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5640f9b5_34e9769c",
+        "filename": "services/core/java/com/android/server/wm/ActivityStack.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4102,
+      "author": {
+        "id": 1038763
+      },
+      "writtenOn": "2019-10-30T11:38:10Z",
+      "side": 1,
+      "message": "destroying it",
+      "range": {
+        "startLine": 4102,
+        "startChar": 16,
+        "endLine": 4102,
+        "endChar": 23
+      },
+      "revId": "2ab0eaaa0af21ccec551583c14ff3c2181c01524",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
