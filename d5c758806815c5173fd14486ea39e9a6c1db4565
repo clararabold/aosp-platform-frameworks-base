@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "213af94d_437dec50",
+        "filename": "tools/aapt2/java/ProguardRules.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1489207
+      },
+      "writtenOn": "2019-11-11T04:11:58Z",
+      "side": 1,
+      "message": "nit: remove this?",
+      "range": {
+        "startLine": 415,
+        "startChar": 8,
+        "endLine": 415,
+        "endChar": 44
+      },
+      "revId": "d5c758806815c5173fd14486ea39e9a6c1db4565",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
