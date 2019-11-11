@@ -22,6 +22,30 @@
       "revId": "d5c758806815c5173fd14486ea39e9a6c1db4565",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10bda9b1_cb2b709b",
+        "filename": "tools/aapt2/java/ProguardRules.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1583254
+      },
+      "writtenOn": "2019-11-11T17:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "213af94d_437dec50",
+      "range": {
+        "startLine": 415,
+        "startChar": 8,
+        "endLine": 415,
+        "endChar": 44
+      },
+      "revId": "d5c758806815c5173fd14486ea39e9a6c1db4565",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
