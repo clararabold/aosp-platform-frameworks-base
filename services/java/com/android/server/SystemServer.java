@@ -363,12 +363,23 @@ public final class SystemServer {
         mStartCount = SystemProperties.getInt(SYSPROP_START_COUNT, 0) + 1;
         mRuntimeStartElapsedTime = SystemClock.elapsedRealtime();
         mRuntimeStartUptime = SystemClock.uptimeMillis();
+        mRuntimeRestart = isRuntimeRestart();
+    }
 
-        // Remember if it's runtime restart(when sys.boot_completed is already set) or reboot
-        // We don't use "mStartCount > 1" here because it'll be wrong on a FDE device.
-        // TODO: mRuntimeRestart will *not* be set to true if the proccess crashes before
-        // sys.boot_completed is set. Fix it.
-        mRuntimeRestart = "1".equals(SystemProperties.get("sys.boot_completed"));
+    /**
+     * Returns {@code true} if runtime restarted.
+     *
+     * <p>There are two scenarios for a runtime restart
+     * <ul>
+     *     <li>System server crashed after boot completed, i.e. {@code sys.boot_completed} is set
+     *     to {@code 1}. Note that using {@code mStartCount > 1} as a signal for runtime restart
+     *     wouldn't work on a FDE device.
+     *     <li>Userspace part of the device was rebooted.
+     * </ul>
+     */
+    private static boolean isRuntimeRestart() {
+        return "1".equals(SystemProperties.get("sys.boot_completed")) || "1".equals(
+                SystemProperties.get("sys.init.userspace_reboot.in_progress"));
     }
 
     private void run() {

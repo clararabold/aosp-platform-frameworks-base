@@ -49,6 +49,7 @@ import static org.xmlpull.v1.XmlPullParser.START_TAG;
 import android.Manifest;
 import android.annotation.Nullable;
 import android.app.ActivityManager;
+import android.app.ActivityManagerInternal;
 import android.app.AppOpsManager;
 import android.app.IActivityManager;
 import android.app.KeyguardManager;
@@ -2805,7 +2806,9 @@ class StorageManagerService extends IStorageManager.Stub
         if (StorageManager.isFileEncryptedNativeOrEmulated()) {
             // When a user has secure lock screen, require secret to actually unlock.
             // This check is mostly in place for emulation mode.
-            if (mLockPatternUtils.isSecure(userId) && ArrayUtils.isEmpty(secret)) {
+            ActivityManagerInternal am = LocalServices.getService(ActivityManagerInternal.class);
+            if (mLockPatternUtils.isSecure(userId) && ArrayUtils.isEmpty(secret)
+                    && !am.isRuntimeRestarted()) {
                 throw new IllegalStateException("Secret required to unlock secure user " + userId);
             }
 
