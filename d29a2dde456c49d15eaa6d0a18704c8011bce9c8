@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d014a30b_78f0a33c",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 6488,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-19T13:36:10Z",
+      "side": 0,
+      "message": "Note to reviewers :\nThis is not necessary because VPNs are always foreground (see the code for #isBackgroundNetwork), therefore wasBackgroundNetwork will always be the same as newNetwork.isBackgroundNetwork if newNetwork is a VPN. Therefore it\u0027s guaranteed that !newNetwork.isVPN() is true here, so it\u0027s not necessary.",
+      "range": {
+        "startLine": 6488,
+        "startChar": 72,
+        "endLine": 6488,
+        "endChar": 91
+      },
+      "revId": "d29a2dde456c49d15eaa6d0a18704c8011bce9c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f13f976f_b1ff5771",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 6502,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-19T13:36:10Z",
+      "side": 0,
+      "message": "Note to reviewers :\nThis is not necessary because the UIDs can\u0027t have changed.",
+      "range": {
+        "startLine": 6502,
+        "startChar": 12,
+        "endLine": 6502,
+        "endChar": 22
+      },
+      "revId": "d29a2dde456c49d15eaa6d0a18704c8011bce9c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc821ab5_6e87a674",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 6520,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-19T13:36:10Z",
+      "side": 0,
+      "message": "Note to reviewers :\nThis is not necessary because metered can\u0027t have changed",
+      "range": {
+        "startLine": 6520,
+        "startChar": 20,
+        "endLine": 6520,
+        "endChar": 34
+      },
+      "revId": "d29a2dde456c49d15eaa6d0a18704c8011bce9c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23c59113_6287ee15",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 6525,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-19T13:36:10Z",
+      "side": 0,
+      "message": "Note to reviewers :\nThis is not necessary because roaming can\u0027t have changed",
+      "range": {
+        "startLine": 6525,
+        "startChar": 30,
+        "endLine": 6525,
+        "endChar": 44
+      },
+      "revId": "d29a2dde456c49d15eaa6d0a18704c8011bce9c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25967a1e_8104afc5",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 6537,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-19T13:36:10Z",
+      "side": 0,
+      "message": "Note to reviewers :\nThis is not necessary because VPNs do not inherit the foreground state of their underlying networks.",
+      "range": {
+        "startLine": 6537,
+        "startChar": 16,
+        "endLine": 6537,
+        "endChar": 41
+      },
+      "revId": "d29a2dde456c49d15eaa6d0a18704c8011bce9c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
