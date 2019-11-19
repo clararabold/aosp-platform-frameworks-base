@@ -22,6 +22,30 @@
       "revId": "b126b731592db69e967c0e4e266e9cc42eb4e2d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b05cb0b8_69c118bd",
+        "filename": "api/system-current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 4122,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-11-19T07:52:36Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of perpetuating this class. Here are a few suggestions.\n\nNote: if we\u0027re worried about slipping a test mission, we don\u0027t need to make these changes now. But we should clean them up before R API freeze.\n\n- I don\u0027t think setIsAvailable does anything useful because all the connectivity APIs only return information for connected networks. A connected network always meets the definition of isAvailable. We should just ask the callers to stop calling this method, and not make it an API.\n\n- setDetailedState could (and should!) be a setState method in NetworkAgent. We could define a new enum that contains all the codes that we currently return. ConnectivityService could then patch them into the NetworkInfo object inside NetworkAgentInfo. If we\u0027re in a hurry, we could initially just have the setState method take a NetworkAgentInfo.DetailedState (already public), and then create the new enum later. Or we could just make this send a NetworkAgentInfo.DetailedState forever. The reason I say this is that most of these states area already equivalent to NetworkCallbacks (e.g., CONNECTED is onAvailable. SUSPENDED is NET_CAPABILITY_NOT_SUSPENDED, etc.)\n\n- setExtraInfo could be moved to NetworkAgent. I don\u0027t think this is used for anything except APN names. Wifi used to store the SSID here, but that was removed for privacy reasons. Maybe the APN could be moved to the network metadata field?\n\n- setRoaming has only one caller (DataConnection.java). setRoaming is superseded by NET_CAPABILITY_NOT_ROAMING, and DataConnection uses that capability. I don\u0027t think we need this. We should confirm this with the telephony team. In ConnectivityService, we can ensure that any change to a network\u0027s roaming capability will also change the roaming state in the networks\u0027 NetworkInfo object (inside the network\u0027s NetworkAgentInfo).\n\n- setSubtype is also only used in DataConnection.java. If we can\u0027t remove it, we can move it to NetworkAgent.",
+      "parentUuid": "0b7a2603_4eb97c1d",
+      "range": {
+        "startLine": 4116,
+        "startChar": 0,
+        "endLine": 4122,
+        "endChar": 59
+      },
+      "revId": "b126b731592db69e967c0e4e266e9cc42eb4e2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
