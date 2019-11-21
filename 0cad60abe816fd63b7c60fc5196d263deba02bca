@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00abb23f_60f08868",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 6480,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2019-11-21T10:38:11Z",
+      "side": 0,
+      "message": "Add a note:\nRemove this line because when the code flow entered this block, it means the network is changed from \"background to foreground\" or foreground to background\".\nSo, after calling mixInCapabilities(), the network capabilities(NET_CAPABILITY_FOREGROUND) must be changed.",
+      "range": {
+        "startLine": 6480,
+        "startChar": 12,
+        "endLine": 6480,
+        "endChar": 78
+      },
+      "revId": "0cad60abe816fd63b7c60fc5196d263deba02bca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
