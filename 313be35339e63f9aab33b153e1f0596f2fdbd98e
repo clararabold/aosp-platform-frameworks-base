@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c429e353_b8707a12",
+        "filename": "core/java/android/bluetooth/BluetoothAdapter.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1051483
+      },
+      "writtenOn": "2019-11-25T23:25:54Z",
+      "side": 1,
+      "message": "The \"set\" somewhat implies a method, how about ActiveDeviceUse?\n\n(and rename the constants to ACTIVE_DEVICE_USE_*)?",
+      "range": {
+        "startLine": 463,
+        "startChar": 22,
+        "endLine": 463,
+        "endChar": 40
+      },
+      "revId": "313be35339e63f9aab33b153e1f0596f2fdbd98e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17aaf2fc_b60de5d3",
+        "filename": "core/java/android/bluetooth/BluetoothAdapter.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1051483
+      },
+      "writtenOn": "2019-11-25T23:25:54Z",
+      "side": 1,
+      "message": "Since it\u0027s a constant, not a function, would probably rephrase as \"Use the specified device for audio (a2dp \u0026 hearing aid profile)\"\n\n(and similar, below)",
+      "range": {
+        "startLine": 466,
+        "startChar": 7,
+        "endLine": 466,
+        "endChar": 70
+      },
+      "revId": "313be35339e63f9aab33b153e1f0596f2fdbd98e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
