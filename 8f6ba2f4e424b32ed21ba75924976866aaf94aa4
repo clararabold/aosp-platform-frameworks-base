@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab0335a1_6e1e1820",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 6531,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-11-26T05:00:39Z",
+      "side": 1,
+      "message": "If so do we want to add log.wtf(TAG, \"BUG: \"...) or throw exception for the mentioned case?",
+      "range": {
+        "startLine": 6531,
+        "startChar": 22,
+        "endLine": 6531,
+        "endChar": 61
+      },
+      "revId": "8f6ba2f4e424b32ed21ba75924976866aaf94aa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
