@@ -46,6 +46,30 @@
       "revId": "8f6ba2f4e424b32ed21ba75924976866aaf94aa4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef65c1b7_e10f2b0f",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 6531,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-12-02T03:17:22Z",
+      "side": 1,
+      "message": "If yes I do think so. Presumably we won\u0027t remember to correct comments when it happens.\nAlternatively we can keep the comments if we are forced to changed it at future e.g. exception or unit tests.",
+      "parentUuid": "d854e914_99914974",
+      "range": {
+        "startLine": 6531,
+        "startChar": 22,
+        "endLine": 6531,
+        "endChar": 61
+      },
+      "revId": "8f6ba2f4e424b32ed21ba75924976866aaf94aa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
