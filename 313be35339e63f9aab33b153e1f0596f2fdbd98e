@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bb2f6659_f6b85df4",
+        "filename": "core/java/android/bluetooth/BluetoothAdapter.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1546552
+      },
+      "writtenOn": "2019-12-02T23:04:25Z",
+      "side": 1,
+      "message": "Made this change!",
+      "parentUuid": "c429e353_b8707a12",
+      "range": {
+        "startLine": 463,
+        "startChar": 22,
+        "endLine": 463,
+        "endChar": 40
+      },
+      "revId": "313be35339e63f9aab33b153e1f0596f2fdbd98e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17aaf2fc_b60de5d3",
         "filename": "core/java/android/bluetooth/BluetoothAdapter.java",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "313be35339e63f9aab33b153e1f0596f2fdbd98e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c6c8ca3_99107b31",
+        "filename": "core/java/android/bluetooth/BluetoothAdapter.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1546552
+      },
+      "writtenOn": "2019-12-02T23:04:25Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "17aaf2fc_b60de5d3",
+      "range": {
+        "startLine": 466,
+        "startChar": 7,
+        "endLine": 466,
+        "endChar": 70
+      },
+      "revId": "313be35339e63f9aab33b153e1f0596f2fdbd98e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
