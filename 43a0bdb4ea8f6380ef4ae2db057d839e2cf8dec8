@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdc43ada_5263bdf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-12-05T09:28:59Z",
+      "side": 1,
+      "message": "Given that readers may only see this commit instad of gerrit.\nIt might be hard to know why these codes could be safely deleted.\n\nA brief description in commit message about the assumption and concept in your mind might be useful.",
+      "revId": "43a0bdb4ea8f6380ef4ae2db057d839e2cf8dec8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
