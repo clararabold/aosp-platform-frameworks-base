@@ -16,6 +16,24 @@
       "revId": "43a0bdb4ea8f6380ef4ae2db057d839e2cf8dec8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46a25554_4536e1ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-12-09T03:02:49Z",
+      "side": 1,
+      "message": "Tried to do this, but keep in mind none of the comments in gerrit are rocket science. Every piece of info here can be easily deduced by some analysis.",
+      "parentUuid": "bdc43ada_5263bdf6",
+      "revId": "43a0bdb4ea8f6380ef4ae2db057d839e2cf8dec8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
