@@ -34,6 +34,24 @@
       "revId": "43a0bdb4ea8f6380ef4ae2db057d839e2cf8dec8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c99f7cb_80b2dd8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-12-10T03:00:01Z",
+      "side": 1,
+      "message": "nit: do you already put the comments somewhere?\nno strong opinion if we leave it as is.",
+      "parentUuid": "46a25554_4536e1ad",
+      "revId": "43a0bdb4ea8f6380ef4ae2db057d839e2cf8dec8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
