@@ -296,27 +296,48 @@ public class NetworkRequest implements Parcelable {
         }
 
         /**
+         * @deprecated DANGEROUS - DO NOT USE ANY MORE.
+         * Use {@link #setNetworkSpecifier(NetworkSpecifier)} instead.
+         *
          * Sets the optional bearer specific network specifier.
          * This has no meaning if a single transport is also not specified, so calling
          * this without a single transport set will generate an exception, as will
          * subsequently adding or removing transports after this is set.
-         * </p>
-         * The interpretation of this {@code String} is bearer specific and bearers that use
+         * <p>
+         * The interpretation of this {@code String} was bearer specific and bearers that use
          * it should document their particulars.  For example, Bluetooth may use some sort of
          * device id while WiFi could used ssid and/or bssid.  Cellular may use carrier spn.
+         * This causes confusion and introduces bugs.
+         * <p>
+         * The interpetation of this {@code String} now follows the rules below before the API
+         * is removed:
+         * <ul>
+         * <li>the value of the {@code String} is an integer which is assumed to be a
+         * subscription Id used for a cellular network request.
+         * <li>the value of the {@code String} is an interface name used in Ethernet network
+         * request.
+         * <li>for all other cases, the behavior is undefined.
+         * </ul>
          *
-         * @param networkSpecifier An {@code String} of opaque format used to specify the bearer
-         *                         specific network specifier where the bearer has a choice of
-         *                         networks.
+         * @param networkSpecifier An {@code String} of either a subscription Id in cellular
+         *                         network request or a interface name in Ethernet network
+         *                         request.
          */
+        @Deprecated
         public Builder setNetworkSpecifier(String networkSpecifier) {
-            /*
-             * A StringNetworkSpecifier does not accept null or empty ("") strings. When network
-             * specifiers were strings a null string and an empty string were considered equivalent.
-             * Hence no meaning is attached to a null or empty ("") string.
-             */
-            return setNetworkSpecifier(TextUtils.isEmpty(networkSpecifier) ? null
-                    : new StringNetworkSpecifier(networkSpecifier));
+            try {
+                int subId = Integer.parseInt(networkSpecifier);
+                return setNetworkSpecifier(new TelephonyNetworkSpecifier.Builder()
+                        .setSubscriptionId(subId).build());
+            } catch (NumberFormatException nfe) {
+                /*
+                 * A StringNetworkSpecifier does not accept null or empty ("") strings. When network
+                 * specifiers were strings a null string and an empty string were considered
+                 * equivalent. Hence no meaning is attached to a null or empty ("") string.
+                 */
+                return setNetworkSpecifier(TextUtils.isEmpty(networkSpecifier) ? null
+                        : new StringNetworkSpecifier(networkSpecifier));
+            }
         }
 
         /**
