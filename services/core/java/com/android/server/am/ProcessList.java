@@ -1603,6 +1603,10 @@ public final class ProcessList {
                 runtimeFlags |= Zygote.USE_APP_IMAGE_STARTUP_CACHE;
             }
 
+            if ((app.info.flags & ApplicationInfo.FLAG_SYSTEM) != 0) {
+                runtimeFlags |= Zygote.MEMORY_TAG_LEVEL_ASYNC;
+            }
+
             String invokeWith = null;
             if ((app.info.flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
                 // Debuggable apps may include a wrapper script with their library directory.
