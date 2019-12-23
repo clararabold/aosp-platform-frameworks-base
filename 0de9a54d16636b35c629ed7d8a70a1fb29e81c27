@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a70632a0_89916314",
+        "filename": "packages/Tethering/src/com/android/server/connectivity/tethering/UpstreamNetworkState.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2019-12-23T08:51:00Z",
+      "side": 1,
+      "message": "Nit: I think the usual order is:\n@Override\n@NonNull\npublic String toString\n(or maybe @NonNull before @Override)",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 37
+      },
+      "revId": "0de9a54d16636b35c629ed7d8a70a1fb29e81c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
