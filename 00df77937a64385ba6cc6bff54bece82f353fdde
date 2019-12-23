@@ -22,6 +22,30 @@
       "revId": "00df77937a64385ba6cc6bff54bece82f353fdde",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80336178_1890a06c",
+        "filename": "packages/Tethering/src/com/android/server/connectivity/tethering/IPv6TetheringCoordinator.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2019-12-23T08:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1e00b9a_e9a1fa2d",
+      "range": {
+        "startLine": 298,
+        "startChar": 8,
+        "endLine": 301,
+        "endChar": 35
+      },
+      "revId": "00df77937a64385ba6cc6bff54bece82f353fdde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
