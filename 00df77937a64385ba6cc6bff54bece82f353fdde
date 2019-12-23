@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1e00b9a_e9a1fa2d",
+        "filename": "packages/Tethering/src/com/android/server/connectivity/tethering/IPv6TetheringCoordinator.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2019-12-23T03:31:34Z",
+      "side": 1,
+      "message": "How about moving this to UpstreamNetworkState#toString ?\nFor NetworkState toString() might not have been useful since many fields were unused, but the implementation would be identical here",
+      "range": {
+        "startLine": 298,
+        "startChar": 8,
+        "endLine": 301,
+        "endChar": 35
+      },
+      "revId": "00df77937a64385ba6cc6bff54bece82f353fdde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
