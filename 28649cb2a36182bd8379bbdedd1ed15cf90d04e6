@@ -22,6 +22,30 @@
       "revId": "28649cb2a36182bd8379bbdedd1ed15cf90d04e6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d721dda_6b8f0708",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2020-01-02T15:26:36Z",
+      "side": 1,
+      "message": "Base on the comment of isNetworkSupported, it\u0027s used to know if the hardware supports the given network type. Your purpose here wants to check if there exists real radio hardware? What about \nusing PackageManager.FEATURE_TELEPHONY?",
+      "parentUuid": "b025cfb3_3a0ceada",
+      "range": {
+        "startLine": 454,
+        "startChar": 27,
+        "endLine": 454,
+        "endChar": 75
+      },
+      "revId": "28649cb2a36182bd8379bbdedd1ed15cf90d04e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
