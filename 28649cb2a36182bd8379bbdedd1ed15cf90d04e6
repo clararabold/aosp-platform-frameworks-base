@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b025cfb3_3a0ceada",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1121193
+      },
+      "writtenOn": "2020-01-02T03:41:29Z",
+      "side": 1,
+      "message": "are you sure this is corrected way to replace cm.isNetworkSupported.\n+ ArronHuang. per connectivity, it should be replaced with a API which tell us if the hardware supports mobile network. (connectivity seems doesn\u0027t have that information, so it has to come from telephony) e.g, isSmsCapable, isVoiceCapable.",
+      "range": {
+        "startLine": 454,
+        "startChar": 27,
+        "endLine": 454,
+        "endChar": 75
+      },
+      "revId": "28649cb2a36182bd8379bbdedd1ed15cf90d04e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
