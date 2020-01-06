@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b95d4f7_3ab1cfa7",
+        "filename": "core/java/android/net/Ikev2VpnProfile.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-06T10:40:34Z",
+      "side": 1,
+      "message": "/* type */",
+      "range": {
+        "startLine": 132,
+        "startChar": 17,
+        "endLine": 132,
+        "endChar": 24
+      },
+      "revId": "1f2564da43e1dffef82103bfe351af7a7ca25dfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0414c821_286df4d2",
+        "filename": "core/java/android/net/Ikev2VpnProfile.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-06T10:40:34Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 139,
+        "startChar": 8,
+        "endLine": 139,
+        "endChar": 14
+      },
+      "revId": "1f2564da43e1dffef82103bfe351af7a7ca25dfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0dc1104_6d62d96d",
+        "filename": "tests/net/java/android/net/Ikev2VpnProfileTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-06T10:40:34Z",
+      "side": 1,
+      "message": "That seems at best infortunate. Does that mean we always need to have a non-null ProxyInfo instance if we parcel a null object ? Worse, that it will parcel but fail unparceling ? What happens if there is no proxy for this Ikev2VpnProfile, should implementations create an empty ProxyInfo ?",
+      "range": {
+        "startLine": 321,
+        "startChar": 40,
+        "endLine": 321,
+        "endChar": 68
+      },
+      "revId": "1f2564da43e1dffef82103bfe351af7a7ca25dfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a07b287c_d7655f4d",
+        "filename": "tests/net/java/android/net/Ikev2VpnProfileTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-06T10:40:34Z",
+      "side": 1,
+      "message": "Use public ProxyInfo.buildDirectProxy instead of @hide. Also that means you don\u0027t have to have an exclusion list.",
+      "range": {
+        "startLine": 322,
+        "startChar": 29,
+        "endLine": 322,
+        "endChar": 38
+      },
+      "revId": "1f2564da43e1dffef82103bfe351af7a7ca25dfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
