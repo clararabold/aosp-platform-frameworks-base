@@ -39,6 +39,15 @@ public final class CellIdentityNr extends CellIdentity {
     private final int mTac;
     private final long mNci;
 
+    /** @hide */
+    public CellIdentityNr() {
+        super(TAG, CellInfo.TYPE_NR, null, null, null, null);
+        mNrArfcn = CellInfo.UNAVAILABLE;
+        mPci = CellInfo.UNAVAILABLE;
+        mTac = CellInfo.UNAVAILABLE;
+        mNci = CellInfo.UNAVAILABLE;
+    }
+
     /**
      *
      * @param pci Physical Cell Id in range [0, 1007].
