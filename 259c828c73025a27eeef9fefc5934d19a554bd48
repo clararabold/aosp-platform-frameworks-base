@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "a11ba2e9_4f566037",
+        "filename": "core/res/AndroidManifest.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 2060,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2020-01-09T02:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc3038f7_16b7b742",
+      "range": {
+        "startLine": 2060,
+        "startChar": 38,
+        "endLine": 2060,
+        "endChar": 62
+      },
+      "revId": "259c828c73025a27eeef9fefc5934d19a554bd48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fbc9cdc_8383e46c",
+        "filename": "core/res/AndroidManifest.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 2060,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2020-01-09T02:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "597816f1_4ca39896",
+      "range": {
+        "startLine": 2060,
+        "startChar": 4,
+        "endLine": 2060,
+        "endChar": 6
+      },
+      "revId": "259c828c73025a27eeef9fefc5934d19a554bd48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed610758_cd135dbc",
         "filename": "core/res/AndroidManifest.xml",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "259c828c73025a27eeef9fefc5934d19a554bd48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a424d267_57c25717",
+        "filename": "core/res/AndroidManifest.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2020-01-09T02:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed610758_cd135dbc",
+      "range": {
+        "startLine": 2062,
+        "startChar": 8,
+        "endLine": 2062,
+        "endChar": 31
+      },
+      "revId": "259c828c73025a27eeef9fefc5934d19a554bd48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
