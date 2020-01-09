@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb32ed5f_97856bac",
+        "filename": "core/res/AndroidManifest.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-01-09T23:00:44Z",
+      "side": 1,
+      "message": "did this get added accidentally during a rebase?",
+      "range": {
+        "startLine": 454,
+        "startChar": 61,
+        "endLine": 454,
+        "endChar": 98
+      },
+      "revId": "d9ac3b239ab03ef69687ba8f938b626c5ea96684",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
