@@ -22,6 +22,30 @@
       "revId": "d9ac3b239ab03ef69687ba8f938b626c5ea96684",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "094e3b71_546dcb91",
+        "filename": "core/res/AndroidManifest.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2020-01-09T23:03:57Z",
+      "side": 1,
+      "message": "Yes, thanks for catching this. Will update the patch asap",
+      "parentUuid": "bb32ed5f_97856bac",
+      "range": {
+        "startLine": 454,
+        "startChar": 61,
+        "endLine": 454,
+        "endChar": 98
+      },
+      "revId": "d9ac3b239ab03ef69687ba8f938b626c5ea96684",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
