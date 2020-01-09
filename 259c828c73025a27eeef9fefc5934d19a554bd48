@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "597816f1_4ca39896",
+        "filename": "core/res/AndroidManifest.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 2060,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-01-09T00:19:33Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 2060,
+        "startChar": 4,
+        "endLine": 2060,
+        "endChar": 6
+      },
+      "revId": "259c828c73025a27eeef9fefc5934d19a554bd48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc3038f7_16b7b742",
+        "filename": "core/res/AndroidManifest.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 2060,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-01-09T00:19:33Z",
+      "side": 1,
+      "message": "Please add a comment to explain what types of things are protected by READ_PRECISE_PHONE_STATE.\n\n\"Allows reading of detailed information about phone state for special-use applications such as dialers, carrier applications, or ims applications.\"",
+      "range": {
+        "startLine": 2060,
+        "startChar": 38,
+        "endLine": 2060,
+        "endChar": 62
+      },
+      "revId": "259c828c73025a27eeef9fefc5934d19a554bd48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed610758_cd135dbc",
+        "filename": "core/res/AndroidManifest.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-01-09T00:19:33Z",
+      "side": 1,
+      "message": "Please look at permissions like READ_PHONE_STATE. You might need to add a permissionGroup.\n\nandroid:permissionGroup\u003d\"android.permission-group.UNDEFINED\"",
+      "range": {
+        "startLine": 2062,
+        "startChar": 8,
+        "endLine": 2062,
+        "endChar": 31
+      },
+      "revId": "259c828c73025a27eeef9fefc5934d19a554bd48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
