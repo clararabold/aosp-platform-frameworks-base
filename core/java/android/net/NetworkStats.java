@@ -142,12 +142,10 @@ public final class NetworkStats implements Parcelable {
 
     /**
      * Denotes a request for stats at the interface level.
-     * @hide
      */
     public static final int STATS_PER_IFACE = 0;
     /**
      * Denotes a request for stats at the interface and UID level.
-     * @hide
      */
     public static final int STATS_PER_UID = 1;
 

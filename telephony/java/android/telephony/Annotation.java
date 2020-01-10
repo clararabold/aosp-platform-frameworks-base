@@ -1,6 +1,7 @@
 package android.telephony;
 
 import android.annotation.IntDef;
+import android.net.NetworkStats;
 import android.telecom.Connection;
 import android.telephony.data.ApnSetting;
 
@@ -595,6 +596,14 @@ public class Annotation {
     })
     @Retention(RetentionPolicy.SOURCE)
     public @interface ImsAudioCodec {
+    }
+
+    @IntDef(value = {
+        NetworkStats.STATS_PER_IFACE,
+        NetworkStats.STATS_PER_UID,
+    })
+    @Retention(RetentionPolicy.SOURCE)
+    public @interface NetworkStatsLevel {
     }
 
     /**

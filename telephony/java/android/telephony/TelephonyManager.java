@@ -73,6 +73,7 @@ import android.telecom.PhoneAccountHandle;
 import android.telecom.TelecomManager;
 import android.telephony.Annotation.ApnType;
 import android.telephony.Annotation.CallState;
+import android.telephony.Annotation.NetworkStatsLevel;
 import android.telephony.Annotation.NetworkType;
 import android.telephony.Annotation.RadioPowerState;
 import android.telephony.Annotation.SimActivationState;
@@ -10388,10 +10389,13 @@ public class TelephonyManager {
      *
      * @param how one of the NetworkStats.STATS_PER_* constants depending on whether the request is
      * for data usage per uid or overall usage.
-     * @return Snapshot of video call data usage
+     * @return {@link NetworkStats} Snapshot of video call data usage; null if it was not available
      * @hide
      */
-    public NetworkStats getVtDataUsage(int how) {
+    @SystemApi
+    @RequiresPermission(android.Manifest.permission.READ_NETWORK_USAGE_HISTORY)
+    @Nullable
+    public NetworkStats getVtDataUsage(@NetworkStatsLevel int how) {
         boolean perUidStats = (how == NetworkStats.STATS_PER_UID);
         try {
             ITelephony service = getITelephony();
