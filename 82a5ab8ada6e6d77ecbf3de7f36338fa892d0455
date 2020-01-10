@@ -22,6 +22,30 @@
       "revId": "82a5ab8ada6e6d77ecbf3de7f36338fa892d0455",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0290656f_48559b7a",
+        "filename": "api/current.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-01-10T20:39:41Z",
+      "side": 1,
+      "message": "We would like to use it for APIs that are being made public for Carrier Privileged apps, so we cannot protect them with an @SystemApi permission (AIUI).",
+      "parentUuid": "56c24300_f35588f6",
+      "range": {
+        "startLine": 115,
+        "startChar": 37,
+        "endLine": 115,
+        "endChar": 61
+      },
+      "revId": "82a5ab8ada6e6d77ecbf3de7f36338fa892d0455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
