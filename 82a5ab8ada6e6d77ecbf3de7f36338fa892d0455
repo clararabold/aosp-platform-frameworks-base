@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56c24300_f35588f6",
+        "filename": "api/current.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1003338
+      },
+      "writtenOn": "2020-01-10T20:22:25Z",
+      "side": 1,
+      "message": "Why not make @SystemApi since it is only privileged meaning the apps need to be preinstalled",
+      "range": {
+        "startLine": 115,
+        "startChar": 37,
+        "endLine": 115,
+        "endChar": 61
+      },
+      "revId": "82a5ab8ada6e6d77ecbf3de7f36338fa892d0455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
