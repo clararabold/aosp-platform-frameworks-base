@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26e91bdd_a7af40f4",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2020-01-14T04:02:18Z",
+      "side": 1,
+      "message": "Maybe include that in the module sources separately instead ? Ultimately the module may want to switch to some other solution for the annotations",
+      "range": {
+        "startLine": 593,
+        "startChar": 8,
+        "endLine": 593,
+        "endChar": 33
+      },
+      "revId": "cefe2d5a876ea74bf297b514288d461c1b622258",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
