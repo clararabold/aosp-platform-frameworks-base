@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37bcfc77_0dda6b45",
+        "filename": "telephony/java/android/telephony/SmsManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2020-01-15T21:26:16Z",
+      "side": 1,
+      "message": "Please reference @IntDef for these.",
+      "range": {
+        "startLine": 1608,
+        "startChar": 80,
+        "endLine": 1608,
+        "endChar": 83
+      },
+      "revId": "e54271765f9c97ce2acf094797feaf2c563d0726",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dc62cce_745c8686",
+        "filename": "telephony/java/android/telephony/SmsManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2020-01-15T21:26:16Z",
+      "side": 1,
+      "message": "Should also add check for pdu \u003d\u003d null; the annotation doesn\u0027t actually enforce it.",
+      "range": {
+        "startLine": 1611,
+        "startChar": 12,
+        "endLine": 1611,
+        "endChar": 27
+      },
+      "revId": "e54271765f9c97ce2acf094797feaf2c563d0726",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05b20ba3_0e5fc0cc",
+        "filename": "telephony/java/android/telephony/SmsMessage.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2020-01-15T21:26:16Z",
+      "side": 1,
+      "message": "Please reference @Intdef here",
+      "range": {
+        "startLine": 657,
+        "startChar": 49,
+        "endLine": 657,
+        "endChar": 51
+      },
+      "revId": "e54271765f9c97ce2acf094797feaf2c563d0726",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1e3cf26_91e312d5",
+        "filename": "telephony/java/android/telephony/SmsMessage.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2020-01-15T21:26:16Z",
+      "side": 1,
+      "message": "What does it mean for scAddress to be null?",
+      "range": {
+        "startLine": 657,
+        "startChar": 62,
+        "endLine": 657,
+        "endChar": 88
+      },
+      "revId": "e54271765f9c97ce2acf094797feaf2c563d0726",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
