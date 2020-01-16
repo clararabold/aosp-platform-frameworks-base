@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5c9b3db0_27d3814f",
+        "filename": "telephony/java/android/telephony/SmsManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2020-01-16T01:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37bcfc77_0dda6b45",
+      "range": {
+        "startLine": 1608,
+        "startChar": 80,
+        "endLine": 1608,
+        "endChar": 83
+      },
+      "revId": "e54271765f9c97ce2acf094797feaf2c563d0726",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5dc62cce_745c8686",
         "filename": "telephony/java/android/telephony/SmsManager.java",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "e54271765f9c97ce2acf094797feaf2c563d0726",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acacb91e_36c12a90",
+        "filename": "telephony/java/android/telephony/SmsManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2020-01-16T01:21:38Z",
+      "side": 1,
+      "message": "Just checking pdu \u003d\u003d null is enough. Thank you.",
+      "parentUuid": "5dc62cce_745c8686",
+      "range": {
+        "startLine": 1611,
+        "startChar": 12,
+        "endLine": 1611,
+        "endChar": 27
+      },
+      "revId": "e54271765f9c97ce2acf094797feaf2c563d0726",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -91,6 +139,54 @@
       "revId": "e54271765f9c97ce2acf094797feaf2c563d0726",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bbdc76a_15d65410",
+        "filename": "telephony/java/android/telephony/SmsMessage.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2020-01-16T01:21:38Z",
+      "side": 1,
+      "message": "scAddress(SMSC) is for only 3GPP SMS. And it could be null even 3GPP.",
+      "parentUuid": "a1e3cf26_91e312d5",
+      "range": {
+        "startLine": 657,
+        "startChar": 62,
+        "endLine": 657,
+        "endChar": 88
+      },
+      "revId": "e54271765f9c97ce2acf094797feaf2c563d0726",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "174f5c14_69b672cc",
+        "filename": "telephony/java/android/telephony/SmsMessage.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2020-01-16T01:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05b20ba3_0e5fc0cc",
+      "range": {
+        "startLine": 657,
+        "startChar": 49,
+        "endLine": 657,
+        "endChar": 51
+      },
+      "revId": "e54271765f9c97ce2acf094797feaf2c563d0726",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
