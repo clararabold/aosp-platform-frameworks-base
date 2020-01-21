@@ -28702,6 +28702,7 @@ package android.net {
     method @NonNull public android.net.NetworkCapabilities getNetworkCapabilities();
     method public long getReportTimestamp();
     method public void writeToParcel(@NonNull android.os.Parcel, int);
+    field public static final String CONNECTIVITY_REPORT_NETWORK_TEST_RESULT = "network-test-result";
     field @NonNull public static final android.os.Parcelable.Creator<android.net.ConnectivityDiagnosticsManager.ConnectivityReport> CREATOR;
   }
 
@@ -28714,6 +28715,10 @@ package android.net {
     method @NonNull public android.os.PersistableBundle getStallDetails();
     method public void writeToParcel(@NonNull android.os.Parcel, int);
     field @NonNull public static final android.os.Parcelable.Creator<android.net.ConnectivityDiagnosticsManager.DataStallReport> CREATOR;
+    field public static final String DATA_STALL_REPORT_DNS_CONSECUTIVE_TIMEOUTS = "dns-consecutive-timeouts";
+    field public static final String DATA_STALL_REPORT_TCP_PACKETS_RECVD_LASTEST_POLLING = "tcp-packets-recvd-latest-polling";
+    field public static final String DATA_STALL_REPORT_TCP_PACKETS_SENT_SINCE_LAST_RECVD = "tcp-packets-sent-since-last-recvd";
+    field public static final String DATA_STALL_REPORT_TCP_PACKET_FAIL_RATE = "tcp-packet-fail-rate";
     field public static final int DETECTION_METHOD_DNS_EVENTS = 1; // 0x1
     field public static final int DETECTION_METHOD_TCP_METRICS = 2; // 0x2
   }
