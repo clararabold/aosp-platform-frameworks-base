@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f51ac2e3_b51e3638",
+        "filename": "services/core/java/com/android/server/policy/GlobalKeyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1149384
+      },
+      "writtenOn": "2020-01-22T21:36:07Z",
+      "side": 1,
+      "message": "Looks like handleGlobalKey is called from PhoneWindowManager inside interceptKeyBeforeDispatching. In the com_android_server_input_InputManagerService, the key event is recycled after the java call to interceptKeyBeforeDispatching returns.\n\nA similar comment is made inside interceptKeyBeforeQueueing, just before sending message MSG_DISPATCH_MEDIA_KEY_WITH_WAKE_LOCK.\n\nThe KeyEvent object is stored inside Bundle by mMap.put (so it\u0027s not parceled).\n\nThe change lgtm",
+      "range": {
+        "startLine": 70,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "16b4b3590ad8e976415c1c3c8cb49aeeb83cb3a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
