@@ -259,6 +259,30 @@
       "revId": "e54271765f9c97ce2acf094797feaf2c563d0726",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdac51b4_4e434144",
+        "filename": "telephony/java/android/telephony/SmsMessage.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2020-01-22T04:55:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaa00d51_dfc3e421",
+      "range": {
+        "startLine": 657,
+        "startChar": 62,
+        "endLine": 657,
+        "endChar": 88
+      },
+      "revId": "e54271765f9c97ce2acf094797feaf2c563d0726",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
