@@ -16,6 +16,7 @@
 
 package android.net;
 
+import android.annotation.IntDef;
 import android.annotation.SystemService;
 import android.compat.annotation.UnsupportedAppUsage;
 import android.content.Context;
@@ -23,6 +24,8 @@ import android.os.Handler;
 import android.os.Message;
 import android.os.RemoteException;
 
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
 
 /**
@@ -34,16 +37,25 @@ import java.util.ArrayList;
 public class EthernetManager {
     private static final String TAG = "EthernetManager";
     private static final int MSG_AVAILABILITY_CHANGED = 1000;
+    private static final int MSG_INTERFACE_STATE_CHANGED = 1001;
 
     private final Context mContext;
     private final IEthernetManager mService;
     private final Handler mHandler = new Handler() {
         @Override
         public void handleMessage(Message msg) {
-            if (msg.what == MSG_AVAILABILITY_CHANGED) {
-                boolean isAvailable = (msg.arg1 == 1);
-                for (Listener listener : mListeners) {
-                    listener.onAvailabilityChanged((String) msg.obj, isAvailable);
+            switch (msg.what) {
+                case MSG_INTERFACE_STATE_CHANGED: {
+                    boolean isAvailable = (msg.arg1 == 1);
+                    int mode = msg.arg2;
+                    for (Listener listener : mListeners) {
+                        listener.onInterfaceStateChanged((String) msg.obj, isAvailable, mode);
+                        // Hide the mode from legacy clients that don't understand it.
+                        if (mode == INTERFACE_MODE_CLIENT) {
+                            listener.onAvailabilityChanged((String) msg.obj, isAvailable);
+                        }
+                    }
+                    break;
                 }
             }
         }
@@ -52,11 +64,27 @@ public class EthernetManager {
     private final IEthernetServiceListener.Stub mServiceListener =
             new IEthernetServiceListener.Stub() {
                 @Override
-                public void onAvailabilityChanged(String iface, boolean isAvailable) {
-                    mHandler.obtainMessage(
-                            MSG_AVAILABILITY_CHANGED, isAvailable ? 1 : 0, 0, iface).sendToTarget();
+                public void onInterfaceStateChanged(String iface, boolean isAvailable,
+                        @InterfaceMode int mode) {
+                    mHandler.obtainMessage(MSG_INTERFACE_STATE_CHANGED,
+                            isAvailable ? 1 : 0, mode, iface)
+                            .sendToTarget();
                 }
             };
+
+    /** The interface is providing service to clients (e.g., for Ethernet tethering). */
+    public static final int INTERFACE_MODE_CLIENT = 1;
+
+    /** The interface is in client mode (e.g., to connect to the Internet). */
+    public static final int INTERFACE_MODE_SERVER = 2;
+
+    /** @hide */
+    @Retention(RetentionPolicy.SOURCE)
+    @IntDef(prefix = { "INTERFACE_MODE_" }, value = {
+        INTERFACE_MODE_CLIENT,
+        INTERFACE_MODE_SERVER,
+    })
+    public @interface InterfaceMode{}
 
     /**
      * A listener interface to receive notification on changes in Ethernet.
@@ -69,6 +97,16 @@ public class EthernetManager {
          */
         @UnsupportedAppUsage
         void onAvailabilityChanged(String iface, boolean isAvailable);
+
+        /**
+         * Called when an Ethernet interface state changes.
+         * @param iface the interface name.
+         * @param isAvailable whether the interface is up.
+         * @param mode whether the interface is in client or server mode.
+         */
+        default void onInterfaceStateChanged(String iface, boolean isAvailable,
+                @InterfaceMode int mode) {
+        }
     }
 
     /**
@@ -178,6 +216,23 @@ public class EthernetManager {
             } catch (RemoteException e) {
                 throw e.rethrowFromSystemServer();
             }
+        }
+    }
+
+    /**
+     * Sets the interface mode of the default interface. The default interface is the first
+     * interface to be detected or connected on boot. The interface does not need to exist: if this
+     * method is called before any interface is connected, the mode will be applied to the interface
+     * as soon as it connects. If the mode is changed while the interface is connected and in a
+     * different mode, the interface is disconnected and reconnected.
+     *
+     * @param mode the new mode.
+     */
+    public void setDefaultInterfaceMode(@InterfaceMode int mode) {
+        try {
+            mService.setDefaultInterfaceMode(mode);
+        } catch (RemoteException e) {
+            throw e.rethrowFromSystemServer();
         }
     }
 }
