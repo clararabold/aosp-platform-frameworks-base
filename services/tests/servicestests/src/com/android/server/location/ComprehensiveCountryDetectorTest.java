@@ -18,9 +18,14 @@ package com.android.server.location;
 
 import android.location.Country;
 import android.location.CountryListener;
+import android.os.Handler;
+import android.os.Looper;
 import android.test.AndroidTestCase;
 
 public class ComprehensiveCountryDetectorTest extends AndroidTestCase {
+
+    private Handler mHandler = new Handler(Looper.getMainLooper());
+
     private class TestCountryDetector extends ComprehensiveCountryDetector {
         public final static String COUNTRY_ISO = "us";
         private boolean mLocationBasedDetectorStarted;
@@ -141,154 +146,194 @@ public class ComprehensiveCountryDetectorTest extends AndroidTestCase {
     }
 
     public void testDetectNetworkBasedCountry() {
-        final Country resultCountry = new Country(
-                TestCountryDetector.COUNTRY_ISO, Country.COUNTRY_SOURCE_NETWORK);
-        TestCountryDetector countryDetector = new TestCountryDetector() {
+        mHandler.post(new Runnable() {
             @Override
-            protected Country getNetworkBasedCountry() {
-                return resultCountry;
+            public void run() {
+               final Country resultCountry = new Country(
+                       TestCountryDetector.COUNTRY_ISO, Country.COUNTRY_SOURCE_NETWORK);
+               TestCountryDetector countryDetector = new TestCountryDetector() {
+                  @Override
+                  protected Country getNetworkBasedCountry() {
+                      return resultCountry;
+                  }
+               };
+               CountryListenerImpl listener = new CountryListenerImpl();
+               countryDetector.setCountryListener(listener);
+               Country country = countryDetector.detectCountry();
+               assertTrue(sameCountry(country, resultCountry));
+               assertFalse(listener.notified());
+               assertFalse(countryDetector.locationBasedDetectorStarted());
+               assertFalse(countryDetector.locationRefreshStarted());
+               countryDetector.stop();
             }
-        };
-        CountryListenerImpl listener = new CountryListenerImpl();
-        countryDetector.setCountryListener(listener);
-        Country country = countryDetector.detectCountry();
-        assertTrue(sameCountry(country, resultCountry));
-        assertFalse(listener.notified());
-        assertFalse(countryDetector.locationBasedDetectorStarted());
-        assertFalse(countryDetector.locationRefreshStarted());
-        countryDetector.stop();
+        });
     }
 
     public void testDetectLocationBasedCountry() {
-        final Country resultCountry = new Country(
-                TestCountryDetector.COUNTRY_ISO, Country.COUNTRY_SOURCE_SIM);
-        final Country locationBasedCountry = new Country(
-                TestCountryDetector.COUNTRY_ISO, Country.COUNTRY_SOURCE_LOCATION);
-        TestCountryDetector countryDetector = new TestCountryDetector() {
+        mHandler.post(new Runnable() {
             @Override
-            protected Country getSimBasedCountry() {
-                return resultCountry;
+            public void run() {
+               final Country resultCountry = new Country(
+                       TestCountryDetector.COUNTRY_ISO, Country.COUNTRY_SOURCE_SIM);
+               final Country locationBasedCountry = new Country(
+                       TestCountryDetector.COUNTRY_ISO, Country.COUNTRY_SOURCE_LOCATION);
+               TestCountryDetector countryDetector = new TestCountryDetector() {
+                  @Override
+                  protected Country getSimBasedCountry() {
+                      return resultCountry;
+                  }
+               };
+               CountryListenerImpl listener = new CountryListenerImpl();
+               countryDetector.setCountryListener(listener);
+               Country country = countryDetector.detectCountry();
+               assertTrue(sameCountry(country, resultCountry));
+               assertTrue(countryDetector.locationBasedDetectorStarted());
+               countryDetector.notifyLocationBasedListener(locationBasedCountry);
+               assertTrue(listener.notified());
+               assertTrue(sameCountry(listener.getCountry(), locationBasedCountry));
+               assertTrue(countryDetector.locationBasedDetectorStopped());
+               assertTrue(countryDetector.locationRefreshStarted());
+               countryDetector.stop();
+               assertTrue(countryDetector.locationRefreshCancelled());
             }
-        };
-        CountryListenerImpl listener = new CountryListenerImpl();
-        countryDetector.setCountryListener(listener);
-        Country country = countryDetector.detectCountry();
-        assertTrue(sameCountry(country, resultCountry));
-        assertTrue(countryDetector.locationBasedDetectorStarted());
-        countryDetector.notifyLocationBasedListener(locationBasedCountry);
-        assertTrue(listener.notified());
-        assertTrue(sameCountry(listener.getCountry(), locationBasedCountry));
-        assertTrue(countryDetector.locationBasedDetectorStopped());
-        assertTrue(countryDetector.locationRefreshStarted());
-        countryDetector.stop();
-        assertTrue(countryDetector.locationRefreshCancelled());
+        });
     }
 
     public void testLocaleBasedCountry() {
-        final Country resultCountry = new Country(
-                TestCountryDetector.COUNTRY_ISO, Country.COUNTRY_SOURCE_LOCALE);
-        TestCountryDetector countryDetector = new TestCountryDetector() {
+        mHandler.post(new Runnable() {
             @Override
-            protected Country getLocaleCountry() {
-                return resultCountry;
+            public void run() {
+               final Country resultCountry = new Country(
+                       TestCountryDetector.COUNTRY_ISO, Country.COUNTRY_SOURCE_LOCALE);
+               TestCountryDetector countryDetector = new TestCountryDetector() {
+                  @Override
+                  protected Country getLocaleCountry() {
+                      return resultCountry;
+                  }
+               };
+               CountryListenerImpl listener = new CountryListenerImpl();
+               countryDetector.setCountryListener(listener);
+               Country country = countryDetector.detectCountry();
+               assertTrue(sameCountry(country, resultCountry));
+               assertFalse(listener.notified());
+               assertTrue(countryDetector.locationBasedDetectorStarted());
+               assertTrue(countryDetector.locationRefreshStarted());
+               countryDetector.stop();
+               assertTrue(countryDetector.locationRefreshCancelled());
             }
-        };
-        CountryListenerImpl listener = new CountryListenerImpl();
-        countryDetector.setCountryListener(listener);
-        Country country = countryDetector.detectCountry();
-        assertTrue(sameCountry(country, resultCountry));
-        assertFalse(listener.notified());
-        assertTrue(countryDetector.locationBasedDetectorStarted());
-        assertTrue(countryDetector.locationRefreshStarted());
-        countryDetector.stop();
-        assertTrue(countryDetector.locationRefreshCancelled());
+        });
     }
 
     public void testStoppingDetector() {
         // Test stopping detector when LocationBasedCountryDetector was started
-        final Country resultCountry = new Country(
-                TestCountryDetector.COUNTRY_ISO, Country.COUNTRY_SOURCE_SIM);
-        TestCountryDetector countryDetector = new TestCountryDetector() {
+        mHandler.post(new Runnable() {
             @Override
-            protected Country getSimBasedCountry() {
-                return resultCountry;
+            public void run() {
+               final Country resultCountry = new Country(
+                       TestCountryDetector.COUNTRY_ISO, Country.COUNTRY_SOURCE_SIM);
+               TestCountryDetector countryDetector = new TestCountryDetector() {
+                  @Override
+                  protected Country getSimBasedCountry() {
+                      return resultCountry;
+                  }
+               };
+               CountryListenerImpl listener = new CountryListenerImpl();
+               countryDetector.setCountryListener(listener);
+               Country country = countryDetector.detectCountry();
+               assertTrue(sameCountry(country, resultCountry));
+               assertTrue(countryDetector.locationBasedDetectorStarted());
+               countryDetector.stop();
+               // The LocationBasedDetector should be stopped.
+               assertTrue(countryDetector.locationBasedDetectorStopped());
+               // The location refresh should not running.
+               assertTrue(countryDetector.locationRefreshCancelled());
             }
-        };
-        CountryListenerImpl listener = new CountryListenerImpl();
-        countryDetector.setCountryListener(listener);
-        Country country = countryDetector.detectCountry();
-        assertTrue(sameCountry(country, resultCountry));
-        assertTrue(countryDetector.locationBasedDetectorStarted());
-        countryDetector.stop();
-        // The LocationBasedDetector should be stopped.
-        assertTrue(countryDetector.locationBasedDetectorStopped());
-        // The location refresh should not running.
-        assertTrue(countryDetector.locationRefreshCancelled());
+        });
     }
 
     public void testLocationBasedCountryNotFound() {
-        final Country resultCountry = new Country(
-                TestCountryDetector.COUNTRY_ISO, Country.COUNTRY_SOURCE_SIM);
-        TestCountryDetector countryDetector = new TestCountryDetector() {
+        mHandler.post(new Runnable() {
             @Override
-            protected Country getSimBasedCountry() {
-                return resultCountry;
+            public void run() {
+               final Country resultCountry = new Country(
+                       TestCountryDetector.COUNTRY_ISO, Country.COUNTRY_SOURCE_SIM);
+               TestCountryDetector countryDetector = new TestCountryDetector() {
+                  @Override
+                  protected Country getSimBasedCountry() {
+                      return resultCountry;
+                  }
+               };
+               CountryListenerImpl listener = new CountryListenerImpl();
+               countryDetector.setCountryListener(listener);
+               Country country = countryDetector.detectCountry();
+               assertTrue(sameCountry(country, resultCountry));
+               assertTrue(countryDetector.locationBasedDetectorStarted());
+               countryDetector.notifyLocationBasedListener(null);
+               assertFalse(listener.notified());
+               assertTrue(sameCountry(listener.getCountry(), null));
+               assertTrue(countryDetector.locationBasedDetectorStopped());
+               assertTrue(countryDetector.locationRefreshStarted());
+               countryDetector.stop();
+               assertTrue(countryDetector.locationRefreshCancelled());
             }
         };
-        CountryListenerImpl listener = new CountryListenerImpl();
-        countryDetector.setCountryListener(listener);
-        Country country = countryDetector.detectCountry();
-        assertTrue(sameCountry(country, resultCountry));
-        assertTrue(countryDetector.locationBasedDetectorStarted());
-        countryDetector.notifyLocationBasedListener(null);
-        assertFalse(listener.notified());
-        assertTrue(sameCountry(listener.getCountry(), null));
-        assertTrue(countryDetector.locationBasedDetectorStopped());
-        assertTrue(countryDetector.locationRefreshStarted());
-        countryDetector.stop();
-        assertTrue(countryDetector.locationRefreshCancelled());
     }
 
     public void testNoCountryFound() {
-        TestCountryDetector countryDetector = new TestCountryDetector();
-        CountryListenerImpl listener = new CountryListenerImpl();
-        countryDetector.setCountryListener(listener);
-        Country country = countryDetector.detectCountry();
-        assertTrue(sameCountry(country, null));
-        assertTrue(countryDetector.locationBasedDetectorStarted());
-        countryDetector.notifyLocationBasedListener(null);
-        assertFalse(listener.notified());
-        assertTrue(sameCountry(listener.getCountry(), null));
-        assertTrue(countryDetector.locationBasedDetectorStopped());
-        assertTrue(countryDetector.locationRefreshStarted());
-        countryDetector.stop();
-        assertTrue(countryDetector.locationRefreshCancelled());
+        mHandler.post(new Runnable() {
+            @Override
+            public void run() {
+               TestCountryDetector countryDetector = new TestCountryDetector();
+               CountryListenerImpl listener = new CountryListenerImpl();
+               countryDetector.setCountryListener(listener);
+               Country country = countryDetector.detectCountry();
+               assertTrue(sameCountry(country, null));
+               assertTrue(countryDetector.locationBasedDetectorStarted());
+               countryDetector.notifyLocationBasedListener(null);
+               assertFalse(listener.notified());
+               assertTrue(sameCountry(listener.getCountry(), null));
+               assertTrue(countryDetector.locationBasedDetectorStopped());
+               assertTrue(countryDetector.locationRefreshStarted());
+               countryDetector.stop();
+               assertTrue(countryDetector.locationRefreshCancelled());
+            }
+        });
     }
 
     public void testAddRemoveListener() {
-        TestCountryDetector countryDetector = new TestCountryDetector();
-        CountryListenerImpl listener = new CountryListenerImpl();
-        countryDetector.setCountryListener(listener);
-        assertTrue(countryDetector.isPhoneStateListenerAdded());
-        assertTrue(countryDetector.locationBasedDetectorStarted());
-        countryDetector.setCountryListener(null);
-        assertFalse(countryDetector.isPhoneStateListenerAdded());
-        assertTrue(countryDetector.locationBasedDetectorStopped());
+        mHandler.post(new Runnable() {
+            @Override
+            public void run() {
+               TestCountryDetector countryDetector = new TestCountryDetector();
+               CountryListenerImpl listener = new CountryListenerImpl();
+               countryDetector.setCountryListener(listener);
+               assertTrue(countryDetector.isPhoneStateListenerAdded());
+               assertTrue(countryDetector.locationBasedDetectorStarted());
+               countryDetector.setCountryListener(null);
+               assertFalse(countryDetector.isPhoneStateListenerAdded());
+               assertTrue(countryDetector.locationBasedDetectorStopped());
+            }
+        });
     }
 
     public void testGeocoderNotImplemented() {
-        TestCountryDetector countryDetector = new TestCountryDetector() {
+        mHandler.post(new Runnable() {
             @Override
-            protected boolean isGeoCoderImplemented() {
-                return false;
+            public void run() {
+               TestCountryDetector countryDetector = new TestCountryDetector() {
+                   @Override
+                   protected boolean isGeoCoderImplemented() {
+                       return false;
+                   }
+               };
+               CountryListenerImpl listener = new CountryListenerImpl();
+               countryDetector.setCountryListener(listener);
+               assertTrue(countryDetector.isPhoneStateListenerAdded());
+               assertFalse(countryDetector.locationBasedDetectorStarted());
+               countryDetector.setCountryListener(null);
+               assertFalse(countryDetector.isPhoneStateListenerAdded());
             }
-        };
-        CountryListenerImpl listener = new CountryListenerImpl();
-        countryDetector.setCountryListener(listener);
-        assertTrue(countryDetector.isPhoneStateListenerAdded());
-        assertFalse(countryDetector.locationBasedDetectorStarted());
-        countryDetector.setCountryListener(null);
-        assertFalse(countryDetector.isPhoneStateListenerAdded());
+        });
     }
 
     private boolean sameCountry(Country country1, Country country2) {
