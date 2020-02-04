@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64e2ca04_b8ef4461",
+        "filename": "api/system-current.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 5001,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-02-04T01:45:28Z",
+      "side": 1,
+      "message": "session",
+      "range": {
+        "startLine": 5001,
+        "startChar": 85,
+        "endLine": 5001,
+        "endChar": 86
+      },
+      "revId": "6dc9c388397dc2a003a9ad6b925529001c170476",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "278c4208_3ffa88ae",
+        "filename": "api/system-current.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 5001,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-02-04T01:45:28Z",
+      "side": 1,
+      "message": "Connection",
+      "range": {
+        "startLine": 5001,
+        "startChar": 87,
+        "endLine": 5001,
+        "endChar": 93
+      },
+      "revId": "6dc9c388397dc2a003a9ad6b925529001c170476",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
