@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fdbf23f_3b7f1e48",
+        "filename": "cmds/statsd/src/atoms.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1258293
+      },
+      "writtenOn": "2020-02-05T21:00:39Z",
+      "side": 1,
+      "message": "Can you put this in between 229 and 243? \n\nUserspaceRebootReported userspace_reboot_reported \u003d 243;\nshould be placed after these four fields.",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 73
+      },
+      "revId": "677daadfca45abe6904187578dd403fff36cc479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "908302b5_0cb9ff53",
+        "filename": "cmds/statsd/src/atoms.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 3807,
+      "author": {
+        "id": 1258293
+      },
+      "writtenOn": "2020-02-05T21:00:39Z",
+      "side": 1,
+      "message": "You are missing \n\n// Init\u0027s total time spent for completing the 1st stage.\n// Logged from bootstat.\nANDROID_INIT_STAGE_1 \u003d 19;",
+      "range": {
+        "startLine": 3807,
+        "startChar": 43,
+        "endLine": 3807,
+        "endChar": 44
+      },
+      "revId": "677daadfca45abe6904187578dd403fff36cc479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
