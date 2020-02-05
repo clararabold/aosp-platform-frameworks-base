@@ -22,6 +22,8 @@ import android.os.RemoteException;
 
 import com.android.internal.util.Preconditions;
 
+import java.util.Objects;
+
 /**
  * Class that allows creation and management of per-app, test-only networks
  *
@@ -59,15 +61,18 @@ public class TestNetworkManager {
      * @param lp The LinkProperties for the TestNetworkService to use for this test network. Note
      *     that the interface name and link addresses will be overwritten, and the passed-in values
      *     discarded.
+     * @param isDefault Whether or not the network should be given capabilities that would make it a
+     *     candidate for being the default network.
      * @param isMetered Whether or not the network should be considered metered.
      * @param binder A binder object guarding the lifecycle of this test network.
      * @hide
      */
     public void setupTestNetwork(
-            @NonNull LinkProperties lp, boolean isMetered, @NonNull IBinder binder) {
-        Preconditions.checkNotNull(lp, "Invalid LinkProperties");
+            @NonNull String iface, boolean isDefault, boolean isMetered, @NonNull IBinder binder) {
+        Objects.requireNonNull(iface);
+        Objects.requireNonNull(binder);
         try {
-            mService.setupTestNetwork(lp.getInterfaceName(), lp, isMetered, binder);
+            mService.setupTestNetwork(iface, isDefault, isMetered, binder);
         } catch (RemoteException e) {
             throw e.rethrowFromSystemServer();
         }
@@ -82,11 +87,7 @@ public class TestNetworkManager {
      */
     @TestApi
     public void setupTestNetwork(@NonNull String iface, @NonNull IBinder binder) {
-        try {
-            mService.setupTestNetwork(iface, null, true, binder);
-        } catch (RemoteException e) {
-            throw e.rethrowFromSystemServer();
-        }
+        setupTestNetwork(iface, false /* isDefault */, true /* isMetered */, binder);
     }
 
     /**
