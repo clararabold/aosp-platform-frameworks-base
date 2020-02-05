@@ -69,6 +69,30 @@
       "revId": "677daadfca45abe6904187578dd403fff36cc479",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6af108a3_8ef01014",
+        "filename": "cmds/statsd/src/atoms.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 3807,
+      "author": {
+        "id": 1258293
+      },
+      "writtenOn": "2020-02-05T21:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b24bf34a_003e6dd2",
+      "range": {
+        "startLine": 3807,
+        "startChar": 43,
+        "endLine": 3807,
+        "endChar": 44
+      },
+      "revId": "677daadfca45abe6904187578dd403fff36cc479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
