@@ -22,6 +22,30 @@
       "revId": "e366a5b45ccadcb93b9aa3664e585f651dae78b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "926fc9d3_26963576",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2020-02-13T07:20:22Z",
+      "side": 1,
+      "message": "I totally agree that would be nice.\nI don\u0027t have the time to write one though.",
+      "parentUuid": "90722f32_4e981f64",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 58
+      },
+      "revId": "e366a5b45ccadcb93b9aa3664e585f651dae78b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
