@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b13c475_70625f32",
+        "filename": "telephony/java/android/telephony/SmsMessage.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2020-02-24T10:28:46Z",
+      "side": 1,
+      "message": "just to confirm, this is 256, not 255?",
+      "range": {
+        "startLine": 740,
+        "startChar": 77,
+        "endLine": 740,
+        "endChar": 80
+      },
+      "revId": "997eec2542a476d38bf763f641a449a6f314ccb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
