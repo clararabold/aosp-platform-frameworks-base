@@ -22,6 +22,30 @@
       "revId": "997eec2542a476d38bf763f641a449a6f314ccb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bf0e616_f259abf5",
+        "filename": "telephony/java/android/telephony/SmsMessage.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1516608
+      },
+      "writtenOn": "2020-02-24T18:51:43Z",
+      "side": 1,
+      "message": "Should be 255. https://source.corp.google.com/aosp-master/packages/apps/Bluetooth/src/com/android/bluetooth/map/BluetoothMapSmsPdu.java;l\u003d559;cl\u003dmaster",
+      "parentUuid": "0b13c475_70625f32",
+      "range": {
+        "startLine": 740,
+        "startChar": 77,
+        "endLine": 740,
+        "endChar": 80
+      },
+      "revId": "997eec2542a476d38bf763f641a449a6f314ccb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
