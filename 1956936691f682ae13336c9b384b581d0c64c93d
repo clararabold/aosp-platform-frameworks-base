@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79b2c26a_25897b90",
+        "filename": "services/core/java/com/android/server/AppStateTracker.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2020-03-12T10:09:55Z",
+      "side": 1,
+      "message": "Should be removable now",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 47
+      },
+      "revId": "1956936691f682ae13336c9b384b581d0c64c93d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc560694_b8d34780",
+        "filename": "services/core/java/com/android/server/AppStateTracker.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2020-03-12T10:09:55Z",
+      "side": 1,
+      "message": "I guess you meant to change these?",
+      "range": {
+        "startLine": 420,
+        "startChar": 32,
+        "endLine": 420,
+        "endChar": 45
+      },
+      "revId": "1956936691f682ae13336c9b384b581d0c64c93d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1a55536_abd54da3",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2020-03-12T10:09:55Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 67
+      },
+      "revId": "1956936691f682ae13336c9b384b581d0c64c93d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee174b1e_dff0813c",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2020-03-12T10:09:55Z",
+      "side": 1,
+      "message": "Change",
+      "range": {
+        "startLine": 966,
+        "startChar": 16,
+        "endLine": 966,
+        "endChar": 28
+      },
+      "revId": "1956936691f682ae13336c9b384b581d0c64c93d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fe78602_875aa132",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2020-03-12T10:09:55Z",
+      "side": 1,
+      "message": "Change",
+      "range": {
+        "startLine": 969,
+        "startChar": 19,
+        "endLine": 969,
+        "endChar": 31
+      },
+      "revId": "1956936691f682ae13336c9b384b581d0c64c93d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9306e19d_e0d0a596",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2020-03-12T10:09:55Z",
+      "side": 1,
+      "message": "And the ones in this block",
+      "range": {
+        "startLine": 999,
+        "startChar": 15,
+        "endLine": 999,
+        "endChar": 27
+      },
+      "revId": "1956936691f682ae13336c9b384b581d0c64c93d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2a4c450_cbeb1ea1",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 5535,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2020-03-12T10:09:55Z",
+      "side": 1,
+      "message": "Change to requireNotNull",
+      "range": {
+        "startLine": 5535,
+        "startChar": 8,
+        "endLine": 5535,
+        "endChar": 20
+      },
+      "revId": "1956936691f682ae13336c9b384b581d0c64c93d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dfca49e_9032368f",
+        "filename": "services/core/java/com/android/server/ExplicitHealthCheckController.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2020-03-12T10:09:55Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 47
+      },
+      "revId": "1956936691f682ae13336c9b384b581d0c64c93d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e09954c_7a909e45",
+        "filename": "services/core/java/com/android/server/LocationManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2020-03-12T10:09:55Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 67
+      },
+      "revId": "1956936691f682ae13336c9b384b581d0c64c93d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "221ddd17_2f4d991c",
+        "filename": "services/core/java/com/android/server/SystemServerInitThreadPool.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2020-03-12T10:09:55Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem to be used in this class.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "1956936691f682ae13336c9b384b581d0c64c93d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
