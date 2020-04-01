@@ -1759,6 +1759,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
         mAccessibilityShortcutController =
                 new AccessibilityShortcutController(mContext, new Handler(), mCurrentUserId);
         mLogger = new MetricsLogger();
+
         // Init display burn-in protection
         boolean burnInProtectionEnabled = context.getResources().getBoolean(
                 com.android.internal.R.bool.config_enableBurnInProtection);
@@ -4187,6 +4188,19 @@ public class PhoneWindowManager implements WindowManagerPolicy {
         return true;
     }
 
+    /**
+     * When the screen is off, some keys that wake up the device, can also trigger
+     * their functions. We filter them out here.
+     */
+    private boolean shouldButtonWakeAndProcess(int keyCode) {
+        switch (keyCode) {
+            case KeyEvent.KEYCODE_HOME:
+            case KeyEvent.KEYCODE_SEARCH:
+                return true;
+        }
+        return false;
+    }
+
     // TODO(b/117479243): handle it in InputPolicy
     /** {@inheritDoc} */
     @Override
@@ -4223,6 +4237,16 @@ public class PhoneWindowManager implements WindowManagerPolicy {
                 : mDisplayManager.getDisplay(displayId);
         final boolean displayOff = (display == null
                 || display.getState() == STATE_OFF);
+
+        if (mHasFeatureLeanback && shouldButtonWakeAndProcess(keyCode)) {
+            // If key event should be handled by Android TV, to wake up device, as well as
+            // serve the function.
+            if (DEBUG_INPUT) {
+                Log.d(TAG, "Button " + keyCode
+                        + " from ATV remote wakes up device and process the function");
+            }
+            return true;
+        }
 
         if (displayOff && !mHasFeatureWatch) {
             return false;
