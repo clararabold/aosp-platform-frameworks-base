@@ -46,6 +46,30 @@
       "revId": "ed7279e0d693b8101184beae7a4cb921f6a6bb69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2abef59_4d29e08f",
+        "filename": "tests/net/common/java/android/net/netstats/NetworkStatsApiTest.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2020-04-07T07:50:50Z",
+      "side": 1,
+      "message": "Agreed, I\u0027m trying to get such tests in presubmit but I\u0027m racing with the failures... Should not be technically too hard though",
+      "parentUuid": "d9c7639a_8f479044",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 20
+      },
+      "revId": "ed7279e0d693b8101184beae7a4cb921f6a6bb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
