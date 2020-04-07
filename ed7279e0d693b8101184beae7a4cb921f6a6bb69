@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b53da5ca_b0c87f68",
+        "filename": "tests/net/common/java/android/net/netstats/NetworkStatsApiTest.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2020-04-07T05:59:54Z",
+      "side": 1,
+      "message": "Can you add a comment that this needs to be initialized in setUp, because if initialized in the constructor it will crash on Q ?",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 20
+      },
+      "revId": "ed7279e0d693b8101184beae7a4cb921f6a6bb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
