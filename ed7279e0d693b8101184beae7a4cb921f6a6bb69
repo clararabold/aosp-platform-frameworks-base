@@ -22,6 +22,30 @@
       "revId": "ed7279e0d693b8101184beae7a4cb921f6a6bb69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9c7639a_8f479044",
+        "filename": "tests/net/common/java/android/net/netstats/NetworkStatsApiTest.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-04-07T07:08:19Z",
+      "side": 1,
+      "message": "Hmm yes. Done.\nBut IIUC this is still quite error-prone.\nIf someone didn\u0027t notice it and add another variable below.\nIt will fail again.",
+      "parentUuid": "b53da5ca_b0c87f68",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 20
+      },
+      "revId": "ed7279e0d693b8101184beae7a4cb921f6a6bb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
