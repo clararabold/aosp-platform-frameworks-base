@@ -85,7 +85,8 @@ public class EntitlementManager {
     // {@link TetheringManager.TETHERING_WIFI}
     // {@link TetheringManager.TETHERING_USB}
     // {@link TetheringManager.TETHERING_BLUETOOTH}
-    private final ArraySet<Integer> mCurrentTethers;
+    private final ArraySet<Integer> mDownstreamTypes;
+    private final ArraySet<Integer> mExemptedTypes;
     private final Context mContext;
     private final int mPermissionChangeMessageCode;
     private final SharedLog mLog;
@@ -104,10 +105,10 @@ public class EntitlementManager {
 
     public EntitlementManager(Context ctx, StateMachine tetherMasterSM, SharedLog log,
             int permissionChangeMessageCode) {
-
         mContext = ctx;
         mLog = log.forSubComponent(TAG);
-        mCurrentTethers = new ArraySet<Integer>();
+        mDownstreamTypes = new ArraySet<Integer>();
+        mExemptedTypes = new ArraySet<Integer>();
         mCellularPermitted = new SparseIntArray();
         mEntitlementCacheValue = new SparseIntArray();
         mTetherMasterSM = tetherMasterSM;
@@ -154,13 +155,29 @@ public class EntitlementManager {
      * Check if cellular upstream is permitted.
      */
     public boolean isCellularUpstreamPermitted() {
-        // If provisioning is required and EntitlementManager don't know any downstream,
-        // cellular upstream should not be allowed.
         final TetheringConfiguration config = mFetcher.fetchTetheringConfiguration();
-        if (mCurrentTethers.size() == 0 && isTetherProvisioningRequired(config)) {
-            return false;
-        }
-        return mCellularUpstreamPermitted;
+
+        return isCellularUpstreamPermitted(config);
+    }
+
+    private boolean isCellularUpstreamPermitted(final TetheringConfiguration config) {
+        if (!isTetherProvisioningRequired(config)) return true;
+
+        // If provisioning is required and EntitlementManager don't know any downstream,
+        // cellular upstream should not be allowed except for there is exempted downstream.
+        if (mDownstreamTypes.isEmpty()) return !mExemptedTypes.isEmpty();
+
+        return mCellularPermitted.indexOfValue(TETHER_ERROR_NO_ERROR) > -1;
+    }
+
+    /**
+     * Set exempted downstream type. If there is only exempted downstream type active,
+     * corresponding entitlement check would not be run and cellular upstream would be permitted
+     * by default. If any non-exempted downstream type is active, the cellular upstream would be
+     * gated by the result of entitlement check from non-exempted downstream type.
+     */
+    public void setExemptedDownstreamType(final int type) {
+        mExemptedTypes.add(type);
     }
 
     /**
@@ -172,36 +189,26 @@ public class EntitlementManager {
      *        provisioning app UI if there is one.
      */
     public void startProvisioningIfNeeded(int downstreamType, boolean showProvisioningUi) {
-        mHandler.sendMessage(mHandler.obtainMessage(EVENT_START_PROVISIONING,
-                downstreamType, encodeBool(showProvisioningUi)));
-    }
+        if (!isValidDownstreamType(downstreamType)) return;
 
-    private void handleStartProvisioningIfNeeded(int type, boolean showProvisioningUi) {
-        if (!isValidDownstreamType(type)) return;
+        if (!mDownstreamTypes.contains(downstreamType)) mDownstreamTypes.add(downstreamType);
 
-        if (!mCurrentTethers.contains(type)) mCurrentTethers.add(type);
+        mExemptedTypes.remove(downstreamType);
 
         final TetheringConfiguration config = mFetcher.fetchTetheringConfiguration();
-        if (isTetherProvisioningRequired(config)) {
-            // If provisioning is required and the result is not available yet,
-            // cellular upstream should not be allowed.
-            if (mCellularPermitted.size() == 0) {
-                mCellularUpstreamPermitted = false;
-            }
-            // If upstream is not cellular, provisioning app would not be launched
-            // till upstream change to cellular.
-            if (mUsingCellularAsUpstream) {
-                if (showProvisioningUi) {
-                    runUiTetherProvisioning(type, config.activeDataSubId);
-                } else {
-                    runSilentTetherProvisioning(type, config.activeDataSubId);
-                }
-                mNeedReRunProvisioningUi = false;
+        if (!isTetherProvisioningRequired(config)) return;
+
+        // If upstream is not cellular, provisioning app would not be launched
+        // till upstream change to cellular.
+        if (mUsingCellularAsUpstream) {
+            if (showProvisioningUi) {
+                runUiTetherProvisioning(downstreamType, config.activeDataSubId);
             } else {
-                mNeedReRunProvisioningUi |= showProvisioningUi;
+                runSilentTetherProvisioning(downstreamType, config.activeDataSubId);
             }
+            mNeedReRunProvisioningUi = false;
         } else {
-            mCellularUpstreamPermitted = true;
+            mNeedReRunProvisioningUi |= showProvisioningUi;
         }
     }
 
@@ -210,18 +217,15 @@ public class EntitlementManager {
      *
      * @param type tethering type from TetheringManager.TETHERING_{@code *}
      */
-    public void stopProvisioningIfNeeded(int type) {
-        mHandler.sendMessage(mHandler.obtainMessage(EVENT_STOP_PROVISIONING, type, 0));
-    }
+    public void stopProvisioningIfNeeded(int downstreamType) {
+        if (!isValidDownstreamType(downstreamType)) return;
 
-    private void handleStopProvisioningIfNeeded(int type) {
-        if (!isValidDownstreamType(type)) return;
-
-        mCurrentTethers.remove(type);
+        mDownstreamTypes.remove(downstreamType);
         // There are lurking bugs where the notion of "provisioning required" or
         // "tethering supported" may change without without tethering being notified properly.
         // Remove the mapping all the time no matter provisioning is required or not.
-        removeDownstreamMapping(type);
+        removeDownstreamMapping(downstreamType);
+        mExemptedTypes.remove(downstreamType);
     }
 
     /**
@@ -254,7 +258,7 @@ public class EntitlementManager {
     }
 
     private void handleMaybeRunProvisioning(final TetheringConfiguration config) {
-        if (mCurrentTethers.size() == 0 || !isTetherProvisioningRequired(config)) {
+        if (mDownstreamTypes.isEmpty() || !isTetherProvisioningRequired(config)) {
             return;
         }
 
@@ -262,7 +266,7 @@ public class EntitlementManager {
         // are allowed. Therefore even if the silent check here ends in a failure and the UI later
         // yields success, then the downstream that got a failure will re-evaluate as a result of
         // the change and get the new correct value.
-        for (Integer downstream : mCurrentTethers) {
+        for (Integer downstream : mDownstreamTypes) {
             if (mCellularPermitted.indexOfKey(downstream) < 0) {
                 if (mNeedReRunProvisioningUi) {
                     mNeedReRunProvisioningUi = false;
@@ -434,8 +438,7 @@ public class EntitlementManager {
 
     private void evaluateCellularPermission(final TetheringConfiguration config) {
         final boolean oldPermitted = mCellularUpstreamPermitted;
-        mCellularUpstreamPermitted = (!isTetherProvisioningRequired(config)
-                || mCellularPermitted.indexOfValue(TETHER_ERROR_NO_ERROR) > -1);
+        mCellularUpstreamPermitted = isCellularUpstreamPermitted(config);
 
         if (DBG) {
             mLog.i("Cellular permission change from " + oldPermitted
@@ -464,8 +467,8 @@ public class EntitlementManager {
      */
     protected void addDownstreamMapping(int type, int resultCode) {
         mLog.i("addDownstreamMapping: " + type + ", result: " + resultCode
-                + " ,TetherTypeRequested: " + mCurrentTethers.contains(type));
-        if (!mCurrentTethers.contains(type)) return;
+                + " ,TetherTypeRequested: " + mDownstreamTypes.contains(type));
+        if (!mDownstreamTypes.contains(type)) return;
 
         mCellularPermitted.put(type, resultCode);
         final TetheringConfiguration config = mFetcher.fetchTetheringConfiguration();
@@ -502,12 +505,6 @@ public class EntitlementManager {
         @Override
         public void handleMessage(Message msg) {
             switch (msg.what) {
-                case EVENT_START_PROVISIONING:
-                    handleStartProvisioningIfNeeded(msg.arg1, toBool(msg.arg2));
-                    break;
-                case EVENT_STOP_PROVISIONING:
-                    handleStopProvisioningIfNeeded(msg.arg1);
-                    break;
                 case EVENT_UPSTREAM_CHANGED:
                     handleNotifyUpstream(toBool(msg.arg1));
                     break;
@@ -551,8 +548,8 @@ public class EntitlementManager {
      */
     public void dump(PrintWriter pw) {
         pw.print("mCellularUpstreamPermitted: ");
-        pw.println(mCellularUpstreamPermitted);
-        for (Integer type : mCurrentTethers) {
+        pw.println(isCellularUpstreamPermitted());
+        for (Integer type : mDownstreamTypes) {
             pw.print("Type: ");
             pw.print(typeString(type));
             if (mCellularPermitted.indexOfKey(type) > -1) {
@@ -562,6 +559,12 @@ public class EntitlementManager {
                 pw.println(", Value: empty");
             }
         }
+        pw.print("Exempted: [");
+        for (Integer type : mExemptedTypes) {
+            pw.print(typeString(type));
+            pw.print(", ");
+        }
+        pw.println("]");
     }
 
     private static String typeString(int type) {
