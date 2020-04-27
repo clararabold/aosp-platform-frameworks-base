@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fd3e6a8_f7c0fbed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2020-04-27T14:27:44Z",
+      "side": 1,
+      "message": "Please add following line in the end of commit msg:\n(cherry picked from commit 8e56e11eab594435d492be54ddf4bff401c218b2)",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 7
+      },
+      "revId": "34c863c889b4b23834dc337bbd72d5190866aa14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
