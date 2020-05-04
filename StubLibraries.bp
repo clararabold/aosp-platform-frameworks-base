@@ -90,6 +90,9 @@ droidstubs {
     arg_files: [
         "core/res/AndroidManifest.xml",
     ],
+    implicits: [
+        ":framework-implicit-sources",
+    ],
     args: metalava_framework_docs_args,
     check_api: {
         current: {
@@ -108,7 +111,10 @@ droidstubs {
         },
     },
     dist: {
-        targets: ["sdk", "win_sdk"],
+        targets: [
+            "sdk",
+            "win_sdk",
+        ],
         dir: "apistubs/android/public/api",
         dest: "android.txt",
     },
@@ -117,12 +123,12 @@ droidstubs {
 
 priv_apps = " " +
     "--show-annotation android.annotation.SystemApi\\(" +
-        "client=android.annotation.SystemApi.Client.PRIVILEGED_APPS" +
+    "client=android.annotation.SystemApi.Client.PRIVILEGED_APPS" +
     "\\) "
 
 module_libs = " " +
     " --show-annotation android.annotation.SystemApi\\(" +
-        "client=android.annotation.SystemApi.Client.MODULE_LIBRARIES" +
+    "client=android.annotation.SystemApi.Client.MODULE_LIBRARIES" +
     "\\) "
 
 droidstubs {
@@ -131,6 +137,9 @@ droidstubs {
     removed_dex_api_filename: "system-removed-dex.txt",
     arg_files: [
         "core/res/AndroidManifest.xml",
+    ],
+    implicits: [
+        ":framework-implicit-sources",
     ],
     args: metalava_framework_docs_args + priv_apps,
     check_api: {
@@ -141,7 +150,7 @@ droidstubs {
         last_released: {
             api_file: ":android.api.system.latest",
             removed_api_file: "api/system-removed.txt",
-            baseline_file: ":system-api-incompatibilities-with-last-released"
+            baseline_file: ":system-api-incompatibilities-with-last-released",
         },
         api_lint: {
             enabled: true,
@@ -150,7 +159,10 @@ droidstubs {
         },
     },
     dist: {
-        targets: ["sdk", "win_sdk"],
+        targets: [
+            "sdk",
+            "win_sdk",
+        ],
         dir: "apistubs/android/system/api",
         dest: "android.txt",
     },
@@ -162,6 +174,9 @@ droidstubs {
     defaults: ["metalava-full-api-stubs-default"],
     arg_files: [
         "core/res/AndroidManifest.xml",
+    ],
+    implicits: [
+        ":framework-implicit-sources",
     ],
     args: metalava_framework_docs_args + " --show-annotation android.annotation.TestApi",
     check_api: {
@@ -175,7 +190,10 @@ droidstubs {
         },
     },
     dist: {
-        targets: ["sdk", "win_sdk"],
+        targets: [
+            "sdk",
+            "win_sdk",
+        ],
         dir: "apistubs/android/test/api",
         dest: "android.txt",
     },
@@ -196,6 +214,9 @@ droidstubs {
     name: "module-lib-api",
     defaults: ["metalava-full-api-stubs-default"],
     arg_files: ["core/res/AndroidManifest.xml"],
+    implicits: [
+        ":framework-implicit-sources",
+    ],
     args: metalava_framework_docs_args + module_libs,
 
     // Do not generate stubs as they are not needed
@@ -209,7 +230,7 @@ droidstubs {
         last_released: {
             api_file: ":android.api.module-lib.latest",
             removed_api_file: "api/module-lib-removed.txt",
-            baseline_file: ":module-lib-api-incompatibilities-with-last-released"
+            baseline_file: ":module-lib-api-incompatibilities-with-last-released",
         },
         api_lint: {
             enabled: true,
@@ -218,12 +239,14 @@ droidstubs {
         },
     },
     dist: {
-        targets: ["sdk", "win_sdk"],
+        targets: [
+            "sdk",
+            "win_sdk",
+        ],
         dir: "apistubs/android/module-lib/api",
         dest: "android.txt",
     },
 }
-
 
 // The following droidstub module generates source files for the API stub library for
 // modules. Note that it not only includes its own APIs but also other APIs that have
@@ -233,6 +256,9 @@ droidstubs {
     name: "module-lib-api-stubs-docs",
     defaults: ["metalava-non-updatable-api-stubs-default"],
     arg_files: ["core/res/AndroidManifest.xml"],
+    implicits: [
+        ":framework-implicit-sources",
+    ],
     args: metalava_framework_docs_args + priv_apps + module_libs,
 }
 
@@ -243,7 +269,7 @@ droidstubs {
 
 java_defaults {
     name: "android_defaults_stubs_current",
-    libs: [ "stub-annotations" ],
+    libs: ["stub-annotations"],
     static_libs: [
         "private-stub-annotations-jar",
 
@@ -263,25 +289,25 @@ java_defaults {
 
 java_library_static {
     name: "android_stubs_current",
-    srcs: [ ":api-stubs-docs" ],
+    srcs: [":api-stubs-docs"],
     defaults: ["android_defaults_stubs_current"],
 }
 
 java_library_static {
     name: "android_system_stubs_current",
-    srcs: [ ":system-api-stubs-docs" ],
+    srcs: [":system-api-stubs-docs"],
     defaults: ["android_defaults_stubs_current"],
 }
 
 java_library_static {
     name: "android_test_stubs_current",
-    srcs: [ ":test-api-stubs-docs" ],
+    srcs: [":test-api-stubs-docs"],
     defaults: ["android_defaults_stubs_current"],
 }
 
 java_library_static {
     name: "android_module_lib_stubs_current",
-    srcs: [ ":module-lib-api-stubs-docs" ],
+    srcs: [":module-lib-api-stubs-docs"],
     defaults: ["android_defaults_stubs_current"],
     libs: ["android_system_stubs_current"],
 }
