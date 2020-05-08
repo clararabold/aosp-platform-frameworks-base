@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002870827",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1256189?revision\u003d21",
+      "fixSuggestions": [
+        {
+          "fixId": "7965e606_e588fe72",
+          "description": "Change to \"packages/Tethering/src/com/android/networkstack/tethering/BpfTetheringCoordinator.java\"",
+          "replacements": [
+            {
+              "path": "packages/Tethering/src/com/android/networkstack/tethering/BpfTetheringCoordinator.java",
+              "range": {
+                "startLine": 80,
+                "startChar": 14,
+                "endLine": 80,
+                "endChar": 22
+              },
+              "replacement": "Forwarded"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "73a160d1_3994d5fa",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/BpfTetheringCoordinator.java",
+        "patchSetId": 21
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-05-08T11:34:34Z",
+      "side": 1,
+      "message": "Common typo found: \"Forwaded\" -- should it be \"Forwarded\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 80,
+        "startChar": 14,
+        "endLine": 80,
+        "endChar": 22
+      },
+      "revId": "a868798f9725a4b61bf9356c62084486a656b9d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002870827",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1256189?revision\u003d21",
+      "fixSuggestions": [
+        {
+          "fixId": "7bce507a_dc22e5c9",
+          "description": "Change to \"packages/Tethering/src/com/android/networkstack/tethering/BpfTetheringCoordinator.java\"",
+          "replacements": [
+            {
+              "path": "packages/Tethering/src/com/android/networkstack/tethering/BpfTetheringCoordinator.java",
+              "range": {
+                "startLine": 134,
+                "startChar": 14,
+                "endLine": 134,
+                "endChar": 22
+              },
+              "replacement": "Forwarded"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "3f7bdd5b_4eb62152",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/BpfTetheringCoordinator.java",
+        "patchSetId": 21
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-05-08T11:34:34Z",
+      "side": 1,
+      "message": "Common typo found: \"Forwaded\" -- should it be \"Forwarded\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 134,
+        "startChar": 14,
+        "endLine": 134,
+        "endChar": 22
+      },
+      "revId": "a868798f9725a4b61bf9356c62084486a656b9d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002870827",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1256189?revision\u003d21",
+      "fixSuggestions": [
+        {
+          "fixId": "22161c96_518db682",
+          "description": "Change to \"packages/Tethering/src/com/android/networkstack/tethering/BpfTetheringCoordinator.java\"",
+          "replacements": [
+            {
+              "path": "packages/Tethering/src/com/android/networkstack/tethering/BpfTetheringCoordinator.java",
+              "range": {
+                "startLine": 219,
+                "startChar": 23,
+                "endLine": 219,
+                "endChar": 31
+              },
+              "replacement": "Forwarded"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "be78434d_1fd75ddd",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/BpfTetheringCoordinator.java",
+        "patchSetId": 21
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-05-08T11:34:34Z",
+      "side": 1,
+      "message": "Common typo found: \"Forwaded\" -- should it be \"Forwarded\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 219,
+        "startChar": 23,
+        "endLine": 219,
+        "endChar": 31
+      },
+      "revId": "a868798f9725a4b61bf9356c62084486a656b9d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
