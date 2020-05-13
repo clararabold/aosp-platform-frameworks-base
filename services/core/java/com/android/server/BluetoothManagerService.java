@@ -888,7 +888,7 @@ class BluetoothManagerService extends IBluetoothManager.Stub {
             if (!mEnableExternal && !isBleAppPresent() && isAirplaneModeOn()) {
                 // Airplane mode is turned on while enabling BLE only mode, disable
                 // BLE now.
-                disableBleScanMode();
+                mEnable = false;
                 sendBrEdrDownCallback();
                 return;
             }
