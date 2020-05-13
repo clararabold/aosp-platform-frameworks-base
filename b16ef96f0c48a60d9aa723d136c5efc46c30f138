@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "935197f0_fbf42af4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-05-13T05:24:39Z",
+      "side": 1,
+      "message": "exceed line limit?",
+      "range": {
+        "startLine": 7,
+        "startChar": 51,
+        "endLine": 7,
+        "endChar": 74
+      },
+      "revId": "b16ef96f0c48a60d9aa723d136c5efc46c30f138",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4808e75_9738d66a",
+        "filename": "packages/Tethering/tests/unit/src/com/android/networkstack/tethering/BpfTetheringCoordinatorTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-05-13T05:24:39Z",
+      "side": 1,
+      "message": "nit: Recommanded to write any new tests in Kotlin.",
+      "revId": "b16ef96f0c48a60d9aa723d136c5efc46c30f138",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d64ab7e_10fa4786",
+        "filename": "packages/Tethering/tests/unit/src/com/android/networkstack/tethering/BpfTetheringCoordinatorTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-05-13T05:24:39Z",
+      "side": 1,
+      "message": "IIUC this is unused.\nIs it needed to be a member?\nIf it is temporarily needed, you can just mock(ApplicationInfo) if needed.",
+      "range": {
+        "startLine": 72,
+        "startChar": 34,
+        "endLine": 72,
+        "endChar": 50
+      },
+      "revId": "b16ef96f0c48a60d9aa723d136c5efc46c30f138",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00e271ca_8922149c",
+        "filename": "packages/Tethering/tests/unit/src/com/android/networkstack/tethering/BpfTetheringCoordinatorTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-05-13T05:24:39Z",
+      "side": 1,
+      "message": "IIUC this should be @NonNull private static",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 27
+      },
+      "revId": "b16ef96f0c48a60d9aa723d136c5efc46c30f138",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d37757d6_fd325ca0",
+        "filename": "packages/Tethering/tests/unit/src/com/android/networkstack/tethering/BpfTetheringCoordinatorTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-05-13T05:24:39Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 136,
+        "startChar": 20,
+        "endLine": 136,
+        "endChar": 27
+      },
+      "revId": "b16ef96f0c48a60d9aa723d136c5efc46c30f138",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44c968f1_3e2fc1e3",
+        "filename": "packages/Tethering/tests/unit/src/com/android/networkstack/tethering/BpfTetheringCoordinatorTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-05-13T05:24:39Z",
+      "side": 1,
+      "message": "nit: final?",
+      "range": {
+        "startLine": 138,
+        "startChar": 8,
+        "endLine": 138,
+        "endChar": 25
+      },
+      "revId": "b16ef96f0c48a60d9aa723d136c5efc46c30f138",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fe47c02_b41a0138",
+        "filename": "packages/Tethering/tests/unit/src/com/android/networkstack/tethering/BpfTetheringCoordinatorTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-05-13T05:24:39Z",
+      "side": 1,
+      "message": "nit: IIUC we removed the offload in the naming.\nmaybe coordinator? bpfCoor?",
+      "range": {
+        "startLine": 151,
+        "startChar": 38,
+        "endLine": 151,
+        "endChar": 45
+      },
+      "revId": "b16ef96f0c48a60d9aa723d136c5efc46c30f138",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbf9612e_ea062c38",
+        "filename": "packages/Tethering/tests/unit/src/com/android/networkstack/tethering/BpfTetheringCoordinatorTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-05-13T05:24:39Z",
+      "side": 1,
+      "message": "IfIndex?",
+      "range": {
+        "startLine": 155,
+        "startChar": 22,
+        "endLine": 155,
+        "endChar": 33
+      },
+      "revId": "b16ef96f0c48a60d9aa723d136c5efc46c30f138",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffd44091_7fface91",
+        "filename": "packages/Tethering/tests/unit/src/com/android/networkstack/tethering/BpfTetheringCoordinatorTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-05-13T05:24:39Z",
+      "side": 1,
+      "message": "Is it better that we refactor them to something like\nsetTetherOffloadStatsList(new TetherStatsParcel[] {build...., build...}\nIf so maybe we could do more advanced test cases?",
+      "range": {
+        "startLine": 165,
+        "startChar": 8,
+        "endLine": 170,
+        "endChar": 22
+      },
+      "revId": "b16ef96f0c48a60d9aa723d136c5efc46c30f138",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f8a9447_c59a00d2",
+        "filename": "packages/Tethering/tests/unit/src/com/android/networkstack/tethering/BpfTetheringCoordinatorTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-05-13T05:24:39Z",
+      "side": 1,
+      "message": "Why do we need to call this? mayb add comments at l.164?",
+      "range": {
+        "startLine": 169,
+        "startChar": 8,
+        "endLine": 170,
+        "endChar": 22
+      },
+      "revId": "b16ef96f0c48a60d9aa723d136c5efc46c30f138",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cdf3ec3_bfa14c3f",
+        "filename": "packages/Tethering/tests/unit/src/com/android/networkstack/tethering/BpfTetheringCoordinatorTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-05-13T05:24:39Z",
+      "side": 1,
+      "message": "Is it better if we refacotor this with expectNotifyStatsUpdated into something like\nprivate void expectStatsUpdated(@NonNull TetherStatsParcel []) or FowardStats[] + iface?\n\nIf so, we could define test parcels in one place and reuse them everywhere.\nFor example:\nhttps://source.corp.google.com/android/frameworks/base/tests/net/common/java/android/net/netstats/NetworkStatsApiTest.kt;l\u003d191?q\u003dNetworkStatsApiTest",
+      "range": {
+        "startLine": 172,
+        "startChar": 8,
+        "endLine": 179,
+        "endChar": 0
+      },
+      "revId": "b16ef96f0c48a60d9aa723d136c5efc46c30f138",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
