@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "499e1f07_676b52c8",
+        "filename": "packages/Tethering/tests/unit/src/com/android/networkstack/tethering/BpfTetheringCoordinatorTest.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-05-19T06:59:35Z",
+      "side": 1,
+      "message": "does reset() helps?\nThe javadoc says \"Try to avoid this method at all costs.\"",
+      "range": {
+        "startLine": 201,
+        "startChar": 8,
+        "endLine": 201,
+        "endChar": 24
+      },
+      "revId": "12c124475901691284014510aa78124655191f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

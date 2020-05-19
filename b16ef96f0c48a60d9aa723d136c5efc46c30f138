@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "118f52b8_462e7d43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-05-19T06:59:35Z",
+      "side": 1,
+      "message": "not done?",
+      "parentUuid": "935197f0_fbf42af4",
+      "range": {
+        "startLine": 7,
+        "startChar": 51,
+        "endLine": 7,
+        "endChar": 74
+      },
+      "revId": "b16ef96f0c48a60d9aa723d136c5efc46c30f138",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a4808e75_9738d66a",
         "filename": "packages/Tethering/tests/unit/src/com/android/networkstack/tethering/BpfTetheringCoordinatorTest.java",
         "patchSetId": 4
@@ -57,6 +81,24 @@
       "revId": "b16ef96f0c48a60d9aa723d136c5efc46c30f138",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8b5bfc9_31407c9a",
+        "filename": "packages/Tethering/tests/unit/src/com/android/networkstack/tethering/BpfTetheringCoordinatorTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-05-19T06:59:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cbfb6359_676d491e",
+      "revId": "b16ef96f0c48a60d9aa723d136c5efc46c30f138",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -433,6 +475,30 @@
       "revId": "b16ef96f0c48a60d9aa723d136c5efc46c30f138",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e267e9ba_3143da78",
+        "filename": "packages/Tethering/tests/unit/src/com/android/networkstack/tethering/BpfTetheringCoordinatorTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-05-19T06:59:35Z",
+      "side": 1,
+      "message": "Not done?\nI mean\nsetTetherOffloadStatsList(TetherStatsParcel[] tetherStatsList) {\n  when(mNetd.tetherOffloadGetStats()).thenReturn(tetherStatsList);\n  mTestLooper.moveTimeForward(DEFAULT_PERFORM_POLL_INTERVAL_MS);\n  waitForIdle();\n}\nSo you don\u0027t have to copy-paste them again and again.",
+      "parentUuid": "ea586230_6dd0ddd7",
+      "range": {
+        "startLine": 165,
+        "startChar": 8,
+        "endLine": 170,
+        "endChar": 22
+      },
+      "revId": "b16ef96f0c48a60d9aa723d136c5efc46c30f138",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
