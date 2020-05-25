@@ -16,6 +16,24 @@
       "revId": "29701a53eae8e1cbf8ac7465a33ef9809b320e48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06304578_c5040eb9",
+        "filename": "packages/Tethering/tests/unit/src/com/android/networkstack/tethering/BpfTetheringCoordinatorTest.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1348424
+      },
+      "writtenOn": "2020-05-25T10:58:17Z",
+      "side": 1,
+      "message": "Good advice!\nThe case you mentioned MUST be verified. May I add in another commit?",
+      "parentUuid": "274f3c74_54733224",
+      "revId": "29701a53eae8e1cbf8ac7465a33ef9809b320e48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
