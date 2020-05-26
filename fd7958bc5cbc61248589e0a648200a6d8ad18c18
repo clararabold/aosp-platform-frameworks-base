@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13d1ca70_ffd91a61",
+        "filename": "cmds/statsd/src/atoms.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 4182,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-05-26T17:22:33Z",
+      "side": 1,
+      "message": "update",
+      "range": {
+        "startLine": 4181,
+        "startChar": 0,
+        "endLine": 4182,
+        "endChar": 52
+      },
+      "revId": "fd7958bc5cbc61248589e0a648200a6d8ad18c18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
