@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003132837",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1212983?revision\u003d3",
+      "fixSuggestions": [
+        {
+          "fixId": "53a8f870_36282adc",
+          "description": "Change to \"core/tests/bluetoothtests/src/android/bluetooth/BluetoothStressTest.java\"",
+          "replacements": [
+            {
+              "path": "core/tests/bluetoothtests/src/android/bluetooth/BluetoothStressTest.java",
+              "range": {
+                "startLine": 382,
+                "startChar": 28,
+                "endLine": 382,
+                "endChar": 38
+              },
+              "replacement": "interaction"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "fd8d123b_09173878",
+        "filename": "core/tests/bluetoothtests/src/android/bluetooth/BluetoothStressTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-05-27T02:51:25Z",
+      "side": 1,
+      "message": "Common typo found: \"interation\" -- should it be \"interaction\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 382,
+        "startChar": 28,
+        "endLine": 382,
+        "endChar": 38
+      },
+      "revId": "52e486eb4bfacb8d1aa7d3d05c697626aef6e8b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
