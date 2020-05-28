@@ -16,28 +16,29 @@
  * limitations under the License.
  */
 -->
+
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.android.shell.tests">
+     package="com.android.shell.tests">
 
     <application>
-        <uses-library android:name="android.test.runner" />
+        <uses-library android:name="android.test.runner"/>
 
-        <activity
-            android:name="com.android.shell.ActionSendMultipleConsumerActivity"
-            android:label="ActionSendMultipleConsumer"
-            android:theme="@android:style/Theme.NoDisplay"
-            android:noHistory="true"
-            android:excludeFromRecents="true">
+        <activity android:name="com.android.shell.ActionSendMultipleConsumerActivity"
+             android:label="ActionSendMultipleConsumer"
+             android:theme="@android:style/Theme.NoDisplay"
+             android:noHistory="true"
+             android:excludeFromRecents="true"
+             android:exported="true">
             <intent-filter>
-                <action android:name="android.intent.action.SEND_MULTIPLE" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="*/*" />
+                <action android:name="android.intent.action.SEND_MULTIPLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="*/*"/>
             </intent-filter>
         </activity>
     </application>
 
     <instrumentation android:name="androidx.test.runner.AndroidJUnitRunner"
-        android:targetPackage="com.android.shell"
-        android:label="Tests for Shell" />
+         android:targetPackage="com.android.shell"
+         android:label="Tests for Shell"/>
 
 </manifest>
