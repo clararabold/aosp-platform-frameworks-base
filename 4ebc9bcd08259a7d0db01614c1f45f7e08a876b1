@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b59b53c_165ea67d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-06-17T06:47:29Z",
+      "side": 1,
+      "message": "Actually, my experience is the opposite.\n\nGenerally speaking our code never cares about PFD objects, we only use FDs because we want to call posix system calls on them.\n\nI\u0027ve personally been many times by the fact that ParcelFileDescriptor\u0027s finalizer will close the fd on you at some point after it goes out of scope. So generally what our code does is get rid of the PFD as soon as it possibly can and only deal with FDs.\n\nIs there a way to remove this leak without using PFD everywhere?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "4ebc9bcd08259a7d0db01614c1f45f7e08a876b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
