@@ -45,6 +45,30 @@
       "revId": "d2351bdf7dd9601537f6e1940a897c30ef208117",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0f637bf_b71b70fc",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 7490,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2020-06-17T09:25:36Z",
+      "side": 1,
+      "message": "Yep. Comment added.",
+      "parentUuid": "9ac74f72_8984e1d8",
+      "range": {
+        "startLine": 7490,
+        "startChar": 8,
+        "endLine": 7490,
+        "endChar": 40
+      },
+      "revId": "d2351bdf7dd9601537f6e1940a897c30ef208117",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
