@@ -22,6 +22,29 @@
       "revId": "4ebc9bcd08259a7d0db01614c1f45f7e08a876b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c92e1ff_83c64db0",
+        "filename": "core/java/android/net/IConnectivityManager.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-06-17T08:29:19Z",
+      "side": 1,
+      "message": "I\u0027m  still not very clear about the root cause of the issue.\n  IIRC the original intention of passing FileDescriptor in AIDL is to prevent any additional operation that performed by passing pfd.\n  And the lifecycle of this fd should be controlled by the dupped pfd inside ConnectivityManager:\nhttps://source.corp.google.com/android/frameworks/base/core/java/android/net/ConnectivityManager.java;l\u003d1905?q\u003dConnectivityManager\n Yes we know this would need manually control the lifecycle of fd.\n But not sure why you think this would be the root cause.",
+      "range": {
+        "startLine": 211,
+        "startChar": 57,
+        "endLine": 211,
+        "endChar": 77
+      },
+      "revId": "4ebc9bcd08259a7d0db01614c1f45f7e08a876b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
