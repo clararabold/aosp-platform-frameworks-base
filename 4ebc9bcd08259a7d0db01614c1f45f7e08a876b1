@@ -93,6 +93,30 @@
       "revId": "4ebc9bcd08259a7d0db01614c1f45f7e08a876b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df2979c8_57c50c92",
+        "filename": "core/java/android/net/IConnectivityManager.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-06-19T02:52:14Z",
+      "side": 1,
+      "message": "Yes sure.\nIIRC the original intention of passing FileDescriptor in AIDL is to prevent any additional operation that performed by passing pfd.\n  And the lifecycle of each dupped fd are controlled differently:\nPFD that dup in ConnectivityManager close by finalizer.\nFD that dup in KeepaliveTracker close in KeepaliveTracker.\nAnd the socket passed by user close by user.\nBut not sure why you think this would be the root cause.\nCan you briefly explain that?",
+      "parentUuid": "d9ae8d1f_a550d507",
+      "range": {
+        "startLine": 211,
+        "startChar": 57,
+        "endLine": 211,
+        "endChar": 77
+      },
+      "revId": "4ebc9bcd08259a7d0db01614c1f45f7e08a876b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
