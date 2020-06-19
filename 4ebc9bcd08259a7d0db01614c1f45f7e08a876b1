@@ -117,6 +117,30 @@
       "revId": "4ebc9bcd08259a7d0db01614c1f45f7e08a876b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ffd4d2b_7596cf22",
+        "filename": "core/java/android/net/IConnectivityManager.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2020-06-19T03:25:55Z",
+      "side": 1,
+      "message": "\u003e And the socket passed by user close by user.\n\nThis is the part that\u0027s wrong. If you accept a FileDescriptor in AIDL, *you* are responsible for closing it. I think this is terrible and we should just completely prohibit FileDescriptor in AIDL because of it, but that\u0027s the behavior.",
+      "parentUuid": "df2979c8_57c50c92",
+      "range": {
+        "startLine": 211,
+        "startChar": 57,
+        "endLine": 211,
+        "endChar": 77
+      },
+      "revId": "4ebc9bcd08259a7d0db01614c1f45f7e08a876b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
