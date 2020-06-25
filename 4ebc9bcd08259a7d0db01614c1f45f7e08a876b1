@@ -141,6 +141,30 @@
       "revId": "4ebc9bcd08259a7d0db01614c1f45f7e08a876b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f6fe0ea_e8f785d1",
+        "filename": "core/java/android/net/IConnectivityManager.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-06-25T06:30:16Z",
+      "side": 1,
+      "message": "Actually, if that\u0027s the case then I\u0027d prefer that we just make this very explicit in all our code: as soon as we get an FD, we dup it, and close the original to prevent leaks.\n\nThat way at least the semantics are clear, and there is no finalizer lying in wait for you that will close the fd that you thought you had.\n\nTo, me the fact that you can get an FD out of a PFD, and then that FD gets closed \"some time after\" the PFD goes out of scope is even worse than the fact that when you receive an FD with AIDL you are responsible for closing it. At least the latter doesn\u0027t act on your FD \"some time later\".\n\nAnd the fact that this CL introduces ReachabilityFence objects kind of suggests to me that this is hard to use.",
+      "parentUuid": "0ffd4d2b_7596cf22",
+      "range": {
+        "startLine": 211,
+        "startChar": 57,
+        "endLine": 211,
+        "endChar": 77
+      },
+      "revId": "4ebc9bcd08259a7d0db01614c1f45f7e08a876b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
