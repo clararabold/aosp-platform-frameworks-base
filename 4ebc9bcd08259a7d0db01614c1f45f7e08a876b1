@@ -165,6 +165,30 @@
       "revId": "4ebc9bcd08259a7d0db01614c1f45f7e08a876b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c1a7a8e_0411cc0a",
+        "filename": "core/java/android/net/IConnectivityManager.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2020-07-06T23:57:59Z",
+      "side": 1,
+      "message": "\u003e That way at least the semantics are clear, and there is no finalizer lying in wait for you that will close the fd that you thought you had.\n\nThe problem is that FileDescriptor does not have clear ownership semantics. When receiving a FileDescriptor, it might be owned by another type (e.g. returned from FileInputStream.getFD) and closed by its finalizer, or unowned and you must manually call Os.close on it (this was a mistake).\n\nThe same type having multiple ownership semantics is dangerous, because your function might be called from inside the house on a FileDescriptor you must not call Os.close upon. You cannot know when you can or cannot close the FileDescriptor, you just have to do it and hope that no one calls you incorrectly.\n\nYour complaint seems orthogonal, anyway. There\u0027s no reason you can\u0027t just dup an FD out of the PFD if you really want do to that. This just prevents callers from doing the wrong thing.",
+      "parentUuid": "3f6fe0ea_e8f785d1",
+      "range": {
+        "startLine": 211,
+        "startChar": 57,
+        "endLine": 211,
+        "endChar": 77
+      },
+      "revId": "4ebc9bcd08259a7d0db01614c1f45f7e08a876b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
