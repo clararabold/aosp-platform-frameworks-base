@@ -66,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "ed208c0d_bb3b79c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-07-08T00:11:23Z",
+      "side": 1,
+      "message": "That\u0027s b/159177800. But I am opposed to not supporting this for compatibility reasons. However, I feel fine fixing this at least in our repo.",
+      "parentUuid": "b3d9569b_e31de648",
+      "revId": "4ebc9bcd08259a7d0db01614c1f45f7e08a876b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c92e1ff_83c64db0",
         "filename": "core/java/android/net/IConnectivityManager.aidl",
         "patchSetId": 2
