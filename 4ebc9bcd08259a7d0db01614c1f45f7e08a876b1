@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2f242b88_8463f8b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-07-08T02:29:46Z",
+      "side": 1,
+      "message": "I continue to maintain that the semantics of PFD are surprising and difficult to use. The fact that this CL requires explicit use of \"Reference.reachabilityFence\" kind of proves that. How are engineers supposed to know when to do this?\n\nI\u0027m not even sure the reachabilityFence here is correct. The documentation says that it guarantees that the object will not be garbage collected at least \"until after the invocation\" of that method, but startNattKeepalive is actually an asynchronous method which posts a message to a handler thread. So there doesn\u0027t seem to be any guarantee that the fd won\u0027t be closed before it\u0027s needed.\n\nI\u0027d much rather say \"any FileDescriptor received by an AIDL call must explicitly be closed\". That\u0027s easier to understand. If we are worried about the fact that the AIDL call may be in the same process and thus close() will not be safe, then maybe we can wrap that in a simple function like:\n\n    private FileDescriptor dupAndMaybeCloseFd(FileDescriptor fd) {\n        FileDescriptor dup \u003d Os.dup(fd);\n        // If this is a remote AIDL call, the fd was a local dup and must be closed.\n        if (Binder.getCallingPid() !\u003d Process.myPid()) {\n            try {\n                Os.close(fd);\n            } catch (IOException ignored) { }\n    }\n\nand call that everywhere.",
+      "parentUuid": "d4c69c95_c032e9ec",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "4ebc9bcd08259a7d0db01614c1f45f7e08a876b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3d9569b_e31de648",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
