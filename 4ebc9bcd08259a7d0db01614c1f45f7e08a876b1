@@ -49,6 +49,23 @@
     },
     {
       "key": {
+        "uuid": "b3d9569b_e31de648",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-07-08T00:08:12Z",
+      "side": 1,
+      "message": "FYI Lorenzo, we\u0027ve been talking about removing this type from AIDL entirely due to these types of issues.",
+      "revId": "4ebc9bcd08259a7d0db01614c1f45f7e08a876b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c92e1ff_83c64db0",
         "filename": "core/java/android/net/IConnectivityManager.aidl",
         "patchSetId": 2
