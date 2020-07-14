@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "a2e655e9_a812dd95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2020-07-14T04:40:46Z",
+      "side": 1,
+      "message": "\u003e I continue to maintain that the semantics of PFD are surprising and difficult to use. The fact that this CL requires explicit use of \"Reference.reachabilityFence\" kind of proves that. How are engineers supposed to know when to do this?\n\nI agree, but I don\u0027t see any viable alternative. hboehm has a proposal for a field annotation which will implicitly add reachability fences where people expect them to happen. (also, we could add a strong reference from FileDescriptor back to ParcelFileDescriptor? There are general problems with finalizers not getting called again if there\u0027s a reference cycle and one of the finalizers resurrects a dead object, but if we limit the reference back to the actual owner to code that we trust to be correct, it might be okay.)\n\n\u003e I\u0027m not even sure the reachabilityFence here is correct. The documentation says that it guarantees that the object will not be garbage collected at least \"until after the invocation\" of that method, but startNattKeepalive is actually an asynchronous method which posts a message to a handler thread. So there doesn\u0027t seem to be any guarantee that the fd won\u0027t be closed before it\u0027s needed.\n\nThe dup happens in the constructor of KeepaliveInfo, which gets constructed in startNattKeepalive and posted to the handler thread.\n\n\u003e If we are worried about the fact that the AIDL call may be in the same process and thus close() will not be safe, then maybe we can wrap that in a simple function like:\n\nThis does not work in general: Binder.getCallingPid is a property of the thread, not of the thing that just called you. It might work in this instance, but it has the same problem: you need to know that all of your callers are doing the right thing, in which case you might as well just not do anything. My main concern is not really with this code in particular: it\u0027s the same question you had before about \"how are engineers supposed to know when to do this?\". Right now, if someone copy/pastes the implementation here, they\u0027re either going to leak (and this is way harder to track down, since you need your API to be called repeatedly to notice it), or they\u0027re going to be broken if they call their function internally.",
+      "parentUuid": "dd9665b0_4394d32b",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "4ebc9bcd08259a7d0db01614c1f45f7e08a876b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3d9569b_e31de648",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -147,6 +171,23 @@
       "revId": "4ebc9bcd08259a7d0db01614c1f45f7e08a876b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ebe5a1b_5202e0f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2020-07-14T04:40:46Z",
+      "side": 1,
+      "message": "In hopes that we can actually fix this fd leak that we know is crashing system_server, I\u0027ve split this CL into two: one to fix the leak by closing the FileDescriptor and this one to switch to ParcelFileDescriptor.",
+      "revId": "4ebc9bcd08259a7d0db01614c1f45f7e08a876b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
