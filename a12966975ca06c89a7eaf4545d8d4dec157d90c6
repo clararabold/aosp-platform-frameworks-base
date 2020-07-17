@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82cef09a_fc9df136",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/license/LicenseHtmlLoaderCompat.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1359095
+      },
+      "writtenOn": "2020-07-17T23:31:31Z",
+      "side": 1,
+      "message": "Adding the new one is great. I recommend not deleting the old one.",
+      "revId": "a12966975ca06c89a7eaf4545d8d4dec157d90c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
