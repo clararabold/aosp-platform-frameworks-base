@@ -34,6 +34,24 @@
       "revId": "a12966975ca06c89a7eaf4545d8d4dec157d90c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e99b57d8_4f99b9af",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/license/LicenseHtmlLoaderCompat.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-07-18T00:16:16Z",
+      "side": 1,
+      "message": "Also, the change is in internal one year ago, so it will likely show up during the next AOSP push.\n\nJeongik?",
+      "parentUuid": "c01da04d_d1d4bbce",
+      "revId": "a12966975ca06c89a7eaf4545d8d4dec157d90c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
