@@ -52,6 +52,24 @@
       "revId": "a12966975ca06c89a7eaf4545d8d4dec157d90c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a12e44eb_7e333c96",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/license/LicenseHtmlLoaderCompat.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2020-07-18T00:44:09Z",
+      "side": 1,
+      "message": "AFAIK, no one has used product_services, and even if there was product_services partition, it would be /product as default instead of /product_services",
+      "parentUuid": "e99b57d8_4f99b9af",
+      "revId": "a12966975ca06c89a7eaf4545d8d4dec157d90c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
