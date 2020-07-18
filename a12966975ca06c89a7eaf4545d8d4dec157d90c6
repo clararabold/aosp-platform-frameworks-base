@@ -16,6 +16,24 @@
       "revId": "a12966975ca06c89a7eaf4545d8d4dec157d90c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c01da04d_d1d4bbce",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/license/LicenseHtmlLoaderCompat.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-07-18T00:05:52Z",
+      "side": 1,
+      "message": "This is a change cherry-picked from master.",
+      "parentUuid": "82cef09a_fc9df136",
+      "revId": "a12966975ca06c89a7eaf4545d8d4dec157d90c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
