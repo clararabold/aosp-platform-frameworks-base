@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "cb3b03a8_208e3d15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-07-20T17:47:15Z",
+      "side": 1,
+      "message": "Tsung-Mao, could you please take a look?",
+      "revId": "a12966975ca06c89a7eaf4545d8d4dec157d90c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82cef09a_fc9df136",
         "filename": "packages/SettingsLib/src/com/android/settingslib/license/LicenseHtmlLoaderCompat.java",
         "patchSetId": 2
@@ -70,6 +87,24 @@
       "revId": "a12966975ca06c89a7eaf4545d8d4dec157d90c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4606301b_6768b75f",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/license/LicenseHtmlLoaderCompat.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-07-20T17:47:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a12e44eb_7e333c96",
+      "revId": "a12966975ca06c89a7eaf4545d8d4dec157d90c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
