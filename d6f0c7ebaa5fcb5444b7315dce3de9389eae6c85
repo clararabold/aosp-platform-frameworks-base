@@ -23,6 +23,30 @@
       "revId": "d6f0c7ebaa5fcb5444b7315dce3de9389eae6c85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2f8750a_960a8615",
+        "filename": "packages/SystemUI/src/com/android/systemui/statusbar/phone/StatusBarIconController.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1004304
+      },
+      "writtenOn": "2020-07-23T18:39:30Z",
+      "side": 1,
+      "message": "Can it? I thought this was the name of a property that\u0027s persisted into storage. I\u0027d expect that changing it would reset everyone\u0027s status bar icon choices when it lands.",
+      "parentUuid": "059b34d1_ce28700a",
+      "range": {
+        "startLine": 76,
+        "startChar": 34,
+        "endLine": 76,
+        "endChar": 43
+      },
+      "revId": "d6f0c7ebaa5fcb5444b7315dce3de9389eae6c85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
