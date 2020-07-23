@@ -47,6 +47,30 @@
       "revId": "d6f0c7ebaa5fcb5444b7315dce3de9389eae6c85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2cf6daa_bf9a9059",
+        "filename": "packages/SystemUI/src/com/android/systemui/statusbar/phone/StatusBarIconController.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1278152
+      },
+      "writtenOn": "2020-07-23T19:07:07Z",
+      "side": 1,
+      "message": "Hmm, since SysUI tuner isn\u0027t shown to users anymore, I think this is only used for debugging purposes (but I could be wrong). Evan knows better than I do.",
+      "parentUuid": "b2f8750a_960a8615",
+      "range": {
+        "startLine": 76,
+        "startChar": 34,
+        "endLine": 76,
+        "endChar": 43
+      },
+      "revId": "d6f0c7ebaa5fcb5444b7315dce3de9389eae6c85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
