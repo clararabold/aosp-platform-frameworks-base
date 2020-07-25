@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "683d84ef_87bcefde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-07-25T07:05:55Z",
+      "side": 1,
+      "message": "LGTM when the concern is addressed.",
+      "revId": "64fef453baf45a9082fe69d50e7f8bf181e35d50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8efa2ce_499a3222",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-07-25T07:05:55Z",
+      "side": 1,
+      "message": "I think we should not initialize this to SUCCESS, because SUCCESS is a value that represents something meaningful having concrete side effects. If stop() is never called before cleanupStoppedKeepalive() is called, the latter will do the wrong thing.\n\nCan we have a NOT_STOPPED constant or something, like we have NOT_STARTED ? And then cleanupStoppedKeepalive() would throw if mStopReason is NOT_STOPPED, while stop() would throw if mStopReason is not NOT_STOPPED.",
+      "range": {
+        "startLine": 137,
+        "startChar": 34,
+        "endLine": 137,
+        "endChar": 41
+      },
+      "revId": "64fef453baf45a9082fe69d50e7f8bf181e35d50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
