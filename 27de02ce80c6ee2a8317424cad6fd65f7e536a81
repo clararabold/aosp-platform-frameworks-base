@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3aa677fd_a7b52916",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1483457
+      },
+      "writtenOn": "2020-07-28T12:06:43Z",
+      "side": 1,
+      "message": "Can you specify the test commands you ran.",
+      "revId": "27de02ce80c6ee2a8317424cad6fd65f7e536a81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
