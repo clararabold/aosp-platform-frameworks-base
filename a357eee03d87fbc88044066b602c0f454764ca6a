@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "982463e4_52a618f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2020-07-31T14:22:22Z",
+      "side": 1,
+      "message": "LGTM, but question inline about string constant.",
+      "revId": "a357eee03d87fbc88044066b602c0f454764ca6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77e0b20c_b4af6ae2",
+        "filename": "packages/SystemUI/src/com/android/systemui/statusbar/phone/StatusBarIconController.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2020-07-31T14:22:22Z",
+      "side": 1,
+      "message": "Hmm, is this string value incoming from another place in the OS, or can we also change it to be \"icon_hide_list\"?",
+      "range": {
+        "startLine": 76,
+        "startChar": 29,
+        "endLine": 76,
+        "endChar": 43
+      },
+      "revId": "a357eee03d87fbc88044066b602c0f454764ca6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
