@@ -267,6 +267,7 @@ public final class DreamManagerService extends SystemService {
                 mCurrentDreamDozeScreenBrightness = screenBrightness;
                 mPowerManagerInternal.setDozeOverrideFromDreamManager(
                         screenState, screenBrightness);
+                mPowerManagerInternal.setDrawWakeLockOverrideFromSidekick(true);
                 if (!mCurrentDreamIsDozing) {
                     mCurrentDreamIsDozing = true;
                     mDozeWakeLock.acquire();
@@ -286,6 +287,7 @@ public final class DreamManagerService extends SystemService {
                 mDozeWakeLock.release();
                 mPowerManagerInternal.setDozeOverrideFromDreamManager(
                         Display.STATE_UNKNOWN, PowerManager.BRIGHTNESS_DEFAULT);
+                mPowerManagerInternal.setDrawWakeLockOverrideFromSidekick(false);
             }
         }
     }
