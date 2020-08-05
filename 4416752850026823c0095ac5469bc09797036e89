@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b409727_e8a74985",
+        "filename": "core/java/android/os/FileBridge.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1102879
+      },
+      "writtenOn": "2020-08-05T12:47:48Z",
+      "side": 1,
+      "message": "1. Normally, thanks to the aidl framework, the returned fd will be closed automatically by IPackageInstallerSession.java if it is used as the return value of a binder call, e.g PackageInstallerSession.openWrite",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 34
+      },
+      "revId": "4416752850026823c0095ac5469bc09797036e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "745c9cb6_a895b4f0",
+        "filename": "core/java/android/os/FileBridge.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1102879
+      },
+      "writtenOn": "2020-08-05T12:47:48Z",
+      "side": 1,
+      "message": "2. However, when PackageInstaller.openWrite() was invoked inside system_server, there will be no binder ipc (i.e. aidl generated code) involved,so the returned OutputStream instance shall holds the same FileDescriptor object as the PackageInstallerSession.mBriges[0,...,N].mClient, then doulbe-close on same the mClient fd could possibily happen speak of the previous code logic.",
+      "range": {
+        "startLine": 157,
+        "startChar": 37,
+        "endLine": 157,
+        "endChar": 44
+      },
+      "revId": "4416752850026823c0095ac5469bc09797036e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
