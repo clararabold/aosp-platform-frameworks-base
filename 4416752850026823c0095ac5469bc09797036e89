@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ecc84a8e_fa38a65f",
+        "filename": "core/java/android/os/FileBridge.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1480715
+      },
+      "writtenOn": "2020-08-06T16:57:16Z",
+      "side": 1,
+      "message": "I think this is because with binder IPC, the ParcelFileDescriptor returned by PackageInstallerSession.openWrite will be automatically duped. The close will be on the duped fd. Without binder IPC, there is no dup, so there might be double closing. I think a better fix would be to dup the fd returned from bridge.getClientSocket() in PackageInstallerSession.openWrite().",
+      "parentUuid": "8b409727_e8a74985",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 34
+      },
+      "revId": "4416752850026823c0095ac5469bc09797036e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "745c9cb6_a895b4f0",
         "filename": "core/java/android/os/FileBridge.java",
         "patchSetId": 1
