@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cdc8f289_8b123b18",
+        "filename": "core/java/android/os/FileBridge.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1102879
+      },
+      "writtenOn": "2020-08-07T01:46:32Z",
+      "side": 1,
+      "message": "\"I think this is because with binder IPC, the ParcelFileDescriptor returned by PackageInstallerSession.openWrite will be automatically duped. The close will be on the duped fd. Without binder IPC, there is no dup, so there might be double closing\"\n------\nYeap.\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\"I think a better fix would be to dup the fd returned from bridge.getClientSocket() in PackageInstallerSession.openWrite().\"\n------\nYes, it\u0027s also a solution and I thought of it too. \nbut I think dup the fd is really not necessary, the clientFd in FileBridge is meat to be used the caller.\n\nEven if you pass a dupped fd to the caller and you closed your own fd at the end, but you can\u0027t ensure if the caller will close the dupped fd. If the caller never did the close op, then there would be a fd leak anyway.",
+      "parentUuid": "ecc84a8e_fa38a65f",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 34
+      },
+      "revId": "4416752850026823c0095ac5469bc09797036e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "745c9cb6_a895b4f0",
         "filename": "core/java/android/os/FileBridge.java",
         "patchSetId": 1
