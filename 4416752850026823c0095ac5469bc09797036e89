@@ -73,6 +73,29 @@
     },
     {
       "key": {
+        "uuid": "863d202f_9f745ae7",
+        "filename": "core/java/android/os/FileBridge.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1102879
+      },
+      "writtenOn": "2020-08-07T01:49:15Z",
+      "side": 1,
+      "message": "BTW, it seems FileDescriptor.release$() is in the hidden api black list, this commit won\u0027t pass the compilation.\nI‘ll fix it in the next commit and re-upload later",
+      "range": {
+        "startLine": 93,
+        "startChar": 23,
+        "endLine": 93,
+        "endChar": 30
+      },
+      "revId": "4416752850026823c0095ac5469bc09797036e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "745c9cb6_a895b4f0",
         "filename": "core/java/android/os/FileBridge.java",
         "patchSetId": 1
