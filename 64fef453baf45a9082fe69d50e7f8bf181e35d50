@@ -39,6 +39,30 @@
       "revId": "64fef453baf45a9082fe69d50e7f8bf181e35d50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1222aed4_d704d378",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-08-12T11:49:45Z",
+      "side": 1,
+      "message": "Yes and no.\nSince the mStopReason will be filled with one of the error codes.\nThe constant needs to be unique in SocketKeepalive, hence it should be define as a error code in SocketKeepalive, instead of a state in KeepaliveInfo.\nSee if the newest patch works for you.",
+      "parentUuid": "e8efa2ce_499a3222",
+      "range": {
+        "startLine": 137,
+        "startChar": 34,
+        "endLine": 137,
+        "endChar": 41
+      },
+      "revId": "64fef453baf45a9082fe69d50e7f8bf181e35d50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
