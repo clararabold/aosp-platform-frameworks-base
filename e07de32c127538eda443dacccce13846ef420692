@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004417713",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1400167?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "119f390f_5118e919",
+          "description": "Change to \"cmds/dumpstate/dumpstate.cpp\"",
+          "replacements": [
+            {
+              "path": "cmds/dumpstate/dumpstate.cpp",
+              "range": {
+                "startLine": 426,
+                "startChar": 12,
+                "endLine": 426,
+                "endChar": 19
+              },
+              "replacement": "the"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "d8294d5c_90bef4c5",
+        "filename": "cmds/dumpstate/dumpstate.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-08-14T09:50:39Z",
+      "side": 1,
+      "message": "Common typo found: \"the the\" -- should it be \"the\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 426,
+        "startChar": 12,
+        "endLine": 426,
+        "endChar": 19
+      },
+      "revId": "e07de32c127538eda443dacccce13846ef420692",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004417714",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1400167?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c975dc15_721999c0",
+        "filename": "cmds/dumpstate/dumpstate.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-08-14T09:50:39Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details.",
+      "range": {
+        "startLine": 1396,
+        "startChar": 59,
+        "endLine": 1396,
+        "endChar": 68
+      },
+      "revId": "e07de32c127538eda443dacccce13846ef420692",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
