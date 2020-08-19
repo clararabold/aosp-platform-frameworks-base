@@ -63,6 +63,30 @@
       "revId": "64fef453baf45a9082fe69d50e7f8bf181e35d50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2496d356_464c030b",
+        "filename": "services/core/java/com/android/server/connectivity/KeepaliveTracker.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-19T22:49:08Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand the objections to the comment but what you did is exactly what I meant so the new patch works for me 😊",
+      "parentUuid": "1222aed4_d704d378",
+      "range": {
+        "startLine": 137,
+        "startChar": 34,
+        "endLine": 137,
+        "endChar": 41
+      },
+      "revId": "64fef453baf45a9082fe69d50e7f8bf181e35d50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da7c9c7d_cf958e1f",
+        "filename": "core/java/android/net/SocketKeepalive.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-19T22:49:08Z",
+      "side": 1,
+      "message": "Nit : it\u0027s not really that there is an unknown stop reason, it\u0027s more that this stop reason is invalid or uninitialized or something. Suggest renaming to ERROR_STOP_REASON_UNINITIALIZED or INVALID or similar.",
+      "range": {
+        "startLine": 93,
+        "startChar": 28,
+        "endLine": 93,
+        "endChar": 53
+      },
+      "revId": "2331adca0bbe1676e8a9946d86ebdd94be2d81b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
