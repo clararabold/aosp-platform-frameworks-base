@@ -22,6 +22,30 @@
       "revId": "2331adca0bbe1676e8a9946d86ebdd94be2d81b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9996723_48782cf6",
+        "filename": "core/java/android/net/SocketKeepalive.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-08-20T03:03:02Z",
+      "side": 1,
+      "message": "It\u0027s more clear, thanks.",
+      "parentUuid": "da7c9c7d_cf958e1f",
+      "range": {
+        "startLine": 93,
+        "startChar": 28,
+        "endLine": 93,
+        "endChar": 53
+      },
+      "revId": "2331adca0bbe1676e8a9946d86ebdd94be2d81b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
