@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3b2be05_b5ed0611",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-08-25T07:52:00Z",
+      "side": 1,
+      "message": "Carry-over +2 from previous patch since only naming is changed by requesting.",
+      "revId": "eed8c6bb26bcb2ae4a013f4148dad4c4d6069287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
