@@ -1,0 +1,301 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004902123",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1426188?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2a3e0940_ab3364c5",
+        "filename": "core/java/android/content/ContentCaptureOptions.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-11T22:17:47Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details.",
+      "range": {
+        "startLine": 150,
+        "startChar": 12,
+        "endLine": 150,
+        "endChar": 21
+      },
+      "revId": "68741dce754dfb5d0c66bf18c5cbc746af4f2e1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004902123",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1426188?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0bfd8454_01fd3f28",
+        "filename": "core/java/android/content/pm/PackageInstaller.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-11T22:17:47Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details.",
+      "range": {
+        "startLine": 700,
+        "startChar": 48,
+        "endLine": 700,
+        "endChar": 57
+      },
+      "revId": "68741dce754dfb5d0c66bf18c5cbc746af4f2e1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004902123",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1426188?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5f3ede24_8322d5a1",
+        "filename": "core/java/android/content/pm/PackageManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 4545,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-11T22:17:47Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details.",
+      "range": {
+        "startLine": 4545,
+        "startChar": 14,
+        "endLine": 4545,
+        "endChar": 23
+      },
+      "revId": "68741dce754dfb5d0c66bf18c5cbc746af4f2e1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004902123",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1426188?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bf6476d9_6c955ec3",
+        "filename": "core/java/android/content/pm/PackageManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 4547,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-11T22:17:47Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details.",
+      "range": {
+        "startLine": 4547,
+        "startChar": 66,
+        "endLine": 4547,
+        "endChar": 75
+      },
+      "revId": "68741dce754dfb5d0c66bf18c5cbc746af4f2e1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004902123",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1426188?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bfd6b5f9_309724c6",
+        "filename": "core/java/android/content/pm/PackageManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 4593,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-11T22:17:47Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details.",
+      "range": {
+        "startLine": 4593,
+        "startChar": 34,
+        "endLine": 4593,
+        "endChar": 43
+      },
+      "revId": "68741dce754dfb5d0c66bf18c5cbc746af4f2e1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004902123",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1426188?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0690621e_ee4d0d5f",
+        "filename": "core/java/android/content/pm/PackageManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 4647,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-11T22:17:47Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details.",
+      "range": {
+        "startLine": 4647,
+        "startChar": 34,
+        "endLine": 4647,
+        "endChar": 43
+      },
+      "revId": "68741dce754dfb5d0c66bf18c5cbc746af4f2e1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004902123",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1426188?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8e54323f_aa3326fc",
+        "filename": "core/java/android/os/Process.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-11T22:17:47Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details.",
+      "range": {
+        "startLine": 617,
+        "startChar": 14,
+        "endLine": 617,
+        "endChar": 23
+      },
+      "revId": "68741dce754dfb5d0c66bf18c5cbc746af4f2e1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004902123",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1426188?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7b2c4e7e_31325b9f",
+        "filename": "core/java/android/os/ZygoteProcess.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-11T22:17:47Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details.",
+      "range": {
+        "startLine": 336,
+        "startChar": 14,
+        "endLine": 336,
+        "endChar": 23
+      },
+      "revId": "68741dce754dfb5d0c66bf18c5cbc746af4f2e1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004902123",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1426188?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9a289c17_112c9e11",
+        "filename": "core/java/android/os/ZygoteProcess.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-11T22:17:47Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details.",
+      "range": {
+        "startLine": 618,
+        "startChar": 14,
+        "endLine": 618,
+        "endChar": 23
+      },
+      "revId": "68741dce754dfb5d0c66bf18c5cbc746af4f2e1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004902123",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1426188?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1e2ee5bb_7f470b9b",
+        "filename": "core/java/com/android/internal/os/Zygote.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-11T22:17:47Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details.",
+      "range": {
+        "startLine": 330,
+        "startChar": 14,
+        "endLine": 330,
+        "endChar": 23
+      },
+      "revId": "68741dce754dfb5d0c66bf18c5cbc746af4f2e1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004902123",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1426188?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6b48d765_d028b39f",
+        "filename": "core/java/com/android/internal/os/Zygote.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-11T22:17:47Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details.",
+      "range": {
+        "startLine": 398,
+        "startChar": 14,
+        "endLine": 398,
+        "endChar": 23
+      },
+      "revId": "68741dce754dfb5d0c66bf18c5cbc746af4f2e1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
