@@ -34,6 +34,24 @@
       "revId": "146bee7d36c07dc60f77bd539a7565a554d3e123",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66598c1d_e7aac7eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1102879
+      },
+      "writtenOn": "2020-09-14T02:41:06Z",
+      "side": 1,
+      "message": "As I mentioned in previous comment, returning a dupped fd can\u0027t prevent the socketpair from being leaked anyway, then why bother dupping it ?\nAnd once the client fd of the socketpair is being given to the caller, the caller is responsivle for closing it when it\u0027s useless.\nBy giving the caller the original client fd, this not only fixes the double closing bug, also avoid uncessary duplication of the client fd, In my opinion it\u0027s more simple and elegant.",
+      "parentUuid": "c1ec8b14_e0c926c9",
+      "revId": "146bee7d36c07dc60f77bd539a7565a554d3e123",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
