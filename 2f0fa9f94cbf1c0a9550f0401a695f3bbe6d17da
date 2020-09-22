@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a0ca4c5_d95cdae7",
+        "filename": "services/java/com/android/server/SystemServer.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-09-22T00:57:07Z",
+      "side": 1,
+      "message": "have you already talked to ART folks about this? (both \"how disruptive is calling System.gc() every 120s?\" and \"does System.gc() actually do anything in practice atm?\".)",
+      "revId": "2f0fa9f94cbf1c0a9550f0401a695f3bbe6d17da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
