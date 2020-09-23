@@ -16,6 +16,24 @@
       "revId": "457c192e3f461b4c15de4193f722c30b85b13e44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fafd91b_5d800210",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1062848
+      },
+      "writtenOn": "2020-09-23T07:08:30Z",
+      "side": 1,
+      "message": "The AndroidManifest.xml conflicts with internal master. I uploaded a CL for master first. please take a look.\n\nThank you.",
+      "parentUuid": "d47bb1cc_8f641992",
+      "revId": "457c192e3f461b4c15de4193f722c30b85b13e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
