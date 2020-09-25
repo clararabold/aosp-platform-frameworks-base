@@ -16,6 +16,24 @@
       "revId": "2f0fa9f94cbf1c0a9550f0401a695f3bbe6d17da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61036ad7_55b0dcbc",
+        "filename": "services/java/com/android/server/SystemServer.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2020-09-25T23:34:49Z",
+      "side": 1,
+      "message": "I did a long time ago (a year+), and the answer was \"very bad\" and \"mostly\".\n\nI moved the GC into a check that we\u0027re over the enable threshold, which should erase the impact, since perf will be getting torpedoed even harder by backtraces.",
+      "parentUuid": "2a0ca4c5_d95cdae7",
+      "revId": "2f0fa9f94cbf1c0a9550f0401a695f3bbe6d17da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
