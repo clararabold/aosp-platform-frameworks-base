@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005177856",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1438380?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "751d1f3f_a05de58c",
+        "filename": "services/core/java/com/android/server/am/ActivityManagerDebugConfig.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-25T10:58:54Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 70,
+        "startChar": 25,
+        "endLine": 70,
+        "endChar": 34
+      },
+      "revId": "379f3350ca240675df0429e9714604016f7cfa6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005177855",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1438380?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "fcab582b_69ecd11b",
+          "description": "Change to \"services/core/java/com/android/server/am/ActivityManagerShellCommandEx.java\"",
+          "replacements": [
+            {
+              "path": "services/core/java/com/android/server/am/ActivityManagerShellCommandEx.java",
+              "range": {
+                "startLine": 52,
+                "startChar": 28,
+                "endLine": 52,
+                "endChar": 35
+              },
+              "replacement": "Invalid"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "b6a17a34_4adecce2",
+        "filename": "services/core/java/com/android/server/am/ActivityManagerShellCommandEx.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-25T10:58:54Z",
+      "side": 1,
+      "message": "Common typo found: \"Invaild\" -- should it be \"Invalid\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 52,
+        "startChar": 28,
+        "endLine": 52,
+        "endChar": 35
+      },
+      "revId": "379f3350ca240675df0429e9714604016f7cfa6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
