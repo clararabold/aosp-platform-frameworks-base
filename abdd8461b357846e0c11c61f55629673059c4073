@@ -16,6 +16,24 @@
       "revId": "abdd8461b357846e0c11c61f55629673059c4073",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff7dd6c4_4a12413c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258954
+      },
+      "writtenOn": "2020-09-25T23:51:36Z",
+      "side": 1,
+      "message": "System.gc() is a blocking GC call. This thread will be the one performing GC.\n\nThese explicit GCs are full-heap GCs even in a generational setup, so that\u0027s not ideal. Also, due to the read-barrier it does have quite a bit of tax on other threads too.\n\nSince there are good chances that some GCs will be performed naturally between two iterations of this loop, is it the case that the condition on line 419 will not be true if enough fds are already cleaned up? If yes, then this change should be fine.",
+      "parentUuid": "328e179f_5afd5238",
+      "revId": "abdd8461b357846e0c11c61f55629673059c4073",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
