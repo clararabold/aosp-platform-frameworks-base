@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3aaaa48_33f3a296",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2020-09-28T07:33:39Z",
+      "side": 1,
+      "message": "Thanks for the change! Do you have reproduction steps for when this is causing issues? If the app is hosting a fg-service, then it won\u0027t be considered to be under appstandby (idle) mode and since we only look at idle uids (https://r.android.com/c/platform/frameworks/base/+/1438379/2/services/core/java/com/android/server/net/NetworkPolicyManagerService.java#3864), I\u0027m not convinced if we still need to check the uid state.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 57
+      },
+      "revId": "a871bc88b17d7bd058f631cb2ad87005bf302629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
