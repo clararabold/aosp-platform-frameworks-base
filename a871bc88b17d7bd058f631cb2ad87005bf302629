@@ -22,6 +22,30 @@
       "revId": "a871bc88b17d7bd058f631cb2ad87005bf302629",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "578e78ff_8aaaa323",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1604759
+      },
+      "writtenOn": "2020-09-29T08:26:51Z",
+      "side": 1,
+      "message": "The app hosting a fg-service may be set to appstandby(idle) mode by forceIdle 、usagestats timeout or bucket predict, we can see the method updateRuleForAppIdleUL(int uid) check the uid state before restrict network but updateRuleForAppIdleUL() not. I tested on xiaomi and huawei devices, the app with fg-service was set to bucket rare by forceIdle, and when update the doze allowlist, the network was restricted.",
+      "parentUuid": "b3aaaa48_33f3a296",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 57
+      },
+      "revId": "a871bc88b17d7bd058f631cb2ad87005bf302629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
