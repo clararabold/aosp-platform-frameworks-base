@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b78626aa_5e740b89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-10-07T07:34:03Z",
+      "side": 1,
+      "message": "Do you want to have tests for this ?",
+      "revId": "c3207fbf8d436b92aa6b0f793aa01048d7faea97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "250902bf_bc3f0e76",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 2760,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-10-07T07:34:03Z",
+      "side": 1,
+      "message": "Sounds like the break; should be outside of the if() ?",
+      "range": {
+        "startLine": 2760,
+        "startChar": 28,
+        "endLine": 2760,
+        "endChar": 33
+      },
+      "revId": "c3207fbf8d436b92aa6b0f793aa01048d7faea97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
