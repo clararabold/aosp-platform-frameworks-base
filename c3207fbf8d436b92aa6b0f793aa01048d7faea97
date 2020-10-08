@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5106d73_b94636b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-10-08T06:35:43Z",
+      "side": 1,
+      "message": "update test in aosp/1436692",
+      "parentUuid": "74dc8623_a5b19caf",
+      "revId": "c3207fbf8d436b92aa6b0f793aa01048d7faea97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "250902bf_bc3f0e76",
