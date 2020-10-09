@@ -1354,16 +1354,6 @@ public final class Debug
     }
 
     /**
-     * Determine whether method tracing is currently active and what type is
-     * active.
-     *
-     * @hide
-     */
-    public static int getMethodTracingMode() {
-        return VMDebug.getMethodTracingMode();
-    }
-
-    /**
      * Stop method tracing.
      */
     public static void stopMethodTracing() {
