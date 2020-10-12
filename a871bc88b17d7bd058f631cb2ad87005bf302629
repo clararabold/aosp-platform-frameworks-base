@@ -141,6 +141,30 @@
       },
       "revId": "a871bc88b17d7bd058f631cb2ad87005bf302629",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef797c8d_1b3e555c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1604759
+      },
+      "writtenOn": "2020-10-12T02:41:09Z",
+      "side": 1,
+      "message": "I tested it with this patch https://r.android.com/1455860",
+      "parentUuid": "3ba820eb_c6a34d87",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 17
+      },
+      "revId": "a871bc88b17d7bd058f631cb2ad87005bf302629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
