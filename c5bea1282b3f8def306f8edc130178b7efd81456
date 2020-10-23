@@ -1,0 +1,133 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005697517",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1470093?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "aa80bfed_f94af01a",
+          "description": "Change to \"keystore/java/android/security/keystore2/AndroidKeyStoreSecretKeyFactorySpi.java\"",
+          "replacements": [
+            {
+              "path": "keystore/java/android/security/keystore2/AndroidKeyStoreSecretKeyFactorySpi.java",
+              "range": {
+                "startLine": 182,
+                "startChar": 35,
+                "endLine": 182,
+                "endChar": 42
+              },
+              "replacement": "Required"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8891d91c_98cdda85",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSecretKeyFactorySpi.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-23T03:18:36Z",
+      "side": 1,
+      "message": "Common typo found: \"Requred\" -- should it be \"Required\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 182,
+        "startChar": 35,
+        "endLine": 182,
+        "endChar": 42
+      },
+      "revId": "c5bea1282b3f8def306f8edc130178b7efd81456",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005697517",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1470093?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "6eac1543_7f88c635",
+          "description": "Change to \"keystore/java/android/security/keystore2/AndroidKeyStoreSecretKeyFactorySpi.java\"",
+          "replacements": [
+            {
+              "path": "keystore/java/android/security/keystore2/AndroidKeyStoreSecretKeyFactorySpi.java",
+              "range": {
+                "startLine": 214,
+                "startChar": 35,
+                "endLine": 214,
+                "endChar": 42
+              },
+              "replacement": "Required"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "efa1ee32_3b6e6382",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSecretKeyFactorySpi.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-23T03:18:36Z",
+      "side": 1,
+      "message": "Common typo found: \"Requred\" -- should it be \"Required\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 214,
+        "startChar": 35,
+        "endLine": 214,
+        "endChar": 42
+      },
+      "revId": "c5bea1282b3f8def306f8edc130178b7efd81456",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005697517",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1470093?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "1840b458_6e33734d",
+          "description": "Change to \"keystore/java/android/security/keystore2/KeyStoreCryptoOperationUtils.java\"",
+          "replacements": [
+            {
+              "path": "keystore/java/android/security/keystore2/KeyStoreCryptoOperationUtils.java",
+              "range": {
+                "startLine": 52,
+                "startChar": 20,
+                "endLine": 52,
+                "endChar": 27
+              },
+              "replacement": "occurred"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "7aba7f6c_8b1f56b7",
+        "filename": "keystore/java/android/security/keystore2/KeyStoreCryptoOperationUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-23T03:18:36Z",
+      "side": 1,
+      "message": "Common typo found: \"occured\" -- should it be \"occurred\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 52,
+        "startChar": 20,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "c5bea1282b3f8def306f8edc130178b7efd81456",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
