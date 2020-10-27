@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e357a9_9893cf25",
+        "filename": "keystore/java/android/security/keystore/KeyGenParameterSpec.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-10-27T18:27:42Z",
+      "side": 1,
+      "message": "You are absolutely right. Unfortunately there is no such public document right now. I added a TODO with a followup bug instead.",
+      "parentUuid": "e415953e_5244f93f",
+      "range": {
+        "startLine": 402,
+        "startChar": 19,
+        "endLine": 403,
+        "endChar": 24
+      },
+      "revId": "8403335b27eefb9f8b981e844ad39021d19b711a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f912fcad_2898b51f",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-23T17:53:02Z",
       "side": 1,
       "message": "Should this be getNamespace?",
+      "range": {
+        "startLine": 852,
+        "startChar": 36,
+        "endLine": 852,
+        "endChar": 44
+      },
+      "revId": "8403335b27eefb9f8b981e844ad39021d19b711a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed620d5_6cf8ae79",
+        "filename": "keystore/java/android/security/keystore/KeyGenParameterSpec.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-10-27T18:27:42Z",
+      "side": 1,
+      "message": "It should, Good catch. - Done",
+      "parentUuid": "f912fcad_2898b51f",
       "range": {
         "startLine": 852,
         "startChar": 36,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2eea8fb_80661b6e",
+        "filename": "keystore/java/android/security/keystore/KeyGenParameterSpec.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-10-27T18:27:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9f9b52f_3cc2e5ab",
+      "range": {
+        "startLine": 917,
+        "startChar": 45,
+        "endLine": 917,
+        "endChar": 53
+      },
+      "revId": "8403335b27eefb9f8b981e844ad39021d19b711a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c84bbcb2_4ac54908",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-10-23T17:53:02Z",
       "side": 1,
       "message": "same here.",
+      "range": {
+        "startLine": 921,
+        "startChar": 36,
+        "endLine": 922,
+        "endChar": 49
+      },
+      "revId": "8403335b27eefb9f8b981e844ad39021d19b711a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ead1de2_d60b7a03",
+        "filename": "keystore/java/android/security/keystore/KeyGenParameterSpec.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-10-27T18:27:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c84bbcb2_4ac54908",
       "range": {
         "startLine": 921,
         "startChar": 36,
