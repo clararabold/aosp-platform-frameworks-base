@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b031ece7_5677df72",
+        "filename": "core/java/android/net/NetworkCapabilities.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-10-27T04:44:07Z",
+      "side": 1,
+      "message": "Nit : as network capabilities describes something about the network rather than something about the traffic, I would suggest we word this as \"Indicates that this network is private to the OEM and meant only for OEM use.\" or similar.",
+      "range": {
+        "startLine": 350,
+        "startChar": 7,
+        "endLine": 350,
+        "endChar": 90
+      },
+      "revId": "b7bac683807d90ea2098fd34d73b53bd57c69ac9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5526d71_522294d6",
+        "filename": "tests/net/common/java/android/net/NetworkCapabilitiesTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-10-27T04:44:07Z",
+      "side": 1,
+      "message": "private",
+      "range": {
+        "startLine": 372,
+        "startChar": 18,
+        "endLine": 372,
+        "endChar": 26
+      },
+      "revId": "b7bac683807d90ea2098fd34d73b53bd57c69ac9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
