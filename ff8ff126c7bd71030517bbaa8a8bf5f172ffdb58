@@ -16,6 +16,23 @@
       "message": "Testing locally before sending for C/R.",
       "revId": "ff8ff126c7bd71030517bbaa8a8bf5f172ffdb58",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9de5a0bd_2237f4fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-10-29T02:58:45Z",
+      "side": 1,
+      "message": "LGTM since this is necessary to move the tethering code.",
+      "revId": "ff8ff126c7bd71030517bbaa8a8bf5f172ffdb58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
