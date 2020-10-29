@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2a2b66_85af87c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1678423
+      },
+      "writtenOn": "2020-10-29T18:02:10Z",
+      "side": 1,
+      "message": "Again, this is for my information. What is the difference between api/current.txt and api/system-current.txt?\nThank you.",
+      "revId": "f9a8c618ea8115a2814351e3a87dd50864be6c90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0e0cc25_60235cdd",
+        "filename": "non-updatable-api/system-current.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 8264,
+      "author": {
+        "id": 1678423
+      },
+      "writtenOn": "2020-10-29T18:02:10Z",
+      "side": 1,
+      "message": "I am not sure if this is N/A to getUid. But I wonder why only setUid is deprecated and not getUid?",
+      "range": {
+        "startLine": 8264,
+        "startChar": 93,
+        "endLine": 8264,
+        "endChar": 99
+      },
+      "revId": "f9a8c618ea8115a2814351e3a87dd50864be6c90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
