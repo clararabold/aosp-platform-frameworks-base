@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fe60672_b9bb54c1",
+        "filename": "services/net/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2020-11-04T03:53:02Z",
+      "side": 1,
+      "message": "Nit: may want to update this too",
+      "range": {
+        "startLine": 24,
+        "startChar": 34,
+        "endLine": 24,
+        "endChar": 48
+      },
+      "revId": "b123bd04f91b520393228e897a1e687a98b10931",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e13f6ef7_5c2a08ee",
+        "filename": "services/net/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2020-11-04T03:53:02Z",
+      "side": 1,
+      "message": "This is marked as fixed; could you file a new bug, and maybe reference it from the closed one to explain the plan on how to remove this ?\n\nUltimately the wifi module should not have dependencies on classes in frameworks/base/services/net.",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "b123bd04f91b520393228e897a1e687a98b10931",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
