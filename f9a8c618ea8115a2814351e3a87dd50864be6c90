@@ -63,6 +63,30 @@
       },
       "revId": "f9a8c618ea8115a2814351e3a87dd50864be6c90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6d10d75_d56a3f06",
+        "filename": "non-updatable-api/system-current.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 8264,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-05T22:50:29Z",
+      "side": 1,
+      "message": "KeyGenParameterSpec is already completely deprecated. Maybe the problem is that the Builder is not for some reason.",
+      "parentUuid": "2e0e2b4b_284b4923",
+      "range": {
+        "startLine": 8264,
+        "startChar": 93,
+        "endLine": 8264,
+        "endChar": 99
+      },
+      "revId": "f9a8c618ea8115a2814351e3a87dd50864be6c90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
