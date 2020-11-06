@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67d1e0cf_cef8791f",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreAuthenticatedAESCipherSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-06T22:38:53Z",
+      "side": 1,
+      "message": "If you look to the left, you see that the OperationResult just has an empty array in it, and the function does not actually call into keystore. I have removed the OperationResult, so there is nothing to return. Also, the chunkSizeThreashold is set to 0 when the AAD stream is used with the ChunkedStreamer. This causes all data to be consumed by calls to updated and leaves none for finish. The AAD stream has no real use for finish.",
+      "parentUuid": "60dc1c5d_5aa98c2e",
+      "range": {
+        "startLine": 435,
+        "startChar": 8,
+        "endLine": 436,
+        "endChar": 24
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6205472d_812593ca",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-06T19:28:12Z",
       "side": 1,
       "message": "Why specifically enumerate this case if it\u0027s just going to flow into the default?",
+      "range": {
+        "startLine": 539,
+        "startChar": 16,
+        "endLine": 539,
+        "endChar": 65
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d74142a_5be9f561",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreCipherSpiBase.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-06T22:38:53Z",
+      "side": 1,
+      "message": "Good question. It was explicit on the left. I though I leave it here for documentation, but it can really go away I guess. - Done",
+      "parentUuid": "6205472d_812593ca",
       "range": {
         "startLine": 539,
         "startChar": 16,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5339bd4_f0a2705a",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreECDSASignatureSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-06T22:38:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c9dd2be_06d064d1",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 43
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b49a69c_299c822b",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-11-06T19:28:12Z",
       "side": 1,
       "message": "Same comment as in the other file.",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 43
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e433fa10_9b4d19f5",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreRSACipherSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-06T22:38:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b49a69c_299c822b",
       "range": {
         "startLine": 424,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fac9dfd_8cfc4926",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSignatureSpiBase.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-06T22:38:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5415d654_66e6bc01",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 5
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "548a13fb_f333787e",
@@ -129,6 +249,30 @@
       "writtenOn": "2020-11-06T19:28:12Z",
       "side": 1,
       "message": "Nit: Place the \u0027);\u0027 immediately after parameters above.",
+      "range": {
+        "startLine": 236,
+        "startChar": 30,
+        "endLine": 237,
+        "endChar": 12
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fd48bee_c7641d7e",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSignatureSpiBase.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-06T22:38:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "548a13fb_f333787e",
       "range": {
         "startLine": 236,
         "startChar": 30,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "614ca210_c51701ca",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSignatureSpiBase.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-06T22:38:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "060aa517_0efe599b",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 13
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9ef01af_1c9832ff",
@@ -175,6 +343,30 @@
       "writtenOn": "2020-11-06T19:28:12Z",
       "side": 1,
       "message": "This is another chunk of code that is in almost all of these files, please consider moving it to a Utils file as well.",
+      "range": {
+        "startLine": 250,
+        "startChar": 1,
+        "endLine": 259,
+        "endChar": 9
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0e63923_09c0a8c8",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSignatureSpiBase.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-06T22:38:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9ef01af_1c9832ff",
       "range": {
         "startLine": 250,
         "startChar": 1,
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f2162d_a7e68d5c",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-06T22:38:53Z",
+      "side": 1,
+      "message": "No, metadata is not nullable by AIDL definition. So either we get a response with metadata or nothing at all.",
+      "parentUuid": "73ca9843_92ac5c6f",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 61
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ac19f8c_11aafaad",
@@ -221,6 +437,30 @@
       "writtenOn": "2020-11-06T19:28:12Z",
       "side": 1,
       "message": "Spacing intentional?",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 57
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bf18a61_3b5cedc9",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-06T22:38:53Z",
+      "side": 1,
+      "message": "Yes, I wanted to put each condition extra let me format this differently. - Done",
+      "parentUuid": "4ac19f8c_11aafaad",
       "range": {
         "startLine": 429,
         "startChar": 0,
@@ -254,6 +494,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fafb4512_2fc51786",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-06T22:38:53Z",
+      "side": 1,
+      "message": "It made the pre-upload hook happy. And I really, really don\u0027t want to move tons of parentheses around in otherwise perfectly readable code just because...",
+      "parentUuid": "be652b28_f7b72ea9",
+      "range": {
+        "startLine": 487,
+        "startChar": 16,
+        "endLine": 487,
+        "endChar": 19
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dec22bff_127038b8",
@@ -277,6 +541,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90db5481_e5c7fce5",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-06T22:38:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dec22bff_127038b8",
+      "range": {
+        "startLine": 594,
+        "startChar": 0,
+        "endLine": 614,
+        "endChar": 13
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8542e1c_e4420441",
@@ -290,6 +578,30 @@
       "writtenOn": "2020-11-06T19:28:12Z",
       "side": 1,
       "message": "Please add the parameter this value is standing in for in a /* \u003c\u003cparam_name\u003e\u003e */ entry.\ne.g. \"null /* \u003c\u003cparam\u003e\u003e */,\"",
+      "range": {
+        "startLine": 796,
+        "startChar": 57,
+        "endLine": 796,
+        "endChar": 61
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b59385f1_d9023e04",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-06T22:38:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8542e1c_e4420441",
       "range": {
         "startLine": 796,
         "startChar": 57,
@@ -325,6 +637,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79c24d65_be609291",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-06T22:38:53Z",
+      "side": 1,
+      "message": "I\u0027ll fix this before the CL lands. Will leave this comment unresolved until then.",
+      "parentUuid": "2eacc221_ca2577c8",
+      "range": {
+        "startLine": 872,
+        "startChar": 0,
+        "endLine": 876,
+        "endChar": 54
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9eedd91_c318abed",
         "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
         "patchSetId": 13
@@ -336,6 +672,30 @@
       "writtenOn": "2020-11-06T19:28:12Z",
       "side": 1,
       "message": "\"authenticatorSpec[1]...\" : you forgot to increment.",
+      "range": {
+        "startLine": 875,
+        "startChar": 0,
+        "endLine": 877,
+        "endChar": 49
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1344140_e8c34976",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-06T22:38:53Z",
+      "side": 1,
+      "message": "Done - Good catch.",
+      "parentUuid": "f9eedd91_c318abed",
       "range": {
         "startLine": 875,
         "startChar": 0,
@@ -369,6 +729,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e55843_bbd54d47",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-06T22:38:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8a39050_b1a801e5",
+      "range": {
+        "startLine": 940,
+        "startChar": 68,
+        "endLine": 940,
+        "endChar": 72
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "105a5127_e857a6aa",
@@ -392,6 +776,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c52a13b_c1a3ef43",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-06T22:38:53Z",
+      "side": 1,
+      "message": "I am just implementing the previous semantics. This only checks if there is secret/private key material as opposed to a plain certificate entry without any secrets.",
+      "parentUuid": "105a5127_e857a6aa",
+      "range": {
+        "startLine": 1007,
+        "startChar": 0,
+        "endLine": 1007,
+        "endChar": 97
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8529f382_f6a41eac",
@@ -405,6 +813,30 @@
       "writtenOn": "2020-11-06T19:28:12Z",
       "side": 1,
       "message": "\"then\"",
+      "range": {
+        "startLine": 1019,
+        "startChar": 44,
+        "endLine": 1019,
+        "endChar": 49
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba1abcb7_bc29247c",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-06T22:38:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8529f382_f6a41eac",
       "range": {
         "startLine": 1019,
         "startChar": 44,
