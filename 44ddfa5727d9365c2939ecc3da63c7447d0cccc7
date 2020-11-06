@@ -1,0 +1,418 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60dc1c5d_5aa98c2e",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreAuthenticatedAESCipherSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2020-11-06T19:28:12Z",
+      "side": 1,
+      "message": "Is this intentional?",
+      "range": {
+        "startLine": 435,
+        "startChar": 8,
+        "endLine": 436,
+        "endChar": 24
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6205472d_812593ca",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreCipherSpiBase.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2020-11-06T19:28:12Z",
+      "side": 1,
+      "message": "Why specifically enumerate this case if it\u0027s just going to flow into the default?",
+      "range": {
+        "startLine": 539,
+        "startChar": 16,
+        "endLine": 539,
+        "endChar": 65
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c9dd2be_06d064d1",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreECDSASignatureSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2020-11-06T19:28:12Z",
+      "side": 1,
+      "message": "This functionality is part of the Utils class you made for KeyParameters, right?",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 43
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b49a69c_299c822b",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreRSACipherSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2020-11-06T19:28:12Z",
+      "side": 1,
+      "message": "Same comment as in the other file.",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 43
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5415d654_66e6bc01",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSignatureSpiBase.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2020-11-06T19:28:12Z",
+      "side": 1,
+      "message": "This method is in almost all of these files, please consider pulling it out to some shared util file.",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 5
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "548a13fb_f333787e",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSignatureSpiBase.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2020-11-06T19:28:12Z",
+      "side": 1,
+      "message": "Nit: Place the \u0027);\u0027 immediately after parameters above.",
+      "range": {
+        "startLine": 236,
+        "startChar": 30,
+        "endLine": 237,
+        "endChar": 12
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "060aa517_0efe599b",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSignatureSpiBase.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2020-11-06T19:28:12Z",
+      "side": 1,
+      "message": "Should nothing be thrown and normal execution proceed if it\u0027s just a KeyStoreException and not specifically an InvalidKeyException? Or should there be a more generic exception thrown at that point? It\u0027s a little confusing because it seems like exception handling is being used for flow control here.",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 13
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9ef01af_1c9832ff",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSignatureSpiBase.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2020-11-06T19:28:12Z",
+      "side": 1,
+      "message": "This is another chunk of code that is in almost all of these files, please consider moving it to a Utils file as well.",
+      "range": {
+        "startLine": 250,
+        "startChar": 1,
+        "endLine": 259,
+        "endChar": 9
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ca9843_92ac5c6f",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2020-11-06T19:28:12Z",
+      "side": 1,
+      "message": "does response.metadata not also need to be checked for null?",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 61
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ac19f8c_11aafaad",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2020-11-06T19:28:12Z",
+      "side": 1,
+      "message": "Spacing intentional?",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 57
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be652b28_f7b72ea9",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2020-11-06T19:28:12Z",
+      "side": 1,
+      "message": "I think you may be rustifying your java syntax. Generally closing parentheses don\u0027t go on a different line by themselves. Or have we updated the java style guidelines? If we have updated the guidelines, then we should aim for consistency in this directory, as otherwise some of these files are pretty half-and-half.",
+      "range": {
+        "startLine": 487,
+        "startChar": 16,
+        "endLine": 487,
+        "endChar": 19
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dec22bff_127038b8",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2020-11-06T19:28:12Z",
+      "side": 1,
+      "message": "This is also a copy paste of code in an above method, consider making it its own method.",
+      "range": {
+        "startLine": 594,
+        "startChar": 0,
+        "endLine": 614,
+        "endChar": 13
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8542e1c_e4420441",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2020-11-06T19:28:12Z",
+      "side": 1,
+      "message": "Please add the parameter this value is standing in for in a /* \u003c\u003cparam_name\u003e\u003e */ entry.\ne.g. \"null /* \u003c\u003cparam\u003e\u003e */,\"",
+      "range": {
+        "startLine": 796,
+        "startChar": 57,
+        "endLine": 796,
+        "endChar": 61
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eacc221_ca2577c8",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2020-11-06T19:28:12Z",
+      "side": 1,
+      "message": "Nit: Please add bugs for the TODO and FIXME. Otherwise it can be easier for these things to slip by unnoticed!",
+      "range": {
+        "startLine": 872,
+        "startChar": 0,
+        "endLine": 876,
+        "endChar": 54
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9eedd91_c318abed",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2020-11-06T19:28:12Z",
+      "side": 1,
+      "message": "\"authenticatorSpec[1]...\" : you forgot to increment.",
+      "range": {
+        "startLine": 875,
+        "startChar": 0,
+        "endLine": 877,
+        "endChar": 49
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8a39050_b1a801e5",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2020-11-06T19:28:12Z",
+      "side": 1,
+      "message": "Nit: add param name next to null in /* \u003c\u003e */ clause",
+      "range": {
+        "startLine": 940,
+        "startChar": 68,
+        "endLine": 940,
+        "endChar": 72
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "105a5127_e857a6aa",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2020-11-06T19:28:12Z",
+      "side": 1,
+      "message": "Should this be disambiguated between \"isPublicKeyEntry\" and \"isPrivateKeyEntry\" or does that not really make sense in context?",
+      "range": {
+        "startLine": 1007,
+        "startChar": 0,
+        "endLine": 1007,
+        "endChar": 97
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8529f382_f6a41eac",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2020-11-06T19:28:12Z",
+      "side": 1,
+      "message": "\"then\"",
+      "range": {
+        "startLine": 1019,
+        "startChar": 44,
+        "endLine": 1019,
+        "endChar": 49
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
