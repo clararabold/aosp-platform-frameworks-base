@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8b6d19_e8e56f2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2020-11-06T22:24:24Z",
+      "side": 1,
+      "message": "Thanks for taking the time to chat about this on VC just now; the current.txt API surface LGTM, but we discussed more changes that are needed to the implementation of get/setUid() to make them safer.\n\nMarking API+1, but please make the implementation changes we discussed.  Thanks!  😊",
+      "revId": "93ef3a97da13e14db383a830726194fb1c8b4b7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afbe202c_b52994ca",
@@ -50,6 +67,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "378bdf10_1d16db05",
+        "filename": "keystore/java/android/security/keystore/KeyGenParameterSpec.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2020-11-06T22:24:24Z",
+      "side": 1,
+      "message": "From our VC just now:\n\nPlease have this method translate from namespaces to the handful of well-known UIDs.  If the namespace doesn\u0027t have a well-known UID representation, then please throw an IllegalStateException.  (ISE feels like the closest exception here, since it\u0027s reflecting invalid internal state: this object doens\u0027t have an associated UID.)\n\nAlso please ensure the javadoc reflects this new behavior.",
+      "parentUuid": "1cba1237_4bb628bc",
+      "range": {
+        "startLine": 386,
+        "startChar": 77,
+        "endLine": 387,
+        "endChar": 85
+      },
+      "revId": "93ef3a97da13e14db383a830726194fb1c8b4b7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36ebcb31_2f6e2c7c",
+        "filename": "keystore/java/android/security/keystore/KeyGenParameterSpec.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2020-11-06T22:24:24Z",
+      "side": 1,
+      "message": "Per our VC discussion, please have this mirror the behavior discussed above in getUid(): only accept well-known UID values, and throw an IllegalArgumentException if someone provides a non-well-known-UID value.  (And update the javadoc to reflect this behavior.)",
+      "range": {
+        "startLine": 911,
+        "startChar": 0,
+        "endLine": 911,
+        "endChar": 29
+      },
+      "revId": "93ef3a97da13e14db383a830726194fb1c8b4b7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dbf0e1b1_d90a0493",
         "filename": "keystore/java/android/security/keystore/KeyGenParameterSpec.java",
         "patchSetId": 9
@@ -85,6 +149,30 @@
       "side": 1,
       "message": "Impersonating a different UID in this way was strictly access controlled by keystore.\nWe have a hard coded list of UIDs that can reasonably be specified here [1].\nIt essentially allowed AID_SYSTEM to act as AID_WIFI or AID_VPN.\nWe remove this hack entirely in Keystore 2.0, and I am constantly talking to these teams to make sure they don\u0027t get their streams crossed. Other apps never had permission to impersonate other UIDs towards keystore in this way. So I am pretty confident that we won\u0027t collide with UIDs here.\n\nThe reason I am using an integer is that I can reuse a long field in the key descriptor (see the new keystore AIDL protocol at system/hardware/interfaces/keystore2). This field acts as key_id, grant_id, or namespace depending on an out-of-band tag - the domain specifier. Using a string in its place would complicate things. Also introducing a string like \"uid:xxx\" would not make sense, because UIDs are not supported by keystore2 at all.\n\n[1] system/security/keystore/permissions.cpp line 57",
       "parentUuid": "dbf0e1b1_d90a0493",
+      "range": {
+        "startLine": 933,
+        "startChar": 0,
+        "endLine": 933,
+        "endChar": 52
+      },
+      "revId": "93ef3a97da13e14db383a830726194fb1c8b4b7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a6a9318_ffaedda2",
+        "filename": "keystore/java/android/security/keystore/KeyGenParameterSpec.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2020-11-06T22:24:24Z",
+      "side": 1,
+      "message": "Thanks for writing up these details, and sharing more in our VC just now.\n\nI\u0027m okay with your API here using \"int namespace\" for representing namespaces.",
+      "parentUuid": "75122566_40c9fb55",
       "range": {
         "startLine": 933,
         "startChar": 0,
