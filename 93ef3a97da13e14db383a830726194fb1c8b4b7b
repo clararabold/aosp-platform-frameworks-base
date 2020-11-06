@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1cba1237_4bb628bc",
+        "filename": "keystore/java/android/security/keystore/KeyGenParameterSpec.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-06T00:35:35Z",
+      "side": 1,
+      "message": "I don\u0027t think this will be a big issue. Do you have a suggestion? IllegalArgumentException maybe? But frankly I don\u0027t think this is dangerous at all. See me comment below.",
+      "parentUuid": "afbe202c_b52994ca",
+      "range": {
+        "startLine": 386,
+        "startChar": 77,
+        "endLine": 387,
+        "endChar": 85
+      },
+      "revId": "93ef3a97da13e14db383a830726194fb1c8b4b7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dbf0e1b1_d90a0493",
         "filename": "keystore/java/android/security/keystore/KeyGenParameterSpec.java",
         "patchSetId": 9
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-05T23:02:20Z",
       "side": 1,
       "message": "I can\u0027t recall if we discussed this during our review, but is there a potential of using a different data type for namespace (such as a String label) to make it clear when a developer is using the old UID versus the new namespace?\n\nI\u0027m concerned that developers may accidentally cross the streams between UID and namespace without realizing it, and using different data types would help catch these issues.\n\nYou could continue to pass around the UID values as an Integer.toString() value inside a String internally if you desired, to keep your implementation simpler.  For example, you could use a value of \"uid:1001\" which gives stronger signal of the actual data type stored inside the String.\n\nAnd as a final question, if you wanted to stick with int values, I\u0027m curious what range you\u0027ve reserved for these namespace values?  (Since technically uid_t is a pretty wide swath of positive values, there\u0027s still the risk of people crossing the streams.)",
+      "range": {
+        "startLine": 933,
+        "startChar": 0,
+        "endLine": 933,
+        "endChar": 52
+      },
+      "revId": "93ef3a97da13e14db383a830726194fb1c8b4b7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75122566_40c9fb55",
+        "filename": "keystore/java/android/security/keystore/KeyGenParameterSpec.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-06T00:35:35Z",
+      "side": 1,
+      "message": "Impersonating a different UID in this way was strictly access controlled by keystore.\nWe have a hard coded list of UIDs that can reasonably be specified here [1].\nIt essentially allowed AID_SYSTEM to act as AID_WIFI or AID_VPN.\nWe remove this hack entirely in Keystore 2.0, and I am constantly talking to these teams to make sure they don\u0027t get their streams crossed. Other apps never had permission to impersonate other UIDs towards keystore in this way. So I am pretty confident that we won\u0027t collide with UIDs here.\n\nThe reason I am using an integer is that I can reuse a long field in the key descriptor (see the new keystore AIDL protocol at system/hardware/interfaces/keystore2). This field acts as key_id, grant_id, or namespace depending on an out-of-band tag - the domain specifier. Using a string in its place would complicate things. Also introducing a string like \"uid:xxx\" would not make sense, because UIDs are not supported by keystore2 at all.\n\n[1] system/security/keystore/permissions.cpp line 57",
+      "parentUuid": "dbf0e1b1_d90a0493",
       "range": {
         "startLine": 933,
         "startChar": 0,
