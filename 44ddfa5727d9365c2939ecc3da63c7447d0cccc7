@@ -659,6 +659,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0ec108a_56e2485e",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-07T04:34:05Z",
+      "side": 1,
+      "message": "The FIXME is fixed and the TODO is done in aosp/1475676.",
+      "parentUuid": "79c24d65_be609291",
+      "range": {
+        "startLine": 872,
+        "startChar": 0,
+        "endLine": 876,
+        "endChar": 54
+      },
+      "revId": "44ddfa5727d9365c2939ecc3da63c7447d0cccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9eedd91_c318abed",
