@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b709eafe_1c5a9487",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423861
+      },
+      "writtenOn": "2020-11-09T23:24:03Z",
+      "side": 1,
+      "message": "Hi Remi, I think I confused sdk_version \u0026 min_sdk_version. Setting the min_sdk_version is all that\u0027s needed, no need to change sdk_version. I\u0027ve modified the CL accordingly. PTAL thanks!",
+      "revId": "9ea81e9da33df3e54c87665b18d3e11f932dc547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
