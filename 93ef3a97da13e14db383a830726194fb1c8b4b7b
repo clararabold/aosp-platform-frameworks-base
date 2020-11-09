@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db23febf_6002934b",
+        "filename": "keystore/java/android/security/keystore/KeyGenParameterSpec.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-09T22:04:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "378bdf10_1d16db05",
+      "range": {
+        "startLine": 386,
+        "startChar": 77,
+        "endLine": 387,
+        "endChar": 85
+      },
+      "revId": "93ef3a97da13e14db383a830726194fb1c8b4b7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36ebcb31_2f6e2c7c",
@@ -102,6 +126,30 @@
       "writtenOn": "2020-11-06T22:24:24Z",
       "side": 1,
       "message": "Per our VC discussion, please have this mirror the behavior discussed above in getUid(): only accept well-known UID values, and throw an IllegalArgumentException if someone provides a non-well-known-UID value.  (And update the javadoc to reflect this behavior.)",
+      "range": {
+        "startLine": 911,
+        "startChar": 0,
+        "endLine": 911,
+        "endChar": 29
+      },
+      "revId": "93ef3a97da13e14db383a830726194fb1c8b4b7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e72eb47_846ca9cc",
+        "filename": "keystore/java/android/security/keystore/KeyGenParameterSpec.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-09T22:04:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36ebcb31_2f6e2c7c",
       "range": {
         "startLine": 911,
         "startChar": 0,
