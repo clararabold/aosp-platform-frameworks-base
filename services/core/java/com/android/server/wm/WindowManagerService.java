@@ -1463,8 +1463,12 @@ public class WindowManagerService extends IWindowManager.Stub
             final boolean hasParent = parentWindow != null;
             // Use existing parent window token for child windows since they go in the same token
             // as there parent window so we can apply the same policy on them.
-            WindowToken token = displayContent.getWindowToken(
-                    hasParent ? parentWindow.mAttrs.token : attrs.token);
+            IBinder parentWindow_token = null;
+            if(hasParent){
+                parentWindow_token = parentWindow.mAttrs.token != null ? parentWindow.mAttrs.token : parentWindow.mToken.token;
+             }
+             WindowToken token = displayContent.getWindowToken(
+                                 hasParent ? parentWindow_token : attrs.token);
             // If this is a child window, we want to apply the same type checking rules as the
             // parent window type.
             final int rootType = hasParent ? parentWindow.mAttrs.type : type;
