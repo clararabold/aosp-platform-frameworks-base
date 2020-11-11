@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2200b6b0_4091a9b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2020-11-11T17:27:50Z",
+      "side": 1,
+      "message": "Sweet, thanks for adding the extra guarding to the UID/namespace values!  😊  I\u0027ll let other area experts chime in with CR+2.",
+      "revId": "c5bdd77f1abbac6d6d0cf770312a9a3a816769b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
