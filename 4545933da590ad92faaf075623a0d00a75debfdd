@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35bf7f36_ff0f87f6",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 24
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2020-11-16T20:05:31Z",
+      "side": 1,
+      "message": "creation, not modification, right?",
+      "range": {
+        "startLine": 253,
+        "startChar": 20,
+        "endLine": 253,
+        "endChar": 32
+      },
+      "revId": "4545933da590ad92faaf075623a0d00a75debfdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926fc755_04b6d330",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 24
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2020-11-16T20:05:31Z",
+      "side": 1,
+      "message": "Extra word.",
+      "range": {
+        "startLine": 343,
+        "startChar": 28,
+        "endLine": 343,
+        "endChar": 30
+      },
+      "revId": "4545933da590ad92faaf075623a0d00a75debfdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8296971f_ebb976aa",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 24
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2020-11-16T20:05:31Z",
+      "side": 1,
+      "message": "Why not use some helper functions like the previous code did, rather than repeating the loops?",
+      "range": {
+        "startLine": 510,
+        "startChar": 12,
+        "endLine": 515,
+        "endChar": 13
+      },
+      "revId": "4545933da590ad92faaf075623a0d00a75debfdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
