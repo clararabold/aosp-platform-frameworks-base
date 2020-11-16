@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbafd619_176d0eb0",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 24
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-16T22:22:28Z",
+      "side": 1,
+      "message": "I guess. This always returned the modification time, but I can rename this in the new metadata accordingly. - Bug filed.",
+      "parentUuid": "35bf7f36_ff0f87f6",
+      "range": {
+        "startLine": 253,
+        "startChar": 20,
+        "endLine": 253,
+        "endChar": 32
+      },
+      "revId": "4545933da590ad92faaf075623a0d00a75debfdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "926fc755_04b6d330",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5095295e_9933a98e",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 24
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-16T22:22:28Z",
+      "side": 1,
+      "message": "I have prepared a typo CL for this.",
+      "parentUuid": "926fc755_04b6d330",
+      "range": {
+        "startLine": 343,
+        "startChar": 28,
+        "endLine": 343,
+        "endChar": 30
+      },
+      "revId": "4545933da590ad92faaf075623a0d00a75debfdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8296971f_ebb976aa",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-11-16T20:05:31Z",
       "side": 1,
       "message": "Why not use some helper functions like the previous code did, rather than repeating the loops?",
+      "range": {
+        "startLine": 510,
+        "startChar": 12,
+        "endLine": 515,
+        "endChar": 13
+      },
+      "revId": "4545933da590ad92faaf075623a0d00a75debfdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e584f9_4a5b0359",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 24
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2020-11-16T22:22:28Z",
+      "side": 1,
+      "message": "b/173444723",
+      "parentUuid": "8296971f_ebb976aa",
       "range": {
         "startLine": 510,
         "startChar": 12,
