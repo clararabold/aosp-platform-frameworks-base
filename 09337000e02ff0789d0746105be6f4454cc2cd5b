@@ -16,6 +16,24 @@
       "message": "Revisiting old pending reviews. Is this still relevant? Otherwise, abandon?",
       "revId": "09337000e02ff0789d0746105be6f4454cc2cd5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b03bd11_a04fb45e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1004599
+      },
+      "writtenOn": "2020-11-17T05:28:27Z",
+      "side": 1,
+      "message": "no need anymore. You can abandon it. Thanks.",
+      "parentUuid": "65586fd2_442d7a60",
+      "revId": "09337000e02ff0789d0746105be6f4454cc2cd5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
