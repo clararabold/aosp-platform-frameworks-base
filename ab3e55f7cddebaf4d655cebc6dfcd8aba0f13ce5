@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e0a3d60_6db305bf",
+        "filename": "core/java/android/net/NetworkIdentity.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-11-30T11:02:22Z",
+      "side": 0,
+      "message": "question: since it might not be a good thing if we see this happens, do we have any alternative log to debug this?",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 49
+      },
+      "revId": "ab3e55f7cddebaf4d655cebc6dfcd8aba0f13ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
