@@ -22,6 +22,30 @@
       },
       "revId": "ab3e55f7cddebaf4d655cebc6dfcd8aba0f13ce5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b6738e_9d168a0e",
+        "filename": "core/java/android/net/NetworkIdentity.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2020-11-30T11:14:49Z",
+      "side": 0,
+      "message": "I guess I can do this if the network has TRANSPORT_CELLULAR ? @Jean you suggested to just remove the logging when we talked about it, WDYT ?",
+      "parentUuid": "3e0a3d60_6db305bf",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 49
+      },
+      "revId": "ab3e55f7cddebaf4d655cebc6dfcd8aba0f13ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
