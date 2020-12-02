@@ -46,6 +46,30 @@
       },
       "revId": "ab3e55f7cddebaf4d655cebc6dfcd8aba0f13ce5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb7e204_1c35fe72",
+        "filename": "core/java/android/net/NetworkIdentity.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-12-02T07:57:23Z",
+      "side": 0,
+      "message": "We could move this to a log.wtf in connectivityservice if such a network ever connects, perhaps? As far as I can tell the subscriberId is in NetworkAgentConfig and can never change after the NetworkAgent is registered.\n\nDoesn\u0027t need to be in this CL.",
+      "parentUuid": "87b6738e_9d168a0e",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 49
+      },
+      "revId": "ab3e55f7cddebaf4d655cebc6dfcd8aba0f13ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
