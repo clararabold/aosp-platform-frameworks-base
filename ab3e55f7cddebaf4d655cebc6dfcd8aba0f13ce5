@@ -70,6 +70,30 @@
       },
       "revId": "ab3e55f7cddebaf4d655cebc6dfcd8aba0f13ce5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e9dd450_b516efc2",
+        "filename": "core/java/android/net/NetworkIdentity.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-12-02T08:13:12Z",
+      "side": 0,
+      "message": "We have similar logs in NetworkPolicyManagerService\nhttps://osscs.corp.google.com/android/platform/superproject/+/master:frameworks/base/services/core/java/com/android/server/net/NetworkPolicyManagerService.java;l\u003d1847?q\u003dNetworkPolicyManagerService\u0026ss\u003dandroid%2Fplatform%2Fsuperproject\n\nAnd that runs when broadcast CONNECTIVITY_ACTION/Carrier config changed/subscription changed\nSo I guess it is enough for debugging?\nIf so I think this log is safe to remove.",
+      "parentUuid": "9eb7e204_1c35fe72",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 49
+      },
+      "revId": "ab3e55f7cddebaf4d655cebc6dfcd8aba0f13ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
