@@ -16,6 +16,23 @@
       "message": "etalvala@\n\nThis is a continuation of the upload from pa/1620206 and pa/1624394, where I also block the screenshotting of the overview tasksnapshots.  Something that is currently done on a per app basis using the setDisablePreviewScreenshots hidden API.\n\nPlease see b/152446017 and b/171040982 for reference.",
       "revId": "620e7f662d6e245f40ac907421d5c8550fba40de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce3e478c_244e71c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1038763
+      },
+      "writtenOn": "2020-12-04T22:03:34Z",
+      "side": 1,
+      "message": "We should rather unhide the hidden API...",
+      "revId": "620e7f662d6e245f40ac907421d5c8550fba40de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
