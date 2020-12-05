@@ -51,6 +51,24 @@
       "parentUuid": "ce3e478c_244e71c6",
       "revId": "620e7f662d6e245f40ac907421d5c8550fba40de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50551d2f_6b19fed7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1038763
+      },
+      "writtenOn": "2020-12-05T00:11:20Z",
+      "side": 1,
+      "message": "Can you explain what force camera shutter sound is and what this has to do with snapshots?",
+      "parentUuid": "d693652d_1e3965b2",
+      "revId": "620e7f662d6e245f40ac907421d5c8550fba40de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
