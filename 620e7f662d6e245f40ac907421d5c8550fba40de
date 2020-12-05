@@ -33,6 +33,24 @@
       "message": "We should rather unhide the hidden API...",
       "revId": "620e7f662d6e245f40ac907421d5c8550fba40de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d693652d_1e3965b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1004882
+      },
+      "writtenOn": "2020-12-05T00:07:02Z",
+      "side": 1,
+      "message": "jjaggi@\nThanks for the comment.\n\nThe issue with the hidden API is that it leaves it up to the camera app itself to block the viewfinder from overview, which is something both the Pixel and Sony camera apps do today.  The use of this hidden API is not mandatory, so any 3rd party app is able to bypass the forced camera shutter sound requirement.  Placing this here allows the check to be enforced on the framework side.\n\nI will see if I can find an alternate solution that does not require a call to CameraManager in the middle of snapshotting tasks.",
+      "parentUuid": "ce3e478c_244e71c6",
+      "revId": "620e7f662d6e245f40ac907421d5c8550fba40de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
