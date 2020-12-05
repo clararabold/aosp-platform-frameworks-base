@@ -87,6 +87,23 @@
       "parentUuid": "50551d2f_6b19fed7",
       "revId": "620e7f662d6e245f40ac907421d5c8550fba40de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ca83d7_04b49cf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010050
+      },
+      "writtenOn": "2020-12-05T00:23:27Z",
+      "side": 1,
+      "message": "As far as I can tell, this change currently would block all screenshots in any app if any camera is open.  Whether there\u0027s camera shutter sound enforcement or not.\n\nI don\u0027t think that\u0027s a policy we want to adopt. It breaks a variety of use cases, and doesn\u0027t prevent silent picture capture anyway.\n\nJorim, for context - the OS has an optional policy that mandates that a un-muteable shutter sound plays whenever a picture or video is captured by the camera.  This is required by carriers in many countries.  Since screenshots can be used to capture the viewfinder of a camera app, and therefore can be a (poor but cheap) alternative for a snapshot, when the camera shutter sound can\u0027t be muted, the sound made by taking a screenshot also can\u0027t be.\n\n",
+      "revId": "620e7f662d6e245f40ac907421d5c8550fba40de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
