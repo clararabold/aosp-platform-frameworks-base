@@ -69,6 +69,24 @@
       "parentUuid": "d693652d_1e3965b2",
       "revId": "620e7f662d6e245f40ac907421d5c8550fba40de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3f0b65_740a4393",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1004882
+      },
+      "writtenOn": "2020-12-05T00:23:11Z",
+      "side": 1,
+      "message": "The feature is enabled here with \u0027config_camera_sound_forced\u0027:\nhttps://cs.android.com/android/platform/superproject/+/master:frameworks/base/core/res/res/values/config.xml;l\u003d2462\n\nand here you can see the MCC MNC combinations it is enabled for to understand which countries this affects:\n\nhttps://cs.android.com/search?q\u003dconfig_camera_sound_forced\u0026sq\u003d\n\nThis is basically a legal requirement where a camera shutter sound must be heard when capturing an image, regardless of the current audio mute setting.  Capturing an image can mean:\n\n1. Using a camera app\n2. Taking a screen shot of the camera viewfinder\n(there are probably more cases)\n\nIn this case it is possible to screen shot the task snapshot using a hardware key combo without playing a shutter sound which bypasses #2.",
+      "parentUuid": "50551d2f_6b19fed7",
+      "revId": "620e7f662d6e245f40ac907421d5c8550fba40de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
