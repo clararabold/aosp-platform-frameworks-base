@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3749eb7_020ae13e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1803065
+      },
+      "writtenOn": "2020-12-07T23:06:02Z",
+      "side": 1,
+      "message": "Adding last contributor to file as reviewer",
+      "revId": "a73a17a8edf2c4ad8d26c058a9a979f461c9b0e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
