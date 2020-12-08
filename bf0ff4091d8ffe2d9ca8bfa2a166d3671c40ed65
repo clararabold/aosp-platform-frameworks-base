@@ -16,6 +16,24 @@
       "message": "minor, but we\u0027ve been using \n\n   include platform/frameworks/av:/camera/OWNERS\n\nfor all camera teams OWNERS (that\u0027s what core/java/android/hardware/camera2/OWNERS contains for example).",
       "revId": "bf0ff4091d8ffe2d9ca8bfa2a166d3671c40ed65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9ccc2bc_f7a43d7e",
+        "filename": "services/core/java/com/android/server/camera/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2020-12-08T15:15:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5144a2d0_f8de2097",
+      "revId": "bf0ff4091d8ffe2d9ca8bfa2a166d3671c40ed65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
