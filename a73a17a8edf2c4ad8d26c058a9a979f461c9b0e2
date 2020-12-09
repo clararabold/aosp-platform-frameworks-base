@@ -16,6 +16,46 @@
       "message": "Adding last contributor to file as reviewer",
       "revId": "a73a17a8edf2c4ad8d26c058a9a979f461c9b0e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f7cf94_8ab0bb02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2020-12-09T15:35:36Z",
+      "side": 1,
+      "message": "LGTM, but see inline note about expanding to match Apache.  Once we have both extensions listed I\u0027ll gladly help get this merged.  😊",
+      "revId": "a73a17a8edf2c4ad8d26c058a9a979f461c9b0e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "028164d3_7e1dd6c3",
+        "filename": "mime/java-res/android.mime.types",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2020-12-09T15:35:36Z",
+      "side": 1,
+      "message": "Could you expand this to cover both \"prc mobi\" so that it matches the definition from Apache here:\n\nhttps://svn.apache.org/repos/asf/httpd/httpd/trunk/docs/conf/mime.types",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "a73a17a8edf2c4ad8d26c058a9a979f461c9b0e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
