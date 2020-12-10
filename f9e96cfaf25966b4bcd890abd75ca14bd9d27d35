@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5782bc30_855071c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2020-12-10T15:43:58Z",
+      "side": 1,
+      "message": "LGTM, but I have no additional votes here  😄",
+      "revId": "f9e96cfaf25966b4bcd890abd75ca14bd9d27d35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
