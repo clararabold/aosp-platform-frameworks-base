@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "536f12f9_2bbe5bf3",
+        "filename": "services/core/jni/com_android_server_am_BatteryStatsService.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1241955
+      },
+      "writtenOn": "2020-12-17T01:38:35Z",
+      "side": 1,
+      "message": "As we discussed in our chat, I\u0027m not sure why BSS has such narrow restrictions on what valid wakeup reasons can look like in the first place; since wakeup reasons from new kernels tend to evolve, I wish it didn\u0027t enforce anything.\n\nHowever, since the enforcement does exist... This code actually allows any line at all that starts with the prefix \"unknown\", whereas we would only currently expect to see \"unknown\" as the entire (and only) line.  I\u0027m conflicted about whether that actually needs to be addressed.  On the one hand, allowing through something like \"unknown followed by some other stuff\" is undesired, and executing lines 243 - 261 when \"unknown\" was the whole string feels a bit odd.  On the other hand, this code is already unfortunately complex, and I\u0027m not keen to make it more so.\n\nThoughts?",
+      "range": {
+        "startLine": 223,
+        "startChar": 43,
+        "endLine": 223,
+        "endChar": 59
+      },
+      "revId": "f1c79f291aa58cabeb898fc77be58e52248c7adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
