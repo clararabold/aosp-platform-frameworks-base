@@ -970,10 +970,12 @@ public class ConnectivityService extends IConnectivityManager.Stub
         mContext = Objects.requireNonNull(context, "missing Context");
 
         mMetricsLog = logger;
-        mDefaultRequest = createDefaultInternetRequestForTransport(-1, NetworkRequest.Type.REQUEST);
+        mDeviceDefaultRequest = createDefaultInternetRequestForTransport(
+                -1, NetworkRequest.Type.REQUEST);
         mNetworkRanker = new NetworkRanker();
-        NetworkRequestInfo defaultNRI = new NetworkRequestInfo(null, mDefaultRequest, new Binder());
-        mNetworkRequests.put(mDefaultRequest, defaultNRI);
+        NetworkRequestInfo defaultNRI = new NetworkRequestInfo(
+                null, mDeviceDefaultRequest, new Binder());
+        mNetworkRequests.put(mDeviceDefaultRequest, defaultNRI);
         mNetworkRequestInfoLogs.log("REGISTER " + defaultNRI);
 
         mDefaultMobileDataRequest = createDefaultInternetRequestForTransport(
@@ -1954,7 +1956,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
             // TODO: Move the Dns Event to NetworkMonitor. NetdEventListenerService only allow one
             // callback from each caller type. Need to re-factor NetdEventListenerService to allow
             // multiple NetworkMonitor registrants.
-            if (nai != null && nai.satisfies(mDefaultRequest)) {
+            if (nai != null && nai.satisfies(mDeviceDefaultRequest)) {
                 nai.networkMonitor().notifyDnsResponse(returnCode);
             }
         }
@@ -3422,7 +3424,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
         }
         nai.clearLingerState();
         propagateUnderlyingNetworkCapabilities(nai.network);
-        if (nai.isSatisfyingRequest(mDefaultRequest.requestId)) {
+        if (nai.isSatisfyingRequest(mDeviceDefaultRequest.requestId)) {
             mDefaultNetworkNai = null;
             updateDataActivityTracking(null /* newNetwork */, nai);
             notifyLockdownVpn(nai);
@@ -4208,7 +4210,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
 
     @Override
     public NetworkRequest getDefaultRequest() {
-        return mDefaultRequest;
+        return mDeviceDefaultRequest;
     }
 
     private class InternalHandler extends Handler {
@@ -6016,8 +6018,9 @@ public class ConnectivityService extends IConnectivityManager.Stub
     @GuardedBy("mBlockedAppUids")
     private final HashSet<Integer> mBlockedAppUids = new HashSet<>();
 
+    // The device wide default network unless specified otherwise via OEM network preferences.
     @NonNull
-    private final NetworkRequest mDefaultRequest;
+    private final NetworkRequest mDeviceDefaultRequest;
     // The NetworkAgentInfo currently satisfying the default request, if any.
     @Nullable
     private volatile NetworkAgentInfo mDefaultNetworkNai = null;
@@ -7298,7 +7301,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
         }
 
         final NetworkAgentInfo oldDefaultNetwork = getDefaultNetwork();
-        final NetworkRequestInfo defaultRequestInfo = mNetworkRequests.get(mDefaultRequest);
+        final NetworkRequestInfo defaultRequestInfo = mNetworkRequests.get(mDeviceDefaultRequest);
         final NetworkReassignment.RequestReassignment reassignment =
                 changes.getReassignment(defaultRequestInfo);
         final NetworkAgentInfo newDefaultNetwork =
@@ -7754,7 +7757,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
                 intent.putExtra(ConnectivityManager.EXTRA_EXTRA_INFO, info.getExtraInfo());
             }
             NetworkAgentInfo newDefaultAgent = null;
-            if (nai.isSatisfyingRequest(mDefaultRequest.requestId)) {
+            if (nai.isSatisfyingRequest(mDeviceDefaultRequest.requestId)) {
                 newDefaultAgent = getDefaultNetwork();
                 if (newDefaultAgent != null) {
                     intent.putExtra(ConnectivityManager.EXTRA_OTHER_NETWORK_INFO,
