@@ -70,6 +70,30 @@
       },
       "revId": "f1c79f291aa58cabeb898fc77be58e52248c7adf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "858cd900_a57f1750",
+        "filename": "services/core/jni/com_android_server_am_BatteryStatsService.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1241955
+      },
+      "writtenOn": "2020-12-22T20:23:25Z",
+      "side": 1,
+      "message": "Sounds reasonable to me.  Would you Trim them all first?  (Or does SCS already do that when reading from the sysfs node?)",
+      "parentUuid": "3e452c91_f6c1a856",
+      "range": {
+        "startLine": 223,
+        "startChar": 43,
+        "endLine": 223,
+        "endChar": 59
+      },
+      "revId": "f1c79f291aa58cabeb898fc77be58e52248c7adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
