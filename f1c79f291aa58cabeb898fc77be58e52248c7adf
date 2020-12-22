@@ -46,6 +46,30 @@
       },
       "revId": "f1c79f291aa58cabeb898fc77be58e52248c7adf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e452c91_f6c1a856",
+        "filename": "services/core/jni/com_android_server_am_BatteryStatsService.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1409782
+      },
+      "writtenOn": "2020-12-22T19:01:58Z",
+      "side": 1,
+      "message": "I am currently testing out the possibility of replacing this entire block of code with ::android::base::Join()\n\nI can\u0027t find anywhere in batterystats service that does additional parsing of the wakeup reasons here.",
+      "parentUuid": "8e8983f9_9f5a2270",
+      "range": {
+        "startLine": 223,
+        "startChar": 43,
+        "endLine": 223,
+        "endChar": 59
+      },
+      "revId": "f1c79f291aa58cabeb898fc77be58e52248c7adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
