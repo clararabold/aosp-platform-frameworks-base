@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c874b46_8c6b1fe6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2020-12-22T13:47:58Z",
+      "side": 1,
+      "message": "I\u0027m assuming you\u0027ve checked in with the ART team about this and won\u0027t need something like ZygoteHooks.gcAndFinalize() ?",
+      "revId": "f2deb239ccbe0f81dbbd45f46935050773447b5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
