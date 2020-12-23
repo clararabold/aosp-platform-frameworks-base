@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b60fe7c_7e5d63b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241955
+      },
+      "writtenOn": "2020-12-23T22:09:50Z",
+      "side": 1,
+      "message": "There should be a Moma badge for deleting large chunks of BatteryStatsService code.  It\u0027s a beautiful thing.",
+      "revId": "619a86ae590be43929cffa3d534b70f4d947f935",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
