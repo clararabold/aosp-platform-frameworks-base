@@ -94,6 +94,30 @@
       },
       "revId": "f1c79f291aa58cabeb898fc77be58e52248c7adf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d58aa6d9_9cabfc2a",
+        "filename": "services/core/jni/com_android_server_am_BatteryStatsService.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1409782
+      },
+      "writtenOn": "2020-12-23T19:45:49Z",
+      "side": 1,
+      "message": "Will add whitespace trimming inside SCS.",
+      "parentUuid": "858cd900_a57f1750",
+      "range": {
+        "startLine": 223,
+        "startChar": 43,
+        "endLine": 223,
+        "endChar": 59
+      },
+      "revId": "f1c79f291aa58cabeb898fc77be58e52248c7adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
