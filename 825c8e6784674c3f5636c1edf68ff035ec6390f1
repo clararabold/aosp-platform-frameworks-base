@@ -22,6 +22,30 @@
       },
       "revId": "825c8e6784674c3f5636c1edf68ff035ec6390f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a226f64b_22261bd8",
+        "filename": "services/core/jni/com_android_server_am_BatteryStatsService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1409782
+      },
+      "writtenOn": "2020-12-23T20:45:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee5a4e1b_d210fcd3",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 208,
+        "endChar": 55
+      },
+      "revId": "825c8e6784674c3f5636c1edf68ff035ec6390f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
