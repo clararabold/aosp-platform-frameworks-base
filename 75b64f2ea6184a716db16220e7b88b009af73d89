@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba93bab_bbddb398",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-01-12T16:20:37Z",
+      "side": 1,
+      "message": "Before I review this CL... at a glance, it looks like all these changes are in the VPN code. But I am expecting to move all that code out of ConnectivityService, so strictly speaking, those changes might not be necessary.\n\nThat said - we might want to take these changes anyway. It will make the code more maintainable, and if it doesn\u0027t make the code more complex, then that\u0027s probably a win.\n\nThoughts?",
+      "revId": "75b64f2ea6184a716db16220e7b88b009af73d89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
