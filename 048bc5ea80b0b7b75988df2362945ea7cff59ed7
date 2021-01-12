@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d01e1e_e6f65567",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594463
+      },
+      "writtenOn": "2021-01-12T12:07:53Z",
+      "side": 1,
+      "message": "It seems that Exempt-From-Owner-Approval no longer works. This is a cherry-pick from merged ag/12907878.",
+      "revId": "048bc5ea80b0b7b75988df2362945ea7cff59ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
