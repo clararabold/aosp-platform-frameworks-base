@@ -24,10 +24,12 @@ import static com.android.server.media.MediaKeyDispatcher.isLongPressOverridden;
 import static com.android.server.media.MediaKeyDispatcher.isSingleTapOverridden;
 import static com.android.server.media.MediaKeyDispatcher.isTripleTapOverridden;
 
+import android.Manifest;
 import android.app.ActivityManager;
 import android.app.INotificationManager;
 import android.app.KeyguardManager;
 import android.app.PendingIntent;
+import android.app.StatsManager;
 import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.ContentResolver;
@@ -78,12 +80,14 @@ import android.util.Log;
 import android.util.Slog;
 import android.util.SparseArray;
 import android.util.SparseIntArray;
+import android.util.StatsEvent;
 import android.view.KeyEvent;
 import android.view.ViewConfiguration;
 
 import com.android.internal.R;
 import com.android.internal.annotations.GuardedBy;
 import com.android.internal.util.DumpUtils;
+import com.android.internal.util.FrameworkStatsLog;
 import com.android.server.LocalServices;
 import com.android.server.SystemService;
 import com.android.server.Watchdog;
@@ -96,6 +100,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.concurrent.Executors;
 
 /**
  * System implementation of MediaSessionManager
@@ -199,7 +204,53 @@ public class MediaSessionService extends SystemService implements Monitor {
         instantiateCustomProvider(null);
         instantiateCustomDispatcher(null);
         mRecordThread.start();
+
+        sPullData = new ArrayList<StatsEvent>();
     }
+
+    @Override
+    public void onBootPhase(int phase) {
+        if (phase == SystemService.PHASE_SYSTEM_SERVICES_READY) {
+            StatsManager statsManager = (StatsManager) mContext.getSystemService(
+                    Context.STATS_MANAGER);
+            Log.d(TAG, String.format("onBootPhase() statsManager obtained = %b",
+                    statsManager != null));
+            if (statsManager != null) {
+                if (mContext.checkSelfPermission(Manifest.permission.REGISTER_STATS_PULL_ATOM)
+                        == PackageManager.PERMISSION_GRANTED) {
+                    Log.d(TAG, "setPullAtomCallback start");
+                    statsManager.setPullAtomCallback(PULL_ATOM_TAG, null,
+                            Executors.newSingleThreadExecutor(), new StatsPullAtomCallbackHandler());
+                    Log.d(TAG, "setPullAtomCallback done");
+                } else {
+                    Log.d(TAG, "setPullAtomCallback failed - lack of permissions");
+                }
+            }
+        }
+    }
+
+    /**
+     * Callback interface for pulling atoms requested by the stats service.
+     *
+     */
+    private final class StatsPullAtomCallbackHandler implements StatsManager.StatsPullAtomCallback {
+        /**
+         * Pull data for the specified atom tag, filling in the provided list of StatsEvent data.
+         * @return {@link #PULL_SUCCESS} if the pull was successful, or {@link #PULL_SKIP} if not.
+         */
+        public int onPullAtom(int atomTag, List<StatsEvent> data) {
+            Log.d("SessionManagerImpl",
+                    String.format("onPullAtom - count %d", sPullData.size()));
+            for (StatsEvent event : sPullData) {
+                data.add(event);
+            }
+            sPullData.clear();
+            return StatsManager.PULL_SUCCESS;
+        }
+    }
+
+    private static final int PULL_ATOM_TAG = 10095;
+    private List<StatsEvent> sPullData;
 
     private boolean isGlobalPriorityActiveLocked() {
         return mGlobalPrioritySession != null && mGlobalPrioritySession.isActive();
@@ -1739,6 +1790,15 @@ public class MediaSessionService extends SystemService implements Monitor {
                 case KeyEvent.KEYCODE_VOLUME_MUTE:
                     isMute = true;
                     break;
+            }
+            if (down) {
+                FrameworkStatsLog.write(FrameworkStatsLog.MEDIA_SESSION_MANAGER_VOLUME_LEVEL_CHANGED,
+                        packageName, direction);
+                sPullData.add(StatsEvent.newBuilder()
+                        .setAtomId(PULL_ATOM_TAG)
+                        .writeString(packageName)
+                        .writeInt(direction)
+                        .build());
             }
             if (down || up) {
                 int flags = AudioManager.FLAG_FROM_KEY;
