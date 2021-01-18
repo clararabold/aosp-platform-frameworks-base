@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42744dd9_792626d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-01-18T06:43:42Z",
+      "side": 1,
+      "message": "Philip, any objections to this CL?\n\nContext: Roshan tells me that when he approached you to approve a CL to this file, you said the CL should go to the networking team.",
+      "revId": "5af69e84ff4c25a3066d6c12e3f4a401cff39994",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
