@@ -205,6 +205,7 @@ public final class Formatter {
      *
      * @deprecated Use {@link java.net.InetAddress#getHostAddress()}, which supports both IPv4 and
      *     IPv6 addresses. This method does not support IPv6 addresses.
+     * @removed
      */
     @Deprecated
     public static String formatIpAddress(int ipv4Address) {
