@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f987a5a_153a7b0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060562
+      },
+      "writtenOn": "2021-01-20T15:37:49Z",
+      "side": 1,
+      "message": "You can just run step 1 here: https://source.android.com/compatibility/cts/verifier",
+      "revId": "1b0f6542f39c17f9c29daa322f82ed10b85e50b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
