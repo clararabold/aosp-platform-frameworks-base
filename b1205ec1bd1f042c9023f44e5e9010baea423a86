@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd4819ed_0b0e3a4d",
+        "filename": "core/java/android/appwidget/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2021-01-21T21:28:29Z",
+      "side": 1,
+      "message": "We\u0027ve been discouraging usage of this flag; do you have a pressing reason to block parents?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "b1205ec1bd1f042c9023f44e5e9010baea423a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16b30038_edf44598",
+        "filename": "core/java/android/appwidget/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2021-01-21T21:28:29Z",
+      "side": 1,
+      "message": "Are there other folks who are experts in this area that should be added to ensure there is robust coverage?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 21
+      },
+      "revId": "b1205ec1bd1f042c9023f44e5e9010baea423a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
