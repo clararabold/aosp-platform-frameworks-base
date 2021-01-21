@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b7e727_492a52ed",
+        "filename": "core/java/android/appwidget/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1060398
+      },
+      "writtenOn": "2021-01-21T21:58:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd4819ed_0b0e3a4d",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "b1205ec1bd1f042c9023f44e5e9010baea423a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16b30038_edf44598",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-21T21:28:29Z",
       "side": 1,
       "message": "Are there other folks who are experts in this area that should be added to ensure there is robust coverage?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 21
+      },
+      "revId": "b1205ec1bd1f042c9023f44e5e9010baea423a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c859e85_a6d4cdd7",
+        "filename": "core/java/android/appwidget/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1060398
+      },
+      "writtenOn": "2021-01-21T21:58:16Z",
+      "side": 1,
+      "message": "I am trying to add ctate as well, but getting error:\n\n  code owner email \u0027ctate@google.com\u0027 in \u0027/core/java/android/appwidget/OWNERS\u0027 cannot be resolved for sunnygoyal@google.com\n\n@ctate: have you hit this before",
+      "parentUuid": "16b30038_edf44598",
       "range": {
         "startLine": 4,
         "startChar": 0,
