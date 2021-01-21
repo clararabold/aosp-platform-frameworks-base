@@ -93,6 +93,30 @@
       },
       "revId": "b1205ec1bd1f042c9023f44e5e9010baea423a86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ad2cd29_c6735627",
+        "filename": "core/java/android/appwidget/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2021-01-21T22:07:24Z",
+      "side": 1,
+      "message": "I think he\u0027s technically ctate@android.com out here in AOSP.",
+      "parentUuid": "6c859e85_a6d4cdd7",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 21
+      },
+      "revId": "b1205ec1bd1f042c9023f44e5e9010baea423a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
