@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78588203_4cbeab66",
+        "filename": "services/core/java/com/android/server/VcnManagementService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-01-23T01:06:02Z",
+      "side": 1,
+      "message": "Suggest making a defensive copy, just in case it\u0027s in-process.",
+      "range": {
+        "startLine": 590,
+        "startChar": 12,
+        "endLine": 590,
+        "endChar": 31
+      },
+      "revId": "7547883f9990fe2c3976c25766358603afa90c22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26416856_cd9bfda9",
+        "filename": "services/core/java/com/android/server/VcnManagementService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-01-23T01:06:02Z",
+      "side": 1,
+      "message": "This is unnecessary for a network agent; we can ignore it here.",
+      "range": {
+        "startLine": 619,
+        "startChar": 0,
+        "endLine": 620,
+        "endChar": 72
+      },
+      "revId": "7547883f9990fe2c3976c25766358603afa90c22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

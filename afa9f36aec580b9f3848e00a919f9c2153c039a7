@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c658d6_70827976",
+        "filename": "services/core/java/com/android/server/VcnManagementService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-01-23T01:06:02Z",
+      "side": 1,
+      "message": "You could actually condense this to make it slightly more readable by adding it to the outer if statement. Especially because we\u0027re not doing anything else inside these if statements\n\nif (networkCapabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) \u0026\u0026 \n        networkCapabilities.getNetworkSpecifier() instanceof TelephonyNetworkSpecifier) {\n\n    TelephonyNetworkSpecifier telephonyNetworkSpecifier \u003d\n            (TelephonyNetworkSpecifier) networkSpecifier;\n    subId \u003d telephonyNetworkSpecifier.getSubscriptionId()\n}",
+      "range": {
+        "startLine": 602,
+        "startChar": 12,
+        "endLine": 608,
+        "endChar": 13
+      },
+      "revId": "afa9f36aec580b9f3848e00a919f9c2153c039a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
