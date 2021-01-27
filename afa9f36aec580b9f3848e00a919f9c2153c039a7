@@ -22,6 +22,30 @@
       },
       "revId": "afa9f36aec580b9f3848e00a919f9c2153c039a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c66746c8_306bd22f",
+        "filename": "services/core/java/com/android/server/VcnManagementService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1463964
+      },
+      "writtenOn": "2021-01-27T01:04:38Z",
+      "side": 1,
+      "message": "Initially structured it this way to treat CELL and WIFI as mutually exclusive. Changed to use a simple if/else-if\n\nDone.",
+      "parentUuid": "e6c658d6_70827976",
+      "range": {
+        "startLine": 602,
+        "startChar": 12,
+        "endLine": 608,
+        "endChar": 13
+      },
+      "revId": "afa9f36aec580b9f3848e00a919f9c2153c039a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

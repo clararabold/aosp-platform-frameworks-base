@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a82a8d61_2f75c4b2",
+        "filename": "services/core/java/com/android/server/VcnManagementService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1463964
+      },
+      "writtenOn": "2021-01-27T01:04:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78588203_4cbeab66",
+      "range": {
+        "startLine": 590,
+        "startChar": 12,
+        "endLine": 590,
+        "endChar": 31
+      },
+      "revId": "7547883f9990fe2c3976c25766358603afa90c22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26416856_cd9bfda9",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-23T01:06:02Z",
       "side": 1,
       "message": "This is unnecessary for a network agent; we can ignore it here.",
+      "range": {
+        "startLine": 619,
+        "startChar": 0,
+        "endLine": 620,
+        "endChar": 72
+      },
+      "revId": "7547883f9990fe2c3976c25766358603afa90c22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "512e5b61_f38ce7bd",
+        "filename": "services/core/java/com/android/server/VcnManagementService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1463964
+      },
+      "writtenOn": "2021-01-27T01:04:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26416856_cd9bfda9",
       "range": {
         "startLine": 619,
         "startChar": 0,
