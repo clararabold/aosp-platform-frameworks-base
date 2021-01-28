@@ -22,6 +22,30 @@
       },
       "revId": "c57585bd255727a6f1e196e6e748ac25351b1507",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c278e2b_3d44ad89",
+        "filename": "core/java/android/app/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1060678
+      },
+      "writtenOn": "2021-01-28T22:29:25Z",
+      "side": 1,
+      "message": "Thanks, but I prefer to be more precise than potentially claiming ownership on something I don\u0027t actually own.\n\nI mean, otherwise I\u0027d already have added myself to OWNERS for frameworks/base 😊",
+      "parentUuid": "155335b1_cc447e49",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "c57585bd255727a6f1e196e6e748ac25351b1507",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
