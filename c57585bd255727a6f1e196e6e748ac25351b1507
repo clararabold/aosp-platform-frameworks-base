@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "155335b1_cc447e49",
+        "filename": "core/java/android/app/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2021-01-28T22:06:59Z",
+      "side": 1,
+      "message": "I\u0027d be open to if you want to expand these using broader regexes:\n\n  per-file LoadedApk.java \u003d ...\n  per-file *PackageManager* \u003d ...\n  per-file *Package*Observer* \u003d ...\n  per-file *InstantApp* \u003d ...\n  per-file *Ephemeral* \u003d ...\n  ...",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "c57585bd255727a6f1e196e6e748ac25351b1507",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
