@@ -16,6 +16,23 @@
       "message": "Philip, any objections to this CL?\n\nContext: Roshan tells me that when he approached you to approve a CL to this file, you said the CL should go to the networking team.",
       "revId": "5af69e84ff4c25a3066d6c12e3f4a401cff39994",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b935e64_c2d46500",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-01-29T09:07:03Z",
+      "side": 1,
+      "message": "No objection, but I\u0027m suprised ; Roshan, you initially wrote LocationPermissionChecker and then went through the trouble of making it available for us because it was a strong requirement that we use the same. Have you stopped using it, and if so why and should we do the same ?",
+      "revId": "5af69e84ff4c25a3066d6c12e3f4a401cff39994",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
