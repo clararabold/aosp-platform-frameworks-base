@@ -33,6 +33,24 @@
       "message": "No objection, but I\u0027m suprised ; Roshan, you initially wrote LocationPermissionChecker and then went through the trouble of making it available for us because it was a strong requirement that we use the same. Have you stopped using it, and if so why and should we do the same ?",
       "revId": "5af69e84ff4c25a3066d6c12e3f4a401cff39994",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ea19e5_358e8c48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2021-01-29T16:41:36Z",
+      "side": 1,
+      "message": "No, this port was done by the Fi team. The wifi stack has a file called WifiPermissionsUtil which Fi ported to connectivity stack as LocationPermissionChecker. We did discuss about the wifi stack also migrating to this class at some point (away from our original WifiPermissionsUtil class). This was tracked by b/148560887. I did not pursue this because there are some things from our original class that did not get ported over here. I think these got removed because during the review, since it was pointed out that the connectivity stack is not using those. For ex: We have a bypass that allows apps targeting SDK \u003c Q to only possess ACCESS_COARSE_LOCATION. Also, because wifi is a mainline module and these location permission requirements are/were constantly evolving, I wasn\u0027t comfortable making the wifi stack use an external utility for our location permission checks. Our API surface is littered with location sensitive info, so we have to keep making constant adjustments to the permission enforcements/bypasses. I don\u0027t think those will apply to connectivity stack, so I think it\u0027s best we maintain different versions.",
+      "parentUuid": "0b935e64_c2d46500",
+      "revId": "5af69e84ff4c25a3066d6c12e3f4a401cff39994",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
