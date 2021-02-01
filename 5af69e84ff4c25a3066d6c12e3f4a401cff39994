@@ -51,6 +51,24 @@
       "parentUuid": "0b935e64_c2d46500",
       "revId": "5af69e84ff4c25a3066d6c12e3f4a401cff39994",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc884c62_7c5077c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-02-01T02:08:07Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s a good idea for WiFi and connectivity to use different permissions checks.\n\nThat seems very likely to create confusion, bugs, and potentially even security vulnerabilities down the line (because two related parts of the code have different ideas on what the permissions should be).\n\n\nAs for being a mainline module, as you know a lot of the connectivity code is mainlined already and we are planning to mainline connectivityservice itself in S.\n\nSo it seems like we should plan to move this code to a shared location, such as frameworks/libs/net, and have both WiFi and connectivity pick it up from there?",
+      "parentUuid": "c2ea19e5_358e8c48",
+      "revId": "5af69e84ff4c25a3066d6c12e3f4a401cff39994",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
