@@ -69,6 +69,24 @@
       "parentUuid": "c2ea19e5_358e8c48",
       "revId": "5af69e84ff4c25a3066d6c12e3f4a401cff39994",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed84704_b5cb70df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2021-02-01T17:03:43Z",
+      "side": 1,
+      "message": "I agree in principle.\nHowever, note that the wifi stack\u0027s permission checks are a little more involved since we have to deal with backwards compatibility in our API surface. Most of our legacy API\u0027s need to check for COARSE_LOCATION permission for pre-Q target SDK apps. The connectivity stack\u0027s permission checks in this file are much simpler since you don\u0027t have to deal with backwards compatibility. Anyway, I have reopened the bug: b/148560887 and marked it triaged for S.\n\nReference: https://source.corp.google.com/android/packages/modules/Wifi/service/java/com/android/server/wifi/util/WifiPermissionsUtil.java;rcl\u003dc4a74a8baaca10203c83c47ea814c95f0a65950e;l\u003d144",
+      "parentUuid": "dc884c62_7c5077c5",
+      "revId": "5af69e84ff4c25a3066d6c12e3f4a401cff39994",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
