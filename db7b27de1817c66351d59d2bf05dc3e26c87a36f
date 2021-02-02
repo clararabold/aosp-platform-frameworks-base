@@ -1,0 +1,82 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007801023",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1569440?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a724f253_f7e5f904",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecActiveness.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-02-02T02:47:04Z",
+      "side": 1,
+      "message": "Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 113
+      },
+      "revId": "db7b27de1817c66351d59d2bf05dc3e26c87a36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007801023",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1569440?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a9d48a33_44397c0d",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecActiveness.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-02-02T02:47:04Z",
+      "side": 1,
+      "message": "Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 109
+      },
+      "revId": "db7b27de1817c66351d59d2bf05dc3e26c87a36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007801023",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1569440?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "697e3897_bdba1d50",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceSource.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-02-02T02:47:04Z",
+      "side": 1,
+      "message": "Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details.",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 102
+      },
+      "revId": "db7b27de1817c66351d59d2bf05dc3e26c87a36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
