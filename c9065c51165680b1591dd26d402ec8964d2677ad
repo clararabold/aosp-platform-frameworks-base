@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00a76fef_e58476c5",
+        "filename": "tests/vcn/java/com/android/server/VcnManagementServiceTest.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1463964
+      },
+      "writtenOn": "2021-02-02T07:25:27Z",
+      "side": 1,
+      "message": "addressed in followup aosp/1569845\n\nDone",
+      "parentUuid": "ae20d889_d9120663",
+      "range": {
+        "startLine": 523,
+        "startChar": 47,
+        "endLine": 523,
+        "endChar": 48
+      },
+      "revId": "c9065c51165680b1591dd26d402ec8964d2677ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d289d1a0_b433fcb4",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-01T23:15:30Z",
       "side": 1,
       "message": "Optional: Not really necessary - we can just put \"GetUnderlyingNetworkPolicyCellular\"",
+      "range": {
+        "startLine": 532,
+        "startChar": 46,
+        "endLine": 532,
+        "endChar": 55
+      },
+      "revId": "c9065c51165680b1591dd26d402ec8964d2677ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a068546_a56b6bbc",
+        "filename": "tests/vcn/java/com/android/server/VcnManagementServiceTest.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1463964
+      },
+      "writtenOn": "2021-02-02T07:25:27Z",
+      "side": 1,
+      "message": "addressed in followup aosp/1569845\n\nDone",
+      "parentUuid": "d289d1a0_b433fcb4",
       "range": {
         "startLine": 532,
         "startChar": 46,
