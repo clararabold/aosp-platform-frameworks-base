@@ -5441,6 +5441,18 @@ package android.app {
     field public static final String META_DATA_LIB_NAME = "android.app.lib_name";
   }
 
+  public final class NativeTombstone implements android.os.Parcelable {
+    method public int describeContents();
+    method @NonNull public android.os.ParcelFileDescriptor getParcelFileDescriptor();
+    method public void writeToParcel(@NonNull android.os.Parcel, int);
+    field @NonNull public static final android.os.Parcelable.Creator<android.app.NativeTombstone> CREATOR;
+  }
+
+  public class NativeTombstoneManager {
+    method public void clearTombstones();
+    method @NonNull public java.util.List<android.app.NativeTombstone> getTombstones();
+  }
+
   public class Notification implements android.os.Parcelable {
     ctor public Notification();
     ctor @Deprecated public Notification(int, CharSequence, long);
@@ -10229,6 +10241,7 @@ package android.content {
     field public static final int MODE_PRIVATE = 0; // 0x0
     field @Deprecated public static final int MODE_WORLD_READABLE = 1; // 0x1
     field @Deprecated public static final int MODE_WORLD_WRITEABLE = 2; // 0x2
+    field public static final String NATIVE_TOMBSTONE_SERVICE = "native_tombstone";
     field public static final String NETWORK_STATS_SERVICE = "netstats";
     field public static final String NFC_SERVICE = "nfc";
     field public static final String NOTIFICATION_SERVICE = "notification";

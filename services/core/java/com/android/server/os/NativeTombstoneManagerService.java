@@ -38,6 +38,7 @@ public class NativeTombstoneManagerService extends SystemService {
     @Override
     public void onStart() {
         mManager = new NativeTombstoneManager(getContext());
+        publishBinderService(Context.NATIVE_TOMBSTONE_SERVICE, mManager.asBinder());
         LocalServices.addService(NativeTombstoneManager.class, mManager);
     }
 

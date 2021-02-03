@@ -16,16 +16,20 @@
 
 package com.android.server.os;
 
+import static android.os.ParcelFileDescriptor.MODE_READ_ONLY;
 import static android.os.ParcelFileDescriptor.MODE_READ_WRITE;
 import static android.os.Process.THREAD_PRIORITY_BACKGROUND;
 
 import android.annotation.AppIdInt;
 import android.annotation.Nullable;
 import android.annotation.UserIdInt;
+import android.app.INativeTombstoneManager;
+import android.app.NativeTombstone;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.os.Binder;
 import android.os.FileObserver;
 import android.os.Handler;
 import android.os.ParcelFileDescriptor;
@@ -47,12 +51,16 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 
 /**
  * A class to manage native tombstones.
  */
-public final class NativeTombstoneManager {
+public final class NativeTombstoneManager extends INativeTombstoneManager.Stub {
     private static final String TAG = NativeTombstoneManager.class.getSimpleName();
 
     private static final File TOMBSTONE_DIR = new File("/data/tombstones");
@@ -153,7 +161,8 @@ public final class NativeTombstoneManager {
         }
     }
 
-    private void purge(Optional<Integer> userId, Optional<Integer> appId) {
+    private CompletableFuture<Object> purge(Optional<Integer> userId, Optional<Integer> appId) {
+        CompletableFuture<Object> future = new CompletableFuture<>();
         mHandler.post(() -> {
             synchronized (mLock) {
                 for (int i = 0; i < mTombstones.size(); ++i) {
@@ -162,8 +171,10 @@ public final class NativeTombstoneManager {
                         tombstone.purge();
                     }
                 }
+                future.complete(null);
             }
         });
+        return future;
     }
 
     private void purgePackage(int uid, boolean allUsers) {
@@ -211,6 +222,63 @@ public final class NativeTombstoneManager {
                 purgeUser(userId);
             }
         }, filter, null, mHandler);
+    }
+
+    private ArrayList<NativeTombstone> getNativeTombstones(@UserIdInt int userId,
+                                                           @AppIdInt int appId) {
+        CompletableFuture<ArrayList<NativeTombstone>> future = new CompletableFuture<>();
+
+        mHandler.post(() -> {
+            ArrayList<NativeTombstone> result = new ArrayList<>();
+            synchronized (mLock) {
+                for (int i = 0; i < mTombstones.size(); ++i) {
+                    TombstoneFile tombstone = mTombstones.valueAt(i);
+                    if (tombstone.matches(Optional.of(userId), Optional.of(appId))) {
+                        try {
+                            result.add(tombstone.toUser());
+                        } catch (IOException ex) {
+                            Slog.e(TAG, "Failed to reopen tombstone", ex);
+                        }
+                    }
+                }
+            }
+            future.complete(result);
+        });
+
+        try {
+            return future.get();
+        } catch (ExecutionException | InterruptedException ex) {
+            throw new RuntimeException(ex);
+        }
+    }
+
+    @Override
+    public List<NativeTombstone> getNativeTombstones() {
+        final int callingUid = Binder.getCallingUid();
+        if (!UserHandle.isApp(callingUid)) {
+            throw new SecurityException(
+                    "getNativeTombstones called with non-app UID " + callingUid);
+        }
+        final int userId = UserHandle.getUserId(callingUid);
+        final int appId = UserHandle.getAppId(callingUid);
+        return getNativeTombstones(userId, appId);
+    }
+
+    @Override
+    public void clearTombstones() {
+        final int callingUid = Binder.getCallingUid();
+        if (!UserHandle.isApp(callingUid)) {
+            throw new SecurityException(
+                    "getNativeTombstones called with non-app UID " + callingUid);
+        }
+        final int userId = UserHandle.getUserId(callingUid);
+        final int appId = UserHandle.getAppId(callingUid);
+
+        try {
+            purge(Optional.of(userId), Optional.of(appId)).get();
+        } catch (ExecutionException | InterruptedException ex) {
+            throw new RuntimeException(ex);
+        }
     }
 
     static class TombstoneFile {
@@ -307,6 +375,13 @@ public final class NativeTombstoneManager {
             }
 
             return Optional.of(new TombstoneFile(pfd, userId, appId));
+        }
+
+        public NativeTombstone toUser() throws IOException {
+            // Reopen the file descriptor as read-only.
+            final String path = "/proc/self/fd/" + mPfd.getFd();
+            ParcelFileDescriptor pfd = ParcelFileDescriptor.open(new File(path), MODE_READ_ONLY);
+            return new NativeTombstone(pfd);
         }
     }
 

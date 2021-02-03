@@ -1292,6 +1292,19 @@ public final class SystemServiceRegistry {
                         return new DreamManager(ctx);
                     }});
 
+        registerService(Context.NATIVE_TOMBSTONE_SERVICE, NativeTombstoneManager.class,
+                new CachedServiceFetcher<NativeTombstoneManager>() {
+                    @Override
+                    public NativeTombstoneManager createService(ContextImpl ctx)
+                            throws ServiceNotFoundException {
+                        IBinder b = ServiceManager.getServiceOrThrow(
+                                Context.NATIVE_TOMBSTONE_SERVICE);
+                        return new NativeTombstoneManager(
+                                INativeTombstoneManager.Stub.asInterface(b));
+                    }
+                });
+
+
         sInitializing = true;
         try {
             // Note: the following functions need to be @SystemApis, once they become mainline

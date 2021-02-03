@@ -5238,6 +5238,14 @@ public abstract class Context {
     public static final String DREAM_SERVICE = "dream";
 
     /**
+     * Use with {@link #getSystemService(String)} to retrieve an
+     * {@link android.app.INativeTombstoneManager}.
+     *
+     * @see #getSystemService(String)
+     */
+    public static final String NATIVE_TOMBSTONE_SERVICE = "native_tombstone";
+
+    /**
      * Determine whether the given permission is allowed for a particular
      * process and user ID running in the system.
      *
