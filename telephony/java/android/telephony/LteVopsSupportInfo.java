@@ -21,7 +21,7 @@ import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.annotation.SystemApi;
 import android.os.Parcel;
-import android.os.Parcelable;
+import android.telephony.AccessNetworkConstants.AccessNetworkType;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -32,7 +32,7 @@ import java.util.Objects;
  * @hide
  */
 @SystemApi
-public final class LteVopsSupportInfo implements Parcelable {
+public final class LteVopsSupportInfo extends VopsSupportInfo {
 
     /**@hide*/
     @Retention(RetentionPolicy.SOURCE)
@@ -60,6 +60,11 @@ public final class LteVopsSupportInfo implements Parcelable {
     @LteVopsStatus
     private final int mEmcBearerSupport;
 
+    public LteVopsSupportInfo() {
+        mVopsSupport = LTE_STATUS_NOT_AVAILABLE;
+        mEmcBearerSupport = LTE_STATUS_NOT_AVAILABLE;
+    }
+
     public LteVopsSupportInfo(@LteVopsStatus int vops, @LteVopsStatus int emergency) {
         mVopsSupport = vops;
         mEmcBearerSupport = emergency;
@@ -69,6 +74,7 @@ public final class LteVopsSupportInfo implements Parcelable {
      * Provides the LTE VoPS support capability as described in:
      * 3GPP 24.301 EPS network feature support -> IMS VoPS
      */
+    @Override
     public @LteVopsStatus int getVopsSupport() {
         return mVopsSupport;
     }
@@ -77,9 +83,38 @@ public final class LteVopsSupportInfo implements Parcelable {
      * Provides the LTE Emergency bearer support capability as described in:
      *    3GPP 24.301 EPS network feature support -> EMC BS
      *    25.331 LTE RRC SIB1 : ims-EmergencySupport-r9
+     *
+     * @deprecated Use {@link #getEmcSupport()} instead.
      */
+    @Deprecated
     public @LteVopsStatus int getEmcBearerSupport() {
+        return getEmcSupport();
+    }
+
+    /**
+     * Provides the LTE Emergency bearer support capability as described in:
+     *    3GPP 24.301 EPS network feature support -> EMC BS
+     *    25.331 LTE RRC SIB1 : ims-EmergencySupport-r9
+     */
+    @Override
+    public @LteVopsStatus int getEmcSupport() {
         return mEmcBearerSupport;
+    }
+
+    /**
+     * Returns whether VoPS is supported by the network
+     */
+    @Override
+    public boolean isVopsSupported() {
+        return mVopsSupport == LTE_STATUS_SUPPORTED;
+    }
+
+    /**
+     * Returns whether emergency service is supported by the network
+     */
+    @Override
+    public boolean isEmcSupported() {
+        return mEmcBearerSupport == LTE_STATUS_SUPPORTED;
     }
 
     @Override
@@ -88,7 +123,8 @@ public final class LteVopsSupportInfo implements Parcelable {
     }
 
     @Override
-    public void writeToParcel(Parcel out, int flags) {
+    public void writeToParcel(@NonNull Parcel out, int flags) {
+        super.writeToParcel(out, flags, AccessNetworkType.EUTRAN);
         out.writeInt(mVopsSupport);
         out.writeInt(mEmcBearerSupport);
     }
@@ -124,7 +160,9 @@ public final class LteVopsSupportInfo implements Parcelable {
             new Creator<LteVopsSupportInfo>() {
         @Override
         public LteVopsSupportInfo createFromParcel(Parcel in) {
-            return new LteVopsSupportInfo(in);
+            // Skip the type info.
+            in.readInt();
+            return createFromParcelBody(in);
         }
 
         @Override
@@ -132,6 +170,11 @@ public final class LteVopsSupportInfo implements Parcelable {
             return new LteVopsSupportInfo[size];
         }
     };
+
+    /** @hide */
+    protected static LteVopsSupportInfo createFromParcelBody(Parcel in) {
+        return new LteVopsSupportInfo(in);
+    }
 
     private LteVopsSupportInfo(Parcel in) {
         mVopsSupport = in.readInt();
