@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50c90b1d_a8421601",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1062848
+      },
+      "writtenOn": "2021-02-04T19:55:56Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "bd4d43b1b73da7c7312944dbc2da4699a9a54e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1548ec6b_5f4693c0",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-02-04T14:38:54Z",
       "side": 1,
       "message": "apct-tests/perftests/core doesn\u0027t seem font specific - why are we adding font OWNERS?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 52
+      },
+      "revId": "bd4d43b1b73da7c7312944dbc2da4699a9a54e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0418ab_386245e0",
+        "filename": "apct-tests/perftests/core/OWNERS",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1062848
+      },
+      "writtenOn": "2021-02-04T19:55:56Z",
+      "side": 1,
+      "message": "Agree. \n\nI added to the top level of core perf test since the FrameworksCorePerfTests is not well organized for the specific area. That is currently a place of random perf test cases.\n\nAlso, currently we have no clear boundary between font owners and text owners. I\u0027ll reorganize them as well in subsequent CL.\n\nI filed a ticket: b/179400069\n\nThanks!",
+      "parentUuid": "1548ec6b_5f4693c0",
       "range": {
         "startLine": 1,
         "startChar": 0,
