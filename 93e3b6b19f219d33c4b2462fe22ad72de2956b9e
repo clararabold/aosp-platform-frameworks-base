@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d5850e9_c33c9679",
+        "filename": "core/res/AndroidManifest.xml",
+        "patchSetId": 18
+      },
+      "lineNbr": 1793,
+      "author": {
+        "id": 1470463
+      },
+      "writtenOn": "2021-02-07T05:54:16Z",
+      "side": 1,
+      "message": "Ok gave it a shot. Take a look and feel free to reopen if it could use some further editing.",
+      "parentUuid": "54b3574e_a2775cd8",
+      "range": {
+        "startLine": 1793,
+        "startChar": 69,
+        "endLine": 1793,
+        "endChar": 99
+      },
+      "revId": "93e3b6b19f219d33c4b2462fe22ad72de2956b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b542b4b9_7af49b8e",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9921fff2_470440e6",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 18
+      },
+      "lineNbr": 2296,
+      "author": {
+        "id": 1470463
+      },
+      "writtenOn": "2021-02-07T05:54:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b542b4b9_7af49b8e",
+      "range": {
+        "startLine": 2296,
+        "startChar": 8,
+        "endLine": 2296,
+        "endChar": 30
+      },
+      "revId": "93e3b6b19f219d33c4b2462fe22ad72de2956b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25d13e8c_25001225",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-02-06T04:37:56Z",
       "side": 1,
       "message": "Suggest moving these out of the try{} block. They don\u0027t need to be in there and we don\u0027t want to accidentally fail sending SecurityException to callers.",
+      "range": {
+        "startLine": 9334,
+        "startChar": 12,
+        "endLine": 9335,
+        "endChar": 38
+      },
+      "revId": "93e3b6b19f219d33c4b2462fe22ad72de2956b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c91ab25_5233f7aa",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 18
+      },
+      "lineNbr": 9335,
+      "author": {
+        "id": 1470463
+      },
+      "writtenOn": "2021-02-07T05:54:16Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "25d13e8c_25001225",
       "range": {
         "startLine": 9334,
         "startChar": 12,
