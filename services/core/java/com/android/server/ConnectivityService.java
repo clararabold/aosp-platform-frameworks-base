@@ -28,6 +28,8 @@ import static android.net.ConnectivityDiagnosticsManager.DataStallReport.KEY_DNS
 import static android.net.ConnectivityDiagnosticsManager.DataStallReport.KEY_TCP_METRICS_COLLECTION_PERIOD_MILLIS;
 import static android.net.ConnectivityDiagnosticsManager.DataStallReport.KEY_TCP_PACKET_FAIL_RATE;
 import static android.net.ConnectivityManager.CONNECTIVITY_ACTION;
+import static android.net.ConnectivityManager.FLAG_IGNORE_BLOCKED_REASON_ALL;
+import static android.net.ConnectivityManager.FLAG_IGNORE_BLOCKED_REASON_NONE;
 import static android.net.ConnectivityManager.PRIVATE_DNS_MODE_OPPORTUNISTIC;
 import static android.net.ConnectivityManager.TYPE_ETHERNET;
 import static android.net.ConnectivityManager.TYPE_NONE;
@@ -1421,16 +1423,16 @@ public class ConnectivityService extends IConnectivityManager.Stub
      * Check if UID should be blocked from using the specified network.
      */
     private boolean isNetworkWithCapabilitiesBlocked(@Nullable final NetworkCapabilities nc,
-            final int uid, final boolean ignoreBlocked) {
+            final int uid, final int blockedReasonsToIgnore) {
         // Networks aren't blocked when ignoring blocked status
-        if (ignoreBlocked) {
+        if ((blockedReasonsToIgnore & FLAG_IGNORE_BLOCKED_REASON_ALL) != 0) {
             return false;
         }
         if (isUidBlockedByVpn(uid, mVpnBlockedUidRanges)) return true;
         final long ident = Binder.clearCallingIdentity();
         try {
             final boolean metered = nc == null ? true : nc.isMetered();
-            return mPolicyManager.isUidNetworkingBlocked(uid, metered);
+            return mPolicyManager.isUidNetworkingBlocked(uid, metered, blockedReasonsToIgnore);
         } finally {
             Binder.restoreCallingIdentity(ident);
         }
@@ -1468,8 +1470,8 @@ public class ConnectivityService extends IConnectivityManager.Stub
     }
 
     private void filterNetworkInfo(@NonNull NetworkInfo networkInfo,
-            @NonNull NetworkCapabilities nc, int uid, boolean ignoreBlocked) {
-        if (isNetworkWithCapabilitiesBlocked(nc, uid, ignoreBlocked)) {
+            @NonNull NetworkCapabilities nc, int uid, int blockedReasonsToIgnore) {
+        if (isNetworkWithCapabilitiesBlocked(nc, uid, blockedReasonsToIgnore)) {
             networkInfo.setDetailedState(DetailedState.BLOCKED, null, null);
         }
         synchronized (mVpns) {
@@ -1484,9 +1486,10 @@ public class ConnectivityService extends IConnectivityManager.Stub
      * example, this may mark the network as {@link DetailedState#BLOCKED} based
      * on {@link #isNetworkWithCapabilitiesBlocked}.
      */
-    private void filterNetworkStateForUid(NetworkState state, int uid, boolean ignoreBlocked) {
+    private void filterNetworkStateForUid(NetworkState state, int uid, int blockedReasonsToIgnore) {
         if (state == null || state.networkInfo == null || state.linkProperties == null) return;
-        filterNetworkInfo(state.networkInfo, state.networkCapabilities, uid, ignoreBlocked);
+        filterNetworkInfo(state.networkInfo, state.networkCapabilities, uid,
+                blockedReasonsToIgnore);
     }
 
     /**
@@ -1501,7 +1504,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
         enforceAccessPermission();
         final int uid = mDeps.getCallingUid();
         final NetworkState state = getUnfilteredActiveNetworkState(uid);
-        filterNetworkStateForUid(state, uid, false);
+        filterNetworkStateForUid(state, uid, FLAG_IGNORE_BLOCKED_REASON_NONE);
         maybeLogBlockedNetworkInfo(state.networkInfo, uid);
         return state.networkInfo;
     }
@@ -1509,16 +1512,17 @@ public class ConnectivityService extends IConnectivityManager.Stub
     @Override
     public Network getActiveNetwork() {
         enforceAccessPermission();
-        return getActiveNetworkForUidInternal(mDeps.getCallingUid(), false);
+        return getActiveNetworkForUidInternal(mDeps.getCallingUid(),
+                FLAG_IGNORE_BLOCKED_REASON_NONE);
     }
 
     @Override
-    public Network getActiveNetworkForUid(int uid, boolean ignoreBlocked) {
+    public Network getActiveNetworkForUid(int uid, int blockedReasonsToIgnore) {
         NetworkStack.checkNetworkStackPermission(mContext);
-        return getActiveNetworkForUidInternal(uid, ignoreBlocked);
+        return getActiveNetworkForUidInternal(uid, blockedReasonsToIgnore);
     }
 
-    private Network getActiveNetworkForUidInternal(final int uid, boolean ignoreBlocked) {
+    private Network getActiveNetworkForUidInternal(final int uid, int blockedReasonsToIgnore) {
         final NetworkAgentInfo vpnNai = getVpnForUid(uid);
         if (vpnNai != null) {
             final NetworkCapabilities requiredCaps = createDefaultNetworkCapabilitiesForUid(uid);
@@ -1529,7 +1533,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
 
         NetworkAgentInfo nai = getDefaultNetworkForUid(uid);
         if (nai == null || isNetworkWithCapabilitiesBlocked(nai.networkCapabilities, uid,
-                ignoreBlocked)) {
+                blockedReasonsToIgnore)) {
             return null;
         }
         return nai.network;
@@ -1544,10 +1548,10 @@ public class ConnectivityService extends IConnectivityManager.Stub
     }
 
     @Override
-    public NetworkInfo getActiveNetworkInfoForUid(int uid, boolean ignoreBlocked) {
+    public NetworkInfo getActiveNetworkInfoForUid(int uid, int blockedReasonsToIgnore) {
         NetworkStack.checkNetworkStackPermission(mContext);
         final NetworkState state = getUnfilteredActiveNetworkState(uid);
-        filterNetworkStateForUid(state, uid, ignoreBlocked);
+        filterNetworkStateForUid(state, uid, blockedReasonsToIgnore);
         return state.networkInfo;
     }
 
@@ -1568,7 +1572,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
             info.setIsAvailable(true);
             nc = new NetworkCapabilities();
         }
-        filterNetworkInfo(info, nc, uid, false);
+        filterNetworkInfo(info, nc, uid, FLAG_IGNORE_BLOCKED_REASON_NONE);
         return info;
     }
 
@@ -1582,7 +1586,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
             // getUnfilteredActiveNetworkState.
             final NetworkState state = getUnfilteredActiveNetworkState(uid);
             if (state.networkInfo != null && state.networkInfo.getType() == networkType) {
-                filterNetworkStateForUid(state, uid, false);
+                filterNetworkStateForUid(state, uid, FLAG_IGNORE_BLOCKED_REASON_NONE);
                 return state.networkInfo;
             }
         }
@@ -1590,12 +1594,12 @@ public class ConnectivityService extends IConnectivityManager.Stub
     }
 
     @Override
-    public NetworkInfo getNetworkInfoForUid(Network network, int uid, boolean ignoreBlocked) {
+    public NetworkInfo getNetworkInfoForUid(Network network, int uid, int blockedReasonsToIgnore) {
         enforceAccessPermission();
         final NetworkAgentInfo nai = getNetworkAgentInfoForNetwork(network);
         if (nai != null) {
             final NetworkState state = nai.getNetworkState();
-            filterNetworkStateForUid(state, uid, ignoreBlocked);
+            filterNetworkStateForUid(state, uid, blockedReasonsToIgnore);
             return state.networkInfo;
         } else {
             return null;
@@ -1627,7 +1631,8 @@ public class ConnectivityService extends IConnectivityManager.Stub
             return null;
         }
         final int uid = mDeps.getCallingUid();
-        if (!isNetworkWithCapabilitiesBlocked(nai.networkCapabilities, uid, false)) {
+        if (!isNetworkWithCapabilitiesBlocked(nai.networkCapabilities, uid,
+                FLAG_IGNORE_BLOCKED_REASON_NONE)) {
             return nai.network;
         }
         return null;
@@ -4586,7 +4591,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
             return;
         }
         final NetworkCapabilities nc = getNetworkCapabilitiesInternal(nai);
-        if (isNetworkWithCapabilitiesBlocked(nc, uid, false)) {
+        if (isNetworkWithCapabilitiesBlocked(nc, uid, FLAG_IGNORE_BLOCKED_REASON_NONE)) {
             return;
         }
         nai.networkMonitor().forceReevaluation(uid);
@@ -4607,7 +4612,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
         if (network == null) {
             // Get the network associated with the calling UID.
             final Network activeNetwork = getActiveNetworkForUidInternal(mDeps.getCallingUid(),
-                    true);
+                    FLAG_IGNORE_BLOCKED_REASON_ALL);
             if (activeNetwork == null) {
                 return null;
             }

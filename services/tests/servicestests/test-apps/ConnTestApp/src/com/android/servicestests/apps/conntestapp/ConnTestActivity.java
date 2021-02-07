@@ -21,6 +21,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.net.ConnectivityManager;
 import android.net.INetworkPolicyManager;
 import android.os.AsyncTask;
 import android.os.Bundle;
@@ -133,7 +134,8 @@ public class ConnTestActivity extends Activity {
                 ServiceManager.getService(Context.NETWORK_POLICY_SERVICE));
         try {
             final boolean restrictedByFwRules = nms.isNetworkRestricted(Process.myUid());
-            final boolean restrictedByUidRules = npms.isUidNetworkingBlocked(Process.myUid(), true);
+            final boolean restrictedByUidRules = npms.isUidNetworkingBlocked(Process.myUid(),
+                    true, ConnectivityManager.FLAG_IGNORE_BLOCKED_REASON_NONE);
             if (restrictedByFwRules || restrictedByUidRules) {
                 return "Network is restricted by fwRules: " + restrictedByFwRules
                         + " and uidRules: " + restrictedByUidRules;

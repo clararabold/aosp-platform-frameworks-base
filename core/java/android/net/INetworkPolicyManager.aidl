@@ -80,7 +80,8 @@ interface INetworkPolicyManager {
 
     void factoryReset(String subscriber);
 
-    boolean isUidNetworkingBlocked(int uid, boolean meteredNetwork);
+    boolean isUidNetworkingBlocked(int uid, boolean meteredNetwork, int blockedReasonsToIgnore);
     boolean isUidRestrictedOnMeteredNetworks(int uid);
-    boolean checkUidNetworkingBlocked(int uid, int uidRules, boolean isNetworkMetered, boolean isBackgroundRestricted);
+    boolean checkUidNetworkingBlocked(int uid, int uidRules, boolean isNetworkMetered,
+            boolean isBackgroundRestricted, int blockedReasonsToIgnore);
 }

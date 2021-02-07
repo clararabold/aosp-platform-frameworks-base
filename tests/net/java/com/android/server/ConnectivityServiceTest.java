@@ -31,6 +31,8 @@ import static android.net.ConnectivityManager.ACTION_CAPTIVE_PORTAL_SIGN_IN;
 import static android.net.ConnectivityManager.CONNECTIVITY_ACTION;
 import static android.net.ConnectivityManager.EXTRA_NETWORK_INFO;
 import static android.net.ConnectivityManager.EXTRA_NETWORK_TYPE;
+import static android.net.ConnectivityManager.FLAG_IGNORE_BLOCKED_REASON_NONE;
+import static android.net.ConnectivityManager.FLAG_IGNORE_BLOCKED_REASON_POWER_RESTRICTION;
 import static android.net.ConnectivityManager.NETID_UNSET;
 import static android.net.ConnectivityManager.PRIVATE_DNS_MODE_OFF;
 import static android.net.ConnectivityManager.PRIVATE_DNS_MODE_OPPORTUNISTIC;
@@ -1273,8 +1275,9 @@ public class ConnectivityServiceTest {
     private void mockUidNetworkingBlocked() {
         doAnswer(i -> mContext.getSystemService(NetworkPolicyManager.class)
                 .checkUidNetworkingBlocked(i.getArgument(0) /* uid */, mUidRules,
-                        i.getArgument(1) /* metered */, mRestrictBackground)
-        ).when(mNetworkPolicyManager).isUidNetworkingBlocked(anyInt(), anyBoolean());
+                        i.getArgument(1) /* metered */, mRestrictBackground,
+                        i.getArgument(2) /* blockedReasonsToIgnore */)
+        ).when(mNetworkPolicyManager).isUidNetworkingBlocked(anyInt(), anyBoolean(), anyInt());
 
         doAnswer(inv -> mContext.getSystemService(NetworkPolicyManager.class)
                 .checkUidNetworkingBlocked(inv.getArgument(0) /* uid */,
@@ -6944,6 +6947,19 @@ public class ConnectivityServiceTest {
         assertActiveNetworkInfo(TYPE_MOBILE, DetailedState.BLOCKED);
         assertNetworkInfo(TYPE_MOBILE, DetailedState.BLOCKED);
 
+        Network network = mCm.getActiveNetworkForUid(Process.myUid(),
+                FLAG_IGNORE_BLOCKED_REASON_NONE);
+        NetworkInfo networkInfo = mCm.getNetworkInfoForUid(mCellNetworkAgent.getNetwork(),
+                Process.myUid(), FLAG_IGNORE_BLOCKED_REASON_NONE);
+        assertNull(network);
+        assertNetworkInfo(networkInfo, TYPE_MOBILE, DetailedState.BLOCKED);
+        network = mCm.getActiveNetworkForUid(Process.myUid(),
+                FLAG_IGNORE_BLOCKED_REASON_POWER_RESTRICTION);
+        networkInfo = mCm.getNetworkInfoForUid(mCellNetworkAgent.getNetwork(), Process.myUid(),
+                FLAG_IGNORE_BLOCKED_REASON_POWER_RESTRICTION);
+        assertEquals(mCellNetworkAgent.getNetwork(), network);
+        assertNetworkInfo(networkInfo, TYPE_MOBILE, DetailedState.CONNECTED);
+
         // ConnectivityService should cache it not to invoke the callback again.
         setUidRulesChanged(RULE_REJECT_METERED);
         cellNetworkCallback.assertNoCallback();
@@ -6959,6 +6975,19 @@ public class ConnectivityServiceTest {
         assertNull(mCm.getActiveNetwork());
         assertActiveNetworkInfo(TYPE_MOBILE, DetailedState.BLOCKED);
         assertNetworkInfo(TYPE_MOBILE, DetailedState.BLOCKED);
+
+        network = mCm.getActiveNetworkForUid(Process.myUid(),
+                FLAG_IGNORE_BLOCKED_REASON_NONE);
+        networkInfo = mCm.getNetworkInfoForUid(mCellNetworkAgent.getNetwork(), Process.myUid(),
+                FLAG_IGNORE_BLOCKED_REASON_NONE);
+        assertNull(network);
+        assertNetworkInfo(networkInfo, TYPE_MOBILE, DetailedState.BLOCKED);
+        network = mCm.getActiveNetworkForUid(Process.myUid(),
+                FLAG_IGNORE_BLOCKED_REASON_POWER_RESTRICTION);
+        networkInfo = mCm.getNetworkInfoForUid(mCellNetworkAgent.getNetwork(), Process.myUid(),
+                FLAG_IGNORE_BLOCKED_REASON_POWER_RESTRICTION);
+        assertNull(network);
+        assertNetworkInfo(networkInfo, TYPE_MOBILE, DetailedState.BLOCKED);
 
         // Restrict the network based on UID rule and NOT_METERED capability change.
         mCellNetworkAgent.addCapability(NET_CAPABILITY_NOT_METERED);
@@ -6993,6 +7022,19 @@ public class ConnectivityServiceTest {
         assertNetworkInfo(TYPE_MOBILE, DetailedState.BLOCKED);
         setRestrictBackgroundChanged(true);
         cellNetworkCallback.assertNoCallback();
+
+        network = mCm.getActiveNetworkForUid(Process.myUid(),
+                FLAG_IGNORE_BLOCKED_REASON_NONE);
+        networkInfo = mCm.getNetworkInfoForUid(mCellNetworkAgent.getNetwork(), Process.myUid(),
+                FLAG_IGNORE_BLOCKED_REASON_NONE);
+        assertNull(network);
+        assertNetworkInfo(networkInfo, TYPE_MOBILE, DetailedState.BLOCKED);
+        network = mCm.getActiveNetworkForUid(Process.myUid(),
+                FLAG_IGNORE_BLOCKED_REASON_POWER_RESTRICTION);
+        networkInfo = mCm.getNetworkInfoForUid(mCellNetworkAgent.getNetwork(), Process.myUid(),
+                FLAG_IGNORE_BLOCKED_REASON_POWER_RESTRICTION);
+        assertNull(network);
+        assertNetworkInfo(networkInfo, TYPE_MOBILE, DetailedState.BLOCKED);
 
         setUidRulesChanged(RULE_ALLOW_METERED);
         cellNetworkCallback.expectBlockedStatusCallback(false, mCellNetworkAgent);
@@ -7069,6 +7111,10 @@ public class ConnectivityServiceTest {
     }
     private void assertNetworkInfo(int type, DetailedState state) {
         checkNetworkInfo(mCm.getNetworkInfo(type), type, state);
+    }
+
+    private void assertNetworkInfo(NetworkInfo networkInfo, int type, DetailedState state) {
+        checkNetworkInfo(networkInfo, type, state);
     }
 
     // Checks that each of the |agents| receive a blocked status change callback with the specified

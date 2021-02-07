@@ -19,6 +19,8 @@ package com.android.server.net;
 import static android.Manifest.permission.CONNECTIVITY_USE_RESTRICTED_NETWORKS;
 import static android.Manifest.permission.NETWORK_STACK;
 import static android.net.ConnectivityManager.CONNECTIVITY_ACTION;
+import static android.net.ConnectivityManager.FLAG_IGNORE_BLOCKED_REASON_NONE;
+import static android.net.ConnectivityManager.FLAG_IGNORE_BLOCKED_REASON_POWER_RESTRICTION;
 import static android.net.ConnectivityManager.TYPE_MOBILE;
 import static android.net.ConnectivityManager.TYPE_WIFI;
 import static android.net.INetd.FIREWALL_CHAIN_RESTRICTED;
@@ -1875,6 +1877,49 @@ public class NetworkPolicyManagerServiceTest {
         expectedBlockedStates.clear();
     }
 
+    @Test
+    public void testCheckUidNetworkingBlocked_ignorePowerRestrictions() {
+        int rule = RULE_NONE;
+        boolean metered = false;
+        boolean backgroundRestricted = false;
+        boolean expectedResult = false;
+        assertEquals(formatBlockedStateError(UID_A, rule, metered, backgroundRestricted),
+                expectedResult, mService.checkUidNetworkingBlocked(UID_A, rule, metered,
+                        backgroundRestricted, FLAG_IGNORE_BLOCKED_REASON_NONE));
+
+        rule = RULE_REJECT_ALL;
+        metered = false;
+        backgroundRestricted = false;
+        expectedResult = true;
+        assertEquals(formatBlockedStateError(UID_A, rule, metered, backgroundRestricted),
+                expectedResult, mService.checkUidNetworkingBlocked(UID_A, rule, metered,
+                        backgroundRestricted, FLAG_IGNORE_BLOCKED_REASON_NONE));
+
+        rule = RULE_REJECT_ALL;
+        metered = false;
+        backgroundRestricted = false;
+        expectedResult = false;
+        assertEquals(formatBlockedStateError(UID_A, rule, metered, backgroundRestricted),
+                expectedResult, mService.checkUidNetworkingBlocked(UID_A, rule, metered,
+                        backgroundRestricted, FLAG_IGNORE_BLOCKED_REASON_POWER_RESTRICTION));
+
+        rule = RULE_REJECT_METERED;
+        metered = true;
+        backgroundRestricted = false;
+        expectedResult = true;
+        assertEquals(formatBlockedStateError(UID_A, rule, metered, backgroundRestricted),
+                expectedResult, mService.checkUidNetworkingBlocked(UID_A, rule, metered,
+                        backgroundRestricted, FLAG_IGNORE_BLOCKED_REASON_NONE));
+
+        rule = RULE_REJECT_METERED;
+        metered = true;
+        backgroundRestricted = false;
+        expectedResult = true;
+        assertEquals(formatBlockedStateError(UID_A, rule, metered, backgroundRestricted),
+                expectedResult, mService.checkUidNetworkingBlocked(UID_A, rule, metered,
+                        backgroundRestricted, FLAG_IGNORE_BLOCKED_REASON_POWER_RESTRICTION));
+    }
+
     private void verifyNetworkBlockedState(boolean metered, boolean backgroundRestricted,
             ArrayList<Pair<Boolean, Integer>> expectedBlockedStateForRules) {
 
@@ -1883,10 +1928,10 @@ public class NetworkPolicyManagerServiceTest {
             final int rule = pair.second;
             assertEquals(formatBlockedStateError(UID_A, rule, metered, backgroundRestricted),
                     expectedResult, mService.checkUidNetworkingBlocked(UID_A, rule,
-                            metered, backgroundRestricted));
+                            metered, backgroundRestricted, FLAG_IGNORE_BLOCKED_REASON_NONE));
             assertFalse(formatBlockedStateError(SYSTEM_UID, rule, metered, backgroundRestricted),
                     mService.checkUidNetworkingBlocked(SYSTEM_UID, rule, metered,
-                            backgroundRestricted));
+                            backgroundRestricted, FLAG_IGNORE_BLOCKED_REASON_NONE));
         }
     }
 
@@ -1919,12 +1964,12 @@ public class NetworkPolicyManagerServiceTest {
 
         enableRestrictedMode(true);
         assertEquals(FIREWALL_RULE_ALLOW, firewallUidRules.get(UID_A).intValue());
-        assertFalse(mService.isUidNetworkingBlocked(UID_A, false));
-        assertTrue(mService.isUidNetworkingBlocked(UID_B, false));
+        assertFalse(mService.isUidNetworkingBlocked(UID_A, false, FLAG_IGNORE_BLOCKED_REASON_NONE));
+        assertTrue(mService.isUidNetworkingBlocked(UID_B, false, FLAG_IGNORE_BLOCKED_REASON_NONE));
 
         enableRestrictedMode(false);
-        assertFalse(mService.isUidNetworkingBlocked(UID_A, false));
-        assertFalse(mService.isUidNetworkingBlocked(UID_B, false));
+        assertFalse(mService.isUidNetworkingBlocked(UID_A, false, FLAG_IGNORE_BLOCKED_REASON_NONE));
+        assertFalse(mService.isUidNetworkingBlocked(UID_B, false, FLAG_IGNORE_BLOCKED_REASON_NONE));
     }
 
     @Test
@@ -1941,13 +1986,13 @@ public class NetworkPolicyManagerServiceTest {
         mService.updateRestrictedModeForUidUL(UID_D);
         verify(mNetworkManager).setFirewallUidRule(FIREWALL_CHAIN_RESTRICTED, UID_D,
                 FIREWALL_RULE_DEFAULT);
-        assertTrue(mService.isUidNetworkingBlocked(UID_D, false));
+        assertTrue(mService.isUidNetworkingBlocked(UID_D, false, FLAG_IGNORE_BLOCKED_REASON_NONE));
 
         expectHasUseRestrictedNetworksPermission(UID_E, true);
         mService.updateRestrictedModeForUidUL(UID_E);
         verify(mNetworkManager).setFirewallUidRule(FIREWALL_CHAIN_RESTRICTED, UID_E,
                 FIREWALL_RULE_ALLOW);
-        assertFalse(mService.isUidNetworkingBlocked(UID_E, false));
+        assertFalse(mService.isUidNetworkingBlocked(UID_E, false, FLAG_IGNORE_BLOCKED_REASON_NONE));
     }
 
     private String formatBlockedStateError(int uid, int rule, boolean metered,

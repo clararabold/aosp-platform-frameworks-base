@@ -821,6 +821,43 @@ public class ConnectivityManager {
      */
     public static final String PRIVATE_DNS_DEFAULT_MODE_FALLBACK = PRIVATE_DNS_MODE_OPPORTUNISTIC;
 
+    /**
+     * Flags used with either {@link #getActiveNetworkForUid(int, int)} or
+     * {@link #getNetworkInfoForUid(Network, int, int)} APIs to indicate if any restrictions that
+     * could result in a network with blocked state should be ignored.
+     *
+     * @hide
+     */
+    @Retention(RetentionPolicy.SOURCE)
+    @IntDef(flag = true, value = {
+            FLAG_IGNORE_BLOCKED_REASON_NONE,
+            FLAG_IGNORE_BLOCKED_REASON_ALL,
+            FLAG_IGNORE_BLOCKED_REASON_POWER_RESTRICTION,
+    })
+    public @interface IgnoreBlockedReasons {}
+
+    /**
+     * Flag indicating that none of the restrictions that could lead to a blocked network
+     * should be ignored.
+     *
+     * @hide
+     */
+    public static final int FLAG_IGNORE_BLOCKED_REASON_NONE = 0;
+    /**
+     * Flag indicating that all the restrictions that could lead to a blocked network
+     * should be ignored.
+     *
+     * @hide
+     */
+    public static final int FLAG_IGNORE_BLOCKED_REASON_ALL = 1 << 0;
+    /**
+     * Flag indicating that power saving restrictions that could lead to a blocked network
+     * should be ignored.
+     *
+     * @hide
+     */
+    public static final int FLAG_IGNORE_BLOCKED_REASON_POWER_RESTRICTION = 1 << 1;
+
     @UnsupportedAppUsage(maxTargetSdk = Build.VERSION_CODES.P, trackingBug = 130143562)
     private final IConnectivityManager mService;
     /**
@@ -1058,10 +1095,27 @@ public class ConnectivityManager {
         return getActiveNetworkForUid(uid, false);
     }
 
-    /** {@hide} */
+    /**
+     * Version of {@link #getActiveNetworkForUid(int)} that takes {@code ignoreBlocked} to indicate
+     * that all the restrictions that could lead to a blocked network should be ignored.
+     *
+     * @hide
+     */
     public Network getActiveNetworkForUid(int uid, boolean ignoreBlocked) {
+        return getActiveNetworkForUid(uid,
+                ignoreBlocked ? FLAG_IGNORE_BLOCKED_REASON_ALL : FLAG_IGNORE_BLOCKED_REASON_NONE);
+    }
+
+    /**
+     * Version of {@link #getActiveNetworkForUid(int)} that takes {@code blockedReasonsToIgnore}
+     * to indicate if any restrictions that could lead to a blocked network should be ignored.
+     *
+     * @hide
+     */
+    public Network getActiveNetworkForUid(int uid,
+            @IgnoreBlockedReasons int blockedReasonsToIgnore) {
         try {
-            return mService.getActiveNetworkForUid(uid, ignoreBlocked);
+            return mService.getActiveNetworkForUid(uid, blockedReasonsToIgnore);
         } catch (RemoteException e) {
             throw e.rethrowFromSystemServer();
         }
@@ -1233,13 +1287,8 @@ public class ConnectivityManager {
     @RequiresPermission(android.Manifest.permission.NETWORK_STACK)
     @UnsupportedAppUsage(maxTargetSdk = Build.VERSION_CODES.R, trackingBug = 170729553)
     public NetworkInfo getActiveNetworkInfoForUid(int uid) {
-        return getActiveNetworkInfoForUid(uid, false);
-    }
-
-    /** {@hide} */
-    public NetworkInfo getActiveNetworkInfoForUid(int uid, boolean ignoreBlocked) {
         try {
-            return mService.getActiveNetworkInfoForUid(uid, ignoreBlocked);
+            return mService.getActiveNetworkInfoForUid(uid, FLAG_IGNORE_BLOCKED_REASON_NONE);
         } catch (RemoteException e) {
             throw e.rethrowFromSystemServer();
         }
@@ -1292,10 +1341,28 @@ public class ConnectivityManager {
         return getNetworkInfoForUid(network, Process.myUid(), false);
     }
 
-    /** {@hide} */
+    /**
+     * Version of {@link #getNetworkInfo(Network)} that returns connection status
+     * information for a specific UID and takes {@code ignoreBlocked} to indicate that
+     * all the restrictions that could to a blocked network should be ignored.
+     *
+     * @hide
+     */
     public NetworkInfo getNetworkInfoForUid(Network network, int uid, boolean ignoreBlocked) {
+        return getNetworkInfoForUid(network, uid,
+                ignoreBlocked ? FLAG_IGNORE_BLOCKED_REASON_ALL : FLAG_IGNORE_BLOCKED_REASON_NONE);
+    }
+
+    /**
+     * Version of {@link #getNetworkInfoForUid(Network, int, boolean)} (int)} that takes
+     * {@code blockedReasonsToIgnore} to indicate if any restrictions that could lead to a
+     * blocked network should be ignored.
+     *
+     * @hide
+     */
+    public NetworkInfo getNetworkInfoForUid(Network network, int uid, int blockedReasonsToIgnore) {
         try {
-            return mService.getNetworkInfoForUid(network, uid, ignoreBlocked);
+            return mService.getNetworkInfoForUid(network, uid, blockedReasonsToIgnore);
         } catch (RemoteException e) {
             throw e.rethrowFromSystemServer();
         }

@@ -39,6 +39,7 @@ import static android.content.pm.PackageManager.MATCH_DISABLED_COMPONENTS;
 import static android.content.pm.PackageManager.MATCH_UNINSTALLED_PACKAGES;
 import static android.content.pm.PackageManager.PERMISSION_GRANTED;
 import static android.net.ConnectivityManager.CONNECTIVITY_ACTION;
+import static android.net.ConnectivityManager.FLAG_IGNORE_BLOCKED_REASON_POWER_RESTRICTION;
 import static android.net.ConnectivityManager.RESTRICT_BACKGROUND_STATUS_DISABLED;
 import static android.net.ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED;
 import static android.net.ConnectivityManager.RESTRICT_BACKGROUND_STATUS_WHITELISTED;
@@ -152,6 +153,7 @@ import android.content.pm.UserInfo;
 import android.content.res.Resources;
 import android.database.ContentObserver;
 import android.net.ConnectivityManager;
+import android.net.ConnectivityManager.IgnoreBlockedReasons;
 import android.net.ConnectivityManager.NetworkCallback;
 import android.net.IConnectivityManager;
 import android.net.INetworkManagementEventObserver;
@@ -5383,7 +5385,8 @@ public class NetworkPolicyManagerService extends INetworkPolicyManager.Stub {
     }
 
     @Override
-    public boolean isUidNetworkingBlocked(int uid, boolean isNetworkMetered) {
+    public boolean isUidNetworkingBlocked(int uid, boolean isNetworkMetered,
+            @IgnoreBlockedReasons int blockedReasonsToIgnore) {
         final long startTime = mStatLogger.getTime();
 
         mContext.enforceCallingOrSelfPermission(OBSERVE_NETWORK_POLICY, TAG);
@@ -5394,7 +5397,7 @@ public class NetworkPolicyManagerService extends INetworkPolicyManager.Stub {
             isBackgroundRestricted = mRestrictBackground;
         }
         final boolean ret = isUidNetworkingBlockedInternal(uid, uidRules, isNetworkMetered,
-                isBackgroundRestricted, mLogger);
+                isBackgroundRestricted, blockedReasonsToIgnore, mLogger);
 
         mStatLogger.logDurationStat(Stats.IS_UID_NETWORKING_BLOCKED, startTime);
 
@@ -5402,14 +5405,14 @@ public class NetworkPolicyManagerService extends INetworkPolicyManager.Stub {
     }
 
     @Override
-    public boolean checkUidNetworkingBlocked(int uid, int uidRules,
-            boolean isNetworkMetered, boolean isBackgroundRestricted) {
+    public boolean checkUidNetworkingBlocked(int uid, int uidRules, boolean isNetworkMetered,
+            boolean isBackgroundRestricted, @IgnoreBlockedReasons int blockedReasonsToIgnore) {
         mContext.enforceCallingOrSelfPermission(OBSERVE_NETWORK_POLICY, TAG);
         // Log of invoking this function is disabled because it will be called very frequently. And
         // metrics are unlikely needed on this method because the callers are external and this
         // method doesn't take any locks or perform expensive operations.
         return isUidNetworkingBlockedInternal(uid, uidRules, isNetworkMetered,
-                isBackgroundRestricted, null);
+                isBackgroundRestricted, blockedReasonsToIgnore, null);
     }
 
     @Override
@@ -5434,14 +5437,17 @@ public class NetworkPolicyManagerService extends INetworkPolicyManager.Stub {
     }
 
     static boolean isUidNetworkingBlockedInternal(int uid, int uidRules, boolean isNetworkMetered,
-            boolean isBackgroundRestricted, @Nullable NetworkPolicyLogger logger) {
+            boolean isBackgroundRestricted, @IgnoreBlockedReasons int blockedReasonsToIgnore,
+            @Nullable NetworkPolicyLogger logger) {
         final int reason;
+        final boolean ignorePowerRestrictions =
+                (blockedReasonsToIgnore & FLAG_IGNORE_BLOCKED_REASON_POWER_RESTRICTION) != 0;
         // Networks are never blocked for system components
         if (isSystem(uid)) {
             reason = NTWK_ALLOWED_SYSTEM;
         } else if (hasRule(uidRules, RULE_REJECT_RESTRICTED_MODE)) {
             reason = NTWK_BLOCKED_RESTRICTED_MODE;
-        } else if (hasRule(uidRules, RULE_REJECT_ALL)) {
+        } else if (hasRule(uidRules, RULE_REJECT_ALL) && !ignorePowerRestrictions) {
             reason = NTWK_BLOCKED_POWER;
         } else if (!isNetworkMetered) {
             reason = NTWK_ALLOWED_NON_METERED;

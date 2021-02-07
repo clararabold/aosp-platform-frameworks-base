@@ -17,6 +17,7 @@
 package android.net;
 
 import static android.content.pm.PackageManager.GET_SIGNATURES;
+import static android.net.ConnectivityManager.FLAG_IGNORE_BLOCKED_REASON_NONE;
 
 import android.annotation.IntDef;
 import android.annotation.NonNull;
@@ -29,6 +30,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.PackageManager.NameNotFoundException;
 import android.content.pm.Signature;
+import android.net.ConnectivityManager.IgnoreBlockedReasons;
 import android.net.wifi.WifiConfiguration;
 import android.net.wifi.WifiInfo;
 import android.os.Build;
@@ -456,8 +458,23 @@ public class NetworkPolicyManager {
      * @hide
      */
     public boolean isUidNetworkingBlocked(int uid, boolean meteredNetwork) {
+        return isUidNetworkingBlocked(uid, meteredNetwork, FLAG_IGNORE_BLOCKED_REASON_NONE);
+    }
+
+    /**
+     * Version of {@link #isUidNetworkingBlocked(int, boolean)} that takes
+     * {@code blockedReasonsToIgnore} to indicate if any restrictions should be ignored
+     * when deciding if networking for an UID is blocked.
+     *
+     * Note that currently this API only respects
+     * {@link ConnectivityManager#FLAG_IGNORE_BLOCKED_REASON_POWER_RESTRICTION}.
+     *
+     * @hide
+     */
+    public boolean isUidNetworkingBlocked(int uid, boolean meteredNetwork,
+            @IgnoreBlockedReasons int blockedReasonsToIgnore) {
         try {
-            return mService.isUidNetworkingBlocked(uid, meteredNetwork);
+            return mService.isUidNetworkingBlocked(uid, meteredNetwork, blockedReasonsToIgnore);
         } catch (RemoteException e) {
             throw e.rethrowFromSystemServer();
         }
@@ -480,9 +497,25 @@ public class NetworkPolicyManager {
      */
     public boolean checkUidNetworkingBlocked(int uid, int uidRules,
             boolean isNetworkMetered, boolean isBackgroundRestricted) {
+        return checkUidNetworkingBlocked(uid, uidRules, isNetworkMetered, isBackgroundRestricted,
+                FLAG_IGNORE_BLOCKED_REASON_NONE);
+    }
+
+    /**
+     * Version of {@link #checkUidNetworkingBlocked(int, int, boolean, boolean)} that takes
+     * {@code blockedReasonsToIgnore} to indicate if any restrictions should be ignored
+     * when deciding if networking for an UID is blocked.
+     *
+     * Note that currently this API only respects
+     * {@link ConnectivityManager#FLAG_IGNORE_BLOCKED_REASON_POWER_RESTRICTION}.
+     *
+     * @hide
+     */
+    public boolean checkUidNetworkingBlocked(int uid, int uidRules, boolean isNetworkMetered,
+            boolean isBackgroundRestricted, @IgnoreBlockedReasons int blockedReasonsToIgnore) {
         try {
             return mService.checkUidNetworkingBlocked(uid, uidRules, isNetworkMetered,
-                    isBackgroundRestricted);
+                    isBackgroundRestricted, blockedReasonsToIgnore);
         } catch (RemoteException e) {
             throw e.rethrowFromSystemServer();
         }

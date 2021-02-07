@@ -54,13 +54,13 @@ import com.android.internal.net.VpnProfile;
 interface IConnectivityManager
 {
     Network getActiveNetwork();
-    Network getActiveNetworkForUid(int uid, boolean ignoreBlocked);
+    Network getActiveNetworkForUid(int uid, int blockedReasonsToIgnore);
     @UnsupportedAppUsage
     NetworkInfo getActiveNetworkInfo();
-    NetworkInfo getActiveNetworkInfoForUid(int uid, boolean ignoreBlocked);
+    NetworkInfo getActiveNetworkInfoForUid(int uid, int blockedReasonsToIgnore);
     @UnsupportedAppUsage(maxTargetSdk = 28)
     NetworkInfo getNetworkInfo(int networkType);
-    NetworkInfo getNetworkInfoForUid(in Network network, int uid, boolean ignoreBlocked);
+    NetworkInfo getNetworkInfoForUid(in Network network, int uid, int blockedReasonsToIgnore);
     @UnsupportedAppUsage
     NetworkInfo[] getAllNetworkInfo();
     Network getNetworkForType(int networkType);
