@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1c1ada7_57f3c567",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2021-02-10T14:13:04Z",
+      "side": 1,
+      "message": "Don\u0027t have any context for this change, but this isn\u0027t the intended way modules integrate with system server. We should probably have a design review of this feature",
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b608bce_f57826a4",
         "filename": "core/api/current.txt",
         "patchSetId": 1
@@ -66,6 +83,70 @@
       "writtenOn": "2021-02-10T11:14:22Z",
       "side": 1,
       "message": "A more general question not directly related to this CL: Is this is necessary for every new service? If so can a mainline module add a new service on released platforms?",
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "448b8f99_c8615db6",
+        "filename": "core/java/android/app/SystemServiceRegistry.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1297,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2021-02-10T14:13:04Z",
+      "side": 1,
+      "message": "\u003e can a mainline module add a new service on released platforms?\n\nnope, not yet, but we\u0027d like for that to be possible eventually",
+      "parentUuid": "d73227b3_477b92d0",
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7cce230_a657bb7b",
+        "filename": "services/core/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2021-02-10T14:13:04Z",
+      "side": 1,
+      "message": "skeptical we really want to be linking this statically",
+      "range": {
+        "startLine": 133,
+        "startChar": 41,
+        "endLine": 134,
+        "endChar": 21
+      },
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eefa2f9_e2159bd0",
+        "filename": "services/java/com/android/server/SystemServer.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2328,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2021-02-10T14:13:04Z",
+      "side": 1,
+      "message": "Why isn\u0027t the service entirely defined in the module?\n\nPlease look at what e.g. statsd or connectivity are doing\n\n+makoto too",
+      "range": {
+        "startLine": 2327,
+        "startChar": 35,
+        "endLine": 2328,
+        "endChar": 62
+      },
       "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
