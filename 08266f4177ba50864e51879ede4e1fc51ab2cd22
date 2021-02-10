@@ -107,6 +107,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9813c9bc_4fc846f2",
+        "filename": "core/java/android/os/ArtManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1022077
+      },
+      "writtenOn": "2021-02-10T23:56:39Z",
+      "side": 1,
+      "message": "System server. We\u0027ll not be exposing this to system apps.",
+      "range": {
+        "startLine": 24,
+        "startChar": 25,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f765341_28c93a9a",
+        "filename": "core/java/android/os/ArtManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1022077
+      },
+      "writtenOn": "2021-02-10T23:56:39Z",
+      "side": 1,
+      "message": "add a comment on how this is different then https://source.corp.google.com/aosp-master/frameworks/base/core/java/android/content/pm/dex/ArtManager.java;l\u003d46?q\u003dArtManager\u0026sq\u003dpackage:%5Eaosp-master$\n\nThe other one is exposed as SystemAPI, whereas this one will be used by system server to manage ART related functionality. The duplicate naming is not ideal but I don\u0027t have a better suggestion ...",
+      "range": {
+        "startLine": 28,
+        "startChar": 19,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7cce230_a657bb7b",
         "filename": "services/core/Android.bp",
         "patchSetId": 1
@@ -130,6 +176,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7cbdc1b0_2ab1ecaf",
+        "filename": "services/core/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1022077
+      },
+      "writtenOn": "2021-02-10T23:56:39Z",
+      "side": 1,
+      "message": "yep, this should not be linked statically",
+      "parentUuid": "c7cce230_a657bb7b",
+      "range": {
+        "startLine": 133,
+        "startChar": 41,
+        "endLine": 134,
+        "endChar": 21
+      },
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f049133_aca1c3fd",
+        "filename": "services/java/com/android/server/SystemServer.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1022077
+      },
+      "writtenOn": "2021-02-10T23:56:39Z",
+      "side": 1,
+      "message": "nit: is the double space intended?",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 0
+      },
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2eefa2f9_e2159bd0",
         "filename": "services/java/com/android/server/SystemServer.java",
         "patchSetId": 1
@@ -141,6 +234,30 @@
       "writtenOn": "2021-02-10T14:13:04Z",
       "side": 1,
       "message": "Why isn\u0027t the service entirely defined in the module?\n\nPlease look at what e.g. statsd or connectivity are doing\n\n+makoto too",
+      "range": {
+        "startLine": 2327,
+        "startChar": 35,
+        "endLine": 2328,
+        "endChar": 62
+      },
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6196c5ee_ff8689a4",
+        "filename": "services/java/com/android/server/SystemServer.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2328,
+      "author": {
+        "id": 1022077
+      },
+      "writtenOn": "2021-02-10T23:56:39Z",
+      "side": 1,
+      "message": "We can\u0027t depend on framework and I don\u0027t think the total separation can be done without the dependency.",
+      "parentUuid": "2eefa2f9_e2159bd0",
       "range": {
         "startLine": 2327,
         "startChar": 35,
