@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a07e2850_514805d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373864
+      },
+      "writtenOn": "2021-02-10T11:14:22Z",
+      "side": 1,
+      "message": "Really +hansson.",
+      "parentUuid": "ddcfb84e_09063bd3",
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b608bce_f57826a4",
@@ -31,6 +49,23 @@
       "writtenOn": "2021-02-10T11:04:11Z",
       "side": 1,
       "message": "AIUI this is part of the public API which is probably not what you want.",
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d73227b3_477b92d0",
+        "filename": "core/java/android/app/SystemServiceRegistry.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1297,
+      "author": {
+        "id": 1373864
+      },
+      "writtenOn": "2021-02-10T11:14:22Z",
+      "side": 1,
+      "message": "A more general question not directly related to this CL: Is this is necessary for every new service? If so can a mainline module add a new service on released platforms?",
       "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
