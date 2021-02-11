@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1745e28c_e7a4d326",
+        "filename": "services/core/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 13764,
+      "author": {
+        "id": 1157738
+      },
+      "writtenOn": "2021-02-11T00:39:07Z",
+      "side": 1,
+      "message": "Actually, due to the same VM_PFNMAP flag as with ION heaps, the entire totalExportedDmabuf can be indeed considered as kernelUsed. So this kernelUsed change is not valid. Will remove at the next version.\n\nA similar comment as with ION would be useful here. Will add.",
+      "range": {
+        "startLine": 13764,
+        "startChar": 20,
+        "endLine": 13764,
+        "endChar": 49
+      },
+      "revId": "971c569eec161671705bb26f2b88f6111b8fd948",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c068419e_ab782d2a",
         "filename": "services/core/java/com/android/server/am/ActivityManagerService.java",
         "patchSetId": 3
@@ -19,6 +42,29 @@
         "startChar": 37,
         "endLine": 13785,
         "endChar": 45
+      },
+      "revId": "971c569eec161671705bb26f2b88f6111b8fd948",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "967d62a0_c395526c",
+        "filename": "services/core/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 13785,
+      "author": {
+        "id": 1157738
+      },
+      "writtenOn": "2021-02-11T00:39:07Z",
+      "side": 1,
+      "message": "And dmabufMapped here will be removed after kernelUsed calculation is restored to the original.",
+      "range": {
+        "startLine": 13785,
+        "startChar": 22,
+        "endLine": 13785,
+        "endChar": 34
       },
       "revId": "971c569eec161671705bb26f2b88f6111b8fd948",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
