@@ -70,6 +70,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7c61f55_fb404c0d",
+        "filename": "core/api/current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 29469,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2021-02-11T01:47:10Z",
+      "side": 1,
+      "message": "Do you really want to add it? :D Can you add something more sensible to get API +1? Or could it be hidden? Or maybe a @TestApi, if the manager class is in the non-updatable framework.",
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d73227b3_477b92d0",
@@ -130,6 +147,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "871f7676_85c4effd",
+        "filename": "core/java/android/os/ArtManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2021-02-11T01:47:10Z",
+      "side": 1,
+      "message": "If that\u0027s the case, this class should be @SystemApi(MODULE_LIBRARIES) (which is accessible by the system server too)",
+      "parentUuid": "9813c9bc_4fc846f2",
+      "range": {
+        "startLine": 24,
+        "startChar": 25,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f765341_28c93a9a",
         "filename": "core/java/android/os/ArtManager.java",
         "patchSetId": 1
@@ -147,6 +188,23 @@
         "endLine": 28,
         "endChar": 29
       },
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a231c0_ee68019f",
+        "filename": "core/java/android/os/ArtManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2021-02-11T01:47:10Z",
+      "side": 1,
+      "message": "What kind of APIs will it have, and who will call them? Is it really only intended to be called by the system server?? If so, why would you need a manager class...???",
       "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -194,6 +252,40 @@
         "endLine": 134,
         "endChar": 21
       },
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9e7ae70_51a6b943",
+        "filename": "services/core/java/com/android/server/art/ArtServiceProxy.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2021-02-11T01:47:10Z",
+      "side": 1,
+      "message": "final?",
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "031e0b9a_4adfab20",
+        "filename": "services/core/java/com/android/server/art/ArtServiceProxy.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2021-02-11T01:47:10Z",
+      "side": 1,
+      "message": "why not private? x3",
       "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
