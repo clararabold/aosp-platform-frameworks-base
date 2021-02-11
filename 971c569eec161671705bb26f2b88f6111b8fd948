@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62edde1c_e2197570",
+        "filename": "services/core/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 13764,
+      "author": {
+        "id": 1157738
+      },
+      "writtenOn": "2021-02-11T19:32:03Z",
+      "side": 1,
+      "message": "After some more thinking I think dmabufUnmapped should be accounted as kernelUsed and dmabufMapped as totalPss. Updated the implementation to do that.",
+      "parentUuid": "1745e28c_e7a4d326",
+      "range": {
+        "startLine": 13764,
+        "startChar": 20,
+        "endLine": 13764,
+        "endChar": 49
+      },
+      "revId": "971c569eec161671705bb26f2b88f6111b8fd948",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c068419e_ab782d2a",
         "filename": "services/core/java/com/android/server/am/ActivityManagerService.java",
         "patchSetId": 3
