@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "523506b1_e4e40cba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2021-02-11T22:46:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e1c1ada7_57f3c567",
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b608bce_f57826a4",
@@ -70,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a3f09c0_8a8a9e82",
+        "filename": "core/api/current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 29468,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2021-02-11T22:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b608bce_f57826a4",
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7c61f55_fb404c0d",
@@ -83,6 +119,24 @@
       "writtenOn": "2021-02-11T01:47:10Z",
       "side": 1,
       "message": "Do you really want to add it? :D Can you add something more sensible to get API +1? Or could it be hidden? Or maybe a @TestApi, if the manager class is in the non-updatable framework.",
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66af0ad7_cbbedbf7",
+        "filename": "core/api/current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 29469,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2021-02-11T22:46:56Z",
+      "side": 1,
+      "message": "No, no I do not :-)  This is just meant to exercise the build system and get me familiar with the machinery of adding API functions.  It seems like `@TestApi` might be the simplest solution for now, and then we can remove it when the real API is defined.",
+      "parentUuid": "e7c61f55_fb404c0d",
       "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -169,6 +223,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8946fb51_968753c5",
+        "filename": "core/java/android/os/ArtManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2021-02-11T22:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "871f7676_85c4effd",
+      "range": {
+        "startLine": 24,
+        "startChar": 25,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f765341_28c93a9a",
@@ -205,6 +283,48 @@
       "writtenOn": "2021-02-11T01:47:10Z",
       "side": 1,
       "message": "What kind of APIs will it have, and who will call them? Is it really only intended to be called by the system server?? If so, why would you need a manager class...???",
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7439f494_385bbea2",
+        "filename": "core/java/android/os/ArtManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2021-02-11T22:46:56Z",
+      "side": 1,
+      "message": "Are you referring to just the manager class or the larger structure of the CL?  This should only be called from the System Server so I\u0027d like to make whatever changes are appropriate for that.",
+      "parentUuid": "80a231c0_ee68019f",
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aeaefa4_c68721eb",
+        "filename": "core/java/android/os/ArtManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2021-02-11T22:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f765341_28c93a9a",
+      "range": {
+        "startLine": 28,
+        "startChar": 19,
+        "endLine": 28,
+        "endChar": 29
+      },
       "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -256,6 +376,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e17fcc1e_7cb7ef53",
+        "filename": "services/core/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2021-02-11T22:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7cce230_a657bb7b",
+      "range": {
+        "startLine": 133,
+        "startChar": 41,
+        "endLine": 134,
+        "endChar": 21
+      },
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9e7ae70_51a6b943",
@@ -273,6 +417,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a5bf56_0643fe31",
+        "filename": "services/core/java/com/android/server/art/ArtServiceProxy.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2021-02-11T22:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9e7ae70_51a6b943",
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "031e0b9a_4adfab20",
@@ -286,6 +448,24 @@
       "writtenOn": "2021-02-11T01:47:10Z",
       "side": 1,
       "message": "why not private? x3",
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0766151_a4e6e0f7",
+        "filename": "services/core/java/com/android/server/art/ArtServiceProxy.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2021-02-11T22:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "031e0b9a_4adfab20",
       "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -349,6 +529,30 @@
       "writtenOn": "2021-02-10T23:56:39Z",
       "side": 1,
       "message": "We can\u0027t depend on framework and I don\u0027t think the total separation can be done without the dependency.",
+      "parentUuid": "2eefa2f9_e2159bd0",
+      "range": {
+        "startLine": 2327,
+        "startChar": 35,
+        "endLine": 2328,
+        "endChar": 62
+      },
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "532c2d92_78fc82a6",
+        "filename": "services/java/com/android/server/SystemServer.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2328,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2021-02-11T22:46:56Z",
+      "side": 1,
+      "message": "I\u0027m sorry, could you please clarify?  Do you mean that this should be using `startServiceFromJar()`?",
       "parentUuid": "2eefa2f9_e2159bd0",
       "range": {
         "startLine": 2327,
