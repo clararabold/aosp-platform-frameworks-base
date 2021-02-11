@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c068419e_ab782d2a",
+        "filename": "services/core/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 13785,
+      "author": {
+        "id": 1157738
+      },
+      "writtenOn": "2021-02-11T00:09:07Z",
+      "side": 1,
+      "message": "Actually, this should be only GPU private allocations. So I need aosp/1575583 to land first.",
+      "range": {
+        "startLine": 13785,
+        "startChar": 37,
+        "endLine": 13785,
+        "endChar": 45
+      },
+      "revId": "971c569eec161671705bb26f2b88f6111b8fd948",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2977618_d20185db",
+        "filename": "services/core/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 14632,
+      "author": {
+        "id": 1157738
+      },
+      "writtenOn": "2021-02-11T00:09:07Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 14632,
+        "startChar": 33,
+        "endLine": 14632,
+        "endChar": 41
+      },
+      "revId": "971c569eec161671705bb26f2b88f6111b8fd948",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
