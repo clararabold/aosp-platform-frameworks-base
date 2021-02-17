@@ -341,6 +341,10 @@ public class ConnectivityServiceTest {
     // less than (mService.mLingerDelayMs - TEST_CALLBACK_TIMEOUT_MS) between the time callbacks are
     // supposedly fired, and the time we call expectCallback.
     private static final int TEST_CALLBACK_TIMEOUT_MS = 250;
+    // Timer to make sure no further callback is received. This needs to be both short enough
+    // as to not slow down tests very much, but long enough that any callback fired when it
+    // shouldn't at least makes the test fairly flaky.
+    private static final int TEST_NO_CALLBACK_TIMEOUT_MS = 20;
     // Chosen to be less than TEST_CALLBACK_TIMEOUT_MS. This ensures that requests have time to
     // complete before callbacks are verified.
     private static final int TEST_REQUEST_TIMEOUT_MS = 150;
@@ -1044,7 +1048,7 @@ public class ConnectivityServiceTest {
         public void terminate() {
             super.terminate();
             // Make sure there are no remaining requests unaccounted for.
-            assertNull(mRequestHistory.poll(TIMEOUT_MS, r -> true));
+            assertNull(mRequestHistory.poll(TEST_NO_CALLBACK_TIMEOUT_MS, r -> true));
         }
 
         // Trigger releasing the request as unfulfillable
