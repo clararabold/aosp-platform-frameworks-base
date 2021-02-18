@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab50ed5f_a0b19195",
+        "filename": "core/java/android/net/util/SocketUtils.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-02-18T05:19:53Z",
+      "side": 1,
+      "message": "Seems like this should stay 2015 since the file contents are basically the same.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "452b1e6b51d8e7fe65d8d8891988490484362a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dff71029_4d4e2e14",
+        "filename": "core/jni/android_net_NetUtils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-02-18T05:19:53Z",
+      "side": 1,
+      "message": "If this is the JNI code that backs android.net.NetworkUtils, then can we rename this file to android_net_NetworkUtils.cpp?",
+      "revId": "452b1e6b51d8e7fe65d8d8891988490484362a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
