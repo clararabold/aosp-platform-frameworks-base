@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93745915_d952b24f",
+        "filename": "services/java/com/android/server/SystemServer.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2339,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2021-02-19T01:12:10Z",
+      "side": 1,
+      "message": "I\u0027m not sure which of these is correct.  The ART_SERVICE_CLASS (ArtServiceLifecycle) is defined in Frameworks, but it instantiates a class defined in the APEX module.  Any advice would be appreciated.",
+      "revId": "f61b6fa7a2933474dee97807974fbff076437d5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
