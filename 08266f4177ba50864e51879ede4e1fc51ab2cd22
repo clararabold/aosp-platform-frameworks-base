@@ -329,6 +329,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe0c2b60_8be9f030",
+        "filename": "core/java/android/os/ArtManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2021-02-19T01:03:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7439f494_385bbea2",
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7cce230_a657bb7b",
