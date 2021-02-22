@@ -604,6 +604,30 @@
       },
       "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd3f301d_58409cdc",
+        "filename": "services/java/com/android/server/SystemServer.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2328,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2021-02-22T23:20:24Z",
+      "side": 1,
+      "message": "Resolved in discussion on aosp/1595811",
+      "parentUuid": "532c2d92_78fc82a6",
+      "range": {
+        "startLine": 2327,
+        "startChar": 35,
+        "endLine": 2328,
+        "endChar": 62
+      },
+      "revId": "08266f4177ba50864e51879ede4e1fc51ab2cd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
