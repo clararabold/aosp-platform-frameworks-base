@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "014ad714_bbc1ecce",
+        "filename": "services/core/java/com/android/server/art/ArtServiceLifecycle.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2021-02-23T17:17:42Z",
+      "side": 1,
+      "message": "Let\u0027s do what I wrote on the email thread:\n- Call LocalManagerRegistry.addManager() to register your class. (no equivalent to publishLocalService)\n- The naming convention is XxxManagerLocal. So it\u0027ll be ArtManagerLocal or something like that.",
+      "revId": "3aaf6597e0f3544d08eb1ab42c0082166044f368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
