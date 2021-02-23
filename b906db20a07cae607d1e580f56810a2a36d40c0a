@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8338c4a_adfaebea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377410
+      },
+      "writtenOn": "2021-02-23T21:57:22Z",
+      "side": 1,
+      "message": "Uploaded CL to share with partners. ",
+      "revId": "b906db20a07cae607d1e580f56810a2a36d40c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
