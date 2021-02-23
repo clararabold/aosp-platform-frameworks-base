@@ -780,13 +780,14 @@ public class BaseBundle {
     }
 
     /**
-     * Inserts a byte array value into the mapping of this Bundle, replacing
-     * any existing value for the given key.  Either key or value may be null.
+     * Inserts a byte array value into the mapping of this Bundle, replacing any existing value for
+     * the given key. Either key or value may be null.
      *
      * @param key a String, or null
      * @param value a byte array object, or null
+     * @hide
      */
-    void putByteArray(@Nullable String key, @Nullable byte[] value) {
+    public void putByteArray(@Nullable String key, @Nullable byte[] value) {
         unparcel();
         mMap.put(key, value);
     }
@@ -1371,15 +1372,15 @@ public class BaseBundle {
     }
 
     /**
-     * Returns the value associated with the given key, or null if
-     * no mapping of the desired type exists for the given key or a null
-     * value is explicitly associated with the key.
+     * Returns the value associated with the given key, or null if no mapping of the desired type
+     * exists for the given key or a null value is explicitly associated with the key.
      *
      * @param key a String, or null
      * @return a byte[] value, or null
+     * @hide
      */
     @Nullable
-    byte[] getByteArray(@Nullable String key) {
+    public byte[] getByteArray(@Nullable String key) {
         unparcel();
         Object o = mMap.get(key);
         if (o == null) {
