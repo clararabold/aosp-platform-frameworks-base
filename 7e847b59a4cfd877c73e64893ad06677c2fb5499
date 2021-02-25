@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86aaa7c8_43dbbd13",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreProvider.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2021-02-25T23:24:24Z",
+      "side": 1,
+      "message": "Nit: Maybe undo the white space changes. Here and lines 308 and 351.",
+      "revId": "7e847b59a4cfd877c73e64893ad06677c2fb5499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3541bb09_35e9ef24",
         "filename": "services/core/java/com/android/server/locksettings/recoverablekeystore/storage/ApplicationKeyStorage.java",
         "patchSetId": 4
