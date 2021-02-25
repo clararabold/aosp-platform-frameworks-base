@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a26f891_cb07747d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2021-02-25T18:59:21Z",
+      "side": 1,
+      "message": "There was a long discussion that we do NOT want to expose getNrState. So please make the revert does happen.\n\nOne workaround would be that BatteryStatsImpl directly gets the nrState from telephony, instead of letting connectivity service create a \"fake\" data type NR.",
+      "revId": "1e427c1e0a12e48300899377d2bb8cc693f3cce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
