@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c280324_8b3b83c9",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreProvider.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1362778
+      },
+      "writtenOn": "2021-02-26T00:43:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86aaa7c8_43dbbd13",
+      "revId": "7e847b59a4cfd877c73e64893ad06677c2fb5499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3541bb09_35e9ef24",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-02-25T23:21:01Z",
       "side": 1,
       "message": "Keystore 2.0 no longer uses these prefixes internally. I suggest that you move this inside the else arm, e.g.:\n\n if (useKeyStore2()) {\n     return makeKeystoreEngineGrantString(uid, keystoreAlias);\n } else {\n     return KeyStore.getInstance().grant(Credentials.USER_PRIVATE_KEY + keystoreAlias, uid);\n }\n\nThis will do the right thing.",
+      "range": {
+        "startLine": 79,
+        "startChar": 31,
+        "endLine": 79,
+        "endChar": 62
+      },
+      "revId": "7e847b59a4cfd877c73e64893ad06677c2fb5499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "900bba2f_1508b49f",
+        "filename": "services/core/java/com/android/server/locksettings/recoverablekeystore/storage/ApplicationKeyStorage.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1362778
+      },
+      "writtenOn": "2021-02-26T00:43:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3541bb09_35e9ef24",
       "range": {
         "startLine": 79,
         "startChar": 31,
