@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96bed644_87025bc6",
+        "filename": "services/core/java/com/android/server/locksettings/recoverablekeystore/storage/ApplicationKeyStorage.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2021-02-26T01:04:16Z",
+      "side": 1,
+      "message": "Technically, neither grant API is public API its just that keystore2 groups things logically under one alias rather than having multiple artifacts belonging to the same key entry under separate aliases so prefixes are no longer required for grouping.",
+      "range": {
+        "startLine": 81,
+        "startChar": 15,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "16491e131633466e95923d78e30a4162251d24d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
