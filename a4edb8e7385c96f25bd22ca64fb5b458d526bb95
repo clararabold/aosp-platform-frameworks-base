@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1691fd5f_0d59291e",
+        "filename": "services/java/com/android/server/SystemServer.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1022077
+      },
+      "writtenOn": "2021-03-01T22:58:32Z",
+      "side": 1,
+      "message": "The topic/stack is missing the CL defining these 2.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 47
+      },
+      "revId": "a4edb8e7385c96f25bd22ca64fb5b458d526bb95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
