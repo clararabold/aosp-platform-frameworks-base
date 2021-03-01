@@ -22,6 +22,30 @@
       },
       "revId": "3516e548fc2218abd2c685fef59b86e2580d27ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68788e0f_d2af8d4d",
+        "filename": "api/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2021-03-01T21:25:43Z",
+      "side": 1,
+      "message": "Done.\n\nThat warning is in the \"Stubs libraries\" section and not the \"API tracking files\" section.  Just for my own edification, can you explain how these components are related?",
+      "parentUuid": "f1b863d4_74f4d7b7",
+      "range": {
+        "startLine": 50,
+        "startChar": 37,
+        "endLine": 51,
+        "endChar": 40
+      },
+      "revId": "3516e548fc2218abd2c685fef59b86e2580d27ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

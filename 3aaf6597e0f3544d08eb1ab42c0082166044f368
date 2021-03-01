@@ -52,6 +52,24 @@
       "parentUuid": "feec2e03_ee450d61",
       "revId": "3aaf6597e0f3544d08eb1ab42c0082166044f368",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7ca3204_acc85ce9",
+        "filename": "services/core/java/com/android/server/art/ArtServiceLifecycle.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2021-03-01T21:25:43Z",
+      "side": 1,
+      "message": "Yes, sorry for not resolving this comment.  The patch that adds the LocalManagerRegistry has been cherry-picked to AOSP and verified that it\u0027s booting correctly with this change.",
+      "parentUuid": "5204e47f_2c4c26ad",
+      "revId": "3aaf6597e0f3544d08eb1ab42c0082166044f368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
