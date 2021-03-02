@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9828d8dd_78a1e840",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 9157,
+      "author": {
+        "id": 1470463
+      },
+      "writtenOn": "2021-03-02T00:07:01Z",
+      "side": 1,
+      "message": "Does this work?\n\n    final Set\u003cUidRange\u003e ranges \u003d new ArraySet\u003c\u003e(uids);\n\nAlso may be worth mentioning in a comment you\u0027re doing this for a defensive copy.",
+      "range": {
+        "startLine": 9157,
+        "startChar": 8,
+        "endLine": 9157,
+        "endChar": 53
+      },
+      "revId": "3f023398792951d3543e07ed2d245678fad564a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
