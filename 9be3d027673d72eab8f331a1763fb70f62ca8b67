@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d529b11_c243f254",
+        "filename": "core/java/android/net/INetworkPolicyManager.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-03-03T15:24:55Z",
+      "side": 0,
+      "message": "LGTM to remove this because it has not returned anything useful since P (was turned into a no-op in ag/2527931).",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 64
+      },
+      "revId": "9be3d027673d72eab8f331a1763fb70f62ca8b67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
