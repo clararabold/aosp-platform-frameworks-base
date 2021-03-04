@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc5e743_e997af74",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 9081,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-03-04T10:58:38Z",
+      "side": 1,
+      "message": "Done, I like your suggestions.",
+      "parentUuid": "a292b5a5_81f98ecc",
+      "range": {
+        "startLine": 9081,
+        "startChar": 17,
+        "endLine": 9081,
+        "endChar": 38
+      },
+      "revId": "ea0f7fecf7a4fe07bd1f23f082282314dd41c6bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b427e94_dd740e99",
@@ -61,6 +85,30 @@
       "writtenOn": "2021-03-04T03:55:43Z",
       "side": 1,
       "message": "nit: static",
+      "range": {
+        "startLine": 9166,
+        "startChar": 11,
+        "endLine": 9166,
+        "endChar": 12
+      },
+      "revId": "ea0f7fecf7a4fe07bd1f23f082282314dd41c6bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c186c60c_70c80836",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 9166,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-03-04T10:58:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b427e94_dd740e99",
       "range": {
         "startLine": 9166,
         "startChar": 11,
