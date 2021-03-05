@@ -46,6 +46,29 @@
       },
       "revId": "a4edb8e7385c96f25bd22ca64fb5b458d526bb95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "624b64b5_f1d67688",
+        "filename": "services/java/com/android/server/SystemServer.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 2333,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2021-03-05T17:54:46Z",
+      "side": 1,
+      "message": "1) Looks like it\u0027s just an interface, and then let\u0027s not use an I prefix. We use it for AIDL interfaces.\n\n2) Do you actually need to split the interface and the class? Why not just do `addManager(ArtManagerLocal.class, new ArtManagerLocal())`?",
+      "range": {
+        "startLine": 2333,
+        "startChar": 40,
+        "endLine": 2333,
+        "endChar": 56
+      },
+      "revId": "a4edb8e7385c96f25bd22ca64fb5b458d526bb95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
