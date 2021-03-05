@@ -93,6 +93,30 @@
       },
       "revId": "a4edb8e7385c96f25bd22ca64fb5b458d526bb95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd961b52_edcbdd57",
+        "filename": "services/java/com/android/server/SystemServer.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 2333,
+      "author": {
+        "id": 1022077
+      },
+      "writtenOn": "2021-03-05T22:35:12Z",
+      "side": 1,
+      "message": "Heh, I would have actually prefer an interface here :) It would be easier in the future for example to extract the implementation in a dynamically loaded jar if needed.\n\nThis is non-blocking, and I think we can iterate on that if we get there.",
+      "parentUuid": "a8df8670_299f196a",
+      "range": {
+        "startLine": 2333,
+        "startChar": 40,
+        "endLine": 2333,
+        "endChar": 56
+      },
+      "revId": "a4edb8e7385c96f25bd22ca64fb5b458d526bb95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
