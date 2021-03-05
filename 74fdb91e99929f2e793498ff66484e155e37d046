@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d33efb6d_5624ac8d",
+        "filename": "packages/Connectivity/framework/src/android/net/ConnectivityManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4180,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-03-05T13:35:04Z",
+      "side": 1,
+      "message": "I dislike the name. This is indeed the network the system thinks is best, but best for you that matches the request. This sounds like the callback is the best and I would like to avoid that.\n\nI think the best name may simply be registerDefaultNetworkCallback(), because it has the exact same semantics with a request. Otherwise we could call this registerBestNetworkAmongstCallback(), but I\u0027m not a huge fan.",
+      "range": {
+        "startLine": 4180,
+        "startChar": 24,
+        "endLine": 4180,
+        "endChar": 28
+      },
+      "revId": "74fdb91e99929f2e793498ff66484e155e37d046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a70129_7419cafc",
+        "filename": "packages/Connectivity/framework/src/android/net/ConnectivityManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4181,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-03-05T13:35:04Z",
+      "side": 1,
+      "message": "The Handler should be last. This is not a listener/executor pair.",
+      "range": {
+        "startLine": 4181,
+        "startChar": 11,
+        "endLine": 4181,
+        "endChar": 38
+      },
+      "revId": "74fdb91e99929f2e793498ff66484e155e37d046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeca5db1_378183f0",
+        "filename": "packages/Connectivity/framework/src/android/net/ConnectivityManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4184,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-03-05T13:35:04Z",
+      "side": 1,
+      "message": "Let\u0027s require a Handler like for registerSystemDefaultNetworkCallback. This is new, the callers can supply one.",
+      "range": {
+        "startLine": 4184,
+        "startChar": 27,
+        "endLine": 4184,
+        "endChar": 96
+      },
+      "revId": "74fdb91e99929f2e793498ff66484e155e37d046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be47e54f_aabbb711",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 10666,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-03-05T13:35:04Z",
+      "side": 1,
+      "message": "Will fit on the same line",
+      "range": {
+        "startLine": 10666,
+        "startChar": 13,
+        "endLine": 10666,
+        "endChar": 29
+      },
+      "revId": "74fdb91e99929f2e793498ff66484e155e37d046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb15d24_46e12d2a",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 10668,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-03-05T13:35:04Z",
+      "side": 1,
+      "message": "I guess this is just a placeholder ? It\u0027s neither the final implementation nor one that passes now",
+      "range": {
+        "startLine": 10668,
+        "startChar": 21,
+        "endLine": 10668,
+        "endChar": 45
+      },
+      "revId": "74fdb91e99929f2e793498ff66484e155e37d046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
