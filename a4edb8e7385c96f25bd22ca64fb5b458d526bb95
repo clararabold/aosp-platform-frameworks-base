@@ -69,6 +69,30 @@
       },
       "revId": "a4edb8e7385c96f25bd22ca64fb5b458d526bb95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8df8670_299f196a",
+        "filename": "services/java/com/android/server/SystemServer.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 2333,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2021-03-05T18:22:15Z",
+      "side": 1,
+      "message": "1) Done.\n\n2) Nope, I was just trying to follow the pattern I saw with other local managers.  Removed now.",
+      "parentUuid": "624b64b5_f1d67688",
+      "range": {
+        "startLine": 2333,
+        "startChar": 40,
+        "endLine": 2333,
+        "endChar": 56
+      },
+      "revId": "a4edb8e7385c96f25bd22ca64fb5b458d526bb95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
