@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "455ade28_6ae2c15c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-03-08T13:09:46Z",
+      "side": 1,
+      "message": "Minus the lack of the implementation and the inline comments, LGTM :-)",
+      "revId": "74fdb91e99929f2e793498ff66484e155e37d046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4130a3d_fc222171",
+        "filename": "packages/Connectivity/framework/src/android/net/ConnectivityManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4178,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-03-08T13:09:46Z",
+      "side": 1,
+      "message": "I wonder: is there a reason we would not make this method completely public and unprivileged? It seems like a pretty general use case. I suppose you could argue that it would lose meaning if we ever had more than one \"best\" network for a given request. That seems pretty far off at the moment though, and to some extent, requestNetwork and (even more so) registerDefaultNetworkCallback already have this problem.",
+      "range": {
+        "startLine": 4176,
+        "startChar": 0,
+        "endLine": 4178,
+        "endChar": 58
+      },
+      "revId": "74fdb91e99929f2e793498ff66484e155e37d046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d33efb6d_5624ac8d",
@@ -14,6 +54,30 @@
       "writtenOn": "2021-03-05T13:35:04Z",
       "side": 1,
       "message": "I dislike the name. This is indeed the network the system thinks is best, but best for you that matches the request. This sounds like the callback is the best and I would like to avoid that.\n\nI think the best name may simply be registerDefaultNetworkCallback(), because it has the exact same semantics with a request. Otherwise we could call this registerBestNetworkAmongstCallback(), but I\u0027m not a huge fan.",
+      "range": {
+        "startLine": 4180,
+        "startChar": 24,
+        "endLine": 4180,
+        "endChar": 28
+      },
+      "revId": "74fdb91e99929f2e793498ff66484e155e37d046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ae231a4_4e376864",
+        "filename": "packages/Connectivity/framework/src/android/net/ConnectivityManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4180,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-03-08T13:09:46Z",
+      "side": 1,
+      "message": "I think registerDefaultNetworkCallback will be very confusing because there is already a method with that name, and that method has specific semantics (returns the default network for your app).\n\nI don\u0027t think registerBestNetworkCallback suggests \"best callback\". To me it suggests \"best network\". Just like registerDefaultNetworkCallback \"registers a callback for the default network\" registerBestNetworkCallback \"registers a callback for the best network\".\n\nThat said - it\u0027s true that this is not the best network currently on the system, it\u0027s the best network for the request. How about:\n\nregisterPreferredNetworkCallback?\nregisterBestMatchingNetworkCallback?\nrequestSingleNetworkCallback?\n\nOf these, perhaps registerBestMatchingNetworkCallback is perhaps the clearest, so if I had to pick one, I\u0027d pick that.",
+      "parentUuid": "d33efb6d_5624ac8d",
       "range": {
         "startLine": 4180,
         "startChar": 24,
@@ -60,6 +124,30 @@
       "writtenOn": "2021-03-05T13:35:04Z",
       "side": 1,
       "message": "Let\u0027s require a Handler like for registerSystemDefaultNetworkCallback. This is new, the callers can supply one.",
+      "range": {
+        "startLine": 4184,
+        "startChar": 27,
+        "endLine": 4184,
+        "endChar": 96
+      },
+      "revId": "74fdb91e99929f2e793498ff66484e155e37d046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d30e10_0893d9b8",
+        "filename": "packages/Connectivity/framework/src/android/net/ConnectivityManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4184,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-03-08T13:09:46Z",
+      "side": 1,
+      "message": "+1. We should probably do the same for requestBackgroundNetwork (i.e., make the handler @NonNull) when we make it module-lib API.",
+      "parentUuid": "aeca5db1_378183f0",
       "range": {
         "startLine": 4184,
         "startChar": 27,
