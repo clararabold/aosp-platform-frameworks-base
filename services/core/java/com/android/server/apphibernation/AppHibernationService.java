@@ -282,6 +282,25 @@ public final class AppHibernationService extends SystemService {
     }
 
     /**
+     * Get the number of hibernating packages for the given user. This is equivalent to the
+     * number of packages for the user that return true for {@link #isHibernatingForUser}.
+     */
+    int getHibernatingPackagesCountForUser(int userId) {
+        if (!checkHibernationEnabled("getHibernatingPackagesCountForUser")) {
+            return 0;
+        }
+        userId = handleIncomingUser(userId, "getHibernatingPackagesCountForUser");
+        if (!mUserManager.isUserUnlockingOrUnlocked(userId)) {
+            Slog.w(TAG, "Attempt to get hibernating count for a stopped or nonexistent user "
+                    + userId);
+            return 0;
+        }
+        synchronized (mLock) {
+            return mUserStates.get(userId).size();
+        }
+    }
+
+    /**
      * Put an app into hibernation for a given user, allowing user-level optimizations to occur.
      *
      * @param pkgState package hibernation state
@@ -605,6 +624,11 @@ public final class AppHibernationService extends SystemService {
         @Override
         public boolean isHibernatingGlobally(String packageName) {
             return mService.isHibernatingGlobally(packageName);
+        }
+
+        @Override
+        public int getHibernatingPackagesCountForUser(int userId)  {
+            return mService.getHibernatingPackagesCountForUser(userId);
         }
 
         @Override
