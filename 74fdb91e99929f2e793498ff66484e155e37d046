@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f6d59b3_e134bb89",
+        "filename": "packages/Connectivity/framework/src/android/net/ConnectivityManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4178,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-09T14:03:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4130a3d_fc222171",
+      "range": {
+        "startLine": 4176,
+        "startChar": 0,
+        "endLine": 4178,
+        "endChar": 58
+      },
+      "revId": "74fdb91e99929f2e793498ff66484e155e37d046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d33efb6d_5624ac8d",
@@ -88,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dad12f5_12006ce0",
+        "filename": "packages/Connectivity/framework/src/android/net/ConnectivityManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4180,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-09T14:03:39Z",
+      "side": 1,
+      "message": "Thanks for input from both of you.\nI\u0027ll pick registerBestMatchingNetworkCallback, it\u0027s the clearest naming for me.",
+      "parentUuid": "3ae231a4_4e376864",
+      "range": {
+        "startLine": 4180,
+        "startChar": 24,
+        "endLine": 4180,
+        "endChar": 28
+      },
+      "revId": "74fdb91e99929f2e793498ff66484e155e37d046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97a70129_7419cafc",
@@ -101,6 +149,30 @@
       "writtenOn": "2021-03-05T13:35:04Z",
       "side": 1,
       "message": "The Handler should be last. This is not a listener/executor pair.",
+      "range": {
+        "startLine": 4181,
+        "startChar": 11,
+        "endLine": 4181,
+        "endChar": 38
+      },
+      "revId": "74fdb91e99929f2e793498ff66484e155e37d046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37abeb57_9d9de665",
+        "filename": "packages/Connectivity/framework/src/android/net/ConnectivityManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4181,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-09T14:03:39Z",
+      "side": 1,
+      "message": "Done.\nBut not sure why.",
+      "parentUuid": "97a70129_7419cafc",
       "range": {
         "startLine": 4181,
         "startChar": 11,
@@ -158,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5f928ae_3150f117",
+        "filename": "packages/Connectivity/framework/src/android/net/ConnectivityManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4184,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-09T14:03:39Z",
+      "side": 1,
+      "message": "Done.\nrequestBackgroundNetwork is done in aosp/1622675",
+      "parentUuid": "b8d30e10_0893d9b8",
+      "range": {
+        "startLine": 4184,
+        "startChar": 27,
+        "endLine": 4184,
+        "endChar": 96
+      },
+      "revId": "74fdb91e99929f2e793498ff66484e155e37d046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be47e54f_aabbb711",
@@ -181,6 +277,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e65bc6a_c03854d4",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 10666,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-09T14:03:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be47e54f_aabbb711",
+      "range": {
+        "startLine": 10666,
+        "startChar": 13,
+        "endLine": 10666,
+        "endChar": 29
+      },
+      "revId": "74fdb91e99929f2e793498ff66484e155e37d046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdb15d24_46e12d2a",
@@ -194,6 +314,30 @@
       "writtenOn": "2021-03-05T13:35:04Z",
       "side": 1,
       "message": "I guess this is just a placeholder ? It\u0027s neither the final implementation nor one that passes now",
+      "range": {
+        "startLine": 10668,
+        "startChar": 21,
+        "endLine": 10668,
+        "endChar": 45
+      },
+      "revId": "74fdb91e99929f2e793498ff66484e155e37d046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c91bcd8_c76ff7dd",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 10668,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-09T14:03:39Z",
+      "side": 1,
+      "message": "yes it will be soon replaced by real implementation in next patch.\nMake it throws UnsupportedOperationException, see if it works for you.",
+      "parentUuid": "bdb15d24_46e12d2a",
       "range": {
         "startLine": 10668,
         "startChar": 21,
