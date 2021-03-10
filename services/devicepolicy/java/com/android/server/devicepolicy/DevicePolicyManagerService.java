@@ -87,6 +87,7 @@ import static android.app.admin.DevicePolicyManager.WIPE_SILENTLY;
 import static android.content.pm.PackageManager.MATCH_DIRECT_BOOT_AWARE;
 import static android.content.pm.PackageManager.MATCH_DIRECT_BOOT_UNAWARE;
 import static android.content.pm.PackageManager.MATCH_UNINSTALLED_PACKAGES;
+import static android.net.ConnectivityManager.USER_PREFERENCE_ENTERPRISE;
 import static android.net.NetworkStack.PERMISSION_MAINLINE_NETWORK_STACK;
 import static android.os.UserManagerInternal.OWNER_TYPE_DEVICE_OWNER;
 import static android.os.UserManagerInternal.OWNER_TYPE_PROFILE_OWNER;
@@ -4263,6 +4264,19 @@ public class DevicePolicyManagerService extends BaseIDevicePolicyManager {
         // reading the value during user switch, due to onStartUser() being asynchronous.
         updatePasswordQualityCacheForUserGroup(
                 userId == UserHandle.USER_SYSTEM ? UserHandle.USER_ALL : userId);
+
+        if (mUserManager.isManagedProfile()) {
+            mInjector.binderWithCleanCallingIdentity(() ->
+                    // This should not be removed when the user is stopped, because it should
+                    // be on as long as the user exists on the device. The reason this code is
+                    // here instead of when the user is added is that this is also called when
+                    // the device boots.
+                    mInjector.getConnectivityManager().setNetworkPreferenceForUser(
+                            UserHandle.of(userId),
+                            /* current value of the setting, either USER_PREFERENCE_ENTERPRISE if
+                               the slice is needed, or USER_PREFERENCE_SYSTEM_DEFAULT otherwise */,
+                            null /* executor */, null /* listener */));
+        }
 
         startOwnerService(userId, "start-user");
     }
