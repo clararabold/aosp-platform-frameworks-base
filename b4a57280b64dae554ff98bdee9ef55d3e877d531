@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b034f03_2380e222",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-11T05:54:07Z",
+      "side": 1,
+      "message": "nit: maybe explain more?\nno strong opinion.",
+      "range": {
+        "startLine": 7,
+        "startChar": 21,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "b4a57280b64dae554ff98bdee9ef55d3e877d531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b283c19_cc318fac",
+        "filename": "core/java/android/net/NetworkScore.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-11T05:54:07Z",
+      "side": 1,
+      "message": "Question: Are we expecting there will be more reasons?\nIf it\u0027s a boolean state is it better we put it into the mPolicies?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 61
+      },
+      "revId": "b4a57280b64dae554ff98bdee9ef55d3e877d531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e895f1c_3269df7a",
+        "filename": "core/java/android/net/NetworkScore.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-11T05:54:07Z",
+      "side": 1,
+      "message": "Maybe also says set to {@link #DONT_FORCE_KEEPUP} to clean up?",
+      "range": {
+        "startLine": 154,
+        "startChar": 37,
+        "endLine": 154,
+        "endChar": 38
+      },
+      "revId": "b4a57280b64dae554ff98bdee9ef55d3e877d531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d15d56_70b4770c",
+        "filename": "services/core/java/com/android/server/connectivity/FullScore.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-11T05:54:07Z",
+      "side": 1,
+      "message": "Question: I forgot where is the code of the caller, but I think the score passed into this function is from provider instead of agent, right?",
+      "range": {
+        "startLine": 127,
+        "startChar": 37,
+        "endLine": 127,
+        "endChar": 49
+      },
+      "revId": "b4a57280b64dae554ff98bdee9ef55d3e877d531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c8981c_4422f5f7",
+        "filename": "services/core/java/com/android/server/connectivity/FullScore.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-11T05:54:07Z",
+      "side": 1,
+      "message": "nit: is it better we sync the coding style with the function above?\nNo strong opinion.",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 48
+      },
+      "revId": "b4a57280b64dae554ff98bdee9ef55d3e877d531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4830be04_82474ce9",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 9436,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-11T05:54:07Z",
+      "side": 1,
+      "message": "nit: It seems we\u0027ve spend 30 lines to test the original behavior without setForceKeepupReason.\nIt is a good test case of what we are already done.\nBut IIUC they do not increase test coverage, right?\nIf so, maybe remove some of them?\nNo strong opinion.",
+      "revId": "b4a57280b64dae554ff98bdee9ef55d3e877d531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6756a4cc_7635ffd5",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 9484,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-11T05:54:07Z",
+      "side": 1,
+      "message": "IIUC we might want to test DONT_FORCE_KEEPUP makes the cellular disconnect.",
+      "revId": "b4a57280b64dae554ff98bdee9ef55d3e877d531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
