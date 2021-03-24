@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3403f6_36ef32a0",
+        "filename": "core/java/android/net/NetworkPolicyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-03-24T16:31:37Z",
+      "side": 1,
+      "message": "FWIW this should probably move to ConnectivityManager as well. I\u0027m not sure it even work as is, btw; the BLOCKED_* constants aren\u0027t in NetworkPolicyManager any more. Will upload a CL to do that shortly.",
+      "range": {
+        "startLine": 830,
+        "startChar": 25,
+        "endLine": 830,
+        "endChar": 47
+      },
+      "revId": "c43bf7122a618a8cb2a930eba098521448805b3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
