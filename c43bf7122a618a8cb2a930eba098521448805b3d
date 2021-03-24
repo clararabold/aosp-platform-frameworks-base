@@ -22,6 +22,30 @@
       },
       "revId": "c43bf7122a618a8cb2a930eba098521448805b3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "479847e3_e1c3b6f1",
+        "filename": "core/java/android/net/NetworkPolicyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2021-03-24T16:42:57Z",
+      "side": 1,
+      "message": "Good catch. If the constants are not found, this will just return the hexadecimal value of the value passed.",
+      "parentUuid": "4f3403f6_36ef32a0",
+      "range": {
+        "startLine": 830,
+        "startChar": 25,
+        "endLine": 830,
+        "endChar": 47
+      },
+      "revId": "c43bf7122a618a8cb2a930eba098521448805b3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
