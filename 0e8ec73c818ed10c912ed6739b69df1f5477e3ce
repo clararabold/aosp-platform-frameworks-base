@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9d68ec_1cdaf79e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-24T09:54:44Z",
+      "side": 1,
+      "message": "Merged into ag/13959436 so this is not needed.",
+      "revId": "0e8ec73c818ed10c912ed6739b69df1f5477e3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d29aba8_988a6770",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-03-10T14:24:19Z",
       "side": 1,
       "message": "Or",
+      "range": {
+        "startLine": 104,
+        "startChar": 47,
+        "endLine": 104,
+        "endChar": 50
+      },
+      "revId": "0e8ec73c818ed10c912ed6739b69df1f5477e3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "def2ad18_a433f9cd",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerInternal.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-24T09:54:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d29aba8_988a6770",
       "range": {
         "startLine": 104,
         "startChar": 47,
@@ -47,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d31838ab_22b61c67",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-24T09:54:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f6e0514_55c1ea7f",
+      "range": {
+        "startLine": 416,
+        "startChar": 56,
+        "endLine": 416,
+        "endChar": 59
+      },
+      "revId": "0e8ec73c818ed10c912ed6739b69df1f5477e3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9be024ed_47d842f5",
@@ -60,6 +125,24 @@
       "writtenOn": "2021-03-10T14:24:19Z",
       "side": 1,
       "message": "If these two methods always do exactly the same thing, then why do we have them?\n\nI can understand that from an API perspective it might make sense to have separate onLimitReached and onWarningReached. That probably makes sense to the providers, and in the future we could implement the two methods differently.\n\nAnd I can see how in NPMS it might make sense to rename MSG_STATS_PROVIDER_LIMIT_REACHED to MSG_STATS_PROVIDER_WARNING_OR_LIMIT_REACHED. That will help us remember that the message could be because a warning was reached or because a limit was reached.\n\nBut I don\u0027t think we need to duplicate the codepaths any more than that.",
+      "revId": "0e8ec73c818ed10c912ed6739b69df1f5477e3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be1a5f95_21797646",
+        "filename": "services/core/java/com/android/server/net/NetworkStatsService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2079,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-24T09:54:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9be024ed_47d842f5",
       "revId": "0e8ec73c818ed10c912ed6739b69df1f5477e3ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
