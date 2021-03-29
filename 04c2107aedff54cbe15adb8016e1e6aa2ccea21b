@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bad70c5_5b73cb44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-03-29T23:50:34Z",
+      "side": 1,
+      "message": "Test failure is https://android-build.googleplex.com/builds/tests/view?invocationId\u003dI01100008150237017\u0026testResultId\u003dTR66919687145701497 and is:\n\ncom.android.tradefed.targetprep.TargetSetupError[APK_INSTALLATION_FAILED|520001|DEPENDENCY_ISSUE]: Failed to install com.android.servicestests.apps.jobtestapp with [/tmp/tradefed-invocation-workfolder4480268629128425876/tests-zip_7375602311494848354/target/testcases/FrameworksServicesTests/JobTestApp.apk] on 127.0.0.1:36639. Reason: \u0027Unknown failure: cmd: Can\u0027t find service: package\u0027 [gce-device-0 cutf:vsoc_x86_64 MASTER]\n\nThis is due to a crash in JobScheduler when installing the app. The logcat at https://android-build.googleplex.com/builds/I01100008150237017/git_master/P21213545/test-mapping-presubmit/inv_12768071698972223970/device_logcat_test_127.0.0.1:36639_3500835849476709855.txt shows:\n\n03-29 11:05:04.660   751   751 E Zygote  : System zygote died with fatal exception\n03-29 11:05:04.660   751   751 E Zygote  : java.lang.RuntimeException: Error receiving broadcast Intent { act\u003dandroid.intent.action.PACKAGE_ADDED dat\u003dpackage:com.android.frameworks.\nservicestests flg\u003d0x4000010 (has extras) } in com.android.server.backup.UserBackupManagerService$2@b25f06b\n...\n03-29 11:05:04.660   751   751 E Zygote  : Caused by: java.lang.NullPointerException: Attempt to read from field \u0027int com.android.server.job.controllers.ConnectivityController$UidSt\nats.numReadyWithConnectivity\u0027 on a null object reference\n03-29 11:05:04.660   751   751 E Zygote  :      at com.android.server.job.controllers.ConnectivityController.maybeStopTrackingJobLocked(ConnectivityController.java:237)\n03-29 11:05:04.660   751   751 E Zygote  :      at com.android.server.job.JobSchedulerService.stopTrackingJobLocked(JobSchedulerService.java:1562)\n03-29 11:05:04.660   751   751 E Zygote  :      at com.android.server.job.JobSchedulerService.cancelJobImplLocked(JobSchedulerService.java:1202)\n03-29 11:05:04.660   751   751 E Zygote  :      at com.android.server.job.JobSchedulerService.scheduleAsPackage(JobSchedulerService.java:1035)\n03-29 11:05:04.660   751   751 E Zygote  :      at com.android.server.job.JobSchedulerService$JobSchedulerStub.schedule(JobSchedulerService.java:2641)\n03-29 11:05:04.660   751   751 E Zygote  :      at android.app.JobSchedulerImpl.schedule(JobSchedulerImpl.java:47)\n03-29 11:05:04.660   751   751 E Zygote  :      at com.android.server.backup.FullBackupJob.schedule(FullBackupJob.java:64)\n03-29 11:05:04.660   751   751 E Zygote  :      at com.android.server.backup.UserBackupManagerService.scheduleNextFullBackupJob(UserBackupManagerService.java:2291)\n\nI checked with Kweku and this looks like a race in JS code that is unrelated to connectivity code (or to this CL).\n",
+      "revId": "04c2107aedff54cbe15adb8016e1e6aa2ccea21b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
