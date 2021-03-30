@@ -33,6 +33,24 @@
       "message": "I have just realized I never sent this for review.\n\nRe-pasting the original message here for it not to get lost in the message log:\n\nHi Jeffrey,\n\nI\u0027m trying to add tests for android.media.MediaPlayer.setOnRtpRxNoticeListener in the context of b/169965769#comment6 (it\u0027s a system API). I found a way to obtain permission to access the System API from CTS by granting permission to the Shell to access the API (ag/13776620) and then assuming the Shell\u0027s  identity  in the CTS test (ag/13774876). It seems ag/13776620 requires the change of privapp-permissions-platform.xml first, and those need to happen in AOSP.\n\nCan you provide guidance on whether any of the above makes sense? Or perhaps some guidance around the proper way to test a system API with permission requirements?\n\nFor context: I have only recently started Android development, so it\u0027s possible what I\u0027m trying to do is wrong.",
       "revId": "29584c320e717df6acbd21fc92526e3dbc2c162f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f79034d2_51ab4aaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576211
+      },
+      "writtenOn": "2021-03-30T21:13:54Z",
+      "side": 1,
+      "message": "Marking as resolved.",
+      "parentUuid": "5844f4a8_a8721a85",
+      "revId": "29584c320e717df6acbd21fc92526e3dbc2c162f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
