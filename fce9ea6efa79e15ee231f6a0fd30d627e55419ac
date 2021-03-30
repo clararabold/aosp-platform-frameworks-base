@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c530a43_c8b9bb82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2021-03-30T14:46:41Z",
+      "side": 1,
+      "message": "Verified with same reproduce steps. Issue cannot reproduce with MAX_NETWORK_REQUESTS_PER_UID\u003d300",
+      "revId": "fce9ea6efa79e15ee231f6a0fd30d627e55419ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
