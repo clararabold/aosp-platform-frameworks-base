@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009809775",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1673166?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "00484eec_dce2f7a1",
+          "description": "Change to \"services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java\"",
+          "replacements": [
+            {
+              "path": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+              "range": {
+                "startLine": 865,
+                "startChar": 37,
+                "endLine": 865,
+                "endChar": 45
+              },
+              "replacement": "arbitrary"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "b7e62b60_8fd65b67",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-04-12T14:17:37Z",
+      "side": 1,
+      "message": "Common typo found: \"arbitary\" -- should it be \"arbitrary\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 865,
+        "startChar": 37,
+        "endLine": 865,
+        "endChar": 45
+      },
+      "revId": "34b12ade3a79a52041f6c7c8a1588129123f46c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
