@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c4738d1_67014c96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2021-04-23T02:58:03Z",
+      "side": 1,
+      "message": "The order of import anroid.net.UnderlyingNetworkInfo is correct in AOSP but wrong in internal so there\u0027s one line difference. But this is still a clean cherry-pick.",
+      "revId": "a3ae9b1c3879c5b12b2a742dd202ce3c83b00578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
