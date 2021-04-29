@@ -16,6 +16,41 @@
       "message": "Maybe we should hardcode it in droidstubs.go instead of duplicating it in many places? Don\u0027t think we want this anywhere in platform, so it\u0027d be simpler\n\n(if we go this route, the modules defaults in packages/modules/common/sdk would also need updating)",
       "revId": "21b0d7052fb5e6017cda6102f0bd3c7121f1bfb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3942bb_1eb1ade5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2021-04-29T16:59:00Z",
+      "side": 1,
+      "message": "THanks!",
+      "revId": "21b0d7052fb5e6017cda6102f0bd3c7121f1bfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "107882a9_bfc56134",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2021-04-29T16:59:00Z",
+      "side": 1,
+      "message": "True, I had that change in place too, but forgot to upload it. I\u0027ll abandon this change then.",
+      "parentUuid": "5f1df63f_5718e1c0",
+      "revId": "21b0d7052fb5e6017cda6102f0bd3c7121f1bfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
