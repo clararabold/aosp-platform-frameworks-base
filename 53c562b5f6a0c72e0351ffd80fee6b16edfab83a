@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038894ef_e40bd98d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1071150
+      },
+      "writtenOn": "2021-05-20T19:36:47Z",
+      "side": 1,
+      "message": "hi, ptal, it\u0027s just a cherry-pick back from sc-dev, thanks!",
+      "revId": "53c562b5f6a0c72e0351ffd80fee6b16edfab83a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
