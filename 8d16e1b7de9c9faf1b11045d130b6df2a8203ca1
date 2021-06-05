@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b5c9e0f_4afb2233",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1670415
+      },
+      "writtenOn": "2021-06-05T11:55:02Z",
+      "side": 1,
+      "message": "I found this problem also exists, so I just restored it.",
+      "revId": "8d16e1b7de9c9faf1b11045d130b6df2a8203ca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
