@@ -3770,6 +3770,10 @@ public final class ActiveServices {
                     if (service.whitelistManager) {
                         updateWhitelistManagerLocked(service.app);
                     }
+                    if (service.app.executingServices.size() != 0) {
+                        mAm.mHandler.removeMessages(ActivityManagerService.
+                                SERVICE_TIMEOUT_MSG, service.app);
+                    }
                 }
                 service.setProcess(null);
                 service.isolatedProc = null;
