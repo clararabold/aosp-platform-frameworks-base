@@ -50,6 +50,23 @@
       "message": "Hi patrick, could you help to share failed tests to here? I don\u0027t have permission to view it. Thanks.",
       "revId": "8d16e1b7de9c9faf1b11045d130b6df2a8203ca1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb42af8_53401e55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1670415
+      },
+      "writtenOn": "2021-06-09T15:13:31Z",
+      "side": 1,
+      "message": "Hi patrick, thanks your review and help to fix CI problem.\nHi michael, could you help review it? Looks like it needs code owners\u0027 reviewing, thanks.",
+      "revId": "8d16e1b7de9c9faf1b11045d130b6df2a8203ca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
