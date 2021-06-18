@@ -67,6 +67,23 @@
       "message": "Hi patrick, thanks your review and help to fix CI problem.\nHi michael, could you help review it? Looks like it needs code owners\u0027 reviewing, thanks.",
       "revId": "8d16e1b7de9c9faf1b11045d130b6df2a8203ca1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de0b427e_65b13663",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1670415
+      },
+      "writtenOn": "2021-06-18T15:03:05Z",
+      "side": 1,
+      "message": "The checks on gerrit page show that:\n\n\u003e Error while fetching check results\n\u003e The caller does not have permission\n\nHi michael, is presubmit failure related to commit?\n",
+      "revId": "8d16e1b7de9c9faf1b11045d130b6df2a8203ca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
