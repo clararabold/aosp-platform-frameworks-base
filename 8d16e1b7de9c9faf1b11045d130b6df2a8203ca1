@@ -136,6 +136,23 @@
       "message": "Thanks pat. Hi michael, could you help to merge it if you don\u0027t have other problems? I know presubmit-verified only has two-day validity. Thanks.  ",
       "revId": "8d16e1b7de9c9faf1b11045d130b6df2a8203ca1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae20894_c3ea10ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1670415
+      },
+      "writtenOn": "2021-06-21T14:46:08Z",
+      "side": 1,
+      "message": "Thanks, michael.",
+      "revId": "8d16e1b7de9c9faf1b11045d130b6df2a8203ca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
