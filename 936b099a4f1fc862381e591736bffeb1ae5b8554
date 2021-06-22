@@ -16,6 +16,23 @@
       "message": "Please focus on this problem reappear 100% ，demo code in Bug",
       "revId": "936b099a4f1fc862381e591736bffeb1ae5b8554",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd5c344_8aff0d05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060562
+      },
+      "writtenOn": "2021-06-22T15:20:54Z",
+      "side": 1,
+      "message": "There are a lot of failures in GroupHelperTest",
+      "revId": "936b099a4f1fc862381e591736bffeb1ae5b8554",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
