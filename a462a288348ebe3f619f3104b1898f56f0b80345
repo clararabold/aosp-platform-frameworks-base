@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "696ce81c_01314314",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-29T01:29:38Z",
+      "side": 1,
+      "message": "Junyu, could you take a look?",
+      "revId": "a462a288348ebe3f619f3104b1898f56f0b80345",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a78879ff_b5a3a23c",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-29T01:29:38Z",
+      "side": 1,
+      "message": "Could you explain what this is doing?\n\n    // Kernel-based VPN or VCN.\n    // ...",
+      "range": {
+        "startLine": 1492,
+        "startChar": 16,
+        "endLine": 1492,
+        "endChar": 18
+      },
+      "revId": "a462a288348ebe3f619f3104b1898f56f0b80345",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "057d65e6_63941d53",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-29T01:29:38Z",
+      "side": 1,
+      "message": "For clarity, suggest making this \"else if\" and unnesting. So you\u0027d have (assuming this is correct):\n\n    if (tunUid \u003d\u003d Process.SYSTEM_UID) {\n        // Kernel-based VPN or VCN.\n        // ...\n        ...\n        ...\n    } else if (recycle.uid \u003d\u003d tunUid) {\n        // VpnService VPN, traffic sent by the VPN app.\n        // Add up traffic through tunUid\u0027s underlying interfaces.\n        ...\n    } else if (tunIface.equals(recycle.iface)) {\n        // VpnService VPN, traffic sent by another app.\n        // Every packet is seen twice, once on the VPN interface with the app UID,\n        // and once on the underlying interface with the VPN UID.\n        // Add up all tunIface traffic excluding traffic from the vpn app itself.\n        ...\n    }",
+      "range": {
+        "startLine": 1502,
+        "startChar": 12,
+        "endLine": 1503,
+        "endChar": 18
+      },
+      "revId": "a462a288348ebe3f619f3104b1898f56f0b80345",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
