@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "868cc2ab_996abc49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-06-30T18:48:47Z",
+      "side": 1,
+      "message": "Yes, we\u0027d need to add a fix for something else, but it wouldn\u0027t have to be as hacky, given that we have opportunity in future releases to change APIs (eg a systemApi TRANSPORT_VCN)",
+      "parentUuid": "f7245af8_4f091b5b",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 42
+      },
+      "revId": "2fe614e7db8f824dfde3d759c5a27f9c20bfab27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f354a2f7_582f127c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-30T13:37:00Z",
       "side": 1,
       "message": "Does this also fix b/175853498 ?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "2fe614e7db8f824dfde3d759c5a27f9c20bfab27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc2ce504_048c7d29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-06-30T18:48:47Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "f354a2f7_582f127c",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -77,6 +125,30 @@
       "writtenOn": "2021-06-30T13:37:00Z",
       "side": 1,
       "message": "Super Stupid Question: I don\u0027t really follow this, could I find more context somewhere?",
+      "range": {
+        "startLine": 1501,
+        "startChar": 24,
+        "endLine": 1503,
+        "endChar": 58
+      },
+      "revId": "2fe614e7db8f824dfde3d759c5a27f9c20bfab27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f36206c9_05c2209e",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-06-30T18:48:47Z",
+      "side": 1,
+      "message": "Linked bug has some context.\n\nSpecifically, see https://b.corp.google.com/issues/190620024#comment4; we\u0027re hitting a long-existing bug where no kernel-datapath VPNs or virtual networks have data accounting working properly",
+      "parentUuid": "8ed0cd8a_081a39e3",
       "range": {
         "startLine": 1501,
         "startChar": 24,
