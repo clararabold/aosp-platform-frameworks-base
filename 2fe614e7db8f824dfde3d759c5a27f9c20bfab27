@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8630ebd7_0b73020f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-07-01T09:41:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "868cc2ab_996abc49",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 42
+      },
+      "revId": "2fe614e7db8f824dfde3d759c5a27f9c20bfab27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f354a2f7_582f127c",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "Linked bug has some context.\n\nSpecifically, see https://b.corp.google.com/issues/190620024#comment4; we\u0027re hitting a long-existing bug where no kernel-datapath VPNs or virtual networks have data accounting working properly",
       "parentUuid": "8ed0cd8a_081a39e3",
+      "range": {
+        "startLine": 1501,
+        "startChar": 24,
+        "endLine": 1503,
+        "endChar": 58
+      },
+      "revId": "2fe614e7db8f824dfde3d759c5a27f9c20bfab27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f715f8e1_633247e2",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-07-01T09:41:32Z",
+      "side": 1,
+      "message": "From what I learned from the meeting, it seems we\u0027ll only have 1 underlying interface. Thus, any length that !\u003d 1 is not expected. \nIf so, maybe\n1.  add log.wtf for it?\n2. update the comments to reflect the assumption you used.\n\"add to first interface\" sounds like you have multiple interfaces and you pick the first one with no reason. That confuses me a lot.",
+      "parentUuid": "f36206c9_05c2209e",
       "range": {
         "startLine": 1501,
         "startChar": 24,

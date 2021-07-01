@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e67b2d91_f777e1e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-07-01T09:41:32Z",
+      "side": 1,
+      "message": "LGTM with nits that can be addressed in follow-up patches.",
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df9e4e2a_93b727a2",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-07-01T09:41:32Z",
+      "side": 1,
+      "message": "nit: Is this clearer?\n// Traffic sent by apps on VpnService VPN or the VCN network.",
+      "range": {
+        "startLine": 1516,
+        "startChar": 16,
+        "endLine": 1516,
+        "endChar": 74
+      },
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51c2f7ce_a8974a95",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-07-01T09:41:32Z",
+      "side": 1,
+      "message": "nit: Not sure if it is clearer if you make example for this.\nFor the reader to understand what\u0027s the system\u0027s usage you are refering to.\nIIUC this includes things like DNS packets and IKEv2 control signal?\nNot necessary for this CL.",
+      "range": {
+        "startLine": 1556,
+        "startChar": 66,
+        "endLine": 1556,
+        "endChar": 80
+      },
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80dc72c_56fbf953",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1664,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-07-01T09:41:32Z",
+      "side": 1,
+      "message": "If there is no need to deduce traffic from vpn app.\nMaybe just block that at the caller side?",
+      "range": {
+        "startLine": 1664,
+        "startChar": 8,
+        "endLine": 1664,
+        "endChar": 43
+      },
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53a7e8d4_1da9c6ef",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1665,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-07-01T09:41:32Z",
+      "side": 1,
+      "message": "Maybe ... since the tunUid (system) won\u0027t see the traffic across apps.\nOnly if it is correct.",
+      "range": {
+        "startLine": 1665,
+        "startChar": 84,
+        "endLine": 1665,
+        "endChar": 85
+      },
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
