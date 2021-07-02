@@ -205,6 +205,30 @@
       },
       "revId": "2fe614e7db8f824dfde3d759c5a27f9c20bfab27",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cfc9fd9_ce2e7108",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-07-02T00:44:48Z",
+      "side": 1,
+      "message": "There will always be exactly 1 underlying network. But which underlying interface is harder to know, given that a single network may have 2 (stacked, 464xlat).\n\nAnd given that we do not at this layer know which address family this is using, we just account to (any) one of them.",
+      "parentUuid": "f715f8e1_633247e2",
+      "range": {
+        "startLine": 1501,
+        "startChar": 24,
+        "endLine": 1503,
+        "endChar": 58
+      },
+      "revId": "2fe614e7db8f824dfde3d759c5a27f9c20bfab27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

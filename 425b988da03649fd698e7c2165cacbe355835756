@@ -41,6 +41,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99d79e00_5805a180",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-07-02T00:44:48Z",
+      "side": 1,
+      "message": "Addressing functional comment only; will leave the nits unresolved for follow-up",
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df9e4e2a_93b727a2",
