@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "97d0e086_e9084e5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-07-02T02:51:38Z",
+      "side": 1,
+      "message": "Should fix this too",
+      "parentUuid": "96458984_a5ec518f",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e67b2d91_f777e1e6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -71,6 +95,30 @@
       "writtenOn": "2021-07-02T01:24:00Z",
       "side": 1,
       "message": "What does this to do the VPN/VCN adjustment below? I assume nothing, because any traffic emitted by kernel encryption has no tag?",
+      "range": {
+        "startLine": 1488,
+        "startChar": 16,
+        "endLine": 1488,
+        "endChar": 24
+      },
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a130c76_7852bb8d",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-07-02T02:51:38Z",
+      "side": 1,
+      "message": "Per comments on TAG_NONE, it \"just\" counts all\n\n    /** {@link #tag} value for total data across all tags. */\n    // TODO: Rename TAG_NONE to TAG_ALL.\n    public static final int TAG_NONE \u003d 0;",
+      "parentUuid": "ebc14c3f_cd367e55",
       "range": {
         "startLine": 1488,
         "startChar": 16,
@@ -129,6 +177,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d14cbb84_72a4b887",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1496,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-07-02T02:51:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4b9bffaa_5c96081c",
+      "range": {
+        "startLine": 1496,
+        "startChar": 20,
+        "endLine": 1496,
+        "endChar": 28
+      },
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e386973_970fe63a",
         "filename": "core/java/android/net/NetworkStats.java",
         "patchSetId": 7
@@ -163,6 +235,30 @@
       "writtenOn": "2021-07-01T09:41:32Z",
       "side": 1,
       "message": "nit: Is this clearer?\n// Traffic sent by apps on VpnService VPN or the VCN network.",
+      "range": {
+        "startLine": 1516,
+        "startChar": 16,
+        "endLine": 1516,
+        "endChar": 74
+      },
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c241a20_7e47c8a5",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-07-02T02:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df9e4e2a_93b727a2",
       "range": {
         "startLine": 1516,
         "startChar": 16,
@@ -209,6 +305,30 @@
       "writtenOn": "2021-07-01T09:41:32Z",
       "side": 1,
       "message": "If there is no need to deduce traffic from vpn app.\nMaybe just block that at the caller side?",
+      "range": {
+        "startLine": 1664,
+        "startChar": 8,
+        "endLine": 1664,
+        "endChar": 43
+      },
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "939d9a56_36818234",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1664,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-07-02T02:51:38Z",
+      "side": 1,
+      "message": "I\u0027d prefer leaving here for consistency; the platform VPN differences are always handled in helper methods of the migrateTun method.",
+      "parentUuid": "c80dc72c_56fbf953",
       "range": {
         "startLine": 1664,
         "startChar": 8,
