@@ -229,6 +229,30 @@
       },
       "revId": "2fe614e7db8f824dfde3d759c5a27f9c20bfab27",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f20153e_c64d8176",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-07-02T01:24:00Z",
+      "side": 1,
+      "message": "+1 on this being confusing, let\u0027s at least have a comment here explaining why we only add to the first interface.",
+      "parentUuid": "f715f8e1_633247e2",
+      "range": {
+        "startLine": 1501,
+        "startChar": 24,
+        "endLine": 1503,
+        "endChar": 58
+      },
+      "revId": "2fe614e7db8f824dfde3d759c5a27f9c20bfab27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

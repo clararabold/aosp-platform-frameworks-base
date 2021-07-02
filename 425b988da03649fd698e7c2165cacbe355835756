@@ -60,6 +60,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebc14c3f_cd367e55",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-07-02T01:24:00Z",
+      "side": 1,
+      "message": "What does this to do the VPN/VCN adjustment below? I assume nothing, because any traffic emitted by kernel encryption has no tag?",
+      "range": {
+        "startLine": 1488,
+        "startChar": 16,
+        "endLine": 1488,
+        "endChar": 24
+      },
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6baeeebd_fdb0e1fb",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1495,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-07-02T01:24:00Z",
+      "side": 1,
+      "message": "Encrypted traffic on the underlying networks will never be processed here because encrypted traffic on the underlying interfaces is not present in UID stats, and this method is only called on UID stats.",
+      "range": {
+        "startLine": 1495,
+        "startChar": 48,
+        "endLine": 1495,
+        "endChar": 49
+      },
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b9bffaa_5c96081c",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1496,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-07-02T01:24:00Z",
+      "side": 1,
+      "message": "Nit: would call thus underlyingIface. Can you do that in a follow-up?",
+      "range": {
+        "startLine": 1496,
+        "startChar": 20,
+        "endLine": 1496,
+        "endChar": 28
+      },
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e386973_970fe63a",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1500,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-07-02T01:24:00Z",
+      "side": 1,
+      "message": "Can we add a comment explaining that in steady state there should always be at least one underlying interface (normally, just one except for 464xlat), because legacy VPNs, platform VPNs, and VCN always set their underlying networks? And then add a TODO to add unit/integration tests to check whether this can actually be zero, under various conditions, e.g., when the underlying network disconnects.",
+      "range": {
+        "startLine": 1500,
+        "startChar": 49,
+        "endLine": 1500,
+        "endChar": 50
+      },
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df9e4e2a_93b727a2",
         "filename": "core/java/android/net/NetworkStats.java",
         "patchSetId": 7
