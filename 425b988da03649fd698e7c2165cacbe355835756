@@ -129,6 +129,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d11ecc2_77e39daf",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-07-02T10:03:59Z",
+      "side": 1,
+      "message": "Closing; this seems like it will behave as intended.",
+      "parentUuid": "1a130c76_7852bb8d",
+      "range": {
+        "startLine": 1488,
+        "startChar": 16,
+        "endLine": 1488,
+        "endChar": 24
+      },
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6baeeebd_fdb0e1fb",
@@ -142,6 +166,30 @@
       "writtenOn": "2021-07-02T01:24:00Z",
       "side": 1,
       "message": "Encrypted traffic on the underlying networks will never be processed here because encrypted traffic on the underlying interfaces is not present in UID stats, and this method is only called on UID stats.",
+      "range": {
+        "startLine": 1495,
+        "startChar": 48,
+        "endLine": 1495,
+        "endChar": 49
+      },
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a545838_03e73fe5",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1495,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-07-02T10:03:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6baeeebd_fdb0e1fb",
       "range": {
         "startLine": 1495,
         "startChar": 48,
@@ -222,6 +270,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cafd3415_fb8e8af8",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1500,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-07-02T10:03:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e386973_970fe63a",
+      "range": {
+        "startLine": 1500,
+        "startChar": 49,
+        "endLine": 1500,
+        "endChar": 50
+      },
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df9e4e2a_93b727a2",
@@ -292,6 +364,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "562ebf20_f572e499",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-07-02T10:03:59Z",
+      "side": 1,
+      "message": "I would like to keep this generic; it\u0027s not bounded to anything; data usage by the NetworkMonitor, DNS, ESIM and everything else the system does will be bucketed here.",
+      "parentUuid": "51c2f7ce_a8974a95",
+      "range": {
+        "startLine": 1556,
+        "startChar": 66,
+        "endLine": 1556,
+        "endChar": 80
+      },
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c80dc72c_56fbf953",
@@ -339,6 +435,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb5a2c23_d035e5d2",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1664,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-07-02T10:03:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "939d9a56_36818234",
+      "range": {
+        "startLine": 1664,
+        "startChar": 8,
+        "endLine": 1664,
+        "endChar": 43
+      },
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53a7e8d4_1da9c6ef",
@@ -352,6 +472,30 @@
       "writtenOn": "2021-07-01T09:41:32Z",
       "side": 1,
       "message": "Maybe ... since the tunUid (system) won\u0027t see the traffic across apps.\nOnly if it is correct.",
+      "range": {
+        "startLine": 1665,
+        "startChar": 84,
+        "endLine": 1665,
+        "endChar": 85
+      },
+      "revId": "425b988da03649fd698e7c2165cacbe355835756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebfbf338_9ee7763b",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1665,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-07-02T10:03:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53a7e8d4_1da9c6ef",
       "range": {
         "startLine": 1665,
         "startChar": 84,
