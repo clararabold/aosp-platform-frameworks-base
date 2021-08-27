@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0babba4b_274a625a",
+        "filename": "services/core/java/com/android/server/pm/ApexManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1439319
+      },
+      "writtenOn": "2021-08-27T18:16:18Z",
+      "side": 1,
+      "message": "I originally avoided it intentionally since it prints a stack trace and adds to noise, but like you mentioned, there could be NPE from waitForApexService() for example and in those situations a stack trace would be useful. Noted. Will add the exception to log in a separate CL.",
+      "parentUuid": "6dead81b_934911fc",
+      "range": {
+        "startLine": 725,
+        "startChar": 27,
+        "endLine": 725,
+        "endChar": 83
+      },
+      "revId": "43d5b8b3f7c8da668f9e21d96c93f7e9dfba1b10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb41dfb4_6e9966df",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-27T16:01:28Z",
       "side": 1,
       "message": "What sort of exception is this meant to capture? NPE on waitForApexService result?",
+      "range": {
+        "startLine": 725,
+        "startChar": 0,
+        "endLine": 726,
+        "endChar": 39
+      },
+      "revId": "43d5b8b3f7c8da668f9e21d96c93f7e9dfba1b10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45df9f91_c5b7a46b",
+        "filename": "services/core/java/com/android/server/pm/ApexManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1439319
+      },
+      "writtenOn": "2021-08-27T18:16:18Z",
+      "side": 1,
+      "message": "Mainly any error getStagedApexInfos throws from apexd side. If we pass a sessionId that doesn\u0027t exist in ApexSessionParams, then ServiceSpecificException would be thrown. I could have been specific, but opted to follow surrounding conventions.",
+      "parentUuid": "bb41dfb4_6e9966df",
       "range": {
         "startLine": 725,
         "startChar": 0,
