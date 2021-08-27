@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dead81b_934911fc",
+        "filename": "services/core/java/com/android/server/pm/ApexManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1061144
+      },
+      "writtenOn": "2021-08-27T16:01:28Z",
+      "side": 1,
+      "message": "Consider including the exception as the last parameter in the log call.\n```\nSlog.w(TAG, \"Failed...\", e);\n```",
+      "range": {
+        "startLine": 725,
+        "startChar": 27,
+        "endLine": 725,
+        "endChar": 83
+      },
+      "revId": "43d5b8b3f7c8da668f9e21d96c93f7e9dfba1b10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb41dfb4_6e9966df",
+        "filename": "services/core/java/com/android/server/pm/ApexManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1061144
+      },
+      "writtenOn": "2021-08-27T16:01:28Z",
+      "side": 1,
+      "message": "What sort of exception is this meant to capture? NPE on waitForApexService result?",
+      "range": {
+        "startLine": 725,
+        "startChar": 0,
+        "endLine": 726,
+        "endChar": 39
+      },
+      "revId": "43d5b8b3f7c8da668f9e21d96c93f7e9dfba1b10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
