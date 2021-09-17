@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "636ef0f7_3f2f6da3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1787007
+      },
+      "writtenOn": "2021-09-17T16:12:25Z",
+      "side": 1,
+      "message": "Hi,\n\nI have a separate CL with some changes to PM and due to out-of-date OWNERS I would need to require owner approval by people who have more to do than reading that CL so I am fixing the owners first.\n\n@patb feel free to tell me other people to put in the list. You are the only current owner of SystemConfig. ",
+      "revId": "6476e035da7c483280ce9822a4ea016d761a7696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
