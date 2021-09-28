@@ -17,6 +17,7 @@
 package android.telephony;
 
 import android.annotation.NonNull;
+import android.annotation.SuppressLint;
 import android.os.Binder;
 import android.os.IBinder;
 import android.os.Parcel;
@@ -206,6 +207,7 @@ public final class SignalStrengthUpdateRequest implements Parcelable {
     }
 
     @Override
+    @SuppressLint("InvalidNullability")
     public void writeToParcel(@NonNull Parcel dest, int flags) {
         dest.writeTypedList(mSignalThresholdInfos);
         dest.writeBoolean(mIsReportingRequestedWhileIdle);

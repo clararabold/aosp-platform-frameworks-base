@@ -19,6 +19,7 @@ package android.telephony.data;
 import android.annotation.IntRange;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
+import android.annotation.SuppressLint;
 import android.hardware.radio.V1_6.OptionalDnn;
 import android.hardware.radio.V1_6.OptionalOsAppId;
 import android.os.Parcel;
@@ -129,6 +130,7 @@ public final class UrspRule implements Parcelable {
     }
 
     @Override
+    @SuppressLint("InvalidNullability")
     public void writeToParcel(@NonNull Parcel dest, int flags) {
         dest.writeInt(mPrecedence);
         dest.writeTypedList(mTrafficDescriptors, flags);

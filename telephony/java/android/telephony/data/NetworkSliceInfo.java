@@ -19,6 +19,7 @@ package android.telephony.data;
 import android.annotation.IntDef;
 import android.annotation.IntRange;
 import android.annotation.NonNull;
+import android.annotation.SuppressLint;
 import android.os.Parcel;
 import android.os.Parcelable;
 
@@ -235,6 +236,7 @@ public final class NetworkSliceInfo implements Parcelable {
     }
 
     @Override
+    @SuppressLint("InvalidNullability")
     public void writeToParcel(@NonNull Parcel dest, int flags) {
         dest.writeInt(mSliceServiceType);
         dest.writeInt(mSliceDifferentiator);

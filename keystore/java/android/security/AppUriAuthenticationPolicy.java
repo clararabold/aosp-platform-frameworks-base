@@ -18,6 +18,7 @@ package android.security;
 
 import android.annotation.NonNull;
 import android.annotation.Nullable;
+import android.annotation.SuppressLint;
 import android.net.Uri;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -143,6 +144,7 @@ public final class AppUriAuthenticationPolicy implements Parcelable {
     }
 
     @Override
+    @SuppressLint("InvalidNullability")
     public void writeToParcel(@NonNull Parcel dest, int flags) {
         dest.writeMap(mAppToUris);
     }

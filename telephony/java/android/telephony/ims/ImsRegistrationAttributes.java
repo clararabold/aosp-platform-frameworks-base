@@ -18,6 +18,7 @@ package android.telephony.ims;
 
 import android.annotation.NonNull;
 import android.annotation.Nullable;
+import android.annotation.SuppressLint;
 import android.annotation.SystemApi;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -175,6 +176,7 @@ public final class ImsRegistrationAttributes implements Parcelable {
     }
 
     @Override
+    @SuppressLint("InvalidNullability")
     public void writeToParcel(@NonNull Parcel dest, int flags) {
         dest.writeInt(mRegistrationTech);
         dest.writeInt(mTransportType);

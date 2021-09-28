@@ -23,6 +23,7 @@ import android.annotation.Nullable;
 import android.annotation.RequiresPermission;
 import android.annotation.SdkConstant;
 import android.annotation.SdkConstant.SdkConstantType;
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Binder;
 import android.os.IBinder;
@@ -362,6 +363,7 @@ public final class BluetoothLeAudio implements BluetoothProfile, AutoCloseable {
      * {@inheritDoc}
      */
     @Override
+    @SuppressLint("InvalidOverride")
     public @NonNull List<BluetoothDevice> getDevicesMatchingConnectionStates(
             @NonNull int[] states) {
         if (VDBG) log("getDevicesMatchingStates()");
@@ -383,6 +385,7 @@ public final class BluetoothLeAudio implements BluetoothProfile, AutoCloseable {
      */
     @Override
     @RequiresPermission(Manifest.permission.BLUETOOTH)
+    @SuppressLint("InvalidOverride")
     public @BtProfileState int getConnectionState(@NonNull BluetoothDevice device) {
         if (VDBG) log("getState(" + device + ")");
         try {
