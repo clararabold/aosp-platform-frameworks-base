@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51b378ae_e4e435b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2021-09-29T00:05:06Z",
+      "side": 1,
+      "message": "See note inline; I\u0027d like to avoid adding this API if possible.",
+      "revId": "b7978f5e06c73ad85d05c5fee82f336d2b743716",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c165c76_8c982266",
+        "filename": "core/api/test-current.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2021-09-29T00:05:06Z",
+      "side": 1,
+      "message": "If possible, I\u0027d like to avoid adding this to an API surface.  It looks like only one underlying test is attempting to look at wtf() details?\n\nI think it\u0027s reasonable to test wtf() behavior as part of unit tests within the OS, but I\u0027m struggling to make a case for testing it via CTS, since we don\u0027t really define our API contracts with developers in terms of \"terrible failures\".",
+      "range": {
+        "startLine": 1800,
+        "startChar": 0,
+        "endLine": 1810,
+        "endChar": 0
+      },
+      "revId": "b7978f5e06c73ad85d05c5fee82f336d2b743716",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
