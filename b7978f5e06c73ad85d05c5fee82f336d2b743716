@@ -39,6 +39,29 @@
       },
       "revId": "b7978f5e06c73ad85d05c5fee82f336d2b743716",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b04e4bfc_109c0f7d",
+        "filename": "core/java/android/os/BaseBundle.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2021-09-29T00:07:25Z",
+      "side": 1,
+      "message": "The tests you\u0027re writing here feel closer to unit tests, instead of CTS tests.  I\u0027d recommend keeping this API @hide and moving the kindofEquals() tests into a unit test suite instead.\n\n(We should really only be focusing CTS on developer-facing behavior, and this looks like more of an implementation detail of Bundles.)",
+      "range": {
+        "startLine": 436,
+        "startChar": 26,
+        "endLine": 436,
+        "endChar": 38
+      },
+      "revId": "b7978f5e06c73ad85d05c5fee82f336d2b743716",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
