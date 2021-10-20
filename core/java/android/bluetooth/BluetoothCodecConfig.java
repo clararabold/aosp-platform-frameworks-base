@@ -45,6 +45,7 @@ public final class BluetoothCodecConfig implements Parcelable {
             SOURCE_CODEC_TYPE_APTX,
             SOURCE_CODEC_TYPE_APTX_HD,
             SOURCE_CODEC_TYPE_LDAC,
+            SOURCE_CODEC_TYPE_LC3,
             SOURCE_CODEC_TYPE_MAX,
             SOURCE_CODEC_TYPE_INVALID
     })
@@ -67,7 +68,10 @@ public final class BluetoothCodecConfig implements Parcelable {
     public static final int SOURCE_CODEC_TYPE_LDAC = 4;
 
     @UnsupportedAppUsage
-    public static final int SOURCE_CODEC_TYPE_MAX = 5;
+    public static final int SOURCE_CODEC_TYPE_LC3 = 5;
+
+    @UnsupportedAppUsage
+    public static final int SOURCE_CODEC_TYPE_MAX = 6;
 
     @UnsupportedAppUsage
     public static final int SOURCE_CODEC_TYPE_INVALID = 1000 * 1000;
@@ -99,7 +103,11 @@ public final class BluetoothCodecConfig implements Parcelable {
             SAMPLE_RATE_88200,
             SAMPLE_RATE_96000,
             SAMPLE_RATE_176400,
-            SAMPLE_RATE_192000
+            SAMPLE_RATE_192000,
+            SAMPLE_RATE_8000,
+            SAMPLE_RATE_16000,
+            SAMPLE_RATE_24000,
+            SAMPLE_RATE_32000
     })
     @Retention(RetentionPolicy.SOURCE)
     public @interface SampleRate {}
@@ -125,6 +133,17 @@ public final class BluetoothCodecConfig implements Parcelable {
     @UnsupportedAppUsage
     public static final int SAMPLE_RATE_192000 = 0x1 << 5;
 
+    @UnsupportedAppUsage
+    public static final int SAMPLE_RATE_8000 = 0x1 << 6;
+
+    @UnsupportedAppUsage
+    public static final int SAMPLE_RATE_16000 = 0x1 << 7;
+
+    @UnsupportedAppUsage
+    public static final int SAMPLE_RATE_24000 = 0x1 << 8;
+
+    @UnsupportedAppUsage
+    public static final int SAMPLE_RATE_32000 = 0x1 << 9;
 
     /** @hide */
     @IntDef(prefix = "BITS_PER_SAMPLE_", value = {
@@ -288,6 +307,18 @@ public final class BluetoothCodecConfig implements Parcelable {
         if ((mSampleRate & SAMPLE_RATE_192000) != 0) {
             sampleRateStr = appendCapabilityToString(sampleRateStr, "192000");
         }
+        if ((mSampleRate & SAMPLE_RATE_8000) != 0) {
+            sampleRateStr = appendCapabilityToString(sampleRateStr, "8000");
+        }
+        if ((mSampleRate & SAMPLE_RATE_16000) != 0) {
+            sampleRateStr = appendCapabilityToString(sampleRateStr, "16000");
+        }
+        if ((mSampleRate & SAMPLE_RATE_24000) != 0) {
+            sampleRateStr = appendCapabilityToString(sampleRateStr, "24000");
+        }
+        if ((mSampleRate & SAMPLE_RATE_32000) != 0) {
+            sampleRateStr = appendCapabilityToString(sampleRateStr, "32000");
+        }
 
         String bitsPerSampleStr = null;
         if (mBitsPerSample == BITS_PER_SAMPLE_NONE) {
@@ -402,6 +433,8 @@ public final class BluetoothCodecConfig implements Parcelable {
                 return "aptX HD";
             case SOURCE_CODEC_TYPE_LDAC:
                 return "LDAC";
+            case SOURCE_CODEC_TYPE_LC3:
+                return "LC3";
             case SOURCE_CODEC_TYPE_INVALID:
                 return "INVALID CODEC";
             default:
@@ -648,6 +681,7 @@ public final class BluetoothCodecConfig implements Parcelable {
         switch (mCodecType) {
             case SOURCE_CODEC_TYPE_AAC:
             case SOURCE_CODEC_TYPE_LDAC:
+            case SOURCE_CODEC_TYPE_LC3:
                 if (mCodecSpecific1 != other.mCodecSpecific1) {
                     return false;
                 }
