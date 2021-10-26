@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3fd7129_b435cb26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871820
+      },
+      "writtenOn": "2021-10-26T00:42:07Z",
+      "side": 1,
+      "message": "Hey Bernado, I just had this CL drafted; so we can include it on our tomorrow\u0027s meeting. I haven\u0027t run any test yet, just want to show you what kind of change I was going to make.",
+      "revId": "e0ed3aefbf842acaa0725244a24bc8e3c86c11f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9107c7d4_2d31b322",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4153,
+      "author": {
+        "id": 1871820
+      },
+      "writtenOn": "2021-10-26T00:42:07Z",
+      "side": 1,
+      "message": "Not sure if RuntimeException is the best fit here, I am using it as the original only throws such type of exception",
+      "revId": "e0ed3aefbf842acaa0725244a24bc8e3c86c11f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5baf590a_b82b60d5",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4198,
+      "author": {
+        "id": 1871820
+      },
+      "writtenOn": "2021-10-26T00:42:07Z",
+      "side": 1,
+      "message": "I found the original behavior problematic as it does not check the actual deserialized value\u0027s class against the class name on the wire. I.e. One can writeString(\u003cfoo_classname\u003e) and write bar_serializable over the wire, and won\u0027t trigger exceptions. I don\u0027t think that would be designed behavior.\n\nI am not seeing this to introduce security vulnerability at the moment, but I figured we might as well fix it.",
+      "range": {
+        "startLine": 4198,
+        "startChar": 24,
+        "endLine": 4198,
+        "endChar": 49
+      },
+      "revId": "e0ed3aefbf842acaa0725244a24bc8e3c86c11f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba753bf_fb03a158",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4205,
+      "author": {
+        "id": 1871820
+      },
+      "writtenOn": "2021-10-26T00:42:07Z",
+      "side": 1,
+      "message": "This is the original behavior that it casts the object into the Serializable. Ideally we could make it more restrictive by cast it into clazz, but that would conflict with the existing public API `public Serializable readSerializable` which expects return value as Serializable",
+      "revId": "e0ed3aefbf842acaa0725244a24bc8e3c86c11f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
