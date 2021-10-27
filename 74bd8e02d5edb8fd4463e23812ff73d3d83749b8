@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14733d6f_b5cd77e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871820
+      },
+      "writtenOn": "2021-10-27T02:11:04Z",
+      "side": 1,
+      "message": "Finally pushed the changes, turned out last CL wasn\u0027t working; as we cannot check clazz in resolveClass(). \n\nThis patchset is tested, and worked fine.",
+      "revId": "74bd8e02d5edb8fd4463e23812ff73d3d83749b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e7cab54_3b370415",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 4169,
+      "author": {
+        "id": 1871820
+      },
+      "writtenOn": "2021-10-27T02:11:04Z",
+      "side": 1,
+      "message": "As pointed out in Line #4179, this behavior is not consistent with super.resolveClass(). As it defaulting to bootclassloader. I think we either should change line #4179, or change it here to default as `VMStack.getClosestUserClassLoader()`. I do not think it would make sense to use `VMStack.getClosestUserClassLoader()` though.",
+      "revId": "74bd8e02d5edb8fd4463e23812ff73d3d83749b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9065a343_45039902",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 4179,
+      "author": {
+        "id": 1871820
+      },
+      "writtenOn": "2021-10-27T02:11:04Z",
+      "side": 1,
+      "message": "We could not check the class here, ad resolveClass will be invoked many times during deserialization; i.e. If a Serializable class contains non pojo fields, resolveClass will be used to resolve the class of the fields.\n\nHence I kept the original classname string on the wire, and used that to check the class.",
+      "range": {
+        "startLine": 4179,
+        "startChar": 35,
+        "endLine": 4179,
+        "endChar": 47
+      },
+      "revId": "74bd8e02d5edb8fd4463e23812ff73d3d83749b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90fa780e_c38c851f",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 4188,
+      "author": {
+        "id": 1871820
+      },
+      "writtenOn": "2021-10-27T02:11:04Z",
+      "side": 1,
+      "message": "This behavior is not desired imho, i think ideally if the readSerializable() is called without a loader, we should use getClass.getClassLoader() to resolve. Which is consistent with readParcelable.\n\nI would like a 2nd opinion on this, and I am not sure if that would break things.",
+      "revId": "74bd8e02d5edb8fd4463e23812ff73d3d83749b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

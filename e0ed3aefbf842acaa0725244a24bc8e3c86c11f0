@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c08ed6bb_a722724c",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4153,
+      "author": {
+        "id": 1871820
+      },
+      "writtenOn": "2021-10-27T02:11:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9107c7d4_2d31b322",
+      "revId": "e0ed3aefbf842acaa0725244a24bc8e3c86c11f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5baf590a_b82b60d5",
@@ -58,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d20f10e_3d809166",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4198,
+      "author": {
+        "id": 1871820
+      },
+      "writtenOn": "2021-10-27T02:11:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5baf590a_b82b60d5",
+      "range": {
+        "startLine": 4198,
+        "startChar": 24,
+        "endLine": 4198,
+        "endChar": 49
+      },
+      "revId": "e0ed3aefbf842acaa0725244a24bc8e3c86c11f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cba753bf_fb03a158",
@@ -71,6 +113,24 @@
       "writtenOn": "2021-10-26T00:42:07Z",
       "side": 1,
       "message": "This is the original behavior that it casts the object into the Serializable. Ideally we could make it more restrictive by cast it into clazz, but that would conflict with the existing public API `public Serializable readSerializable` which expects return value as Serializable",
+      "revId": "e0ed3aefbf842acaa0725244a24bc8e3c86c11f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e5a358_c2c8966d",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4205,
+      "author": {
+        "id": 1871820
+      },
+      "writtenOn": "2021-10-27T02:11:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cba753bf_fb03a158",
       "revId": "e0ed3aefbf842acaa0725244a24bc8e3c86c11f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
