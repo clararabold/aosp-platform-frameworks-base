@@ -18,6 +18,172 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c0ee779_6475a8e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2021-10-28T13:50:43Z",
+      "side": 1,
+      "message": "Very tricky CL, thanks for taking such care of the details and pointing out the reasoning for your decisions.",
+      "revId": "74bd8e02d5edb8fd4463e23812ff73d3d83749b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2f9fc2c_ef68a8d0",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2443,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2021-10-28T13:50:43Z",
+      "side": 1,
+      "message": "BadParcelableException",
+      "range": {
+        "startLine": 2443,
+        "startChar": 22,
+        "endLine": 2443,
+        "endChar": 38
+      },
+      "revId": "74bd8e02d5edb8fd4463e23812ff73d3d83749b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb9be984_1f88fba3",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 3913,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2021-10-28T13:50:43Z",
+      "side": 1,
+      "message": "Remove this line",
+      "revId": "74bd8e02d5edb8fd4463e23812ff73d3d83749b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f085498e_bb5dfdd5",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 4118,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2021-10-28T13:50:43Z",
+      "side": 1,
+      "message": "Fits in one line",
+      "range": {
+        "startLine": 4117,
+        "startChar": 8,
+        "endLine": 4118,
+        "endChar": 40
+      },
+      "revId": "74bd8e02d5edb8fd4463e23812ff73d3d83749b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e7cfe73_80163274",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 4118,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2021-10-28T13:50:43Z",
+      "side": 1,
+      "message": "/* loader */ null",
+      "range": {
+        "startLine": 4118,
+        "startChar": 16,
+        "endLine": 4118,
+        "endChar": 20
+      },
+      "revId": "74bd8e02d5edb8fd4463e23812ff73d3d83749b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "596c979d_68a8c263",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 4132,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2021-10-28T13:50:43Z",
+      "side": 1,
+      "message": "Our goal is to deprecate this type of API (without class parameter) in next CLs, so it wouldn\u0027t make sense to introduce it here.",
+      "range": {
+        "startLine": 4121,
+        "startChar": 4,
+        "endLine": 4132,
+        "endChar": 5
+      },
+      "revId": "74bd8e02d5edb8fd4463e23812ff73d3d83749b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e9f0ab6_6cd0bd5f",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 4144,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2021-10-28T13:50:43Z",
+      "side": 1,
+      "message": "Fits in one line",
+      "range": {
+        "startLine": 4143,
+        "startChar": 4,
+        "endLine": 4144,
+        "endChar": 38
+      },
+      "revId": "74bd8e02d5edb8fd4463e23812ff73d3d83749b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "359b1267_068c15b2",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 4150,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2021-10-28T13:50:43Z",
+      "side": 1,
+      "message": "Can you add javadoc explaining @param clazz, similar to readParcelable()",
+      "revId": "74bd8e02d5edb8fd4463e23812ff73d3d83749b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e7cab54_3b370415",
@@ -31,6 +197,47 @@
       "writtenOn": "2021-10-27T02:11:04Z",
       "side": 1,
       "message": "As pointed out in Line #4179, this behavior is not consistent with super.resolveClass(). As it defaulting to bootclassloader. I think we either should change line #4179, or change it here to default as `VMStack.getClosestUserClassLoader()`. I do not think it would make sense to use `VMStack.getClosestUserClassLoader()` though.",
+      "revId": "74bd8e02d5edb8fd4463e23812ff73d3d83749b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c02f9a37_e9888f22",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 4169,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2021-10-28T13:50:43Z",
+      "side": 1,
+      "message": "1. Put this inside the if below to avoid reflection if clazz \u003d null\n2. Move L4165-4166 to after the if (inside the try), so we can avoid calling createByteArray() if we know the class on the payload is not allowed.",
+      "range": {
+        "startLine": 4168,
+        "startChar": 12,
+        "endLine": 4169,
+        "endChar": 75
+      },
+      "revId": "74bd8e02d5edb8fd4463e23812ff73d3d83749b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6753b659_a161887d",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 4169,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2021-10-28T13:50:43Z",
+      "side": 1,
+      "message": "(PTAL at comment on L4188 first)\n\nI think it makes sense to use VMStack.getClosestUserClassLoader() for this CL first, with a clear comment on top saying that that\u0027s the default behavior of ObjectInputStream.\n\nAlso, note that that default behavior also takes care of primitive types (http://cs/android/libcore/ojluni/src/main/java/java/io/ObjectInputStream.java;l\u003d685;rcl\u003d4d2dfc707484dce286db2a9492bc173a2c685f2b), however I think that would only be used when the fields are being reconstructed for serializable objects, since any primitive passed to writeSerializable() would be boxed and converted to object.",
+      "parentUuid": "8e7cab54_3b370415",
       "revId": "74bd8e02d5edb8fd4463e23812ff73d3d83749b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -58,6 +265,53 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ad4572_9932c280",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 4179,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2021-10-28T13:50:43Z",
+      "side": 1,
+      "message": "If it weren\u0027t for b/110252929, we could use set a filter with ObjectInputStream.setObjectInputFilter() (https://docs.oracle.com/javase/9/docs/api/java/io/ObjectInputStream.html#setObjectInputFilter-java.io.ObjectInputFilter-) and query the depth (https://docs.oracle.com/javase/9/docs/api/java/io/ObjectInputFilter.FilterInfo.html#depth--), but meh.",
+      "parentUuid": "9065a343_45039902",
+      "range": {
+        "startLine": 4179,
+        "startChar": 35,
+        "endLine": 4179,
+        "endChar": 47
+      },
+      "revId": "74bd8e02d5edb8fd4463e23812ff73d3d83749b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f521bb0a_ec9aa9d6",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 4186,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2021-10-28T13:50:43Z",
+      "side": 1,
+      "message": "return Objects.requireNonNull(c);\n\n(Let\u0027s make this code clear - forName() doesn\u0027t return null)",
+      "range": {
+        "startLine": 4184,
+        "startChar": 24,
+        "endLine": 4186,
+        "endChar": 25
+      },
+      "revId": "74bd8e02d5edb8fd4463e23812ff73d3d83749b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90fa780e_c38c851f",
@@ -71,6 +325,24 @@
       "writtenOn": "2021-10-27T02:11:04Z",
       "side": 1,
       "message": "This behavior is not desired imho, i think ideally if the readSerializable() is called without a loader, we should use getClass.getClassLoader() to resolve. Which is consistent with readParcelable.\n\nI would like a 2nd opinion on this, and I am not sure if that would break things.",
+      "revId": "74bd8e02d5edb8fd4463e23812ff73d3d83749b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ac12d0_1d43e6c6",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 4188,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2021-10-28T13:50:43Z",
+      "side": 1,
+      "message": "What\u0027s the reason for this change? Is it only for consistency? \n\nIf it\u0027s only for consistency, I\u0027m not opposed to it, but one can make the argument that after calling readSerializable() you expect serializable semantics, hence defering to super. \n\nAnyway, if you want to push for this, I think a separate CL is better. In case of breaking changes it\u0027s easier to revert and also brings attention of everyone to your case.",
+      "parentUuid": "90fa780e_c38c851f",
       "revId": "74bd8e02d5edb8fd4463e23812ff73d3d83749b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
