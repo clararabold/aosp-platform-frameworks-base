@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fd887dd_00723139",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 4182,
+      "author": {
+        "id": 1871820
+      },
+      "writtenOn": "2021-10-28T19:04:06Z",
+      "side": 1,
+      "message": "Just to note that the reason we have to do the check **after** the deserialization was:\n\nThe original behavior uses `VMStack.getClosestUserClassLoader()` to resolve classes when loader is null, and Parcel.class cannot call `getClosestUserClassLoader` due to the @hide in `getClosestUserClassLoader` method (libcore). To preserve the behavior, I had to implement it this way.\n\nBut imho, it does not make sense to use `getClosestUserClassLoader` for resolving class here at the first place, because:\n\n1. It is inconsistent with readParcelable, as the default classLoader is BootClassLoader (getClass().getClassLoader()). See https://docs.google.com/presentation/d/12XbcaOJzi2aD27efKy4XDZ3OM44U3Q812rykUFVbhOo/edit#slide\u003did.gdfb13ef228_1_29\n2. Doing so introduces unwanted behavior, i.e. when this code executed in system_server V.s in app, different classLoader will be used. This introduces inconsistency across process, and has been one of a major piece in the novel exploit: https://docs.google.com/presentation/d/12XbcaOJzi2aD27efKy4XDZ3OM44U3Q812rykUFVbhOo/edit#slide\u003did.gdfb13ef228_1_40\n\nHence I am planning changing it in the next CL, to default using BootClassLoader when loader is not provided.",
+      "revId": "79854132aedd151b7facc9d56a43d1737e22bcec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
