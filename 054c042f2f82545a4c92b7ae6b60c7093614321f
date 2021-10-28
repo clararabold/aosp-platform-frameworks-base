@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f2affb7_88e53b4b",
+        "filename": "telephony/java/android/telephony/SignalStrengthUpdateRequest.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2021-10-28T18:41:45Z",
+      "side": 1,
+      "message": "This looks like we\u0027re fixing a bug that\u0027s present in S. Would it be a good idea to split this out into separate patch in case we want to CP it in the future?",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 57
+      },
+      "revId": "054c042f2f82545a4c92b7ae6b60c7093614321f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
