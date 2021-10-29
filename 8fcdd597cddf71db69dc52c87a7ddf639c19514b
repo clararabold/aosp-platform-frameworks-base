@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e88745f_ba8e9de1",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 4129,
+      "author": {
+        "id": 1871820
+      },
+      "writtenOn": "2021-10-29T14:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c383c99_34c44040",
+      "range": {
+        "startLine": 4129,
+        "startChar": 12,
+        "endLine": 4129,
+        "endChar": 13
+      },
+      "revId": "8fcdd597cddf71db69dc52c87a7ddf639c19514b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c422abb_9575e3e8",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-29T10:58:52Z",
       "side": 1,
       "message": "-\u003e \n  T extends Serializable\n\nSince we\u0027re making the check below (clazz !\u003d null \u0026\u0026 !Serializable.class.isAssignableFrom(clazz))",
+      "range": {
+        "startLine": 4138,
+        "startChar": 13,
+        "endLine": 4138,
+        "endChar": 14
+      },
+      "revId": "8fcdd597cddf71db69dc52c87a7ddf639c19514b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e76e5c9_28ab15c8",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 4138,
+      "author": {
+        "id": 1871820
+      },
+      "writtenOn": "2021-10-29T14:46:58Z",
+      "side": 1,
+      "message": "We cannot change this one, as this is being used in readValue(, Class\u003cT\u003e clazz).",
+      "parentUuid": "9c422abb_9575e3e8",
       "range": {
         "startLine": 4138,
         "startChar": 13,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8338a327_90b1d4dc",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 4158,
+      "author": {
+        "id": 1871820
+      },
+      "writtenOn": "2021-10-29T14:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9785ffe_af2a58e2",
+      "range": {
+        "startLine": 4157,
+        "startChar": 16,
+        "endLine": 4158,
+        "endChar": 68
+      },
+      "revId": "8fcdd597cddf71db69dc52c87a7ddf639c19514b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50932743_71a354ac",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-10-29T10:58:52Z",
       "side": 1,
       "message": "Say \u0027why\u0027 instead of \u0027what\u0027 (because we don\u0027t know how ObjectInputStream will resolve the class and we  hook up to that, afaict)",
+      "range": {
+        "startLine": 4181,
+        "startChar": 16,
+        "endLine": 4182,
+        "endChar": 43
+      },
+      "revId": "8fcdd597cddf71db69dc52c87a7ddf639c19514b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a671b313_6f53358a",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 4182,
+      "author": {
+        "id": 1871820
+      },
+      "writtenOn": "2021-10-29T14:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50932743_71a354ac",
       "range": {
         "startLine": 4181,
         "startChar": 16,
