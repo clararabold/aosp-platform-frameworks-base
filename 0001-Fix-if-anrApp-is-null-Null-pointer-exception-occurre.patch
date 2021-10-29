@@ -1,0 +1,28 @@
+From a3a2ea9c18634d47395aba1772a783e70d17ab97 Mon Sep 17 00:00:00 2001
+From: wangchende <wangchende@allwinnertech.com>
+Date: Fri, 29 Oct 2021 17:08:55 +0800
+Subject: [PATCH] Fix: if anrApp is null, Null pointer exception occurred, Anr
+ trace capture failed
+
+Bug: 204520514
+Change-Id: I9cef64418ff9d24c884b513c672185e924dd8817
+---
+ services/core/java/com/android/server/wm/ActivityRecord.java | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/services/core/java/com/android/server/wm/ActivityRecord.java b/services/core/java/com/android/server/wm/ActivityRecord.java
+index 308df2f4e9a0..cec8c2233aca 100644
+--- a/services/core/java/com/android/server/wm/ActivityRecord.java
++++ b/services/core/java/com/android/server/wm/ActivityRecord.java
+@@ -6087,7 +6087,7 @@ final class ActivityRecord extends WindowToken implements WindowManagerService.A
+         }
+ 
+         if (windowFromSameProcessAsActivity) {
+-            return mAtmService.mAmInternal.inputDispatchingTimedOut(anrApp.mOwner,
++            return mAtmService.mAmInternal.inputDispatchingTimedOut(appApp != null ? anrApp.mOwner : null,
+                     anrActivity.shortComponentName, anrActivity.info.applicationInfo,
+                     shortComponentName, app, false, reason);
+         } else {
+-- 
+2.29.0
+
