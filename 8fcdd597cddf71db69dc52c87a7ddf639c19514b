@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c383c99_34c44040",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 4129,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2021-10-29T10:58:52Z",
+      "side": 1,
+      "message": "-\u003e \n  T extends Serializable\n\nSince we\u0027re making the check below (clazz !\u003d null \u0026\u0026 !Serializable.class.isAssignableFrom(clazz))\n\n(I think we missed this for parcelable in aosp/1832336 after you addressed Steven\u0027s comment about failing early)",
+      "range": {
+        "startLine": 4129,
+        "startChar": 12,
+        "endLine": 4129,
+        "endChar": 13
+      },
+      "revId": "8fcdd597cddf71db69dc52c87a7ddf639c19514b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c422abb_9575e3e8",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 4138,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2021-10-29T10:58:52Z",
+      "side": 1,
+      "message": "-\u003e \n  T extends Serializable\n\nSince we\u0027re making the check below (clazz !\u003d null \u0026\u0026 !Serializable.class.isAssignableFrom(clazz))",
+      "range": {
+        "startLine": 4138,
+        "startChar": 13,
+        "endLine": 4138,
+        "endChar": 14
+      },
+      "revId": "8fcdd597cddf71db69dc52c87a7ddf639c19514b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9785ffe_af2a58e2",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 4158,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2021-10-29T10:58:52Z",
+      "side": 1,
+      "message": "Should probably say \u0027why\u0027 instead of \u0027what\u0027 (because in this case we know how ObjectInputStream will resolve the class)",
+      "range": {
+        "startLine": 4157,
+        "startChar": 16,
+        "endLine": 4158,
+        "endChar": 68
+      },
+      "revId": "8fcdd597cddf71db69dc52c87a7ddf639c19514b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50932743_71a354ac",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 4182,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2021-10-29T10:58:52Z",
+      "side": 1,
+      "message": "Say \u0027why\u0027 instead of \u0027what\u0027 (because we don\u0027t know how ObjectInputStream will resolve the class and we  hook up to that, afaict)",
+      "range": {
+        "startLine": 4181,
+        "startChar": 16,
+        "endLine": 4182,
+        "endChar": 43
+      },
+      "revId": "8fcdd597cddf71db69dc52c87a7ddf639c19514b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
