@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c465651d_1ffb705d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-11-01T19:37:04Z",
+      "side": 1,
+      "message": "Hao asked me to review as well, overall looks good!",
+      "revId": "ec4b60c1ad5f6ba683f3e8e018f1f72ed3374310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab68f313_dad2e15b",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 4110,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-11-01T19:37:04Z",
+      "side": 1,
+      "message": "will we deprecate methods w/o class loaders ever? or any effort to limit their use?",
+      "range": {
+        "startLine": 4110,
+        "startChar": 0,
+        "endLine": 4110,
+        "endChar": 65
+      },
+      "revId": "ec4b60c1ad5f6ba683f3e8e018f1f72ed3374310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00832519_7ba1dc79",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 4155,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-11-01T19:37:04Z",
+      "side": 1,
+      "message": "nit: given L4131 `Objects.requireNonNull(clazz);`, should we also be asserting that the classloader is non-null anywhere?",
+      "range": {
+        "startLine": 4155,
+        "startChar": 16,
+        "endLine": 4155,
+        "endChar": 47
+      },
+      "revId": "ec4b60c1ad5f6ba683f3e8e018f1f72ed3374310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c22d638_27817e31",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 4184,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-11-01T19:37:04Z",
+      "side": 1,
+      "message": "We can always construct a custom classloader that will only allow clazz (+ some subclasses) to be read from the parcelable. However, in this case, we have already read the object and potentially allowed some code to execute that we didn\u0027t intend.\n\nMy question is: rather than allowing this, would it be possible to provide an easy way to construct the right classloader? If everyone always passes in a classloader (which should be possible), we have must stronger security guarantees.",
+      "range": {
+        "startLine": 4182,
+        "startChar": 0,
+        "endLine": 4184,
+        "endChar": 37
+      },
+      "revId": "ec4b60c1ad5f6ba683f3e8e018f1f72ed3374310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

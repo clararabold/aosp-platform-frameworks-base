@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfaa9471_0425774d",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 4142,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-11-01T19:37:04Z",
+      "side": 0,
+      "message": "nit: I am missing some context, but this is a change in behavior - we no longer require the superclass to resolve the class if the custom classloader doesn\u0027t resolve it. This makes sense from a security behavior, but are we sure this is a compatible behavior?",
+      "range": {
+        "startLine": 4140,
+        "startChar": 0,
+        "endLine": 4142,
+        "endChar": 25
+      },
+      "revId": "d6f306117ae252763093b5ecdf013e47364503a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
