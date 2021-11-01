@@ -22,6 +22,30 @@
       },
       "revId": "054c042f2f82545a4c92b7ae6b60c7093614321f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebcdd290_b43d6469",
+        "filename": "telephony/java/android/telephony/SignalStrengthUpdateRequest.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2021-11-01T23:16:40Z",
+      "side": 1,
+      "message": "I will file a separate CL if we have chance to CP to S (it is very unlikely for now:-). The only support client is the Bluetooth case which has no plan to switch to our new API (that\u0027s why we have to do it by ourselves in this topic).",
+      "parentUuid": "7f2affb7_88e53b4b",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 57
+      },
+      "revId": "054c042f2f82545a4c92b7ae6b60c7093614321f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
