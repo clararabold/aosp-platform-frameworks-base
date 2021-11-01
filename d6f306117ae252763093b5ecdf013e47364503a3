@@ -22,6 +22,30 @@
       },
       "revId": "d6f306117ae252763093b5ecdf013e47364503a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d0b8061_ff499529",
+        "filename": "core/java/android/os/Parcel.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 4142,
+      "author": {
+        "id": 1871820
+      },
+      "writtenOn": "2021-11-01T20:44:25Z",
+      "side": 0,
+      "message": "It should be the same behavior as before, as Class.forName should never return null, if not able to find a class, it would throw a ClassNotFound exception.",
+      "parentUuid": "dfaa9471_0425774d",
+      "range": {
+        "startLine": 4140,
+        "startChar": 0,
+        "endLine": 4142,
+        "endChar": 25
+      },
+      "revId": "d6f306117ae252763093b5ecdf013e47364503a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
