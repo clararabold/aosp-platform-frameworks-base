@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49fc49fe_015d08e5",
+        "filename": "core/res/AndroidManifest.xml",
+        "patchSetId": 7
+      },
+      "lineNbr": 2399,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2021-11-03T18:43:18Z",
+      "side": 1,
+      "message": "Right. I just notice this pattern. Let\u0027s keep the original permission name. \nThanks",
+      "parentUuid": "f6deb1a6_b87793fa",
+      "range": {
+        "startLine": 2399,
+        "startChar": 49,
+        "endLine": 2399,
+        "endChar": 87
+      },
+      "revId": "054c042f2f82545a4c92b7ae6b60c7093614321f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f2affb7_88e53b4b",
