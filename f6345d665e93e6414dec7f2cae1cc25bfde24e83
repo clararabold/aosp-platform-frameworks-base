@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b25929_63007564",
+        "filename": "core/res/res/values/config.xml",
+        "patchSetId": 7
+      },
+      "lineNbr": 3312,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2021-11-08T23:01:26Z",
+      "side": 1,
+      "message": "nits: remove this empty line if you have to push another patch.",
+      "revId": "f6345d665e93e6414dec7f2cae1cc25bfde24e83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
