@@ -143,6 +143,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddb27121_72aed691",
+        "filename": "core/res/res/values/config.xml",
+        "patchSetId": 7
+      },
+      "lineNbr": 3203,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2021-11-09T19:03:59Z",
+      "side": 1,
+      "message": "Since AP is the authoritative source, once a value has been set in the modem, without the \"default\" there\u0027s no way to \"undo\" a forced setting. So this \"default\" value gets stored in Subscription DB as \"default\", which then sets whatever the calculated \"default\" is to the modem. This value is included in the calculation of the resolved \"Default\" value. Of course, I haven\u0027t written that calculation code yet since it isn\u0027t set in subscription DB, but instead it\u0027s calculated and sent to the modem at the time the SIM is loaded.\n\nAlso in the design doc, see the table in \"Mapping of Subscription Setting to Usage Setting\". This is the value referred to as \"system default\".",
+      "parentUuid": "d1c0b65b_626eab85",
+      "range": {
+        "startLine": 3199,
+        "startChar": 1,
+        "endLine": 3203,
+        "endChar": 20
+      },
+      "revId": "f6345d665e93e6414dec7f2cae1cc25bfde24e83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "66b25929_63007564",
