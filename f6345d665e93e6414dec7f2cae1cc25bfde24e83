@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "84b0cc36_2383720b",
+        "filename": "core/res/res/values/config.xml",
+        "patchSetId": 7
+      },
+      "lineNbr": 3196,
+      "author": {
+        "id": 1112039
+      },
+      "writtenOn": "2021-11-09T18:46:50Z",
+      "side": 1,
+      "message": "specify default behavior? as 1 is a magic numer",
+      "range": {
+        "startLine": 3196,
+        "startChar": 33,
+        "endLine": 3196,
+        "endChar": 71
+      },
+      "revId": "f6345d665e93e6414dec7f2cae1cc25bfde24e83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8333ffa8_a37f549e",
+        "filename": "core/res/res/values/config.xml",
+        "patchSetId": 7
+      },
+      "lineNbr": 3203,
+      "author": {
+        "id": 1112039
+      },
+      "writtenOn": "2021-11-09T18:46:50Z",
+      "side": 1,
+      "message": "why do we need this as a config",
+      "range": {
+        "startLine": 3199,
+        "startChar": 1,
+        "endLine": 3203,
+        "endChar": 20
+      },
+      "revId": "f6345d665e93e6414dec7f2cae1cc25bfde24e83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "66b25929_63007564",
