@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5788649e_f66841ef",
+        "filename": "core/res/res/values/config.xml",
+        "patchSetId": 7
+      },
+      "lineNbr": 3193,
+      "author": {
+        "id": 1112039
+      },
+      "writtenOn": "2021-11-09T19:22:35Z",
+      "side": 1,
+      "message": "please add a comment that a voice centric device will not stick to a plmn where IMS registration or voice support fails and same way a data centric device will continur to provide NR or LTE even if IMS or voice service fails. It will be good to specify at the 3 interfaces, HAL, API and the config",
+      "range": {
+        "startLine": 3193,
+        "startChar": 30,
+        "endLine": 3193,
+        "endChar": 60
+      },
+      "revId": "f6345d665e93e6414dec7f2cae1cc25bfde24e83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84b0cc36_2383720b",
         "filename": "core/res/res/values/config.xml",
         "patchSetId": 7
@@ -157,6 +180,30 @@
       "side": 1,
       "message": "Since AP is the authoritative source, once a value has been set in the modem, without the \"default\" there\u0027s no way to \"undo\" a forced setting. So this \"default\" value gets stored in Subscription DB as \"default\", which then sets whatever the calculated \"default\" is to the modem. This value is included in the calculation of the resolved \"Default\" value. Of course, I haven\u0027t written that calculation code yet since it isn\u0027t set in subscription DB, but instead it\u0027s calculated and sent to the modem at the time the SIM is loaded.\n\nAlso in the design doc, see the table in \"Mapping of Subscription Setting to Usage Setting\". This is the value referred to as \"system default\".",
       "parentUuid": "d1c0b65b_626eab85",
+      "range": {
+        "startLine": 3199,
+        "startChar": 1,
+        "endLine": 3203,
+        "endChar": 20
+      },
+      "revId": "f6345d665e93e6414dec7f2cae1cc25bfde24e83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8af79b_ed85579b",
+        "filename": "core/res/res/values/config.xml",
+        "patchSetId": 7
+      },
+      "lineNbr": 3203,
+      "author": {
+        "id": 1112039
+      },
+      "writtenOn": "2021-11-09T19:22:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ddb27121_72aed691",
       "range": {
         "startLine": 3199,
         "startChar": 1,
