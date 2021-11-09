@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f35f42a4_5663495c",
+        "filename": "core/res/res/values/config.xml",
+        "patchSetId": 7
+      },
+      "lineNbr": 3196,
+      "author": {
+        "id": 1112039
+      },
+      "writtenOn": "2021-11-09T18:56:14Z",
+      "side": 1,
+      "message": "I mean, add to the documentation that default value set is VOICE CENTRIC",
+      "parentUuid": "49efe367_9c1ab619",
+      "range": {
+        "startLine": 3196,
+        "startChar": 33,
+        "endLine": 3196,
+        "endChar": 71
+      },
+      "revId": "f6345d665e93e6414dec7f2cae1cc25bfde24e83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8333ffa8_a37f549e",
         "filename": "core/res/res/values/config.xml",
         "patchSetId": 7
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "See above.",
       "parentUuid": "8333ffa8_a37f549e",
+      "range": {
+        "startLine": 3199,
+        "startChar": 1,
+        "endLine": 3203,
+        "endChar": 20
+      },
+      "revId": "f6345d665e93e6414dec7f2cae1cc25bfde24e83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c0b65b_626eab85",
+        "filename": "core/res/res/values/config.xml",
+        "patchSetId": 7
+      },
+      "lineNbr": 3203,
+      "author": {
+        "id": 1112039
+      },
+      "writtenOn": "2021-11-09T18:56:14Z",
+      "side": 1,
+      "message": "Not clear to me from the design doc why default_usage_setting is needed. Let me know if you want to discuss it in doc or here",
+      "parentUuid": "7c152d7a_65706042",
       "range": {
         "startLine": 3199,
         "startChar": 1,
