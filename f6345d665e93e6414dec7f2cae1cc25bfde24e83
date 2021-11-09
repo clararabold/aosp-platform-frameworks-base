@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49efe367_9c1ab619",
+        "filename": "core/res/res/values/config.xml",
+        "patchSetId": 7
+      },
+      "lineNbr": 3196,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2021-11-09T18:49:32Z",
+      "side": 1,
+      "message": "We spent a lot of time discussing this. Please refer back to the design doc?\n\ngo/android-data-centric-dd\n\nDetailed Design -\u003e Device Configuration\n\nOther than minor name changes to the properties, this is copied directly from that design doc.",
+      "parentUuid": "84b0cc36_2383720b",
+      "range": {
+        "startLine": 3196,
+        "startChar": 33,
+        "endLine": 3196,
+        "endChar": 71
+      },
+      "revId": "f6345d665e93e6414dec7f2cae1cc25bfde24e83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8333ffa8_a37f549e",
         "filename": "core/res/res/values/config.xml",
         "patchSetId": 7
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-09T18:46:50Z",
       "side": 1,
       "message": "why do we need this as a config",
+      "range": {
+        "startLine": 3199,
+        "startChar": 1,
+        "endLine": 3203,
+        "endChar": 20
+      },
+      "revId": "f6345d665e93e6414dec7f2cae1cc25bfde24e83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c152d7a_65706042",
+        "filename": "core/res/res/values/config.xml",
+        "patchSetId": 7
+      },
+      "lineNbr": 3203,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2021-11-09T18:49:32Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "8333ffa8_a37f549e",
       "range": {
         "startLine": 3199,
         "startChar": 1,
