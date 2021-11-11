@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9c4614e_fe983cfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-11-11T03:10:15Z",
+      "side": 1,
+      "message": "Is there a reason we can\u0027t remove mUseBpfStats instead?",
+      "revId": "be7559ba960483e92ea51ec07771d3eb9c6b7b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
