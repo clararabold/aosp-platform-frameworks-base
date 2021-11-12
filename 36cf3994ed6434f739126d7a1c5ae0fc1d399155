@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d801231_c75000a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2021-11-12T17:58:28Z",
+      "side": 1,
+      "message": "PS4: Mention OS version in deprecation message.",
+      "revId": "36cf3994ed6434f739126d7a1c5ae0fc1d399155",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
