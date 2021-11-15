@@ -16,6 +16,23 @@
       "message": "Hi!\n\nis there some reason for having at hard-coded? I think it\u0027s good for customization to have overlayable array for the icons.",
       "revId": "d3a100367f6dc9d7d98bb02253a894908954ce04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe5dd31_d9ebf574",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1044446
+      },
+      "writtenOn": "2021-11-15T19:19:54Z",
+      "side": 1,
+      "message": "CR+1 for resources",
+      "revId": "d3a100367f6dc9d7d98bb02253a894908954ce04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
