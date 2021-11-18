@@ -69,6 +69,8 @@ public class ConsumerIrService extends IConsumerIrService.Stub {
 
     @Override
     public void transmit(String packageName, int carrierFrequency, int[] pattern) {
+        throwIfNoIrEmitter();
+
         if (mContext.checkCallingOrSelfPermission(android.Manifest.permission.TRANSMIT_IR)
                 != PackageManager.PERMISSION_GRANTED) {
             throw new SecurityException("Requires TRANSMIT_IR permission");
@@ -87,8 +89,6 @@ public class ConsumerIrService extends IConsumerIrService.Stub {
             throw new IllegalArgumentException("IR pattern too long");
         }
 
-        throwIfNoIrEmitter();
-
         // Right now there is no mechanism to ensure fair queing of IR requests
         synchronized (mHalLock) {
             int err = halTransmit(carrierFrequency, pattern);
@@ -101,12 +101,12 @@ public class ConsumerIrService extends IConsumerIrService.Stub {
 
     @Override
     public int[] getCarrierFrequencies() {
+        throwIfNoIrEmitter();
+
         if (mContext.checkCallingOrSelfPermission(android.Manifest.permission.TRANSMIT_IR)
                 != PackageManager.PERMISSION_GRANTED) {
             throw new SecurityException("Requires TRANSMIT_IR permission");
         }
-
-        throwIfNoIrEmitter();
 
         synchronized(mHalLock) {
             return halGetCarrierFrequencies();
