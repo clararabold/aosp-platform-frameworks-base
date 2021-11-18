@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "268964cd_e69c9e70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-11-18T05:51:02Z",
+      "side": 1,
+      "message": "Can you explain why we can\u0027t simply remove mUseBpfStats entirely? I think it\u0027s because the tests use the non-BPF codepath.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 71
+      },
+      "revId": "be7559ba960483e92ea51ec07771d3eb9c6b7b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c9c4614e_fe983cfa",
