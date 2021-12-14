@@ -33,6 +33,24 @@
       "message": "Hi Kyenogkab, can you look at presubmit issue?",
       "revId": "5faeae0fb8b34f39805636a70426ed210ea82ca8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9496cff6_d052f394",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238642
+      },
+      "writtenOn": "2021-12-14T03:40:10Z",
+      "side": 1,
+      "message": "Hi henry, I could not access above pages that is including failed infos.\nWould you provide the failed logs?",
+      "parentUuid": "7054b291_d4424fdf",
+      "revId": "5faeae0fb8b34f39805636a70426ed210ea82ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
