@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d2a9bb2_da191733",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238642
+      },
+      "writtenOn": "2021-12-14T03:51:04Z",
+      "side": 1,
+      "message": "Uploaded patch set 3 - added testapi for cts.",
+      "revId": "6f104446374221942ee85f9bd5af257bc0dc5e7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
