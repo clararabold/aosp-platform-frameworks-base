@@ -46,6 +46,30 @@
       },
       "revId": "935cafbabe62627898465fd7cfc7e55575297638",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a7d58dd_084c5203",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/IpSecManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-12-21T12:14:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "03f2df76_adfd0894",
+      "range": {
+        "startLine": 71,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 40
+      },
+      "revId": "935cafbabe62627898465fd7cfc7e55575297638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
