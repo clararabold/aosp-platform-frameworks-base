@@ -16,6 +16,29 @@
       "message": "Done to rebase.",
       "revId": "98d059f762859db0ef150f70b25b21d139a9c24f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5acfffcf_c7ba03a7",
+        "filename": "media/java/android/media/tv/tunerresourcemanager/aidl/android/media/tv/tunerresourcemanager/ITunerResourceManager.aidl",
+        "patchSetId": 5
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1443524
+      },
+      "writtenOn": "2021-12-23T23:13:13Z",
+      "side": 1,
+      "message": "who will use this function ?",
+      "range": {
+        "startLine": 382,
+        "startChar": 4,
+        "endLine": 382,
+        "endChar": 61
+      },
+      "revId": "98d059f762859db0ef150f70b25b21d139a9c24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
