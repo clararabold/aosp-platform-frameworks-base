@@ -39,6 +39,30 @@
       },
       "revId": "98d059f762859db0ef150f70b25b21d139a9c24f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b36ea04_6214166f",
+        "filename": "media/java/android/media/tv/tunerresourcemanager/aidl/android/media/tv/tunerresourcemanager/ITunerResourceManager.aidl",
+        "patchSetId": 5
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1787456
+      },
+      "writtenOn": "2021-12-24T00:06:19Z",
+      "side": 1,
+      "message": "TunerResourceManager#getConfigPriority() is test api and Only CTS (TvInputManagerTest testGetClientPriority()) uses this api.\nAs you know, vendors can customize /vendor/etc/tunerResourceManagerUseCaseConfig.xml and CTS cannot hard code config priorities to verify return values of TvInputManger#getClientPriority().\nThat\u0027s why we added TunerResourceManager#getConfigPriority() for testGetClientPriority().",
+      "parentUuid": "5acfffcf_c7ba03a7",
+      "range": {
+        "startLine": 382,
+        "startChar": 4,
+        "endLine": 382,
+        "endChar": 61
+      },
+      "revId": "98d059f762859db0ef150f70b25b21d139a9c24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
