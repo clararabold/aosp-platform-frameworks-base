@@ -87,6 +87,30 @@
       },
       "revId": "98d059f762859db0ef150f70b25b21d139a9c24f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16aca698_f49996ab",
+        "filename": "media/java/android/media/tv/tunerresourcemanager/aidl/android/media/tv/tunerresourcemanager/ITunerResourceManager.aidl",
+        "patchSetId": 5
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1787456
+      },
+      "writtenOn": "2021-12-24T00:28:22Z",
+      "side": 1,
+      "message": "We already added @TestApi annotation to TunerResourceManager#getConfigPriority(). (Please see TunerResourceManager.java.)\nAlso, after we put @TestApi annotation to TunerResourceManager#getConfigPriority(), we found ShowingMemberInHiddenClass build error.\nSo, we also put @SuppressLint(\"ShowingMemberInHiddenClass\") to TunerResourceManager#getConfigPriority() because TunerResourceManager should be private class but we want to put @TestApi annotation to make it clear that TunerResourceManager#getConfigPriority() is test api.\nThank you.",
+      "parentUuid": "6a05e30e_c15ca869",
+      "range": {
+        "startLine": 382,
+        "startChar": 4,
+        "endLine": 382,
+        "endChar": 61
+      },
+      "revId": "98d059f762859db0ef150f70b25b21d139a9c24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
