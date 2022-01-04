@@ -20,6 +20,7 @@ import android.annotation.SuppressLint;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.os.PersistableBundle;
@@ -151,7 +152,12 @@ public abstract class CarrierService extends Service {
     @SuppressLint("NullableCollection")
     @Nullable
     public PersistableBundle onLoadConfig(int subscriptionId, @Nullable CarrierIdentifier id) {
-        return onLoadConfig(id);
+        if (getApplicationInfo().targetSdkVersion < Build.VERSION_CODES.TIRAMISU) {
+            return onLoadConfig(id);
+        }
+        throw new RuntimeException(
+                "Carrier app with target SDK TIRAMISU or above should override method "
+                        + "onLoadConfig with subscriptionId");
     }
 
     /**
