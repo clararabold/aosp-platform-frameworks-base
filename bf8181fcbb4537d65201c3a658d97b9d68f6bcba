@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000018915970",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1937363?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "cbbc0a2c_137792dd",
+          "description": "Change to \"core/java/android/bluetooth/BluetoothLeBroadcastAssistant.java\"",
+          "replacements": [
+            {
+              "path": "core/java/android/bluetooth/BluetoothLeBroadcastAssistant.java",
+              "range": {
+                "startLine": 30,
+                "startChar": 47,
+                "endLine": 30,
+                "endChar": 53
+              },
+              "replacement": "object"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "dbe594bd_3e6555bd",
+        "filename": "core/java/android/bluetooth/BluetoothLeBroadcastAssistant.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-05T20:57:33Z",
+      "side": 1,
+      "message": "Common typo found: \"onject\" -- should it be \"object\"?\nor, perhaps, \u0027inject\u0027\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 30,
+        "startChar": 47,
+        "endLine": 30,
+        "endChar": 53
+      },
+      "revId": "bf8181fcbb4537d65201c3a658d97b9d68f6bcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
