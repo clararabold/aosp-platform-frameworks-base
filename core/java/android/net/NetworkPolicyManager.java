@@ -542,7 +542,7 @@ public class NetworkPolicyManager {
      */
     @Nullable
     @RequiresPermission(NetworkStack.PERMISSION_MAINLINE_NETWORK_STACK)
-    // @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
+    @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     public SubscriptionPlan getSubscriptionPlan(@NonNull NetworkTemplate template) {
         try {
             return mService.getSubscriptionPlan(template);
@@ -560,7 +560,7 @@ public class NetworkPolicyManager {
      * @hide
      */
     @RequiresPermission(NetworkStack.PERMISSION_MAINLINE_NETWORK_STACK)
-    // @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
+    @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     public void onStatsProviderWarningOrLimitReached(@NonNull String tag) {
         try {
             mService.onStatsProviderWarningOrLimitReached(tag);
