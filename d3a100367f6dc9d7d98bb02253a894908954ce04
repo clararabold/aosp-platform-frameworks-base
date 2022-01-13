@@ -50,6 +50,23 @@
       "message": "Hi, I would appreciate any word on this.",
       "revId": "d3a100367f6dc9d7d98bb02253a894908954ce04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38e33d1a_efdbc4b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1815899
+      },
+      "writtenOn": "2022-01-13T18:25:05Z",
+      "side": 1,
+      "message": "Any thoughts for this?",
+      "revId": "d3a100367f6dc9d7d98bb02253a894908954ce04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
