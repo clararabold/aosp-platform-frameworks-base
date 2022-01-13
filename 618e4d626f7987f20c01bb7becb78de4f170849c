@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1b871ff_b6dac94d",
+        "filename": "packages/ConnectivityT/service/src/com/android/server/net/NetworkStatsService.java",
+        "patchSetId": 25
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2022-01-13T16:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63bebca3_d3650009",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 64
+      },
+      "revId": "618e4d626f7987f20c01bb7becb78de4f170849c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b07fb8a4_1557780d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-13T14:06:51Z",
       "side": 1,
       "message": "IIUC, this method also accepts android.Manifest.permission.NETWORK_STACK so I think this permission should be also annotated to the API in NSM. Or, use enforceAnyPermissionOf instead.\nAlso for below.",
+      "range": {
+        "startLine": 974,
+        "startChar": 24,
+        "endLine": 974,
+        "endChar": 53
+      },
+      "revId": "618e4d626f7987f20c01bb7becb78de4f170849c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5213cc29_750a73c6",
+        "filename": "packages/ConnectivityT/service/src/com/android/server/net/NetworkStatsService.java",
+        "patchSetId": 25
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2022-01-13T16:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b07fb8a4_1557780d",
       "range": {
         "startLine": 974,
         "startChar": 24,
