@@ -332,6 +332,7 @@ java_defaults {
         "documents-ui-compat-config",
         "calendar-provider-compat-config",
         "contacts-provider-platform-compat-config",
+        "framework-connectivity-platform-compat-config",
     ],
     libs: [
         "app-compat-annotations",
