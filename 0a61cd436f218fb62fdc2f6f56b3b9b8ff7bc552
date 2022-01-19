@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "513a5f70_57058a4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546552
+      },
+      "writtenOn": "2022-01-19T22:15:40Z",
+      "side": 1,
+      "message": "Heads up that BluetoothManagerService has moved to packages/modules/Bluetooth/service/java/com/android/server/bluetooth/BluetoothManagerService.java. If you could post a new CL that accounts for this, I\u0027ll take a look at it!",
+      "revId": "0a61cd436f218fb62fdc2f6f56b3b9b8ff7bc552",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
