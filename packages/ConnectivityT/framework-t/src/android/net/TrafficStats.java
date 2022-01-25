@@ -225,8 +225,9 @@ public class TrafficStats {
 
     /**
      * Attach the socket tagger implementation to the current process, to
-     * get notified when a socket's {@link FileDescriptor} is assigned to
-     * a thread. See {@link SocketTagger#set(SocketTagger)}.
+     * ensure that socket creation correctly applies thread stats tags, untagged
+     * sockets are logged as StrictMode violations if necessary, etc. See
+     * {@link SocketTagger#set(SocketTagger)}.
      *
      * @hide
      */
