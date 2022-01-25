@@ -101,6 +101,24 @@
       "message": "Please put something in this comment and the next to differentiate them.",
       "revId": "d3a100367f6dc9d7d98bb02253a894908954ce04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dd1b031_c15a94f1",
+        "filename": "core/res/res/values/config.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 5061,
+      "author": {
+        "id": 1815899
+      },
+      "writtenOn": "2022-01-25T18:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f2aa4d7_e37da80c",
+      "revId": "d3a100367f6dc9d7d98bb02253a894908954ce04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
