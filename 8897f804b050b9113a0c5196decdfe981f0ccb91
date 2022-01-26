@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41053017_b8c5205c",
+        "filename": "core/res/res/values/config.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 5102,
+      "author": {
+        "id": 1146169
+      },
+      "writtenOn": "2022-01-26T15:10:50Z",
+      "side": 1,
+      "message": "I think these resources should just go into the systemui config, since that\u0027s the only place that cares about the blocklists",
+      "range": {
+        "startLine": 5090,
+        "startChar": 3,
+        "endLine": 5102,
+        "endChar": 19
+      },
+      "revId": "8897f804b050b9113a0c5196decdfe981f0ccb91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
