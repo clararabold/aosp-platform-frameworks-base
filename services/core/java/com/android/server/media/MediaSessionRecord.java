@@ -1377,6 +1377,13 @@ public class MediaSessionRecord implements IBinder.DeathRecipient, MediaSessionR
                 if (getControllerHolderIndexForCb(cb) < 0) {
                     mControllerCallbackHolders.add(new ISessionControllerCallbackHolder(cb,
                             packageName, Binder.getCallingUid()));
+                    // Avoid callback leaks
+                    try {
+                        cb.asBinder().linkToDeath(()->mController.unregisterCallback(cb), 0);
+                    } catch (RemoteException e) {
+                        mController.unregisterCallback(cb);
+                        Log.w(TAG, "registerCallback failed to linkToDeath", e);
+                    }
                     if (DEBUG) {
                         Log.d(TAG, "registering controller callback " + cb + " from controller"
                                 + packageName);
