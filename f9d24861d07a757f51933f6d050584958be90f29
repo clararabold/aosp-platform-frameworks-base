@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8691e063_eb5ffba5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1336554
+      },
+      "writtenOn": "2022-02-11T14:51:56Z",
+      "side": 1,
+      "message": "please replace this with the more important change that\u0027s happening here - the protection level change for this permission",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 9
+      },
+      "revId": "f9d24861d07a757f51933f6d050584958be90f29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
