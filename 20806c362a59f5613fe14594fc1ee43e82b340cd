@@ -22,6 +22,30 @@
       },
       "revId": "20806c362a59f5613fe14594fc1ee43e82b340cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3609ece5_acdca3ea",
+        "filename": "core/res/AndroidManifest.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 4021,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2022-02-11T14:35:10Z",
+      "side": 1,
+      "message": "Yes, this is what MediaTek needs for their SoC vendor and OEM TvInputService processes to be able to create MediaCodecs on behalf of other processes.",
+      "parentUuid": "b95bf0ea_40f0b890",
+      "range": {
+        "startLine": 4021,
+        "startChar": 39,
+        "endLine": 4021,
+        "endChar": 67
+      },
+      "revId": "20806c362a59f5613fe14594fc1ee43e82b340cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
