@@ -22,6 +22,30 @@
       },
       "revId": "f9d24861d07a757f51933f6d050584958be90f29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60d7a628_869e99dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2022-02-11T14:55:02Z",
+      "side": 1,
+      "message": "Updated with more detail about elevating the permission access.",
+      "parentUuid": "8691e063_eb5ffba5",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 9
+      },
+      "revId": "f9d24861d07a757f51933f6d050584958be90f29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
