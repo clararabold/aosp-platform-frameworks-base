@@ -70,6 +70,30 @@
       },
       "revId": "20806c362a59f5613fe14594fc1ee43e82b340cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ee57c8_a6524fc8",
+        "filename": "core/res/AndroidManifest.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 4021,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2022-02-11T14:43:28Z",
+      "side": 1,
+      "message": "Ah, understood - updated the CL. Who approves protection level changes?",
+      "parentUuid": "125e60e1_d3fd3041",
+      "range": {
+        "startLine": 4021,
+        "startChar": 39,
+        "endLine": 4021,
+        "endChar": 67
+      },
+      "revId": "20806c362a59f5613fe14594fc1ee43e82b340cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
