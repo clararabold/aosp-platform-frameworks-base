@@ -52,6 +52,24 @@
       "parentUuid": "7da9c40d_3b8dce69",
       "revId": "c92e5a22db5ec29781166a821580213f9e328c19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f299bd_d69dc6aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-15T04:57:20Z",
+      "side": 1,
+      "message": "Thank you so much for elaborating, Bob! This is much clearer to me now.",
+      "parentUuid": "b3e69af4_bcd9d7f3",
+      "revId": "c92e5a22db5ec29781166a821580213f9e328c19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
