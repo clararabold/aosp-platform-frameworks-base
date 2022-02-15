@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6a7e65c_960972df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-15T03:14:03Z",
+      "side": 1,
+      "message": "I have no context on this at all, could you share a little bit of what\u0027s going on here? I read the bug description but I don\u0027t know what \"traceability\" means. (i.e. what the concrete goal is, why you\u0027re adding more code to Android.mk, and why it can\u0027t be done in Android.bp to prevent backsliding for more code to convert from Android.mk?)",
+      "revId": "c92e5a22db5ec29781166a821580213f9e328c19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
