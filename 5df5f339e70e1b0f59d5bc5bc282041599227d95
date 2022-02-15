@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dbee84f_f8069227",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-02-15T20:37:05Z",
+      "side": 1,
+      "message": "Perhaps we should use the NamedParameterSpec constants instead?",
+      "range": {
+        "startLine": 126,
+        "startChar": 32,
+        "endLine": 126,
+        "endChar": 45
+      },
+      "revId": "5df5f339e70e1b0f59d5bc5bc282041599227d95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8a94ee5_67feae0b",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-02-15T20:37:05Z",
+      "side": 1,
+      "message": "I noted this on the test CL, but I\u0027m pretty sure this should be 255 for 25519.\n\nSee https://openjdk.java.net/jeps/324 (I think this is fairly authoritative, but I\u0027m not a Java expert)",
+      "range": {
+        "startLine": 141,
+        "startChar": 59,
+        "endLine": 141,
+        "endChar": 62
+      },
+      "revId": "5df5f339e70e1b0f59d5bc5bc282041599227d95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f6f0951_d64f24be",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-02-15T20:37:05Z",
+      "side": 1,
+      "message": "IMO we should go ahead and assign the curve name to the correct matching constant here.\n\nThat way, we can avoid using caseless compare everywhere and we only have to deal with exact matches.\n\nAdditionally this would mean the keystore2 parameter we pass down below (line 788) has consistent case. Else, we\u0027re forcing keystore2 to also deal with caseless compares.",
+      "range": {
+        "startLine": 558,
+        "startChar": 35,
+        "endLine": 558,
+        "endChar": 52
+      },
+      "revId": "5df5f339e70e1b0f59d5bc5bc282041599227d95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73964508_492bbdca",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreProvider.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-02-15T20:37:05Z",
+      "side": 1,
+      "message": "I think we should also register XDH and maybe the OID here (if we want to maintain compat with the openssl provider)\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/conscrypt/common/src/main/java/org/conscrypt/OpenSSLProvider.java;drc\u003d04b2b0e206afe64d33baca8bc602f1f13ca0d6d2;l\u003d195",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 8
+      },
+      "revId": "5df5f339e70e1b0f59d5bc5bc282041599227d95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
