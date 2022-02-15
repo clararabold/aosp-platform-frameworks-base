@@ -307,7 +307,16 @@ public class VcnGatewayConnectionConnectedStateTest extends VcnGatewayConnection
                         ncCaptor.capture(),
                         lpCaptor.capture(),
                         any(),
-                        argThat(nac -> nac.getLegacyType() == ConnectivityManager.TYPE_MOBILE),
+                        argThat(nac -> nac.getLegacyType() == ConnectivityManager.TYPE_MOBILE
+                                && nac.setLegacyTypeName().equals(
+                                        ConnectivityManager.getNetworkTypeName(
+                                                ConnectivityManager.TYPE_MOBILE))
+                                && nac.setLegacySubType() == TelephonyManager.NETWORK_TYPE_UNKNOWN
+                                && nac.setLegacySubTypeName().equals(
+                                        TelephonyManager.getNetworkTypeName(
+                                                TelephonyManager.NETWORK_TYPE_UNKNOWN))
+                                && nac.setLegacyExtraInfo().equals(
+                                        VcnGatewayConnection.LEGACY_NETWORK_INFO_EXTRA_INFO)),
                         any(),
                         any(),
                         any());
