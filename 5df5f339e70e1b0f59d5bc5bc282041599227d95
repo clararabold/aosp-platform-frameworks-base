@@ -49,6 +49,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "408bb1e6_65cccbb7",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2022-02-15T23:25:10Z",
+      "side": 1,
+      "message": "Hmm, It looks more like a typo to me. I don\u0027t see any other mention that x25519 keys are 255 bits in size. Lets ask Hasini or Paul.",
+      "parentUuid": "c8a94ee5_67feae0b",
+      "range": {
+        "startLine": 141,
+        "startChar": 59,
+        "endLine": 141,
+        "endChar": 62
+      },
+      "revId": "5df5f339e70e1b0f59d5bc5bc282041599227d95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff083dc7_a8141a95",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2022-02-15T23:25:10Z",
+      "side": 1,
+      "message": "I this we can be more specific. This may have at most PURPOSE_SIGN, VERIFY, and ATTEST set. But not ENCRYPT, DECRYPT, or AGREE.",
+      "range": {
+        "startLine": 346,
+        "startChar": 18,
+        "endLine": 346,
+        "endChar": 69
+      },
+      "revId": "5df5f339e70e1b0f59d5bc5bc282041599227d95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f6f0951_d64f24be",
         "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi.java",
         "patchSetId": 1
@@ -66,6 +113,47 @@
         "endLine": 558,
         "endChar": 52
       },
+      "revId": "5df5f339e70e1b0f59d5bc5bc282041599227d95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc31ce8_847b8f2d",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2022-02-15T23:25:10Z",
+      "side": 1,
+      "message": "Strings are not passed to keystore2. keySizeAndNameToEcCurve turns that into an enum value. So that is not an issue.\n\nIn principle I agree that converting to enums early on is preferable for computational complexity reasons. But I think we should look at this in the context of a larger cleanup and refactoring of the SPI, because this is the consistent way right now.",
+      "parentUuid": "8f6f0951_d64f24be",
+      "range": {
+        "startLine": 558,
+        "startChar": 35,
+        "endLine": 558,
+        "endChar": 52
+      },
+      "revId": "5df5f339e70e1b0f59d5bc5bc282041599227d95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e5fd7a_2eb0e554",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2022-02-15T23:25:10Z",
+      "side": 1,
+      "message": "final Integer",
       "revId": "5df5f339e70e1b0f59d5bc5bc282041599227d95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
