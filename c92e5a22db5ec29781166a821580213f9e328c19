@@ -16,6 +16,24 @@
       "message": "I have no context on this at all, could you share a little bit of what\u0027s going on here? I read the bug description but I don\u0027t know what \"traceability\" means. (i.e. what the concrete goal is, why you\u0027re adding more code to Android.mk, and why it can\u0027t be done in Android.bp to prevent backsliding for more code to convert from Android.mk?)",
       "revId": "c92e5a22db5ec29781166a821580213f9e328c19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7da9c40d_3b8dce69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359095
+      },
+      "writtenOn": "2022-02-15T03:56:45Z",
+      "side": 1,
+      "message": "We always want to comply with all open-source license requirements. We also want to be able to trace through our dependencies so that we demonstrate that we have complied with all requirements like providing notice in the UI or sharing source-code etc.\n\nTo that end, we added features to declare license metadata in the build system. Soong modules have license metadata. Modules in Make have license metadata.\n\nHowever, Make has some features that bypass modules. There is a PRODUCT_COPY_FILES variable containing source:destination pairs to copy files.\n\nIf everything under frameworks/base were first-party code, it would be easy to make 1 declaration that everything under frameworks/base is first-party (1p). It\u0027s not all first-party, but everything that gets copied per PRODUCT_COPY_FILES is first-party.\n\nThis change basically says that everything copied from frameworks/base/config is first-party. Everything copied from frameworks/base ending in .ogg is first-party. etc.\n\nThe frameworks/native project has no suitable Android.mk file, and adding one results in an error. So, I added a declaration here that everything copied from frameworks/native/data is first-party.\n\nYou might wonder: \"What is first-party?\". That\u0027s defined at https://opensource.google/documentation/reference/thirdparty/android as having an AOSP header with Apache 2.0 license.\n\nNot every file has a copyright header. If you know of any files matching the patterns in this change that is not AOSP authored or is not licensed under Apache 2.0, please let me know.",
+      "parentUuid": "c6a7e65c_960972df",
+      "revId": "c92e5a22db5ec29781166a821580213f9e328c19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
