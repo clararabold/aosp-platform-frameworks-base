@@ -33,6 +33,23 @@
       "message": "Bypassing presubmit since this re-runs the whole world and the failures are either known breakages or are unrelated. For the following tests that are not flagged as known breakages:\nsuite/test-mapping-presubmit-retry_cloud-tf: shows all red for a long time\nsuite/test-mapping-presubmit-large-retry_cloud-tf: shows all red for a long time\n\nThe following tests fail due to not able to procure a cloud device:\n\u0027Lease aborted due to launcher failure: Device launcher failed\u0027\ncts/global_presubmit/cts_presubmit_pilot-cloud-tf\ncts/devicepolicy/device-policy-manager-stable-presubmit\napct/hwui/hwui_unit_test-cloud-tf\napct/text/text_native_test-cloud-tf\nsuite/test-mapping-presubmit-retry_cloud-tf",
       "revId": "031241d45c719ced2204c92ada6d3e13003cb698",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20dc21ce_cdc54715",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2022-02-16T14:39:04Z",
+      "side": 1,
+      "message": "All 4 presubmit failures are flagged as either already failing or very flakey.",
+      "revId": "031241d45c719ced2204c92ada6d3e13003cb698",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
