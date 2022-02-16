@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aab9747_b75e048a",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1078064
+      },
+      "writtenOn": "2022-02-16T19:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dbee84f_f8069227",
+      "range": {
+        "startLine": 126,
+        "startChar": 32,
+        "endLine": 126,
+        "endChar": 45
+      },
+      "revId": "5df5f339e70e1b0f59d5bc5bc282041599227d95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8a94ee5_67feae0b",
@@ -71,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64c38ee_c467f7f0",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1078064
+      },
+      "writtenOn": "2022-02-16T19:21:09Z",
+      "side": 1,
+      "message": "Wikipedia says 256 bits 😊\nhttps://en.wikipedia.org/wiki/Curve25519",
+      "parentUuid": "408bb1e6_65cccbb7",
+      "range": {
+        "startLine": 141,
+        "startChar": 59,
+        "endLine": 141,
+        "endChar": 62
+      },
+      "revId": "5df5f339e70e1b0f59d5bc5bc282041599227d95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff083dc7_a8141a95",
@@ -84,6 +132,30 @@
       "writtenOn": "2022-02-15T23:25:10Z",
       "side": 1,
       "message": "I this we can be more specific. This may have at most PURPOSE_SIGN, VERIFY, and ATTEST set. But not ENCRYPT, DECRYPT, or AGREE.",
+      "range": {
+        "startLine": 346,
+        "startChar": 18,
+        "endLine": 346,
+        "endChar": 69
+      },
+      "revId": "5df5f339e70e1b0f59d5bc5bc282041599227d95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2dde6ca_01ae0e5b",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1078064
+      },
+      "writtenOn": "2022-02-16T19:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff083dc7_a8141a95",
       "range": {
         "startLine": 346,
         "startChar": 18,
@@ -141,6 +213,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82821d4f_3a98b1df",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1078064
+      },
+      "writtenOn": "2022-02-16T19:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dc31ce8_847b8f2d",
+      "range": {
+        "startLine": 558,
+        "startChar": 35,
+        "endLine": 558,
+        "endChar": 52
+      },
+      "revId": "5df5f339e70e1b0f59d5bc5bc282041599227d95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15e5fd7a_2eb0e554",
@@ -158,6 +254,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d81875_886ead4e",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1078064
+      },
+      "writtenOn": "2022-02-16T19:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15e5fd7a_2eb0e554",
+      "revId": "5df5f339e70e1b0f59d5bc5bc282041599227d95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73964508_492bbdca",
@@ -171,6 +285,30 @@
       "writtenOn": "2022-02-15T20:37:05Z",
       "side": 1,
       "message": "I think we should also register XDH and maybe the OID here (if we want to maintain compat with the openssl provider)\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/conscrypt/common/src/main/java/org/conscrypt/OpenSSLProvider.java;drc\u003d04b2b0e206afe64d33baca8bc602f1f13ca0d6d2;l\u003d195",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 8
+      },
+      "revId": "5df5f339e70e1b0f59d5bc5bc282041599227d95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66de8c0a_9f2198ed",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreProvider.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1078064
+      },
+      "writtenOn": "2022-02-16T19:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73964508_492bbdca",
       "range": {
         "startLine": 89,
         "startChar": 0,
