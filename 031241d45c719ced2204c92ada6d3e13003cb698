@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f21799_a3d95d8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2022-02-16T08:28:01Z",
+      "side": 1,
+      "message": "Needed to add MEDIA_RESOURCE_OVERRIDE_PID to allowlist for the shell APK to pass presubmits.",
+      "revId": "031241d45c719ced2204c92ada6d3e13003cb698",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
