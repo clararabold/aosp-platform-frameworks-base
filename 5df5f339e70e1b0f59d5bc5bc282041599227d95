@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c5e7521_ac43b7f2",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-02-17T01:12:00Z",
+      "side": 1,
+      "message": "I mean... technically the largest 25519 key is like 252 bits because that\u0027s the size of the prime group. I think. (IANA cryptographer, the math scares me. I bet Hasini knows).\n\nThat said, we should be careful to comply with JDK11, and I\u0027m fairly confident it uses 255 when initializing KeyPairGenerators.\n\nFor example, if you look at how we use KeyPairGenerator with 25519 in google3, it\u0027s clear that the key size (as passed to initialize) is 255:\nhttps://source.corp.google.com/search?q\u003dKeyPairGenerator%20%5C(255%5C)",
+      "parentUuid": "e64c38ee_c467f7f0",
+      "range": {
+        "startLine": 141,
+        "startChar": 59,
+        "endLine": 141,
+        "endChar": 62
+      },
+      "revId": "5df5f339e70e1b0f59d5bc5bc282041599227d95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff083dc7_a8141a95",
         "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi.java",
         "patchSetId": 1
