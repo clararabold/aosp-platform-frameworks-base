@@ -1632,7 +1632,6 @@ public class OomAdjuster {
         int adj;
         int schedGroup;
         int procState;
-        int cachedAdjSeq;
         int capability = 0;
 
         boolean foregroundActivities = false;
