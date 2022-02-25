@@ -33,7 +33,24 @@
       "message": "API looks good, but please add a CTS to make sure it actually works as expected, by explicitly passing a subclass type. For the other APIs too.",
       "revId": "0641e854a6a6e95f3e6d28eb98f06af37f7e3a2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71d73466_af06eb52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871820
+      },
+      "writtenOn": "2022-02-25T18:14:52Z",
+      "side": 1,
+      "message": "Thanks, the CTS tests were added previously, and already merged.",
+      "parentUuid": "92beee4e_81d94629",
+      "revId": "0641e854a6a6e95f3e6d28eb98f06af37f7e3a2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
-  ],
-  "submitRequirementResults": []
+  ]
 }
