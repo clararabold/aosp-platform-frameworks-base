@@ -16,6 +16,23 @@
       "message": "Jeff is out, +Makoto/Dianne for API+1",
       "revId": "0641e854a6a6e95f3e6d28eb98f06af37f7e3a2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92beee4e_81d94629",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2022-02-25T18:13:32Z",
+      "side": 1,
+      "message": "API looks good, but please add a CTS to make sure it actually works as expected, by explicitly passing a subclass type. For the other APIs too.",
+      "revId": "0641e854a6a6e95f3e6d28eb98f06af37f7e3a2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
