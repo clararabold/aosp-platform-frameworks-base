@@ -51,6 +51,24 @@
       "parentUuid": "92beee4e_81d94629",
       "revId": "0641e854a6a6e95f3e6d28eb98f06af37f7e3a2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "189830eb_6a24d398",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2022-02-25T18:16:56Z",
+      "side": 1,
+      "message": "Wait, did you actually pass a subclass type? If that already worked, that means you did _not_ need this CL. Where is your CTS?\n\ncc: brufino",
+      "parentUuid": "71d73466_af06eb52",
+      "revId": "0641e854a6a6e95f3e6d28eb98f06af37f7e3a2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
