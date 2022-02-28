@@ -16,6 +16,29 @@
       "message": "Seth, PTAL.",
       "revId": "d77cbe7b58b9d4d89c71c0949659883e1bfe7e87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f54241ec_dc5c2d5c",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-02-28T17:58:25Z",
+      "side": 1,
+      "message": "typo: \"size\"",
+      "range": {
+        "startLine": 583,
+        "startChar": 91,
+        "endLine": 583,
+        "endChar": 95
+      },
+      "revId": "d77cbe7b58b9d4d89c71c0949659883e1bfe7e87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
