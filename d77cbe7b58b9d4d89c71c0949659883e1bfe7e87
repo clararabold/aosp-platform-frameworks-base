@@ -39,6 +39,29 @@
       },
       "revId": "d77cbe7b58b9d4d89c71c0949659883e1bfe7e87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a682f36f_a95ab5db",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-02-28T18:35:30Z",
+      "side": 1,
+      "message": "After chatting offline, I\u0027m thinking we should just drop this.\n\nSince `KeyPairGenerator.initialize` doesn\u0027t work on Android, I don\u0027t think we need to worry about compatibility with `initialize(255)` as it\u0027s documented in JEP324.\n\n`KeyGenParameterSpec` is Android only, so we\u0027re free to make up our own rules.",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 588,
+        "endChar": 49
+      },
+      "revId": "d77cbe7b58b9d4d89c71c0949659883e1bfe7e87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
