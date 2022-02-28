@@ -143,6 +143,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f01de431_d36ddc7e",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1078064
+      },
+      "writtenOn": "2022-02-28T16:37:52Z",
+      "side": 1,
+      "message": "Done - I\u0027ve added support for specifying \"255\" to the KeyPairGenerator. KeyMint still gets 256 as the key size.",
+      "parentUuid": "5c5e7521_ac43b7f2",
+      "range": {
+        "startLine": 141,
+        "startChar": 59,
+        "endLine": 141,
+        "endChar": 62
+      },
+      "revId": "5df5f339e70e1b0f59d5bc5bc282041599227d95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff083dc7_a8141a95",
