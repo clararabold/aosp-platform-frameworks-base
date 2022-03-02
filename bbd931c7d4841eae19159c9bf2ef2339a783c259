@@ -22,6 +22,23 @@
       },
       "revId": "bbd931c7d4841eae19159c9bf2ef2339a783c259",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9d4f9b_a4bfcb32",
+        "filename": "cmds/bootanimation/BootAnimation.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1693,
+      "author": {
+        "id": 1867056
+      },
+      "writtenOn": "2022-03-02T16:24:13Z",
+      "side": 1,
+      "message": "Nit: successfully",
+      "revId": "bbd931c7d4841eae19159c9bf2ef2339a783c259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
