@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f2fed11_f928dac3",
+        "filename": "cmds/bootanimation/BootAnimation.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1312644
+      },
+      "writtenOn": "2022-03-02T16:23:09Z",
+      "side": 1,
+      "message": "nit: please add spaces between `?` and `:`",
+      "range": {
+        "startLine": 1480,
+        "startChar": 42,
+        "endLine": 1480,
+        "endChar": 51
+      },
+      "revId": "bbd931c7d4841eae19159c9bf2ef2339a783c259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
