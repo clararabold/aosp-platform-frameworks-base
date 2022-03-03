@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c446cbbc_6c3f715a",
+        "filename": "cmds/bootanimation/BootAnimation.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1246512
+      },
+      "writtenOn": "2022-03-03T07:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f2fed11_f928dac3",
+      "range": {
+        "startLine": 1480,
+        "startChar": 42,
+        "endLine": 1480,
+        "endChar": 51
+      },
+      "revId": "bbd931c7d4841eae19159c9bf2ef2339a783c259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d9d4f9b_a4bfcb32",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-03-02T16:24:13Z",
       "side": 1,
       "message": "Nit: successfully",
+      "revId": "bbd931c7d4841eae19159c9bf2ef2339a783c259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab95789f_1f272e11",
+        "filename": "cmds/bootanimation/BootAnimation.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1693,
+      "author": {
+        "id": 1246512
+      },
+      "writtenOn": "2022-03-03T07:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d9d4f9b_a4bfcb32",
       "revId": "bbd931c7d4841eae19159c9bf2ef2339a783c259",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
