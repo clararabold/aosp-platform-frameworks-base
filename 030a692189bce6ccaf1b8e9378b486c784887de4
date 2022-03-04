@@ -16,6 +16,24 @@
       "message": "No obligation to reply here. This is me trying to dump my thought process while reviewing this.\n\nThis `enforceCallingPermission()` call here will ensure callers to `setServerConfigForTests()` have the `SET_TIME` permission. \n\nCan developers bypass on a rooted device right? Do we care about this?\n\nWhat if they call `NtpTrustedTime.setServerConfigForTests()` directly instead? \n\nNtpTrustedTime is marked with @hide hence it\u0027s not available externally. Is it available via reflection?\n\nNeil, please let me know if my answers to some of my questions are on the right path.",
       "revId": "030a692189bce6ccaf1b8e9378b486c784887de4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6011c9b8_7257f462",
+        "filename": "services/core/java/com/android/server/NetworkTimeUpdateService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1038039
+      },
+      "writtenOn": "2022-03-04T11:41:08Z",
+      "side": 1,
+      "message": "Will respond in as much detail as you want 1:1.\n\nFTR summary: root means device is compromised / all bets are off, so not something to worry about here.\n\nWhen considering security for other cases, you need to keep in mind that Android is a distributed system with clients and servers, just rather than network RPC/HTTP, etc. we have IPC. App processes are assumed compromised, the system server is not. The NtpTrustedTime class _is_ in the framework.jar, so technically available to app processes (though protected from reflection by runtime accessibility / hidden API protection), but the singleton is process-scoped, so somebody managing to fiddle around with NtpTrustedTime in an app process has no influence on the wider-device state.",
+      "parentUuid": "3418700e_14e1f31e",
+      "revId": "030a692189bce6ccaf1b8e9378b486c784887de4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
