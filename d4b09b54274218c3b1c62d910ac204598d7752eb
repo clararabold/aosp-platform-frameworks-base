@@ -33,6 +33,24 @@
       "message": "Looks like the cl does not cherry-pick cleanly to git_master",
       "revId": "d4b09b54274218c3b1c62d910ac204598d7752eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd72e5b0_f2300a54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1815899
+      },
+      "writtenOn": "2022-03-14T19:45:13Z",
+      "side": 1,
+      "message": "It should pick now. I rebased it after 12L push.",
+      "parentUuid": "467d7184_e8668f07",
+      "revId": "d4b09b54274218c3b1c62d910ac204598d7752eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
