@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3071b190_2733fd38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146169
+      },
+      "writtenOn": "2022-03-16T14:48:30Z",
+      "side": 1,
+      "message": "I am certain that this fails to cherry-pick across gerrit instances to internal git-master. So if/when this fails we\u0027ll have to merge this as DO NOT MERGE and then cherry-pick internally manually",
+      "revId": "d029499bb8ad057ab289ba8182f27e5c8a96541c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
