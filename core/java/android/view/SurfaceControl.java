@@ -1633,6 +1633,7 @@ public final class SurfaceControl implements Parcelable {
     @Override
     protected void finalize() throws Throwable {
         try {
+            new Transaction().reparent(this, null).apply();
             if (mCloseGuard != null) {
                 mCloseGuard.warnIfOpen();
             }
