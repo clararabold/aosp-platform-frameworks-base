@@ -600,8 +600,8 @@ final class DisplayPowerController implements AutomaticBrightnessController.Call
     }
 
     private void handleRbcChanged(boolean strengthChanged, boolean justActivated) {
-        if (mBrightnessMapper == null) {
-            Log.w(TAG, "No brightness mapping available to recalculate splines");
+        if (mBrightnessMapper == null || mNitsRange.length == 0) {
+            Log.w(TAG, "No brightness mapping available to recalculate splines or nits range is null.");
             return;
         }
 
