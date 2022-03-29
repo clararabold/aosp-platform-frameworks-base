@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07e9c255_9958b05d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040213
+      },
+      "writtenOn": "2022-03-29T15:32:13Z",
+      "side": 1,
+      "message": "This should be a dup of bug b/203193643. Can you please confirm if fix\n\nhttps://android-review.googlesource.com/c/platform/frameworks/base/+/1905392/\n\nworks for you? Thanks.",
+      "revId": "4d53c63addb74dce9ea0a667f9dd26c2865fa99e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
