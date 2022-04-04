@@ -22,6 +22,30 @@
       },
       "revId": "bdf20659d37911184a2c8f37286c82d51f36931b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb122def_d0722034",
+        "filename": "services/devicepolicy/java/com/android/server/devicepolicy/DevicePolicyManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 7682,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-04-04T17:44:14Z",
+      "side": 0,
+      "message": "That\u0027s one of the next steps, but I decided not to do that as part of this CL because it will require changing `core/api/current.txt`.  My understanding is that that would make the CL into a formal API change that we\u0027d need to get approval for.  I think that is best handled in a separate CL.",
+      "parentUuid": "d673b35c_935af254",
+      "range": {
+        "startLine": 7677,
+        "startChar": 0,
+        "endLine": 7682,
+        "endChar": 0
+      },
+      "revId": "bdf20659d37911184a2c8f37286c82d51f36931b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
