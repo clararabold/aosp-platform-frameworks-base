@@ -70,6 +70,30 @@
       },
       "revId": "bdf20659d37911184a2c8f37286c82d51f36931b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45ea38d1_0cde0580",
+        "filename": "services/devicepolicy/java/com/android/server/devicepolicy/DevicePolicyManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 7682,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-04-04T23:16:44Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "4458fa30_c9836334",
+      "range": {
+        "startLine": 7677,
+        "startChar": 0,
+        "endLine": 7682,
+        "endChar": 0
+      },
+      "revId": "bdf20659d37911184a2c8f37286c82d51f36931b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
