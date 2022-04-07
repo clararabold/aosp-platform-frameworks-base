@@ -94,6 +94,30 @@
       },
       "revId": "bdf20659d37911184a2c8f37286c82d51f36931b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25a28360_bbc93e41",
+        "filename": "services/devicepolicy/java/com/android/server/devicepolicy/DevicePolicyManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 7682,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-04-07T16:40:52Z",
+      "side": 0,
+      "message": "Went back to the previous approach to avoid changing the already-frozen API for T, as discussed in chat.",
+      "parentUuid": "45ea38d1_0cde0580",
+      "range": {
+        "startLine": 7677,
+        "startChar": 0,
+        "endLine": 7682,
+        "endChar": 0
+      },
+      "revId": "bdf20659d37911184a2c8f37286c82d51f36931b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
