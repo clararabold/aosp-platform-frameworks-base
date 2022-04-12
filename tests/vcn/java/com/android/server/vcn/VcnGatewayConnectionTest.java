@@ -59,6 +59,8 @@ import androidx.test.filters.SmallTest;
 import androidx.test.runner.AndroidJUnit4;
 
 import com.android.server.vcn.TelephonySubscriptionTracker.TelephonySubscriptionSnapshot;
+import com.android.server.vcn.VcnGatewayConnection.IkeSessionCallbackImpl;
+import com.android.server.vcn.VcnGatewayConnection.VcnChildSessionCallback;
 import com.android.server.vcn.routeselection.UnderlyingNetworkRecord;
 
 import org.junit.Before;
@@ -213,7 +215,8 @@ public class VcnGatewayConnectionTest extends VcnGatewayConnectionTestBase {
                         VcnGatewayConnectionConfigTest.buildTestConfig(),
                         tunnelIface,
                         childSessionConfig,
-                        record);
+                        record,
+                        mIkeConnectionInfo);
 
         verify(mDeps).getUnderlyingIfaceMtu(LOOPBACK_IFACE);
 
@@ -226,7 +229,8 @@ public class VcnGatewayConnectionTest extends VcnGatewayConnectionTestBase {
                         VcnGatewayConnectionConfigTest.buildTestConfig(),
                         tunnelIface,
                         childSessionConfig,
-                        record);
+                        record,
+                        mIkeConnectionInfo);
 
         verify(mDeps, times(2)).getUnderlyingIfaceMtu(LOOPBACK_IFACE);
 
@@ -285,5 +289,29 @@ public class VcnGatewayConnectionTest extends VcnGatewayConnectionTestBase {
         verify(vcnNetworkAgent).unregister();
 
         verifyWakeLockReleased();
+    }
+
+    @Test
+    public void testSetIkeConnectionInfoInIkeOpened() {
+        final int token = 1;
+        final VcnChildSessionCallback mockChildCallback = mock(VcnChildSessionCallback.class);
+        final IkeSessionCallbackImpl ikeCallback =
+                mGatewayConnection.new IkeSessionCallbackImpl(token, mockChildCallback);
+
+        ikeCallback.onOpened(mIkeSessionConfiguration);
+
+        verify(mockChildCallback).setIkeConnectionInfo(mIkeConnectionInfo);
+    }
+
+    @Test
+    public void testSetIkeConnectionInfoInIkeMigrated() {
+        final int token = 1;
+        final VcnChildSessionCallback mockChildCallback = mock(VcnChildSessionCallback.class);
+        final IkeSessionCallbackImpl ikeCallback =
+                mGatewayConnection.new IkeSessionCallbackImpl(token, mockChildCallback);
+
+        ikeCallback.onIkeSessionConnectionInfoChanged(mIkeConnectionInfo);
+
+        verify(mockChildCallback).setIkeConnectionInfo(mIkeConnectionInfo);
     }
 }
