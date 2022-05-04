@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d7a879_0a2d2ba3",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2851,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-05-04T16:22:48Z",
+      "side": 1,
+      "message": "There are some spaces after this word, maybe you can move some of words from next line to this line?",
+      "range": {
+        "startLine": 2851,
+        "startChar": 79,
+        "endLine": 2851,
+        "endChar": 83
+      },
+      "revId": "11e310e43913d32cd48674e2f1b85652fd6ae9a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62977ce8_1c1d2bf5",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2888,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-05-04T16:22:48Z",
+      "side": 1,
+      "message": "It seems like we can move this line to line.2880 and remove line.2899?",
+      "range": {
+        "startLine": 2888,
+        "startChar": 20,
+        "endLine": 2888,
+        "endChar": 45
+      },
+      "revId": "11e310e43913d32cd48674e2f1b85652fd6ae9a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "920da6dc_3b48ecd5",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2924,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-05-04T16:22:48Z",
+      "side": 1,
+      "message": "guaranteed?",
+      "range": {
+        "startLine": 2924,
+        "startChar": 19,
+        "endLine": 2924,
+        "endChar": 28
+      },
+      "revId": "11e310e43913d32cd48674e2f1b85652fd6ae9a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c64a8ff5_f47930db",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2924,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-05-04T16:22:48Z",
+      "side": 1,
+      "message": "underlying",
+      "range": {
+        "startLine": 2924,
+        "startChar": 38,
+        "endLine": 2924,
+        "endChar": 47
+      },
+      "revId": "11e310e43913d32cd48674e2f1b85652fd6ae9a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d0bc6e_8c437720",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2925,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-05-04T16:22:48Z",
+      "side": 1,
+      "message": "switch",
+      "range": {
+        "startLine": 2925,
+        "startChar": 46,
+        "endLine": 2925,
+        "endChar": 52
+      },
+      "revId": "11e310e43913d32cd48674e2f1b85652fd6ae9a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2197f3c1_8cd0245f",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2925,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-05-04T16:22:48Z",
+      "side": 1,
+      "message": "Maybe lower case?",
+      "range": {
+        "startLine": 2925,
+        "startChar": 23,
+        "endLine": 2925,
+        "endChar": 24
+      },
+      "revId": "11e310e43913d32cd48674e2f1b85652fd6ae9a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2ffbbd6_3d5dd049",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2973,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-05-04T16:22:48Z",
+      "side": 1,
+      "message": "Could you add a comment to say why do we need this delay?",
+      "range": {
+        "startLine": 2968,
+        "startChar": 12,
+        "endLine": 2973,
+        "endChar": 38
+      },
+      "revId": "11e310e43913d32cd48674e2f1b85652fd6ae9a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
