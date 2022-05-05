@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85551712_584c887b",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2622,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-05-05T01:33:46Z",
+      "side": 1,
+      "message": "Nit, for durations, we generally use milliseconds, and append a suffix to denote what the units are:\n\nNETWORK_LOST_TIMEOUT_MILLIS or NETWORK_LOST_TIMEOUT_MS\n\n(in this case there is already a VPN_LAUNCH_IDLE_ALLOWLIST_DURATION_MS constant, so let\u0027s use the _MS suffix)",
+      "range": {
+        "startLine": 2622,
+        "startChar": 34,
+        "endLine": 2622,
+        "endChar": 54
+      },
+      "revId": "d53ab78846a445dd7f65c3d9e19416dec0b1b8d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac770fe9_7a6b9d8a",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-05-05T01:33:46Z",
+      "side": 1,
+      "message": "I think we\u0027ll need to also set the shutdown policy; otherwise it\u0027ll wait for the delayed actions:\n\nhttps://docs.oracle.com/javase/7/docs/api/java/util/concurrent/ScheduledThreadPoolExecutor.html#setExecuteExistingDelayedTasksAfterShutdownPolicy(boolean)",
+      "revId": "d53ab78846a445dd7f65c3d9e19416dec0b1b8d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c7917e2_21d0f22c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2994,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-05-05T01:33:46Z",
+      "side": 1,
+      "message": "Unused?",
+      "range": {
+        "startLine": 2994,
+        "startChar": 22,
+        "endLine": 2994,
+        "endChar": 27
+      },
+      "revId": "d53ab78846a445dd7f65c3d9e19416dec0b1b8d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40806e21_12cdb93d",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 3006,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-05-05T01:33:46Z",
+      "side": 1,
+      "message": "What happens if we go from 101 -\u003e lost -\u003e 101? Does this fire and trigger a teardown?",
+      "range": {
+        "startLine": 3006,
+        "startChar": 16,
+        "endLine": 3006,
+        "endChar": 41
+      },
+      "revId": "d53ab78846a445dd7f65c3d9e19416dec0b1b8d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "118b491d_7a442e24",
+        "filename": "services/core/java/com/android/server/connectivity/VpnIkev2Utils.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-05-05T01:33:46Z",
+      "side": 1,
+      "message": "This auto-upgrades old profiles; i haven\u0027t gotten to think this through, are there any cases where this might be dangerous?",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 73
+      },
+      "revId": "d53ab78846a445dd7f65c3d9e19416dec0b1b8d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
