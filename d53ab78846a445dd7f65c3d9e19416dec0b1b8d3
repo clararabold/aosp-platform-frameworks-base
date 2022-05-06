@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "909d8a24_07de86f0",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2622,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2022-05-06T01:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85551712_584c887b",
+      "range": {
+        "startLine": 2622,
+        "startChar": 34,
+        "endLine": 2622,
+        "endChar": 54
+      },
+      "revId": "d53ab78846a445dd7f65c3d9e19416dec0b1b8d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac770fe9_7a6b9d8a",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1758cc9b_d188d730",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2022-05-06T01:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac770fe9_7a6b9d8a",
+      "revId": "d53ab78846a445dd7f65c3d9e19416dec0b1b8d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c7917e2_21d0f22c",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-05-05T01:33:46Z",
       "side": 1,
       "message": "Unused?",
+      "range": {
+        "startLine": 2994,
+        "startChar": 22,
+        "endLine": 2994,
+        "endChar": 27
+      },
+      "revId": "d53ab78846a445dd7f65c3d9e19416dec0b1b8d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2af35b2_d652fd74",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2994,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2022-05-06T01:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c7917e2_21d0f22c",
       "range": {
         "startLine": 2994,
         "startChar": 22,
@@ -113,6 +179,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acfa4423_aa0d84fc",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 3006,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2022-05-06T01:37:24Z",
+      "side": 1,
+      "message": "To be safe, use mScheduledHandleNetworkLostTimeout so that we cancel the task",
+      "parentUuid": "1c9d9af8_8614ee87",
+      "range": {
+        "startLine": 3006,
+        "startChar": 16,
+        "endLine": 3006,
+        "endChar": 41
+      },
+      "revId": "d53ab78846a445dd7f65c3d9e19416dec0b1b8d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "118b491d_7a442e24",
         "filename": "services/core/java/com/android/server/connectivity/VpnIkev2Utils.java",
         "patchSetId": 4
@@ -124,6 +214,30 @@
       "writtenOn": "2022-05-05T01:33:46Z",
       "side": 1,
       "message": "This auto-upgrades old profiles; i haven\u0027t gotten to think this through, are there any cases where this might be dangerous?",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 73
+      },
+      "revId": "d53ab78846a445dd7f65c3d9e19416dec0b1b8d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48cb4917_d72ed418",
+        "filename": "services/core/java/com/android/server/connectivity/VpnIkev2Utils.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2022-05-06T01:37:24Z",
+      "side": 1,
+      "message": "It will be dangerous only if a VpnManager caller does depend on the VPN to migrate without using MOBIKE but I think how to migrate VPN (MOBIKE or building a new IKE Session) should be implementation details. Also I can\u0027t think of a use case that will depend on this implementation detail.\n\nHowever since the code has been there for two years, if PPN does not use Ikev2VpnProfile, we can persist the current behavior on T. In U, we can add APIs to make MOBIKE opt in Ikev2VpnProfile or version Ikev2VpnProfile",
+      "parentUuid": "118b491d_7a442e24",
       "range": {
         "startLine": 111,
         "startChar": 0,
