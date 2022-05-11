@@ -246,6 +246,30 @@
       },
       "revId": "d53ab78846a445dd7f65c3d9e19416dec0b1b8d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6af2a5c_058d1bd5",
+        "filename": "services/core/java/com/android/server/connectivity/VpnIkev2Utils.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2022-05-11T23:28:18Z",
+      "side": 1,
+      "message": "As discussed, adding OPTION_MOBIKE shouldn\u0027t be compatibility issue as per the comment above. Thus we will add it as an VPN improvement",
+      "parentUuid": "48cb4917_d72ed418",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 73
+      },
+      "revId": "d53ab78846a445dd7f65c3d9e19416dec0b1b8d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
