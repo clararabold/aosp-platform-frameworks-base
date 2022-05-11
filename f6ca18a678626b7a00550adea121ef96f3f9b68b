@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ee9bf9_c1d9e791",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 2747,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2022-05-11T01:44:12Z",
+      "side": 1,
+      "message": "We don\u0027t need to update lp. I prefer update network capabilities in onChildMigrated when the migration is finished",
+      "parentUuid": "d68be3c1_728ec596",
+      "range": {
+        "startLine": 2747,
+        "startChar": 0,
+        "endLine": 2747,
+        "endChar": 51
+      },
+      "revId": "f6ca18a678626b7a00550adea121ef96f3f9b68b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51b68934_01a887b7",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-06T05:53:03Z",
       "side": 1,
       "message": "Suggest moving out of the synchronized block. As a general rule of thumb, especially when multiple threads may be using this lock (as in the Vpn.this lock), we generally try to lock on as small a portion as possible, and do precomputation before if at all possible.\n\nPerhaps right above the `networkAgent` and `lp` declarations?",
+      "range": {
+        "startLine": 2800,
+        "startChar": 0,
+        "endLine": 2804,
+        "endChar": 76
+      },
+      "revId": "f6ca18a678626b7a00550adea121ef96f3f9b68b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9712e2c5_a85c015d",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 2804,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2022-05-11T01:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51b68934_01a887b7",
       "range": {
         "startLine": 2800,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22b90096_01aa60bc",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 2889,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2022-05-11T01:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0aed2ac9_c30559a7",
+      "range": {
+        "startLine": 2889,
+        "startChar": 0,
+        "endLine": 2889,
+        "endChar": 80
+      },
+      "revId": "f6ca18a678626b7a00550adea121ef96f3f9b68b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68f40fea_530cdead",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c40125_560cb1cd",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 2960,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2022-05-11T01:44:12Z",
+      "side": 1,
+      "message": "1) If onDefaultNetworkChanged is called before AUTH is finished, mMobikeEnabled will be false and then \"resetIkeState\" will kill the IKE Session\n\n2) If onDefaultNetworkChanged is called after AUTH is finished and before onChildOpened is called, IKE Session will defer the migration until onChildOpened. In another word, the IKE Session won\u0027t change the underlying network until onChildOpened is fired",
+      "parentUuid": "68f40fea_530cdead",
+      "range": {
+        "startLine": 2960,
+        "startChar": 61,
+        "endLine": 2960,
+        "endChar": 81
+      },
+      "revId": "f6ca18a678626b7a00550adea121ef96f3f9b68b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e80bc56_88bf5d82",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-05-06T05:53:03Z",
       "side": 1,
       "message": "Uhh, does this kill the process? xD\n\nLet\u0027s double check?",
+      "range": {
+        "startLine": 3010,
+        "startChar": 16,
+        "endLine": 3010,
+        "endChar": 19
+      },
+      "revId": "f6ca18a678626b7a00550adea121ef96f3f9b68b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a008cef_8a416ecf",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 3010,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2022-05-11T01:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e80bc56_88bf5d82",
       "range": {
         "startLine": 3010,
         "startChar": 16,
