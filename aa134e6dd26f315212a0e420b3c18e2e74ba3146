@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8707097c_602f9655",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-05-12T05:32:07Z",
+      "side": 1,
+      "message": "Oooh, can we also add a no-op RejectedExecutionHandler?\n\nThat way we can avoid ever hitting the RejectedExecutionException, which should only happen if we shutdown the ThreadPoolExecutor",
+      "range": {
+        "startLine": 2636,
+        "startChar": 94,
+        "endLine": 2636,
+        "endChar": 95
+      },
+      "revId": "aa134e6dd26f315212a0e420b3c18e2e74ba3146",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "314c696d_bba3f9bb",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 2891,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-05-12T05:32:07Z",
+      "side": 1,
+      "message": "Double checking - is this the Ikev2VpnRunner.mNetworkCapabilities? or the Vpn.mNetworkCapabilities?\n\nAlso, asked Lucas to rename this, it might make it easier to review if we can rebase on that, since it\u0027ll be clearer what caps this is talking about.",
+      "range": {
+        "startLine": 2891,
+        "startChar": 0,
+        "endLine": 2891,
+        "endChar": 42
+      },
+      "revId": "aa134e6dd26f315212a0e420b3c18e2e74ba3146",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f0a2e34_5dd65088",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 3035,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-05-12T05:32:07Z",
+      "side": 1,
+      "message": "Suggest just doing handleSessionLost with this exception here; marking failed and disconnecting is not recoverable, we\u0027ll never retry the IKE connection.",
+      "range": {
+        "startLine": 3035,
+        "startChar": 16,
+        "endLine": 3035,
+        "endChar": 39
+      },
+      "revId": "aa134e6dd26f315212a0e420b3c18e2e74ba3146",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c913959_569d3bba",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 3045,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-05-12T05:32:07Z",
+      "side": 1,
+      "message": "Suggest a comment on why we delay this teardown if we get onLost()\n\nPerhaps some discussion of MOBILE_DATA_ALWAYS_ON or Wifi -\u003e Cell transitions, or switching between wifi networks?",
+      "range": {
+        "startLine": 3045,
+        "startChar": 12,
+        "endLine": 3045,
+        "endChar": 46
+      },
+      "revId": "aa134e6dd26f315212a0e420b3c18e2e74ba3146",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
