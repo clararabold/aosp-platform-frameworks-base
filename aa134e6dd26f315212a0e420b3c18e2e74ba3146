@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d555e017_e15d70ce",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 2891,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-05-13T00:35:37Z",
+      "side": 1,
+      "message": "\u003e Also, asked Lucas to rename this, it might make it easier to review if we can rebase on that, since it\u0027ll be clearer what caps this is talking about.\n\nAddressed in aosp/2097773.",
+      "parentUuid": "314c696d_bba3f9bb",
+      "range": {
+        "startLine": 2891,
+        "startChar": 0,
+        "endLine": 2891,
+        "endChar": 42
+      },
+      "revId": "aa134e6dd26f315212a0e420b3c18e2e74ba3146",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f0a2e34_5dd65088",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 8
