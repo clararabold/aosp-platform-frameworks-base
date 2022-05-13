@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "290612ba_f6c79c64",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 2936,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2022-05-13T18:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68adb91d_3df99bd0",
+      "range": {
+        "startLine": 2936,
+        "startChar": 57,
+        "endLine": 2936,
+        "endChar": 65
+      },
+      "revId": "02a3c9cd16187a0b87cf561136f9df29e411ea33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "902164fa_13a1f395",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-13T00:52:55Z",
       "side": 1,
       "message": "nit grammar; remove \"in the process\"\n\nOtherwise the question is \"kill the old IKE state in the process of what?\". It\u0027s somewhat ambiguous",
+      "range": {
+        "startLine": 2937,
+        "startChar": 64,
+        "endLine": 2937,
+        "endChar": 79
+      },
+      "revId": "02a3c9cd16187a0b87cf561136f9df29e411ea33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e61a6e9f_f6dba92c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 2937,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2022-05-13T18:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "902164fa_13a1f395",
       "range": {
         "startLine": 2937,
         "startChar": 64,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cbaa325_ae895f0c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 3080,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2022-05-13T18:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bd81b06_fb8253e8",
+      "range": {
+        "startLine": 3080,
+        "startChar": 16,
+        "endLine": 3080,
+        "endChar": 25
+      },
+      "revId": "02a3c9cd16187a0b87cf561136f9df29e411ea33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "946dacbe_56dceea1",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-05-13T00:52:55Z",
       "side": 1,
       "message": "Android?",
+      "range": {
+        "startLine": 3081,
+        "startChar": 55,
+        "endLine": 3081,
+        "endChar": 62
+      },
+      "revId": "02a3c9cd16187a0b87cf561136f9df29e411ea33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ecf2ba_84a54611",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 3081,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2022-05-13T18:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "946dacbe_56dceea1",
       "range": {
         "startLine": 3081,
         "startChar": 55,

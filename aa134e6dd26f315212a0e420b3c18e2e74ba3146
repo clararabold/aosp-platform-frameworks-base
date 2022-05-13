@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0f0784e_059aa38c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 2891,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2022-05-13T18:35:36Z",
+      "side": 1,
+      "message": "This is Vpn.mNetworkCapabilities.\n\nAck. Will rebase on Lucas\u0027s CL",
+      "parentUuid": "314c696d_bba3f9bb",
+      "range": {
+        "startLine": 2891,
+        "startChar": 0,
+        "endLine": 2891,
+        "endChar": 42
+      },
+      "revId": "aa134e6dd26f315212a0e420b3c18e2e74ba3146",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f0a2e34_5dd65088",
@@ -165,6 +189,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3379c34f_71c8d2c8",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 3045,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2022-05-13T18:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c913959_569d3bba",
+      "range": {
+        "startLine": 3045,
+        "startChar": 12,
+        "endLine": 3045,
+        "endChar": 46
+      },
+      "revId": "aa134e6dd26f315212a0e420b3c18e2e74ba3146",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e0db186_5d30d3b4",
@@ -178,6 +226,30 @@
       "writtenOn": "2022-05-12T05:35:59Z",
       "side": 1,
       "message": "If we don\u0027t have MOBIKE, this is dead in the water right? Perhaps if no MOBIKE, just jump straight to onSessionLost()?",
+      "range": {
+        "startLine": 3046,
+        "startChar": 20,
+        "endLine": 3046,
+        "endChar": 39
+      },
+      "revId": "aa134e6dd26f315212a0e420b3c18e2e74ba3146",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "528d4a5f_622fe267",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 3046,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2022-05-13T18:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e0db186_5d30d3b4",
       "range": {
         "startLine": 3046,
         "startChar": 20,
