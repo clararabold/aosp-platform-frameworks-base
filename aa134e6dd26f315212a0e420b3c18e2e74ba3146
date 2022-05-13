@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf5797eb_77da4f64",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-05-13T00:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8707097c_602f9655",
+      "range": {
+        "startLine": 2636,
+        "startChar": 94,
+        "endLine": 2636,
+        "endChar": 95
+      },
+      "revId": "aa134e6dd26f315212a0e420b3c18e2e74ba3146",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "314c696d_bba3f9bb",
@@ -84,6 +108,30 @@
       "writtenOn": "2022-05-12T05:32:07Z",
       "side": 1,
       "message": "Suggest just doing handleSessionLost with this exception here; marking failed and disconnecting is not recoverable, we\u0027ll never retry the IKE connection.",
+      "range": {
+        "startLine": 3035,
+        "startChar": 16,
+        "endLine": 3035,
+        "endChar": 39
+      },
+      "revId": "aa134e6dd26f315212a0e420b3c18e2e74ba3146",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8098d524_ea3474fa",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 3035,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-05-13T00:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f0a2e34_5dd65088",
       "range": {
         "startLine": 3035,
         "startChar": 16,
