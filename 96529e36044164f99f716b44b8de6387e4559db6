@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc9134bb_9a10d0f5",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 2755,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-05-16T23:55:50Z",
+      "side": 1,
+      "message": "or when an IKE session is opened?",
+      "range": {
+        "startLine": 2755,
+        "startChar": 54,
+        "endLine": 2755,
+        "endChar": 55
+      },
+      "revId": "96529e36044164f99f716b44b8de6387e4559db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b1b408_89a73568",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 2805,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-05-16T23:55:50Z",
+      "side": 1,
+      "message": "network of this?",
+      "range": {
+        "startLine": 2805,
+        "startChar": 30,
+        "endLine": 2805,
+        "endChar": 42
+      },
+      "revId": "96529e36044164f99f716b44b8de6387e4559db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6268922a_d6aa25d9",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 2891,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-05-16T23:55:50Z",
+      "side": 1,
+      "message": "Maybe this \"is\" is redundant?",
+      "range": {
+        "startLine": 2891,
+        "startChar": 25,
+        "endLine": 2891,
+        "endChar": 27
+      },
+      "revId": "96529e36044164f99f716b44b8de6387e4559db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf6511a_67b65ebe",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 2903,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-05-16T23:55:50Z",
+      "side": 1,
+      "message": "network of the?",
+      "range": {
+        "startLine": 2903,
+        "startChar": 26,
+        "endLine": 2903,
+        "endChar": 37
+      },
+      "revId": "96529e36044164f99f716b44b8de6387e4559db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
