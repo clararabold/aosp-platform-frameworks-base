@@ -79,6 +79,7 @@ public class UnderlyingNetworkController {
 
     @NonNull private final List<NetworkCallback> mCellBringupCallbacks = new ArrayList<>();
     @Nullable private NetworkCallback mWifiBringupCallback;
+    @Nullable private NetworkCallback mEthernetBringupCallback;
     @Nullable private NetworkCallback mWifiEntryRssiThresholdCallback;
     @Nullable private NetworkCallback mWifiExitRssiThresholdCallback;
     @Nullable private UnderlyingNetworkListener mRouteSelectionCallback;
@@ -129,6 +130,7 @@ public class UnderlyingNetworkController {
     private void registerOrUpdateNetworkRequests() {
         NetworkCallback oldRouteSelectionCallback = mRouteSelectionCallback;
         NetworkCallback oldWifiCallback = mWifiBringupCallback;
+        NetworkCallback oldEthernetCallback = mEthernetBringupCallback;
         NetworkCallback oldWifiEntryRssiThresholdCallback = mWifiEntryRssiThresholdCallback;
         NetworkCallback oldWifiExitRssiThresholdCallback = mWifiExitRssiThresholdCallback;
         List<NetworkCallback> oldCellCallbacks = new ArrayList<>(mCellBringupCallbacks);
@@ -157,6 +159,10 @@ public class UnderlyingNetworkController {
             mConnectivityManager.requestBackgroundNetwork(
                     getWifiNetworkRequest(), mWifiBringupCallback, mHandler);
 
+            mEthernetBringupCallback = new NetworkBringupCallback();
+            mConnectivityManager.requestBackgroundNetwork(
+                    getEthernetNetworkRequest(), mEthernetBringupCallback, mHandler);
+
             for (final int subId : mLastSnapshot.getAllSubIdsInGroup(mSubscriptionGroup)) {
                 final NetworkBringupCallback cb = new NetworkBringupCallback();
                 mCellBringupCallbacks.add(cb);
@@ -167,6 +173,7 @@ public class UnderlyingNetworkController {
         } else {
             mRouteSelectionCallback = null;
             mWifiBringupCallback = null;
+            mEthernetBringupCallback = null;
             mWifiEntryRssiThresholdCallback = null;
             mWifiExitRssiThresholdCallback = null;
             // mCellBringupCallbacks already cleared above.
@@ -178,6 +185,9 @@ public class UnderlyingNetworkController {
         }
         if (oldWifiCallback != null) {
             mConnectivityManager.unregisterNetworkCallback(oldWifiCallback);
+        }
+        if (oldEthernetCallback != null) {
+            mConnectivityManager.unregisterNetworkCallback(oldEthernetCallback);
         }
         if (oldWifiEntryRssiThresholdCallback != null) {
             mConnectivityManager.unregisterNetworkCallback(oldWifiEntryRssiThresholdCallback);
@@ -210,6 +220,22 @@ public class UnderlyingNetworkController {
         return getBaseNetworkRequestBuilder()
                 .addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
                 .addCapability(NetworkCapabilities.NET_CAPABILITY_NOT_SUSPENDED)
+                .setSubscriptionIds(mLastSnapshot.getAllSubIdsInGroup(mSubscriptionGroup))
+                .build();
+    }
+
+    /**
+     * Builds the WiFi bringup request
+     *
+     * <p>This request is built specifically to match only carrier-owned WiFi networks, but is also
+     * built to ONLY keep Carrier WiFi Networks alive (but never bring them up). This is a result of
+     * the WifiNetworkFactory not advertising a list of subIds, and therefore not accepting this
+     * request. As such, it will bind to a Carrier WiFi Network that has already been brought up,
+     * but will NEVER bring up a Carrier WiFi network itself.
+     */
+    private NetworkRequest getEthernetNetworkRequest() {
+        return getBaseNetworkRequestBuilder()
+                .addTransportType(NetworkCapabilities.TRANSPORT_ETHERNET)
                 .setSubscriptionIds(mLastSnapshot.getAllSubIdsInGroup(mSubscriptionGroup))
                 .build();
     }
