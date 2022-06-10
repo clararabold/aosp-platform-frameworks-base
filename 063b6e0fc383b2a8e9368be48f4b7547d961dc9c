@@ -39,6 +39,30 @@
       },
       "revId": "063b6e0fc383b2a8e9368be48f4b7547d961dc9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53e2b17a_56247700",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2953,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2022-06-10T19:17:50Z",
+      "side": 1,
+      "message": "No it is safe even without that. It\u0027s mainly for readability and maintainability\n\nFor the context https://googleplex-android-review.git.corp.google.com/c/platform/frameworks/base/+/18634601/2/services/core/java/com/android/server/connectivity/Vpn.java",
+      "parentUuid": "22b673db_28c3a070",
+      "range": {
+        "startLine": 2953,
+        "startChar": 16,
+        "endLine": 2953,
+        "endChar": 83
+      },
+      "revId": "063b6e0fc383b2a8e9368be48f4b7547d961dc9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
