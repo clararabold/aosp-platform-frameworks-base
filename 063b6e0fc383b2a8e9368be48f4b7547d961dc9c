@@ -63,6 +63,29 @@
       },
       "revId": "063b6e0fc383b2a8e9368be48f4b7547d961dc9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "018be116_e868f1b6",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3234,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-06-14T05:53:51Z",
+      "side": 1,
+      "message": "Nit this probably should be \"Future\"\n\nBecause the thing we\u0027re cancelling is the \"Future\u003c?\u003e\" object.",
+      "range": {
+        "startLine": 3234,
+        "startChar": 44,
+        "endLine": 3234,
+        "endChar": 51
+      },
+      "revId": "063b6e0fc383b2a8e9368be48f4b7547d961dc9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
