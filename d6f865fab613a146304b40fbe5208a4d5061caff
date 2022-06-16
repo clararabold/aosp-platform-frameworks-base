@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6e2713d_d673282f",
+        "filename": "services/core/java/com/android/server/adb/AdbDebuggingManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1579231
+      },
+      "writtenOn": "2022-06-16T22:27:12Z",
+      "side": 1,
+      "message": "getClass().getSimpleName() is more maintainable?",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 64
+      },
+      "revId": "d6f865fab613a146304b40fbe5208a4d5061caff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2edf3721_d4ed5b89",
+        "filename": "services/core/java/com/android/server/adb/AdbService.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1579231
+      },
+      "writtenOn": "2022-06-16T22:27:12Z",
+      "side": 1,
+      "message": "Any reason why this is not annotated as a virtual override?\nhttps://engdoc.corp.google.com/eng/doc/devguide/java/style/index.md?cl\u003dhead#s6.1-override-annotation",
+      "range": {
+        "startLine": 154,
+        "startChar": 8,
+        "endLine": 154,
+        "endChar": 42
+      },
+      "revId": "d6f865fab613a146304b40fbe5208a4d5061caff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8104a1cc_a1db85b6",
+        "filename": "services/tests/servicestests/src/com/android/server/adb/AdbDebuggingManagerTest.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1579231
+      },
+      "writtenOn": "2022-06-16T22:27:12Z",
+      "side": 1,
+      "message": "Update the comment? (also in lines #287, #340 and #667).",
+      "range": {
+        "startLine": 257,
+        "startChar": 11,
+        "endLine": 257,
+        "endChar": 31
+      },
+      "revId": "d6f865fab613a146304b40fbe5208a4d5061caff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
