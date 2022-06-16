@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26b86510_8ea46e6f",
+        "filename": "services/core/java/com/android/server/adb/AdbDebuggingManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1156333
+      },
+      "writtenOn": "2022-06-16T23:16:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6efb1738_f5566966",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 39
+      },
+      "revId": "4dea03b27fe9ce9dba1493c4896214871bd1e500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44c73e17_e0e59a5a",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-16T23:10:43Z",
       "side": 1,
       "message": "Remove?",
+      "range": {
+        "startLine": 1890,
+        "startChar": 12,
+        "endLine": 1890,
+        "endChar": 84
+      },
+      "revId": "4dea03b27fe9ce9dba1493c4896214871bd1e500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95297d72_35cbdcc8",
+        "filename": "services/core/java/com/android/server/adb/AdbDebuggingManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1890,
+      "author": {
+        "id": 1156333
+      },
+      "writtenOn": "2022-06-16T23:16:04Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "44c73e17_e0e59a5a",
       "range": {
         "startLine": 1890,
         "startChar": 12,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "747228f2_211a2e71",
+        "filename": "services/core/java/com/android/server/adb/AdbDebuggingManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1933,
+      "author": {
+        "id": 1156333
+      },
+      "writtenOn": "2022-06-16T23:16:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4647b69f_7919be86",
+      "range": {
+        "startLine": 1933,
+        "startChar": 19,
+        "endLine": 1933,
+        "endChar": 70
+      },
+      "revId": "4dea03b27fe9ce9dba1493c4896214871bd1e500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "552be55c_32d57a3b",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-06-16T23:10:43Z",
       "side": 1,
       "message": "Nit: writeAdbKeys() sounds more accurate?",
+      "range": {
+        "startLine": 1977,
+        "startChar": 21,
+        "endLine": 1977,
+        "endChar": 25
+      },
+      "revId": "4dea03b27fe9ce9dba1493c4896214871bd1e500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d9d45b_c63e4a22",
+        "filename": "services/core/java/com/android/server/adb/AdbDebuggingManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1977,
+      "author": {
+        "id": 1156333
+      },
+      "writtenOn": "2022-06-16T23:16:04Z",
+      "side": 1,
+      "message": "Updated to readKeyStoreContents, which is more accurate.",
+      "parentUuid": "552be55c_32d57a3b",
       "range": {
         "startLine": 1977,
         "startChar": 21,
