@@ -144,6 +144,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5805db4d_6d05317b",
+        "filename": "services/core/java/com/android/server/adb/AdbDebuggingManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 1579231
+      },
+      "writtenOn": "2022-06-17T19:01:21Z",
+      "side": 1,
+      "message": "Do we need to touch mUserKeyFile here? (sorry didn\u0027t get a chance to run this CL :)",
+      "range": {
+        "startLine": 2185,
+        "startChar": 12,
+        "endLine": 2185,
+        "endChar": 23
+      },
+      "revId": "bc54e1d846f234f8235e5709e92b687c83517a3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17d174aa_e50e8fb9",
         "filename": "services/tests/servicestests/src/com/android/server/adb/AdbDebuggingManagerTest.java",
         "patchSetId": 7
