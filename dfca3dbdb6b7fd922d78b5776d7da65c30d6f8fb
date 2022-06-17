@@ -22,6 +22,52 @@
       },
       "revId": "dfca3dbdb6b7fd922d78b5776d7da65c30d6f8fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c807899_c6583ab6",
+        "filename": "services/core/java/com/android/server/adb/AdbDebuggingManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1579231
+      },
+      "writtenOn": "2022-06-17T07:31:51Z",
+      "side": 0,
+      "message": "javadoc: For future maintainers it might be useful to keep one (or a combination of both) of these comments around. I struggle to remember what I did two quarters ago 😊",
+      "range": {
+        "startLine": 1822,
+        "startChar": 11,
+        "endLine": 1830,
+        "endChar": 9
+      },
+      "revId": "dfca3dbdb6b7fd922d78b5776d7da65c30d6f8fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab961e6_c9a2442a",
+        "filename": "services/core/java/com/android/server/adb/AdbDebuggingManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1960,
+      "author": {
+        "id": 1579231
+      },
+      "writtenOn": "2022-06-17T07:31:51Z",
+      "side": 0,
+      "message": "I assume there\u0027s some fragility here, which\u0027s (probably?) why this part of the code was moved into a recovery (catch) block. Anyway we can expose readTempkeysFile() (as well as the following three functions) to associated unit-tests? (perhaps as a followup CL if that introduces too much flux).",
+      "range": {
+        "startLine": 1952,
+        "startChar": 16,
+        "endLine": 1960,
+        "endChar": 38
+      },
+      "revId": "dfca3dbdb6b7fd922d78b5776d7da65c30d6f8fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
