@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d2f718f_2df875fc",
+        "filename": "services/core/java/com/android/server/adb/AdbDebuggingManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1156333
+      },
+      "writtenOn": "2022-06-17T20:20:27Z",
+      "side": 0,
+      "message": "I\u0027m going to resolve this unless you feel strongly that this should have javadoc.",
+      "parentUuid": "017850f7_b3dee20c",
+      "range": {
+        "startLine": 1822,
+        "startChar": 11,
+        "endLine": 1830,
+        "endChar": 9
+      },
+      "revId": "dfca3dbdb6b7fd922d78b5776d7da65c30d6f8fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ab961e6_c9a2442a",
