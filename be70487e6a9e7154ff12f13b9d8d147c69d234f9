@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55619782_45160750",
+        "filename": "services/tests/servicestests/src/com/android/server/adb/AdbDebuggingManagerTest.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1579231
+      },
+      "writtenOn": "2022-06-17T23:23:23Z",
+      "side": 1,
+      "message": "How long are these tests supposed to run? Is there a chance for an overflow?",
+      "range": {
+        "startLine": 1201,
+        "startChar": 25,
+        "endLine": 1201,
+        "endChar": 27
+      },
+      "revId": "be70487e6a9e7154ff12f13b9d8d147c69d234f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

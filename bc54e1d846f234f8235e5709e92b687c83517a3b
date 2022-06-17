@@ -234,6 +234,30 @@
       },
       "revId": "bc54e1d846f234f8235e5709e92b687c83517a3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50bea946_775d7558",
+        "filename": "services/tests/servicestests/src/com/android/server/adb/AdbDebuggingManagerTest.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1579231
+      },
+      "writtenOn": "2022-06-17T23:23:23Z",
+      "side": 1,
+      "message": "What I meant was: Is \"new AdbDebuggingHandler()\" meant to setup the \"after a boot\" scenario? If so, I fear this test may just not be a useful signal?\nEspecially since we are not really asserting anything (I do realize it was that way before you found it 😊",
+      "parentUuid": "e849458d_3ce08748",
+      "range": {
+        "startLine": 697,
+        "startChar": 4,
+        "endLine": 702,
+        "endChar": 0
+      },
+      "revId": "bc54e1d846f234f8235e5709e92b687c83517a3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

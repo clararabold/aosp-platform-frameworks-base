@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ef400e5_bfba0376",
+        "filename": "services/core/java/com/android/server/adb/AdbDebuggingManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1579231
+      },
+      "writtenOn": "2022-06-17T23:23:23Z",
+      "side": 0,
+      "message": "I thought javadocs are needed for every public interface: https://engdoc.corp.google.com/eng/doc/devguide/java/practices/javadoc.md?cl\u003dhead\n\nEspecially since you modified preconditions, I feel more documentation is better (than less :) - mostly because this module is so unknown to me and it will avoid me having to bug you with questions.",
+      "parentUuid": "7d2f718f_2df875fc",
+      "range": {
+        "startLine": 1822,
+        "startChar": 11,
+        "endLine": 1830,
+        "endChar": 9
+      },
+      "revId": "dfca3dbdb6b7fd922d78b5776d7da65c30d6f8fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ab961e6_c9a2442a",
         "filename": "services/core/java/com/android/server/adb/AdbDebuggingManager.java",
         "patchSetId": 7
