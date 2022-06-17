@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cccf43d_e8b0ef4c",
+        "filename": "services/core/java/com/android/server/adb/AdbDebuggingManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1454,
+      "author": {
+        "id": 1579231
+      },
+      "writtenOn": "2022-06-17T06:32:55Z",
+      "side": 0,
+      "message": "Weird that this was in production. Good job catching this!",
+      "range": {
+        "startLine": 1454,
+        "startChar": 8,
+        "endLine": 1454,
+        "endChar": 32
+      },
+      "revId": "dfca3dbdb6b7fd922d78b5776d7da65c30d6f8fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
