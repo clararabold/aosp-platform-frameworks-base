@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "017850f7_b3dee20c",
+        "filename": "services/core/java/com/android/server/adb/AdbDebuggingManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1156333
+      },
+      "writtenOn": "2022-06-17T16:56:24Z",
+      "side": 0,
+      "message": "I collapsed both constructors into a single constructor that just reuses the mTempKeysFile member from the outer class, so the javadoc was pretty much worthless. If you want me to write new javadoc, I can do that, but I don\u0027t think that either of these was particularly helpful (and definitely won\u0027t be now).",
+      "parentUuid": "5c807899_c6583ab6",
+      "range": {
+        "startLine": 1822,
+        "startChar": 11,
+        "endLine": 1830,
+        "endChar": 9
+      },
+      "revId": "dfca3dbdb6b7fd922d78b5776d7da65c30d6f8fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ab961e6_c9a2442a",
         "filename": "services/core/java/com/android/server/adb/AdbDebuggingManager.java",
         "patchSetId": 7
@@ -60,6 +84,30 @@
       "writtenOn": "2022-06-17T07:31:51Z",
       "side": 0,
       "message": "I assume there\u0027s some fragility here, which\u0027s (probably?) why this part of the code was moved into a recovery (catch) block. Anyway we can expose readTempkeysFile() (as well as the following three functions) to associated unit-tests? (perhaps as a followup CL if that introduces too much flux).",
+      "range": {
+        "startLine": 1952,
+        "startChar": 16,
+        "endLine": 1960,
+        "endChar": 38
+      },
+      "revId": "dfca3dbdb6b7fd922d78b5776d7da65c30d6f8fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c3ff14d_cd047717",
+        "filename": "services/core/java/com/android/server/adb/AdbDebuggingManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1960,
+      "author": {
+        "id": 1156333
+      },
+      "writtenOn": "2022-06-17T16:56:24Z",
+      "side": 0,
+      "message": "I tried to just test the inputs and outputs, rather than testing the internal methods of the class where possible.\n\nFor this one, I have at least a couple tests:\n1. Re-loading the AdbKeyStore instance reloads the correct \"lastConnection\" time for a given ADB key\n2. Re-loading the AdbKeyStore instance reloads the saved WiFi APs.\n\nBoth of these failed with the old code.\n\nAs for the code that\u0027s now in the catch block, as far as I can tell, the XML file used to just be a list of \u003cadbKey\u003e elements, without the \u003ckeyStore\u003e wrapper, so it falls back to just looking for the \u003cadbKey\u003e and \u003cwifiAP\u003e elements if we were unable to find the \u003ckeyStore\u003e outer element. This was previously done in \"getKeyMapBeforeKeystoreVersion()\", but that was largely a copy-and-paste job that had its own issues (for example, it would only parse the first adbKey, then exit, because it hit a closing tag that didn\u0027t contain any attributes.\n\nI\u0027d like to leave it as is, so that we\u0027re not necessarily tied to any particular file structure here; we simply need to ensure that the AdbKeyStore instance can be recreated.",
+      "parentUuid": "0ab961e6_c9a2442a",
       "range": {
         "startLine": 1952,
         "startChar": 16,

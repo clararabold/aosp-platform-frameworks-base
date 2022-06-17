@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c683602_df8845e1",
+        "filename": "services/core/java/com/android/server/adb/AdbDebuggingManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1156333
+      },
+      "writtenOn": "2022-06-17T16:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "417de22b_b0c5e7db",
+      "range": {
+        "startLine": 803,
+        "startChar": 11,
+        "endLine": 803,
+        "endChar": 71
+      },
+      "revId": "4dea03b27fe9ce9dba1493c4896214871bd1e500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44c73e17_e0e59a5a",
