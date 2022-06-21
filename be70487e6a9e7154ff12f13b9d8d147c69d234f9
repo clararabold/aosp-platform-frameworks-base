@@ -22,6 +22,30 @@
       },
       "revId": "be70487e6a9e7154ff12f13b9d8d147c69d234f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c1e5621_cd604009",
+        "filename": "services/tests/servicestests/src/com/android/server/adb/AdbDebuggingManagerTest.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1156333
+      },
+      "writtenOn": "2022-06-21T17:53:05Z",
+      "side": 1,
+      "message": "It gets reset for each test back to 2008, and we only ever add a few milliseconds, so this should be safe.",
+      "parentUuid": "55619782_45160750",
+      "range": {
+        "startLine": 1201,
+        "startChar": 25,
+        "endLine": 1201,
+        "endChar": 27
+      },
+      "revId": "be70487e6a9e7154ff12f13b9d8d147c69d234f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

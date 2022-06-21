@@ -258,6 +258,30 @@
       },
       "revId": "bc54e1d846f234f8235e5709e92b687c83517a3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e8f156_0374231a",
+        "filename": "services/tests/servicestests/src/com/android/server/adb/AdbDebuggingManagerTest.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1156333
+      },
+      "writtenOn": "2022-06-21T17:53:05Z",
+      "side": 1,
+      "message": "I think this test is still valid. Everything is a fresh instance when the test starts anyway.\n\nThe original author was basically asserting that a NullPointerException was not thrown when there are no keys. I think it\u0027s a good test to keep.",
+      "parentUuid": "50bea946_775d7558",
+      "range": {
+        "startLine": 697,
+        "startChar": 4,
+        "endLine": 702,
+        "endChar": 0
+      },
+      "revId": "bc54e1d846f234f8235e5709e92b687c83517a3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

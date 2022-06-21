@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e5cc8cf_cc74c05d",
+        "filename": "services/core/java/com/android/server/adb/AdbDebuggingManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1156333
+      },
+      "writtenOn": "2022-06-21T17:53:05Z",
+      "side": 0,
+      "message": "This isn\u0027t really a public interface (package private, technically), but I\u0027ll add one anyway.",
+      "parentUuid": "8ef400e5_bfba0376",
+      "range": {
+        "startLine": 1822,
+        "startChar": 11,
+        "endLine": 1830,
+        "endChar": 9
+      },
+      "revId": "dfca3dbdb6b7fd922d78b5776d7da65c30d6f8fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ab961e6_c9a2442a",
