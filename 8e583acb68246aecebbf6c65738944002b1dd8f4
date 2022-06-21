@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb1e8287_4e7235a8",
+        "filename": "services/core/java/com/android/server/PersistentDataBlockService.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2022-06-21T03:29:02Z",
+      "side": 1,
+      "message": "The channel variable needs to to be declared out of the try block otherwise there will be a compilation error.",
+      "revId": "8e583acb68246aecebbf6c65738944002b1dd8f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
