@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "267f3f63_539b1b98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1946972
+      },
+      "writtenOn": "2022-07-01T10:35:15Z",
+      "side": 1,
+      "message": "Merged across from ag/18929334",
+      "revId": "dea60b95cbed6a9d9005adf750efd0fc7560a608",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
