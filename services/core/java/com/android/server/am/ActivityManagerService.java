@@ -2833,6 +2833,12 @@ public class ActivityManagerService extends IActivityManager.Stub
         return mode == AppOpsManager.MODE_ALLOWED;
     }
 
+    private boolean hasInteractAcrossUsersPermission(String callingPackage) {
+        final int callingUid = Binder.getCallingUid();
+        return ActivityManager.checkUidPermission(INTERACT_ACROSS_USERS_FULL,
+                callingUid) == PackageManager.PERMISSION_GRANTED;
+    }
+
     @Override
     public int getPackageProcessState(String packageName, String callingPackage) {
         if (!hasUsageStatsPermission(callingPackage)) {
@@ -6828,6 +6834,10 @@ public class ActivityManagerService extends IActivityManager.Stub
             String callingPackage) {
         if (!hasUsageStatsPermission(callingPackage)) {
             enforceCallingPermission(android.Manifest.permission.PACKAGE_USAGE_STATS,
+                    "registerUidObserver");
+        }
+        if (!hasInteractAcrossUsersPermission(callingPackage)) {
+            enforceCallingPermission(android.Manifest.permission.INTERACT_ACROSS_USERS,
                     "registerUidObserver");
         }
         mUidObserverController.register(observer, which, cutpoint, callingPackage,
