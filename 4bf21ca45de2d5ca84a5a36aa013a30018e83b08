@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffbfe86c_7f75c82c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1400304
+      },
+      "writtenOn": "2022-08-10T04:33:26Z",
+      "side": 1,
+      "message": "Thanks for review, Can you please merge this",
+      "revId": "4bf21ca45de2d5ca84a5a36aa013a30018e83b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
