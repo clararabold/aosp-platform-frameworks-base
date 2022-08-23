@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "057a9b28_04f5196a",
+        "filename": "core/java/android/os/StrictMode.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2022-08-23T22:18:06Z",
+      "side": 1,
+      "message": "Could you craft this in terms of a CompatChanges check, so that developers can temporarily opt-out as part of upgrading their apps?  (This is the new best-practice instead of using raw SDK level checks.)\n\nhttps://cs.android.com/android/platform/superproject/+/master:packages/providers/MediaProvider/src/com/android/providers/media/LocalCallingIdentity.java;l\u003d409?q\u003d%22@changeid%22%20enabledsince\n\n(Additionally, T has been finalized, so we can\u0027t change behavior until at least U.)",
+      "range": {
+        "startLine": 519,
+        "startChar": 0,
+        "endLine": 519,
+        "endChar": 64
+      },
+      "revId": "cd359a1263ce9a5124346b46182930623e0d9400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67636b56_e1d8904f",
+        "filename": "core/java/android/os/StrictMode.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2022-08-23T22:18:06Z",
+      "side": 1,
+      "message": "Since this is listed as an \"i.e.\" example, are there other instances we can list too for completeness?\n\nAlso, can you craft it as a `{@link }` to aid developers reading docs?",
+      "range": {
+        "startLine": 602,
+        "startChar": 43,
+        "endLine": 602,
+        "endChar": 48
+      },
+      "revId": "cd359a1263ce9a5124346b46182930623e0d9400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
