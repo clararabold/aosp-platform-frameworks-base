@@ -22,6 +22,30 @@
       },
       "revId": "1ad67d697dbb4cc1687fdda23861ee753a25ac68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cfe730d_159582d7",
+        "filename": "core/java/android/os/StrictMode.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2022-08-24T15:33:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b2ec70_b4cdc02b",
+      "range": {
+        "startLine": 614,
+        "startChar": 36,
+        "endLine": 614,
+        "endChar": 52
+      },
+      "revId": "1ad67d697dbb4cc1687fdda23861ee753a25ac68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
