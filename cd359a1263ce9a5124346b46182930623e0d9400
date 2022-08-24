@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e00bac26_550e39b2",
+        "filename": "core/java/android/os/StrictMode.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2022-08-24T09:54:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "057a9b28_04f5196a",
+      "range": {
+        "startLine": 519,
+        "startChar": 0,
+        "endLine": 519,
+        "endChar": 64
+      },
+      "revId": "cd359a1263ce9a5124346b46182930623e0d9400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67636b56_e1d8904f",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-23T22:18:06Z",
       "side": 1,
       "message": "Since this is listed as an \"i.e.\" example, are there other instances we can list too for completeness?\n\nAlso, can you craft it as a `{@link }` to aid developers reading docs?",
+      "range": {
+        "startLine": 602,
+        "startChar": 43,
+        "endLine": 602,
+        "endChar": 48
+      },
+      "revId": "cd359a1263ce9a5124346b46182930623e0d9400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08fedc63_1eef6f4b",
+        "filename": "core/java/android/os/StrictMode.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2022-08-24T09:54:04Z",
+      "side": 1,
+      "message": "It\u0027s only that API that is checked, but added the link",
+      "parentUuid": "67636b56_e1d8904f",
       "range": {
         "startLine": 602,
         "startChar": 43,
