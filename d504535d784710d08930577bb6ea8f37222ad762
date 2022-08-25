@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08947faf_2020ca84",
+        "filename": "core/java/android/os/strictmode/ExplicitGcViolation.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2022-08-25T12:23:05Z",
+      "side": 1,
+      "message": "Looking at current.txt, could you keep the ctor marked as @hide so that this new class stays consistent with the other Violation flavors?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "d504535d784710d08930577bb6ea8f37222ad762",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
