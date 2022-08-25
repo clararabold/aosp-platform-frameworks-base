@@ -16,6 +16,24 @@
       "message": "Woohoo, thanks for iterating on this; looks great! 😄",
       "revId": "b14aca7d6edce59dd3b4684aa2aafa4a2893ed6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac31ba52_d1cb6449",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2022-08-25T15:29:01Z",
+      "side": 1,
+      "message": "Thank you for the review!",
+      "parentUuid": "8a816405_a7959bde",
+      "revId": "b14aca7d6edce59dd3b4684aa2aafa4a2893ed6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
