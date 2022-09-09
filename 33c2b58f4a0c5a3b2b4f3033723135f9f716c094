@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14b9fc67_b54522f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414465
+      },
+      "writtenOn": "2022-09-09T19:23:27Z",
+      "side": 1,
+      "message": "Note that Codegen v1 is abandoned but still in active use, so if there\u0027s any issues with this, you\u0027ll have to chase them. Or at the very least if an issue with it is filed against our team, we likely won\u0027t get to it any time soon.",
+      "revId": "33c2b58f4a0c5a3b2b4f3033723135f9f716c094",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
