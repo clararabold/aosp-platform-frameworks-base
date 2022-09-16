@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c03d73d2_a9327103",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-09-16T17:18:15Z",
+      "side": 1,
+      "message": "Overall looks correct; i don\u0027t see any logical bugs.",
+      "revId": "dd644e38b0777f4d1b8a77ca2ac84b184a5c842c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06af3a5b_a3885f9e",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-09-16T17:18:15Z",
+      "side": 1,
+      "message": "Nit: Comment looks like it\u0027s only true for VpnService; perhaps discuss that bringing up a new network agent before tearing the old one down ensures that there is not traffic leakage over the default network?",
+      "range": {
+        "startLine": 1555,
+        "startChar": 0,
+        "endLine": 1555,
+        "endChar": 88
+      },
+      "revId": "dd644e38b0777f4d1b8a77ca2ac84b184a5c842c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb3710c_81b5b798",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-09-16T17:18:15Z",
+      "side": 1,
+      "message": "Does this break if oldNetworkAgent is null?",
+      "range": {
+        "startLine": 1557,
+        "startChar": 24,
+        "endLine": 1557,
+        "endChar": 39
+      },
+      "revId": "dd644e38b0777f4d1b8a77ca2ac84b184a5c842c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f32cdd40_e45d0aa0",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2903,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-09-16T17:18:15Z",
+      "side": 1,
+      "message": "Hmm, I think this stalls the VPN, right? as in it won\u0027t retry or anything?\n\nCould you jot a comment down why this is safe / the right thing to do? (to be clear, I\u0027m not opposed, but the /why/ of what we do should be evident here.",
+      "range": {
+        "startLine": 2903,
+        "startChar": 20,
+        "endLine": 2903,
+        "endChar": 26
+      },
+      "revId": "dd644e38b0777f4d1b8a77ca2ac84b184a5c842c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0e8d6f5_40f9db52",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3035,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-09-16T17:18:15Z",
+      "side": 1,
+      "message": "This looks like duplicate code? Perhaps refactor out?",
+      "range": {
+        "startLine": 3022,
+        "startChar": 0,
+        "endLine": 3035,
+        "endChar": 21
+      },
+      "revId": "dd644e38b0777f4d1b8a77ca2ac84b184a5c842c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "396f3732_d9241d7e",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3100,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-09-16T17:18:15Z",
+      "side": 1,
+      "message": "Minor nit: this specific method is probably unnecessary; it\u0027s used only in two places, and replaces one method call with another.\n\nGenerally, there\u0027s a tradeoff to adding abstraction methods; it\u0027s good when they encapsulate a logical block, but it also adds one more layer of indirection - when someone needs to understand the code, they have to go find this method to understand what it does before they can go back to the rest to understand the code.\n\nMy general rule of thumb is that if it\u0027s abstracting just a single method call, and it doesn\u0027t get overridden in any ways (eg tests, or dependencies, or subclasses), it should probably be inline.",
+      "range": {
+        "startLine": 3100,
+        "startChar": 42,
+        "endLine": 3100,
+        "endChar": 70
+      },
+      "revId": "dd644e38b0777f4d1b8a77ca2ac84b184a5c842c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
