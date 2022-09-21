@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba1327a_0b4fd8d3",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2897,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-09-21T12:10:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe3e5586_9401c5d8",
+      "range": {
+        "startLine": 2897,
+        "startChar": 33,
+        "endLine": 2897,
+        "endChar": 43
+      },
+      "revId": "19bf36d8960eed841fa4e941926e51c16bd9f837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55649b09_aab025c5",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "235f2a2b_8c6e3dfa",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2915,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-09-21T12:10:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55649b09_aab025c5",
+      "range": {
+        "startLine": 2912,
+        "startChar": 0,
+        "endLine": 2915,
+        "endChar": 17
+      },
+      "revId": "19bf36d8960eed841fa4e941926e51c16bd9f837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c29a0fab_fbe2b01a",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-09-20T18:18:55Z",
       "side": 1,
       "message": "These two if blocks can probably be combined:\n\n```\nif (mConfig.mtu \u003c 1280) {\n  if (isIpv6Only()) {\n    // onSessionLost, return\n  } else if (hasIpv6) {\n    // restartVpn\n  }\n}\n```",
+      "range": {
+        "startLine": 3030,
+        "startChar": 0,
+        "endLine": 3053,
+        "endChar": 21
+      },
+      "revId": "19bf36d8960eed841fa4e941926e51c16bd9f837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e7db83_004ee768",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 3053,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-09-21T12:10:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c29a0fab_fbe2b01a",
       "range": {
         "startLine": 3030,
         "startChar": 0,
