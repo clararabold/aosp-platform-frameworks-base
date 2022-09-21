@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb24c65_0e7dee98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-09-21T15:47:40Z",
+      "side": 1,
+      "message": "looks good but may need another look. please also take another look.",
+      "revId": "4512eb6b43d3a7ae1ae59a17ff89ef5631d6aa10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aea0838_13206416",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-09-21T15:47:40Z",
+      "side": 1,
+      "message": "Use NetworkStackConstants.IPV6_MIN_MTU instead",
+      "range": {
+        "startLine": 198,
+        "startChar": 40,
+        "endLine": 198,
+        "endChar": 52
+      },
+      "revId": "4512eb6b43d3a7ae1ae59a17ff89ef5631d6aa10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a495fb9a_9f1fdc9c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-09-21T15:47:40Z",
+      "side": 1,
+      "message": "Nit: IP",
+      "range": {
+        "startLine": 1389,
+        "startChar": 29,
+        "endLine": 1389,
+        "endChar": 31
+      },
+      "revId": "4512eb6b43d3a7ae1ae59a17ff89ef5631d6aa10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d4ce170_a432d75b",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-09-21T15:47:40Z",
+      "side": 1,
+      "message": "Nit: MIN_MTU_IPV6",
+      "range": {
+        "startLine": 1389,
+        "startChar": 51,
+        "endLine": 1389,
+        "endChar": 55
+      },
+      "revId": "4512eb6b43d3a7ae1ae59a17ff89ef5631d6aa10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d314019_ab446f51",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 3066,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-09-21T15:47:40Z",
+      "side": 1,
+      "message": "Nit: final",
+      "range": {
+        "startLine": 3066,
+        "startChar": 20,
+        "endLine": 3066,
+        "endChar": 21
+      },
+      "revId": "4512eb6b43d3a7ae1ae59a17ff89ef5631d6aa10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
