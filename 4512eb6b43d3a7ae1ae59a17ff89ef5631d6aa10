@@ -41,6 +41,53 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d8486d_0186122b",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-03T23:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6aea0838_13206416",
+      "range": {
+        "startLine": 198,
+        "startChar": 40,
+        "endLine": 198,
+        "endChar": 52
+      },
+      "revId": "4512eb6b43d3a7ae1ae59a17ff89ef5631d6aa10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2768a80c_07360a08",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-03T23:56:14Z",
+      "side": 1,
+      "message": "Why return 0 instead of returning mProfile.getMaxMtu() as the fallback value?",
+      "range": {
+        "startLine": 538,
+        "startChar": 46,
+        "endLine": 538,
+        "endChar": 47
+      },
+      "revId": "4512eb6b43d3a7ae1ae59a17ff89ef5631d6aa10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a495fb9a_9f1fdc9c",
@@ -87,6 +134,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8b44c0_3ad006ab",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-03T23:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a495fb9a_9f1fdc9c",
+      "range": {
+        "startLine": 1389,
+        "startChar": 29,
+        "endLine": 1389,
+        "endChar": 31
+      },
+      "revId": "4512eb6b43d3a7ae1ae59a17ff89ef5631d6aa10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ec613b_20720178",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-03T23:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d4ce170_a432d75b",
+      "range": {
+        "startLine": 1389,
+        "startChar": 51,
+        "endLine": 1389,
+        "endChar": 55
+      },
+      "revId": "4512eb6b43d3a7ae1ae59a17ff89ef5631d6aa10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d314019_ab446f51",
@@ -105,6 +200,76 @@
         "startChar": 20,
         "endLine": 3066,
         "endChar": 21
+      },
+      "revId": "4512eb6b43d3a7ae1ae59a17ff89ef5631d6aa10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb473803_52322e5e",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 3066,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-03T23:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d314019_ab446f51",
+      "range": {
+        "startLine": 3066,
+        "startChar": 20,
+        "endLine": 3066,
+        "endChar": 21
+      },
+      "revId": "4512eb6b43d3a7ae1ae59a17ff89ef5631d6aa10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc0d4204_b4f0ccf6",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 3082,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-03T23:56:14Z",
+      "side": 1,
+      "message": "In fact, we only need to do this when the LinkProperties has changed.\nWhat about adding a check to check if MTU is changed or not?\n\nAnd I think we should also do this in \"if block\" since IPv6 is removed.",
+      "range": {
+        "startLine": 3082,
+        "startChar": 24,
+        "endLine": 3082,
+        "endChar": 67
+      },
+      "revId": "4512eb6b43d3a7ae1ae59a17ff89ef5631d6aa10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c359e430_b0508755",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 3083,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-03T23:56:14Z",
+      "side": 1,
+      "message": "I think we should also check if the underlying network is changed or not, if the underlying network is not changed, there is no need to set the underlying network again, right?",
+      "range": {
+        "startLine": 3083,
+        "startChar": 24,
+        "endLine": 3083,
+        "endChar": 99
       },
       "revId": "4512eb6b43d3a7ae1ae59a17ff89ef5631d6aa10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
