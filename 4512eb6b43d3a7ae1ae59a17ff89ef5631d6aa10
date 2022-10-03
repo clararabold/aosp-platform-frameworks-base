@@ -88,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44251c5c_d62abb0a",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-03T23:57:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2768a80c_07360a08",
+      "range": {
+        "startLine": 538,
+        "startChar": 46,
+        "endLine": 538,
+        "endChar": 47
+      },
+      "revId": "4512eb6b43d3a7ae1ae59a17ff89ef5631d6aa10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a495fb9a_9f1fdc9c",
@@ -252,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28393012_98993931",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 3082,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-03T23:57:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc0d4204_b4f0ccf6",
+      "range": {
+        "startLine": 3082,
+        "startChar": 24,
+        "endLine": 3082,
+        "endChar": 67
+      },
+      "revId": "4512eb6b43d3a7ae1ae59a17ff89ef5631d6aa10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c359e430_b0508755",
@@ -265,6 +313,30 @@
       "writtenOn": "2022-10-03T23:56:14Z",
       "side": 1,
       "message": "I think we should also check if the underlying network is changed or not, if the underlying network is not changed, there is no need to set the underlying network again, right?",
+      "range": {
+        "startLine": 3083,
+        "startChar": 24,
+        "endLine": 3083,
+        "endChar": 99
+      },
+      "revId": "4512eb6b43d3a7ae1ae59a17ff89ef5631d6aa10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c0c81a_3026fd28",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 3083,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-03T23:57:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c359e430_b0508755",
       "range": {
         "startLine": 3083,
         "startChar": 24,
