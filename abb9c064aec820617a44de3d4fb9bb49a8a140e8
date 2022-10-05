@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53feb8e9_4d2eabe8",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-10-05T06:50:55Z",
+      "side": 1,
+      "message": "Maybe annotate the nullability",
+      "range": {
+        "startLine": 535,
+        "startChar": 46,
+        "endLine": 535,
+        "endChar": 47
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f911719_5a8216d2",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-10-05T06:50:55Z",
+      "side": 1,
+      "message": "Fast return here.\nIf the iface is null, NetworkInterface.getByName will throws a NPE.\n\n```\nif (iface \u003d\u003d null) return defaultValue;\n\nfinal NetworkInterface networkInterface \u003d NetworkInterface.getByName(iface);\nreturn networkInterface \u003d\u003d null ? defaultValue : networkInterface.getMTU();\n```",
+      "range": {
+        "startLine": 537,
+        "startChar": 12,
+        "endLine": 538,
+        "endChar": 87
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17d24d75_53c55e80",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-10-05T06:50:55Z",
+      "side": 1,
+      "message": "Nit: if it\u0027s only needed for IKEv2 VPN. Maybe reorder with \n`(isIkev2VpnRunner() \u0026\u0026 mConfig.mtu \u003c IPV6_MIN_MTU)`",
+      "range": {
+        "startLine": 1389,
+        "startChar": 67,
+        "endLine": 1389,
+        "endChar": 83
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3115ed8c_f9b287ba",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-10-05T06:50:55Z",
+      "side": 1,
+      "message": "Nit: similar nit. Maybe check isv6 first. If the address is not v6, the value of disableIPV6 can be ignored.\n\nDitto below in l.1409 and l.1422",
+      "range": {
+        "startLine": 1399,
+        "startChar": 20,
+        "endLine": 1399,
+        "endChar": 51
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff6a8a00_16b42da6",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-10-05T06:50:55Z",
+      "side": 1,
+      "message": "Do you want to address the comment found by error prone?",
+      "range": {
+        "startLine": 1567,
+        "startChar": 4,
+        "endLine": 1567,
+        "endChar": 37
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0b81e60_11cd5092",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 2840,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-10-05T06:50:55Z",
+      "side": 1,
+      "message": "This could be a static method",
+      "range": {
+        "startLine": 2840,
+        "startChar": 24,
+        "endLine": 2840,
+        "endChar": 34
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67597d8b_8ee7c7e4",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 2909,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-10-05T06:50:55Z",
+      "side": 1,
+      "message": "Nit: This may be better to be called after the new block. interfaceName is not used until l.2945.",
+      "range": {
+        "startLine": 2909,
+        "startChar": 16,
+        "endLine": 2909,
+        "endChar": 77
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf849a8a_a0d90e68",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 2911,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-10-05T06:50:55Z",
+      "side": 1,
+      "message": "Nit: maybe not for this commit. Move it to l.2928 to be closer to where use it variable.",
+      "range": {
+        "startLine": 2911,
+        "startChar": 16,
+        "endLine": 2911,
+        "endChar": 70
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb9d8af_233ddbdc",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 2915,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-10-05T06:50:55Z",
+      "side": 1,
+      "message": "This method refers to global variable. This should be in the synchronized block.\n\nAlso, maybe keep the value in a local var and reused in l.2946 to prevent calculate it twice.",
+      "range": {
+        "startLine": 2915,
+        "startChar": 53,
+        "endLine": 2915,
+        "endChar": 68
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b1c67d2_e464d20f",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 3051,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-10-05T06:50:55Z",
+      "side": 1,
+      "message": "Nit: final",
+      "range": {
+        "startLine": 3051,
+        "startChar": 20,
+        "endLine": 3051,
+        "endChar": 27
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2379be0b_102cc838",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 3052,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-10-05T06:50:55Z",
+      "side": 1,
+      "message": "You should use equals for object comparsion.\n\nand maybe just \n`final boolean underlyingNetworkHasChanged \u003d network.equals(mConfig.underlyingNetworks[0]);`\n\nthere is expected to be one and only one element in underlyingNetworks. You do not need to new a new Network array\n\n\nalso, move the underlying things after the newLp.getLinkAddresses().isEmpty() check. It\u0027s redundant work if the addresses will be removed.",
+      "range": {
+        "startLine": 3052,
+        "startChar": 57,
+        "endLine": 3052,
+        "endChar": 59
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "145f0465_59ca792c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 3054,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-10-05T06:50:55Z",
+      "side": 1,
+      "message": "Nit: final",
+      "range": {
+        "startLine": 3054,
+        "startChar": 20,
+        "endLine": 3054,
+        "endChar": 21
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd366aca_440f8b5e",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 3055,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-10-05T06:50:55Z",
+      "side": 1,
+      "message": "Nit: final",
+      "range": {
+        "startLine": 3055,
+        "startChar": 20,
+        "endLine": 3055,
+        "endChar": 21
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd92beac_e321897a",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 3055,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-10-05T06:50:55Z",
+      "side": 1,
+      "message": "Why does it not get from !newLp.equals(oldLp)?",
+      "range": {
+        "startLine": 3055,
+        "startChar": 28,
+        "endLine": 3055,
+        "endChar": 52
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed8db13_f51ffef0",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 3085,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-10-05T06:50:55Z",
+      "side": 1,
+      "message": "mNetworkAgent is reset to null and restart a new one. I think you do not need to update linkproperties here.",
+      "range": {
+        "startLine": 3085,
+        "startChar": 24,
+        "endLine": 3085,
+        "endChar": 56
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "286d9bc8_445843a2",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 3182,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-10-05T06:50:55Z",
+      "side": 1,
+      "message": "This is unnecessary? why do we need to try to do so specifically for the case that no interface name in the linkproperties? Theoretically, we should only get the mtu from kernel only if the mtu in linkproperties is 0 and there is a interface in the linkproperties(since it\u0027s a clear requirement for the method).\n\nso maybe update to\n\n```\nif (underlyingMtu \u003d\u003d 0) {\n    try {\n        underlyingMtu \u003d (lp.getInterfaceName() \u003d\u003d null)\n            ? mProfile.getMaxMtu()\n            : mDeps.getJavaNetworkInterfaceMtu(lp.getInterfaceName(), mProfile.getMaxMtu());\n    } catch (SocketException e) {\n        Log.d(TAG, \"Got a SocketException when getting MTU from kernel: \" + e);\n        return mProfile.getMaxMtu();\n    }\n}\n```\nor \n\n```\nif (underlyingMtu \u003d\u003d 0) {\n    try { \n        underlyingMtu \u003d \n            : mDeps.getJavaNetworkInterfaceMtu(lp.getInterfaceName(), mProfile.getMaxMtu());\n    } catch (SocketException e) {\n        Log.d(TAG, \"Got a SocketException when getting MTU from kernel: \" + e);\n        return mProfile.getMaxMtu();\n    }\n}\n```\njust let it\u0027s handled in getJavaNetworkInterfaceMtu().",
+      "range": {
+        "startLine": 3182,
+        "startChar": 35,
+        "endLine": 3182,
+        "endChar": 67
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
