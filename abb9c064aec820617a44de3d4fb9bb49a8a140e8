@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ae4b755_e1c0b884",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-06T05:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53feb8e9_4d2eabe8",
+      "range": {
+        "startLine": 535,
+        "startChar": 46,
+        "endLine": 535,
+        "endChar": 47
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f911719_5a8216d2",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-05T06:50:55Z",
       "side": 1,
       "message": "Fast return here.\nIf the iface is null, NetworkInterface.getByName will throws a NPE.\n\n```\nif (iface \u003d\u003d null) return defaultValue;\n\nfinal NetworkInterface networkInterface \u003d NetworkInterface.getByName(iface);\nreturn networkInterface \u003d\u003d null ? defaultValue : networkInterface.getMTU();\n```",
+      "range": {
+        "startLine": 537,
+        "startChar": 12,
+        "endLine": 538,
+        "endChar": 87
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "473c2790_66f6e80b",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-06T05:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f911719_5a8216d2",
       "range": {
         "startLine": 537,
         "startChar": 12,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e37063d0_09cbd6b9",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-06T05:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17d24d75_53c55e80",
+      "range": {
+        "startLine": 1389,
+        "startChar": 67,
+        "endLine": 1389,
+        "endChar": 83
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3115ed8c_f9b287ba",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-10-05T06:50:55Z",
       "side": 1,
       "message": "Nit: similar nit. Maybe check isv6 first. If the address is not v6, the value of disableIPV6 can be ignored.\n\nDitto below in l.1409 and l.1422",
+      "range": {
+        "startLine": 1399,
+        "startChar": 20,
+        "endLine": 1399,
+        "endChar": 51
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a249196_3ebce1d6",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-06T05:11:57Z",
+      "side": 1,
+      "message": "As offline discussion, I think checking address.isIpv6() is more expensive than checking disableIPV6 first.\nIf we change the order, then address.isIpv6() will be called every time no matter disableIPV6 is true or false.\nSo let\u0027s keep the current order.",
+      "parentUuid": "3115ed8c_f9b287ba",
       "range": {
         "startLine": 1399,
         "startChar": 20,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c70a0b6_7239d872",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-06T05:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff6a8a00_16b42da6",
+      "range": {
+        "startLine": 1567,
+        "startChar": 4,
+        "endLine": 1567,
+        "endChar": 37
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0b81e60_11cd5092",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-10-05T06:50:55Z",
       "side": 1,
       "message": "This could be a static method",
+      "range": {
+        "startLine": 2840,
+        "startChar": 24,
+        "endLine": 2840,
+        "endChar": 34
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "718542db_c95ccbbe",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 2840,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-06T05:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0b81e60_11cd5092",
       "range": {
         "startLine": 2840,
         "startChar": 24,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8620cdb0_010f3966",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 2909,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-06T05:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67597d8b_8ee7c7e4",
+      "range": {
+        "startLine": 2909,
+        "startChar": 16,
+        "endLine": 2909,
+        "endChar": 77
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf849a8a_a0d90e68",
@@ -175,6 +343,30 @@
       "writtenOn": "2022-10-05T06:50:55Z",
       "side": 1,
       "message": "Nit: maybe not for this commit. Move it to l.2928 to be closer to where use it variable.",
+      "range": {
+        "startLine": 2911,
+        "startChar": 16,
+        "endLine": 2911,
+        "endChar": 70
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4974a179_16c1f693",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 2911,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-06T05:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf849a8a_a0d90e68",
       "range": {
         "startLine": 2911,
         "startChar": 16,
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41b129cf_f37cae04",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 2915,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-06T05:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfb9d8af_233ddbdc",
+      "range": {
+        "startLine": 2915,
+        "startChar": 53,
+        "endLine": 2915,
+        "endChar": 68
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b1c67d2_e464d20f",
@@ -221,6 +437,30 @@
       "writtenOn": "2022-10-05T06:50:55Z",
       "side": 1,
       "message": "Nit: final",
+      "range": {
+        "startLine": 3051,
+        "startChar": 20,
+        "endLine": 3051,
+        "endChar": 27
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "275faa92_b01258e7",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 3051,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-06T05:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b1c67d2_e464d20f",
       "range": {
         "startLine": 3051,
         "startChar": 20,
@@ -254,6 +494,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "661edb42_7e2b844c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 3052,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-06T05:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2379be0b_102cc838",
+      "range": {
+        "startLine": 3052,
+        "startChar": 57,
+        "endLine": 3052,
+        "endChar": 59
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "145f0465_59ca792c",
@@ -267,6 +531,30 @@
       "writtenOn": "2022-10-05T06:50:55Z",
       "side": 1,
       "message": "Nit: final",
+      "range": {
+        "startLine": 3054,
+        "startChar": 20,
+        "endLine": 3054,
+        "endChar": 21
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ddd43b8_e1f553db",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 3054,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-06T05:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "145f0465_59ca792c",
       "range": {
         "startLine": 3054,
         "startChar": 20,
@@ -323,6 +611,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b8e336_ca8d8ee0",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 3055,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-06T05:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd366aca_440f8b5e",
+      "range": {
+        "startLine": 3055,
+        "startChar": 20,
+        "endLine": 3055,
+        "endChar": 21
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "726525c6_397eca3a",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 3055,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-06T05:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd92beac_e321897a",
+      "range": {
+        "startLine": 3055,
+        "startChar": 28,
+        "endLine": 3055,
+        "endChar": 52
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fed8db13_f51ffef0",
@@ -346,6 +682,53 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26731452_4a108f33",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 3085,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-06T05:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fed8db13_f51ffef0",
+      "range": {
+        "startLine": 3085,
+        "startChar": 24,
+        "endLine": 3085,
+        "endChar": 56
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddc1ae17_647af200",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 3095,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-06T05:11:57Z",
+      "side": 1,
+      "message": "Put these into else block.",
+      "range": {
+        "startLine": 3088,
+        "startChar": 20,
+        "endLine": 3095,
+        "endChar": 21
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "286d9bc8_445843a2",
@@ -359,6 +742,30 @@
       "writtenOn": "2022-10-05T06:50:55Z",
       "side": 1,
       "message": "This is unnecessary? why do we need to try to do so specifically for the case that no interface name in the linkproperties? Theoretically, we should only get the mtu from kernel only if the mtu in linkproperties is 0 and there is a interface in the linkproperties(since it\u0027s a clear requirement for the method).\n\nso maybe update to\n\n```\nif (underlyingMtu \u003d\u003d 0) {\n    try {\n        underlyingMtu \u003d (lp.getInterfaceName() \u003d\u003d null)\n            ? mProfile.getMaxMtu()\n            : mDeps.getJavaNetworkInterfaceMtu(lp.getInterfaceName(), mProfile.getMaxMtu());\n    } catch (SocketException e) {\n        Log.d(TAG, \"Got a SocketException when getting MTU from kernel: \" + e);\n        return mProfile.getMaxMtu();\n    }\n}\n```\nor \n\n```\nif (underlyingMtu \u003d\u003d 0) {\n    try { \n        underlyingMtu \u003d \n            : mDeps.getJavaNetworkInterfaceMtu(lp.getInterfaceName(), mProfile.getMaxMtu());\n    } catch (SocketException e) {\n        Log.d(TAG, \"Got a SocketException when getting MTU from kernel: \" + e);\n        return mProfile.getMaxMtu();\n    }\n}\n```\njust let it\u0027s handled in getJavaNetworkInterfaceMtu().",
+      "range": {
+        "startLine": 3182,
+        "startChar": 35,
+        "endLine": 3182,
+        "endChar": 67
+      },
+      "revId": "abb9c064aec820617a44de3d4fb9bb49a8a140e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba64f1e_e8938e8b",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 3182,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-06T05:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "286d9bc8_445843a2",
       "range": {
         "startLine": 3182,
         "startChar": 35,
