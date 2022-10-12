@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b74ca42_ab2409af",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-10-12T06:50:30Z",
+      "side": 1,
+      "message": "Maybe not for this commit. Is this necessary? The network agent is going to be connected soon after this. Sending connecting state does not seem to be helpful. Usually, we have connecting state because there are possibly some other flows between connecting and connected. But this is not the case. updateAlwaysOnNotification() may be the only need for this. But the notification is sending VPN disconnected message notification but it\u0027s set to connecting state. Will it be more synchronized to set it disconnected?",
+      "range": {
+        "startLine": 1574,
+        "startChar": 8,
+        "endLine": 1574,
+        "endChar": 54
+      },
+      "revId": "e79a569b60f3ce51a988941a03ea70915740ca06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2da0b618_b69b4220",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 2914,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-10-12T06:50:30Z",
+      "side": 1,
+      "message": "Every synchronized (Vpn.this) should do the stale runner check.",
+      "range": {
+        "startLine": 2914,
+        "startChar": 40,
+        "endLine": 2914,
+        "endChar": 41
+      },
+      "revId": "e79a569b60f3ce51a988941a03ea70915740ca06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "487765e7_51901fbb",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 3096,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2022-10-12T06:50:30Z",
+      "side": 1,
+      "message": "Why the order of updating mNetworkCapabilities and doSetUnderlyingNetworks changed?\n\nUpdate network capabilities is unnecessary here because the only need is to update the underlying network into the mNetworkCapabilities. I.e. Updating mNetworkCapabilities should also put in the underlyingNetworkHasChanged if block. You do not need to update mNetworkCapabilities if the underlying network is not change. Also, suggest to keep the original order(or you have other reason to set the underlying network first before updating mNetworkCapabilities?)",
+      "range": {
+        "startLine": 3096,
+        "startChar": 28,
+        "endLine": 3096,
+        "endChar": 51
+      },
+      "revId": "e79a569b60f3ce51a988941a03ea70915740ca06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
