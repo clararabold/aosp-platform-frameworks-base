@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4fc0e28_15cde896",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-14T12:48:11Z",
+      "side": 1,
+      "message": "I referred to the previous design in establish(), to prevent changing the behavior, I\u0027d like to keep it as-is.",
+      "parentUuid": "4b74ca42_ab2409af",
+      "range": {
+        "startLine": 1574,
+        "startChar": 8,
+        "endLine": 1574,
+        "endChar": 54
+      },
+      "revId": "e79a569b60f3ce51a988941a03ea70915740ca06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2da0b618_b69b4220",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "481c1e02_24dbd544",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 2914,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-14T12:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2da0b618_b69b4220",
+      "range": {
+        "startLine": 2914,
+        "startChar": 40,
+        "endLine": 2914,
+        "endChar": 41
+      },
+      "revId": "e79a569b60f3ce51a988941a03ea70915740ca06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "487765e7_51901fbb",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-12T06:50:30Z",
       "side": 1,
       "message": "Why the order of updating mNetworkCapabilities and doSetUnderlyingNetworks changed?\n\nUpdate network capabilities is unnecessary here because the only need is to update the underlying network into the mNetworkCapabilities. I.e. Updating mNetworkCapabilities should also put in the underlyingNetworkHasChanged if block. You do not need to update mNetworkCapabilities if the underlying network is not change. Also, suggest to keep the original order(or you have other reason to set the underlying network first before updating mNetworkCapabilities?)",
+      "range": {
+        "startLine": 3096,
+        "startChar": 28,
+        "endLine": 3096,
+        "endChar": 51
+      },
+      "revId": "e79a569b60f3ce51a988941a03ea70915740ca06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "586a1326_15530dc9",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 3096,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-14T12:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "487765e7_51901fbb",
       "range": {
         "startLine": 3096,
         "startChar": 28,
