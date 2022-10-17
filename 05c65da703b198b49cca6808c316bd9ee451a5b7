@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b6f1cf9_55e52c00",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 2929,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-10-17T18:57:48Z",
+      "side": 1,
+      "message": "Is there anything in the block that accesses Vpn instance state (as opposed to just Ikev2VpnRunner state)? If not, we wouldn\u0027t need to synchronize.",
+      "range": {
+        "startLine": 2929,
+        "startChar": 16,
+        "endLine": 2929,
+        "endChar": 28
+      },
+      "revId": "05c65da703b198b49cca6808c316bd9ee451a5b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e6090c_93f5f634",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 3077,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-10-17T18:57:48Z",
+      "side": 1,
+      "message": "Hmm, this can fail in a few different ways - if for any reason this is an empty list, we\u0027ll get arrayindexoutofboundsexception. Suggest creating an array and comparing arrays:\n\nArrays.equals(mConfig.underlyingNetworks, new Network[]{network})",
+      "range": {
+        "startLine": 3077,
+        "startChar": 70,
+        "endLine": 3077,
+        "endChar": 73
+      },
+      "revId": "05c65da703b198b49cca6808c316bd9ee451a5b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7891912_cec2f47c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 3080,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-10-17T18:57:48Z",
+      "side": 1,
+      "message": "used exactly once, maybe inline?",
+      "range": {
+        "startLine": 3080,
+        "startChar": 34,
+        "endLine": 3080,
+        "endChar": 40
+      },
+      "revId": "05c65da703b198b49cca6808c316bd9ee451a5b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d662625_c68ef023",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 3086,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-10-17T18:57:48Z",
+      "side": 1,
+      "message": "Hmm, this uses different logic than in the onOpened(); is that intentional?",
+      "range": {
+        "startLine": 3086,
+        "startChar": 0,
+        "endLine": 3086,
+        "endChar": 61
+      },
+      "revId": "05c65da703b198b49cca6808c316bd9ee451a5b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55c4b3ec_94ee5abc",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 3199,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-10-17T18:57:48Z",
+      "side": 1,
+      "message": "Isn\u0027t this already cached?",
+      "range": {
+        "startLine": 3199,
+        "startChar": 38,
+        "endLine": 3199,
+        "endChar": 96
+      },
+      "revId": "05c65da703b198b49cca6808c316bd9ee451a5b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
