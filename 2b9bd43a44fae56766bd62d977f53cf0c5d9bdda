@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb974dbf_ff9eb6f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278152
+      },
+      "writtenOn": "2022-10-18T19:52:27Z",
+      "side": 1,
+      "message": "Thanks Shen! A similar fix will merge to TM-QPR2 internal first which will eventually automerge to AOSP.",
+      "revId": "2b9bd43a44fae56766bd62d977f53cf0c5d9bdda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
