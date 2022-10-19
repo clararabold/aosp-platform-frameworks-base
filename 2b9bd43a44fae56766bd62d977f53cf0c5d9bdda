@@ -16,6 +16,24 @@
       "message": "Thanks Shen! A similar fix will merge to TM-QPR2 internal first which will eventually automerge to AOSP.",
       "revId": "2b9bd43a44fae56766bd62d977f53cf0c5d9bdda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a189aa62_0eb5fcf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275415
+      },
+      "writtenOn": "2022-10-19T00:07:54Z",
+      "side": 1,
+      "message": "OK, I\u0027ll abandon mine, thanks for your follow-up.",
+      "parentUuid": "fb974dbf_ff9eb6f2",
+      "revId": "2b9bd43a44fae56766bd62d977f53cf0c5d9bdda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
