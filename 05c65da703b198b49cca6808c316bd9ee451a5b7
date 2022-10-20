@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4677c8ad_5a78eeae",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 2929,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-20T04:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b6f1cf9_55e52c00",
+      "range": {
+        "startLine": 2929,
+        "startChar": 16,
+        "endLine": 2929,
+        "endChar": 28
+      },
+      "revId": "05c65da703b198b49cca6808c316bd9ee451a5b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31e6090c_93f5f634",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-17T18:57:48Z",
       "side": 1,
       "message": "Hmm, this can fail in a few different ways - if for any reason this is an empty list, we\u0027ll get arrayindexoutofboundsexception. Suggest creating an array and comparing arrays:\n\nArrays.equals(mConfig.underlyingNetworks, new Network[]{network})",
+      "range": {
+        "startLine": 3077,
+        "startChar": 70,
+        "endLine": 3077,
+        "endChar": 73
+      },
+      "revId": "05c65da703b198b49cca6808c316bd9ee451a5b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d591ce4a_4943fec6",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 3077,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-20T04:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31e6090c_93f5f634",
       "range": {
         "startLine": 3077,
         "startChar": 70,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f50cdd_d02451e0",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 3080,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-20T04:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7891912_cec2f47c",
+      "range": {
+        "startLine": 3080,
+        "startChar": 34,
+        "endLine": 3080,
+        "endChar": 40
+      },
+      "revId": "05c65da703b198b49cca6808c316bd9ee451a5b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d662625_c68ef023",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbf26e31_3f4bda9d",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 3086,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-20T04:00:01Z",
+      "side": 1,
+      "message": "Yes, it\u0027s intentional, you can refer to the comment.",
+      "parentUuid": "2d662625_c68ef023",
+      "range": {
+        "startLine": 3086,
+        "startChar": 0,
+        "endLine": 3086,
+        "endChar": 61
+      },
+      "revId": "05c65da703b198b49cca6808c316bd9ee451a5b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55c4b3ec_94ee5abc",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-10-17T18:57:48Z",
       "side": 1,
       "message": "Isn\u0027t this already cached?",
+      "range": {
+        "startLine": 3199,
+        "startChar": 38,
+        "endLine": 3199,
+        "endChar": 96
+      },
+      "revId": "05c65da703b198b49cca6808c316bd9ee451a5b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ca1560_402fbccb",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 3199,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-20T04:00:01Z",
+      "side": 1,
+      "message": "```\n// The actual network of this IKE session has been set up with is\n// mIkeConnectionInfo.getNetwork() instead of mActiveNetwork because\n// mActiveNetwork might have been updated after the setup was triggered.\nfinal Network network \u003d mIkeConnectionInfo.getNetwork();\n```\n\nYou can refer to the comment written in onChildOpened(), the mIkeConnectionInfo.getNetwork() might be different from the network of mUnderlyingLinkProperties, so I get LinkProperties by passing mIkeConnectionInfo.getNetwork().",
+      "parentUuid": "55c4b3ec_94ee5abc",
       "range": {
         "startLine": 3199,
         "startChar": 38,
