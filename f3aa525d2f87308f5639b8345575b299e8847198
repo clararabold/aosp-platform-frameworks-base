@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32edafb1_10a30232",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-10-26T04:47:33Z",
+      "side": 1,
+      "message": "Could you also make sure we test this on IPv4, IPv6, cellular and wifi?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 38
+      },
+      "revId": "f3aa525d2f87308f5639b8345575b299e8847198",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba54816a_032cf071",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-10-26T04:47:33Z",
+      "side": 1,
+      "message": "I think it looks good, could you do some manual verification (or perhaps you aleady have? in which case just document it)",
+      "revId": "f3aa525d2f87308f5639b8345575b299e8847198",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79895214_d4b2aebd",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-10-26T04:47:33Z",
+      "side": 1,
+      "message": "Suggest adding a bit more detail regarding why we do this only for IKEv2 VPNs (it needs additional logic to handle VPNs that only support IPv6, and special logic to restart the network if the IPv6 support is suddenly dropped)",
+      "range": {
+        "startLine": 1395,
+        "startChar": 60,
+        "endLine": 1395,
+        "endChar": 61
+      },
+      "revId": "f3aa525d2f87308f5639b8345575b299e8847198",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1426670a_52bcb469",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 2959,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-10-26T04:47:33Z",
+      "side": 1,
+      "message": "Nit: generally avoid moving things without a clear reason; it also makes for confusing git history if we try to debug something in this area :)",
+      "range": {
+        "startLine": 2959,
+        "startChar": 0,
+        "endLine": 2959,
+        "endChar": 77
+      },
+      "revId": "f3aa525d2f87308f5639b8345575b299e8847198",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
