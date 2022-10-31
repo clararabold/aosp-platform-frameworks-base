@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef9e5d1_275968b4",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 3147,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-10-31T18:47:53Z",
+      "side": 1,
+      "message": "We may eventually want to pull this out into a helper method, so it partitions out the part that\u0027s doing the \"maybeRestartIfIpv6SupportChanged\"",
+      "range": {
+        "startLine": 3124,
+        "startChar": 0,
+        "endLine": 3147,
+        "endChar": 85
+      },
+      "revId": "84672d5e620bcc2885ebc73a56fcd56f82a9e67b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
