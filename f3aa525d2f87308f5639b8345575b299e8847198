@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "26de8f14_50a3b57f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-31T14:26:46Z",
+      "side": 1,
+      "message": "Basically, I think what we need to test are:\n- Test if IPv6 will be disabled when VPN\u0027s MTU is lower than 1280\n- Test if IPv6 only VPN will be restarted when its MTU is lower\n  than 1280\n  \naosp/2276547 is the test patch that how I test above 2 cases.\nThe first case is passed, the second case will restart the VPN but there is something wrong with the retry timer. \n\nAs the log list below, the first onSessionLost() is called due to invalid MTU, and when the session is killed, onSessionLost() will be called twice by IkeClosed and ChildClosed. This will cause scheduleRetryNewIkeSession() be called 3 times in a short period, and the retry timer will become 5 seconds which is not expected.\n\nMaybe we should check if mScheduledHandleRetryIkeSessionFuture is null or not before scheduling retrying.\n\nThis is an existing bug, which shouldn\u0027t block this commit.\n\n```\n10-31 09:08:33.548  1428  6142 D IkeV2VpnRunner: onSessionLost() called for token 0\n10-31 09:08:33.552  1428  6142 D IkeV2VpnRunner: Retry new IKE session after 1 seconds.\n10-31 09:08:33.552  1428  6142 D IkeV2VpnRunner: Resetting state for token: 0\n10-31 09:08:33.578  1428  6142 D IkeV2VpnRunner: IkeClosed for token 0\n10-31 09:08:33.578  1428  6142 D IkeV2VpnRunner: onSessionLost() called for token 0\n10-31 09:08:33.578  1428  6142 D IkeV2VpnRunner: Retry new IKE session after 2 seconds.\n10-31 09:08:33.578  1428  6142 D IkeV2VpnRunner: Resetting state for token: 0\n10-31 09:08:33.579  1428  6142 D IkeV2VpnRunner: ChildTransformDeleted; Direction: 1; for token 0\n10-31 09:08:33.579  1428  6142 D IkeV2VpnRunner: ChildTransformDeleted; Direction: 0; for token 0\n10-31 09:08:33.580  1428  6142 D IkeV2VpnRunner: ChildClosed for token 0\n10-31 09:08:33.580  1428  6142 D IkeV2VpnRunner: onSessionLost() called for token 0\n10-31 09:08:33.580  1428  6142 D IkeV2VpnRunner: Retry new IKE session after 5 seconds.\n10-31 09:08:33.580  1428  6142 D IkeV2VpnRunner: Resetting state for token: 0\n10-31 09:08:34.552  1428  6142 D IkeV2VpnRunner: Start new IKE session on network 104\n10-31 09:08:34.592  1428  6142 D IkeV2VpnRunner: IKE session started for token 1\n10-31 09:08:35.198  1428  6142 D IkeV2VpnRunner: IkeOpened for token 1\n10-31 09:08:35.204  1428  6142 D IkeV2VpnRunner: ChildTransformCreated; Direction: 1; token 1\n10-31 09:08:35.208  1428  6142 D IkeV2VpnRunner: ChildTransformCreated; Direction: 0; token 1\n10-31 09:08:35.211  1428  6142 D IkeV2VpnRunner: ChildOpened for token 1\n10-31 09:08:35.211  1428  6142 D IkeV2VpnRunner: onSessionLost() called for token 1\n```",
+      "parentUuid": "32edafb1_10a30232",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 38
+      },
+      "revId": "f3aa525d2f87308f5639b8345575b299e8847198",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ba54816a_032cf071",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5d7ac6_1c2782e8",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-31T14:26:46Z",
+      "side": 1,
+      "message": "Updated, see if the comment works for you.",
+      "parentUuid": "79895214_d4b2aebd",
+      "range": {
+        "startLine": 1395,
+        "startChar": 60,
+        "endLine": 1395,
+        "endChar": 61
+      },
+      "revId": "f3aa525d2f87308f5639b8345575b299e8847198",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1426670a_52bcb469",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-10-26T04:47:33Z",
       "side": 1,
       "message": "Nit: generally avoid moving things without a clear reason; it also makes for confusing git history if we try to debug something in this area :)",
+      "range": {
+        "startLine": 2959,
+        "startChar": 0,
+        "endLine": 2959,
+        "endChar": 77
+      },
+      "revId": "f3aa525d2f87308f5639b8345575b299e8847198",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e4dc62_2c346942",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 2959,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-10-31T14:26:46Z",
+      "side": 1,
+      "message": "I moved this line to here is because interfaceName might not be used if the function return before using it. (Chiachang pointed out this problem in patchset5.)\n\nBut I agree with you that it might be confusing when someone checks the history.\nSo maybe we can have a follow up commit which is just to do this moving work.\n\nMoved it back for now.",
+      "parentUuid": "1426670a_52bcb469",
       "range": {
         "startLine": 2959,
         "startChar": 0,
