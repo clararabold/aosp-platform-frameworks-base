@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "237d4ef6_bb95a6d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1973652
+      },
+      "writtenOn": "2022-11-03T06:37:15Z",
+      "side": 1,
+      "message": "Dmitry，\nCould you please review again? I performed a rebase operation.\nsorry, i am a newbie.",
+      "revId": "3818806981b30ad313c010e97d34f2f636cc0f55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
