@@ -450,6 +450,24 @@ public abstract class ContentCaptureSession implements AutoCloseable {
 
     abstract void internalNotifyViewInsetsChanged(@NonNull Insets viewInsets);
 
+    /**
+     * Notifies the Intelligence Service that the bounds of a node have been changed.
+     *
+     * @param node new text.
+     */
+    public final void notifyViewUpdated(@NonNull ViewStructure node) {
+        Preconditions.checkNotNull(node);
+        if (!isContentCaptureEnabled()) return;
+
+        if (!(node instanceof ViewNode.ViewStructureImpl)) {
+            throw new IllegalArgumentException("Invalid node class: " + node.getClass());
+        }
+
+        internalNotifyViewUpdated((ViewStructureImpl) node);
+    }
+
+    abstract void internalNotifyViewUpdated(@NonNull ViewStructureImpl node);
+
     /** @hide */
     public abstract void internalNotifyViewTreeEvent(boolean started);
 

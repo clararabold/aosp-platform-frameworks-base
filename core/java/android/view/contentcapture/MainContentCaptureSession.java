@@ -26,6 +26,7 @@ import static android.view.contentcapture.ContentCaptureEvent.TYPE_VIEW_INSETS_C
 import static android.view.contentcapture.ContentCaptureEvent.TYPE_VIEW_TEXT_CHANGED;
 import static android.view.contentcapture.ContentCaptureEvent.TYPE_VIEW_TREE_APPEARED;
 import static android.view.contentcapture.ContentCaptureEvent.TYPE_VIEW_TREE_APPEARING;
+import static android.view.contentcapture.ContentCaptureEvent.TYPE_VIEW_UPDATED;
 import static android.view.contentcapture.ContentCaptureEvent.TYPE_WINDOW_BOUNDS_CHANGED;
 import static android.view.contentcapture.ContentCaptureHelper.getSanitizedString;
 import static android.view.contentcapture.ContentCaptureHelper.sDebug;
@@ -656,6 +657,10 @@ public final class MainContentCaptureSession extends ContentCaptureSession {
         notifyViewInsetsChanged(mId, viewInsets);
     }
 
+    void internalNotifyViewUpdated(@NonNull ViewStructureImpl node) {
+        notifyViewUpdated(mId, node);
+    }
+
     @Override
     public void internalNotifyViewTreeEvent(boolean started) {
         notifyViewTreeEvent(mId, started);
@@ -708,6 +713,11 @@ public final class MainContentCaptureSession extends ContentCaptureSession {
     void notifyViewAppeared(int sessionId, @NonNull ViewStructureImpl node) {
         mHandler.post(() -> sendEvent(new ContentCaptureEvent(sessionId, TYPE_VIEW_APPEARED)
                 .setViewNode(node.mNode)));
+    }
+
+    void notifyViewUpdated(int sessionId, @NonNull ViewStructureImpl node) {
+        sendEvent(new ContentCaptureEvent(sessionId, TYPE_VIEW_UPDATED)
+                .setViewNode(node.mNode));
     }
 
     /** Public because is also used by ViewRootImpl */

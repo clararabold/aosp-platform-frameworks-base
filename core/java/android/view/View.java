@@ -3557,6 +3557,7 @@ public class View implements Drawable.Callback, KeyEvent.Callback,
      */
     private static final int PFLAG4_NOTIFIED_CONTENT_CAPTURE_APPEARED = 0x10;
     private static final int PFLAG4_NOTIFIED_CONTENT_CAPTURE_DISAPPEARED = 0x20;
+    private static final int PFLAG4_NOTIFIED_CONTENT_CAPTURE_UPDATED = 0xF0;
 
     /*
      * Flags used to cache the value returned by isImportantForContentCapture while the view
@@ -5307,6 +5308,10 @@ public class View implements Drawable.Callback, KeyEvent.Callback,
      */
     @Nullable
     private ContentCaptureSession mContentCaptureSession;
+
+    private static final int CONTENT_CAPTURE_NOTIFY_VIEW_APPEARED = 0;
+    private static final int CONTENT_CAPTURE_NOTIFY_VIEW_DISAPPEARED = 1;
+    private static final int CONTENT_CAPTURE_NOTIFY_VIEW_UPDATED = 2;
 
     /**
      * Whether {@link ContentCaptureSession} is cached, resets on {@link #invalidate()}.
@@ -9907,6 +9912,61 @@ public class View implements Drawable.Callback, KeyEvent.Callback,
         return false;
     }
 
+    private void notifyViewUpdatedForContentCapture() {
+        AttachInfo ai = mAttachInfo;
+        // Skip it while the view is being laided out for the first time
+        if (ai != null && !ai.mReadyForContentCaptureUpdates) return;
+
+        if (Trace.isTagEnabled(Trace.TRACE_TAG_VIEW)) {
+            Trace.traceBegin(Trace.TRACE_TAG_VIEW,
+                    "notifyViewUpdatedForContentCapture() for " + getClass().getSimpleName());
+        }
+        try {
+            notifyViewUpdatedForContentCaptureNoTrace();
+        } finally {
+            Trace.traceEnd(Trace.TRACE_TAG_VIEW);
+        }
+    }
+
+    private void notifyViewUpdatedForContentCaptureNoTrace() {
+        AttachInfo ai = mAttachInfo;
+
+        // First check if context has client, so it saves a service lookup when it doesn't
+        if (mContext.getContentCaptureOptions() == null) return;
+
+        // Then check if it's enabled in the context...
+        final ContentCaptureManager ccm = ai != null ? ai.getContentCaptureManager(mContext)
+                : mContext.getSystemService(ContentCaptureManager.class);
+        if (ccm == null || !ccm.isContentCaptureEnabled()) return;
+
+        // ... and finally at the view level
+        // NOTE: isImportantForContentCapture() is more expensive than cm.isContentCaptureEnabled()
+        if (!isImportantForContentCapture()) return;
+
+        ContentCaptureSession session = getContentCaptureSession();
+        if (session == null) return;
+
+        if (!isLaidOut() || getVisibility() != VISIBLE) {
+            if (DEBUG_CONTENT_CAPTURE) {
+                Log.v(CONTENT_CAPTURE_LOG_TAG, "Ignoring 'bounds changed' on " + this + ": laid="
+                        + isLaidOut() + ", visibleToUser=" + isVisibleToUser()
+                        + ", visible=" + (getVisibility() == VISIBLE)
+                        + ": alreadyNotifiedBoundsChanged=" + ((mPrivateFlags4
+                                & PFLAG4_NOTIFIED_CONTENT_CAPTURE_UPDATED) != 0));
+            }
+            return;
+        }
+        setNotifiedContentCaptureUpdated();
+
+        if (ai != null) {
+            ai.delayNotifyContentCaptureEvent(session, this, CONTENT_CAPTURE_NOTIFY_VIEW_UPDATED);
+        } else {
+            if (DEBUG_CONTENT_CAPTURE) {
+                Log.w(CONTENT_CAPTURE_LOG_TAG, "no AttachInfo on appeared for " + this);
+            }
+        }
+    }
+
     /**
      * Helper used to notify the {@link ContentCaptureManager} when the view is removed or
      * added, based on whether it's laid out and visible, and without knowing if the parent removed
@@ -9979,7 +10039,12 @@ public class View implements Drawable.Callback, KeyEvent.Callback,
             setNotifiedContentCaptureAppeared();
 
             if (ai != null) {
-                ai.delayNotifyContentCaptureEvent(session, this, appeared);
+                ai.delayNotifyContentCaptureEvent(
+                        session,
+                        this,
+                        appeared
+                        ? CONTENT_CAPTURE_NOTIFY_VIEW_APPEARED
+                        : CONTENT_CAPTURE_NOTIFY_VIEW_DISAPPEARED);
             } else {
                 if (DEBUG_CONTENT_CAPTURE) {
                     Log.w(CONTENT_CAPTURE_LOG_TAG, "no AttachInfo on appeared for " + this);
@@ -9990,7 +10055,12 @@ public class View implements Drawable.Callback, KeyEvent.Callback,
             mPrivateFlags4 &= ~PFLAG4_NOTIFIED_CONTENT_CAPTURE_APPEARED;
 
             if (ai != null) {
-                ai.delayNotifyContentCaptureEvent(session, this, appeared);
+                ai.delayNotifyContentCaptureEvent(
+                        session,
+                        this,
+                        appeared
+                        ? CONTENT_CAPTURE_NOTIFY_VIEW_APPEARED
+                        : CONTENT_CAPTURE_NOTIFY_VIEW_DISAPPEARED);
             } else {
                 if (DEBUG_CONTENT_CAPTURE) {
                     Log.v(CONTENT_CAPTURE_LOG_TAG, "no AttachInfo on disappeared for " + this);
@@ -10009,6 +10079,14 @@ public class View implements Drawable.Callback, KeyEvent.Callback,
     private void setNotifiedContentCaptureAppeared() {
         mPrivateFlags4 |= PFLAG4_NOTIFIED_CONTENT_CAPTURE_APPEARED;
         mPrivateFlags4 &= ~PFLAG4_NOTIFIED_CONTENT_CAPTURE_DISAPPEARED;
+    }
+
+    private void setNotifiedContentCaptureUpdated() {
+        mPrivateFlags4 |= PFLAG4_NOTIFIED_CONTENT_CAPTURE_UPDATED;
+    }
+
+    private void clearNotifiedContentCaptureUpdated() {
+        mPrivateFlags4 &= ~PFLAG4_NOTIFIED_CONTENT_CAPTURE_UPDATED;
     }
 
     /** @hide */
@@ -23862,6 +23940,11 @@ public class View implements Drawable.Callback, KeyEvent.Callback,
 
             notifySubtreeAccessibilityStateChangedIfNeeded();
         }
+
+        if (changed) {
+            notifyViewUpdatedForContentCapture();
+        }
+
         return changed;
     }
 
@@ -30263,9 +30346,15 @@ public class View implements Drawable.Callback, KeyEvent.Callback,
         }
 
         private void delayNotifyContentCaptureEvent(@NonNull ContentCaptureSession session,
-                @NonNull View view, boolean appeared) {
+                @NonNull View view, int type) {
             ArrayList<Object> events = ensureEvents(session);
-            events.add(appeared ? view : view.getAutofillId());
+            Object entityToAdd = view;
+            if (type == CONTENT_CAPTURE_NOTIFY_VIEW_DISAPPEARED) {
+                entityToAdd = view.getAutofillId();
+            } else if (type == CONTENT_CAPTURE_NOTIFY_VIEW_UPDATED) {
+                entityToAdd = Pair.create(view, view.getAutofillId());
+            }
+            events.add(entityToAdd);
         }
 
         @NonNull

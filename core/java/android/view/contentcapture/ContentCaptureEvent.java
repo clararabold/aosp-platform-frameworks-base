@@ -128,6 +128,12 @@ public final class ContentCaptureEvent implements Parcelable {
      */
     public static final int TYPE_WINDOW_BOUNDS_CHANGED = 10;
 
+    /**
+     * Called after view bounds have changed, typically when a window is resized as part
+     * of the layout process.
+     */
+    public static final int TYPE_VIEW_UPDATED = 11;
+
     /** @hide */
     @IntDef(prefix = { "TYPE_" }, value = {
             TYPE_VIEW_APPEARED,
@@ -140,6 +146,7 @@ public final class ContentCaptureEvent implements Parcelable {
             TYPE_SESSION_RESUMED,
             TYPE_VIEW_INSETS_CHANGED,
             TYPE_WINDOW_BOUNDS_CHANGED,
+            TYPE_VIEW_UPDATED,
     })
     @Retention(RetentionPolicy.SOURCE)
     public @interface EventType{}

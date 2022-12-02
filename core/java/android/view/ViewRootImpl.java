@@ -158,6 +158,7 @@ import android.util.IndentingPrintWriter;
 import android.util.Log;
 import android.util.LongArray;
 import android.util.MergedConfiguration;
+import android.util.Pair;
 import android.util.Slog;
 import android.util.SparseArray;
 import android.util.TimeUtils;
@@ -3592,6 +3593,23 @@ public final class ViewRootImpl implements ViewParent,
                         session.notifyViewAppeared(structure);
                     } else if (event instanceof Insets) {
                         mainSession.notifyViewInsetsChanged(sessionId, (Insets) event);
+                    } else if (event instanceof Pair) {
+                        Pair<View, AutofillId> eventPair = (Pair<View, AutofillId>) event;
+                        View view = eventPair.first;
+                        ContentCaptureSession session = view.getContentCaptureSession();
+                        if (session == null) {
+                            Log.w(mTag, "no content capture session on view: " + view);
+                            continue for_each_event;
+                        }
+                        int actualId = session.getId();
+                        if (actualId != sessionId) {
+                            Log.w(mTag, "content capture session mismatch for view (" + view
+                                    + "): was " + sessionId + " before, it's " + actualId + " now");
+                            continue for_each_event;
+                        }
+                        ViewStructure structure = session.newViewStructure(view);
+                        view.onProvideContentCaptureStructure(structure, /* flags= */ 0);
+                        session.notifyViewUpdated(structure);
                     } else {
                         Log.w(mTag, "invalid content capture event: " + event);
                     }

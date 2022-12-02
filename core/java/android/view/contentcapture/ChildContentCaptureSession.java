@@ -90,6 +90,11 @@ final class ChildContentCaptureSession extends ContentCaptureSession {
     }
 
     @Override
+    void internalNotifyViewUpdated(@NonNull ViewStructureImpl node) {
+        getMainCaptureSession().notifyViewUpdated(node);
+    }
+
+    @Override
     public void internalNotifyViewTreeEvent(boolean started) {
         getMainCaptureSession().notifyViewTreeEvent(mId, started);
     }
