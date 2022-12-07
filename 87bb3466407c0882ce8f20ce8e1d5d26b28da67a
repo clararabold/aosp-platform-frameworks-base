@@ -16,6 +16,23 @@
       "message": "We think this issue should be fixed by removing the empty lines from the desc.txt",
       "revId": "87bb3466407c0882ce8f20ce8e1d5d26b28da67a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac5c5ed_8a46fe97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2022-12-07T17:33:53Z",
+      "side": 1,
+      "message": "We think  it might still be a good idea to make the parser more robust in the future.",
+      "revId": "87bb3466407c0882ce8f20ce8e1d5d26b28da67a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
