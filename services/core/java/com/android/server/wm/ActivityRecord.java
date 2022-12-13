@@ -1925,7 +1925,7 @@ final class ActivityRecord extends WindowToken implements WindowManagerService.A
             String _resultWho, int _reqCode, boolean _componentSpecified,
             boolean _rootVoiceInteraction, ActivityTaskSupervisor supervisor,
             ActivityOptions options, ActivityRecord sourceRecord, PersistableBundle persistentState,
-            TaskDescription _taskDescription, long _createTime) {
+            TaskDescription _taskDescription, long _createTime, boolean _turnScreenOn) {
         super(_service.mWindowManager, new Token(), TYPE_APPLICATION, true,
                 null /* displayContent */, false /* ownerCanManageAppTokens */);
 
@@ -1956,7 +1956,9 @@ final class ActivityRecord extends WindowToken implements WindowManagerService.A
 
         mShowWhenLocked = (aInfo.flags & ActivityInfo.FLAG_SHOW_WHEN_LOCKED) != 0;
         mInheritShownWhenLocked = (aInfo.privateFlags & FLAG_INHERIT_SHOW_WHEN_LOCKED) != 0;
-        mTurnScreenOn = (aInfo.flags & FLAG_TURN_SCREEN_ON) != 0;
+        // TODO: add permission check for _turnScreenOn: android.Manifest.permission.TURN_SCREEN_ON
+        mTurnScreenOn = (aInfo.flags & FLAG_TURN_SCREEN_ON) != 0 || _turnScreenOn;
+        mCurrentLaunchCanTurnScreenOn = _turnScreenOn;
 
         int realTheme = info.getThemeResource();
         if (realTheme == Resources.ID_NULL) {
@@ -9756,6 +9758,7 @@ final class ActivityRecord extends WindowToken implements WindowManagerService.A
         private PersistableBundle mPersistentState;
         private TaskDescription mTaskDescription;
         private long mCreateTime;
+        private boolean mTurnScreenOn;
 
         Builder(ActivityTaskManagerService service) {
             mAtmService = service;
@@ -9841,6 +9844,11 @@ final class ActivityRecord extends WindowToken implements WindowManagerService.A
             return this;
         }
 
+        Builder setTurnScreenOn(boolean turnScreenOn) {
+            mTurnScreenOn = turnScreenOn;
+            return this;
+        }
+
         private Builder setPersistentState(PersistableBundle persistentState) {
             mPersistentState = persistentState;
             return this;
@@ -9865,7 +9873,7 @@ final class ActivityRecord extends WindowToken implements WindowManagerService.A
                     mResolvedType, mActivityInfo, mConfiguration, mResultTo, mResultWho,
                     mRequestCode, mComponentSpecified, mRootVoiceInteraction,
                     mAtmService.mTaskSupervisor, mOptions, mSourceRecord, mPersistentState,
-                    mTaskDescription, mCreateTime);
+                    mTaskDescription, mCreateTime, mTurnScreenOn);
         }
     }
 }

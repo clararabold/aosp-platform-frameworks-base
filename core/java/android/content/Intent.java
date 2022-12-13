@@ -6537,6 +6537,7 @@ public class Intent implements Parcelable, Cloneable {
             FLAG_ACTIVITY_LAUNCH_ADJACENT,
             FLAG_ACTIVITY_REQUIRE_NON_BROWSER,
             FLAG_ACTIVITY_REQUIRE_DEFAULT,
+            FLAG_ACTIVITY_TURN_SCREEN_ON,
             FLAG_RECEIVER_REGISTERED_ONLY,
             FLAG_RECEIVER_REPLACE_PENDING,
             FLAG_RECEIVER_FOREGROUND,
@@ -6583,6 +6584,7 @@ public class Intent implements Parcelable, Cloneable {
             FLAG_ACTIVITY_TASK_ON_HOME,
             FLAG_ACTIVITY_RETAIN_IN_RECENTS,
             FLAG_ACTIVITY_LAUNCH_ADJACENT,
+            FLAG_ACTIVITY_TURN_SCREEN_ON,
             FLAG_RECEIVER_REGISTERED_ONLY,
             FLAG_RECEIVER_REPLACE_PENDING,
             FLAG_RECEIVER_FOREGROUND,
@@ -6696,6 +6698,14 @@ public class Intent implements Parcelable, Cloneable {
      * @hide
      */
     public static final int FLAG_IGNORE_EPHEMERAL = 0x00000200;
+
+    /**
+     * If set, the screen will be turned on when the Activity is resumed.
+     *
+     * @see R.attr#turnScreenOn
+     */
+    // @RequiresPermission(android.Manifest.permission.TURN_SCREEN_ON) // TODO: add in internal commit, permission currently doesn't exist in AOSP
+    public static final int FLAG_ACTIVITY_TURN_SCREEN_ON = 0x80000000;
 
     /**
      * If set, the new activity is not kept in the history stack.  As soon as
@@ -8274,6 +8284,9 @@ public class Intent implements Parcelable, Cloneable {
                     break;
                 case "--activity-no-animation":
                     intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
+                    break;
+                case "--activity-turn-screen-on":
+                    intent.addFlags(Intent.FLAG_ACTIVITY_TURN_SCREEN_ON);
                     break;
                 case "--activity-no-history":
                     intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);

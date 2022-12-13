@@ -1189,6 +1189,7 @@ class ActivityStarter {
                 .setRootVoiceInteraction(voiceSession != null)
                 .setActivityOptions(checkedOptions)
                 .setSourceRecord(sourceRecord)
+                .setTurnScreenOn((launchFlags & Intent.FLAG_ACTIVITY_TURN_SCREEN_ON) != 0)
                 .build();
 
         mLastStartActivityRecord = r;
