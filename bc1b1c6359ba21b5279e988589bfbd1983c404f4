@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6e7f1a4_a3852d6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-01-05T17:47:14Z",
+      "side": 1,
+      "message": "Seems it still has an issue on presubmit despite working with atest locally...",
+      "revId": "bc1b1c6359ba21b5279e988589bfbd1983c404f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
