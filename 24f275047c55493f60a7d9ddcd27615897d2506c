@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b40af763_1add1210",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-01-11T19:04:08Z",
+      "side": 1,
+      "message": "Broke out the system ui tests into aosp/2383856\n\nThe framework tests have 1 failing test claass, that Matt says was upstreamed into android studio and can be removed after we pull in a new android lint update.",
+      "revId": "24f275047c55493f60a7d9ddcd27615897d2506c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
