@@ -22,6 +22,30 @@
       },
       "revId": "ce0ba9f33efb90eaea09558739ecefa7d7f0f5ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16ac246_2f0eac5d",
+        "filename": "telecomm/java/android/telecom/Call.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1843,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2023-02-06T18:13:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b88dbd79_54e4207a",
+      "range": {
+        "startLine": 1843,
+        "startChar": 62,
+        "endLine": 1843,
+        "endChar": 66
+      },
+      "revId": "ce0ba9f33efb90eaea09558739ecefa7d7f0f5ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
