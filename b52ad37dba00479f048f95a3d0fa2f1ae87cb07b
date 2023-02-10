@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa6f0b9_85ff147f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1309980
+      },
+      "writtenOn": "2023-02-10T09:05:59Z",
+      "side": 1,
+      "message": "hi Patrick and Yurii\n\nThe **src/android/content/om/*** and **src/android/content/res/*** under **/apct-tests/perftests/core** should belong to Resources team.\n\nCould I change the owners according the **core/java/android/content/res/OWNERS** and **core/java/android/content/om/OWNERS**?\n\nThank you very much.",
+      "revId": "b52ad37dba00479f048f95a3d0fa2f1ae87cb07b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
