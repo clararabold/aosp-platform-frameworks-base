@@ -16,6 +16,24 @@
       "message": "nit/optional: consider adding a comment describing the flow here since you\u0027re expecting this exception to get caught below and fall into the |if (schedule \u003d\u003d null) {| case on L1057\n\n(Or flip this around with \u003d\u003d and the normal case below, and the existing Slog.e in the else block but falling thru rather than the offending |return null|...)",
       "revId": "04c86fc3241cbadafd230d574530027d6760b7a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1c86fd1_245da3e1",
+        "filename": "services/backup/java/com/android/server/backup/UserBackupManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1051468
+      },
+      "writtenOn": "2023-02-17T22:45:49Z",
+      "side": 1,
+      "message": "I considered many solutions, but ultimately chose the one with the least amount of code changes. I\u0027ll defer to the owners of this file on the desired pattern.\n\nPossible solutions:\n1. (Current solution) Since the method catches all exceptions, then throw an exception and have the `catch` clause resolve it.\n2. Add a `break` from within the `if` statement, and let the clause below handle the null `schedule`. The subtle difference between this and #1, is that `mFullBackupScheduleFile` wouldn\u0027t get deleted. If the file version is not the same, should the file be deleted or just keep it as is?\n```\nif (version !\u003d SCHEDULE_FILE_VERSION) {\n    Slog.e(...);\n    break;\n}\n```\n3. Wrap the whole thing around an `if/else`. The same question applies here. If versions are mismatched, what should happen to the file?\n```\nif (version \u003d\u003d SCHEDULE_FILE_VERSION) {\n    ...\n} else {\n    Slog.e(...);\n}\n```",
+      "parentUuid": "1814488a_3d538c42",
+      "revId": "04c86fc3241cbadafd230d574530027d6760b7a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
