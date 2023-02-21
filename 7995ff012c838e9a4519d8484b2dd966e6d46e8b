@@ -33,6 +33,24 @@
       "message": "+Cole Faust for owners",
       "revId": "7995ff012c838e9a4519d8484b2dd966e6d46e8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb10617f_840b7b84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-02-21T22:28:59Z",
+      "side": 1,
+      "message": "I\u0027m not an owner. @rthakohov@google.com is",
+      "parentUuid": "12d33cd1_784ee1b5",
+      "revId": "7995ff012c838e9a4519d8484b2dd966e6d46e8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
