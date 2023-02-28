@@ -489,6 +489,7 @@ public final class SplitLayout implements DisplayInsetsController.OnInsetsChange
                                 EXIT_REASON_DRAG_DIVIDER));
                 break;
             default:
+                mDividePosition = snapTarget.position;
                 flingDividePosition(currentPosition, snapTarget.position, FLING_RESIZE_DURATION,
                         () -> setDividePosition(snapTarget.position, true /* applyLayoutChange */));
                 break;
