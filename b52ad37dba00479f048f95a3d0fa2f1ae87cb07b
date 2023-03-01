@@ -33,6 +33,23 @@
       "message": "hi @zyy@google.com\n\nSome of tests in CorePerfTests are belong to Android Resources.\nI\u0027ve the benchmarks needs Android Resources to approve.\nThey can\u0027t be approved by Android Resources until the Android Resources is in OWNERS.\n\nThank you very much for reviewing.",
       "revId": "b52ad37dba00479f048f95a3d0fa2f1ae87cb07b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42893db1_fad6b5ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1309980
+      },
+      "writtenOn": "2023-03-01T04:43:53Z",
+      "side": 1,
+      "message": "Hello @nona@google.com\n\nCould you please help to review this patch changing the file owner for belonging to Android Resources?\n\nThank you very much.",
+      "revId": "b52ad37dba00479f048f95a3d0fa2f1ae87cb07b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
