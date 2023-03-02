@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d52bfe3e_eca0b1ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2023-03-02T18:37:05Z",
+      "side": 1,
+      "message": "Thank you for the change Jia! It appears a similar fix for this issue was already added to the in-development Android U/14 branch, but not (yet) backported to Android T. I\u0027ll message the author of the fix in Android U/14 to see if they are able to backport to Android T. Marking as CR-1 until then, since I think this will cause merge conflicts if we try to land it here in AOSP.",
+      "revId": "36c42d4b8c85b6a8ac7bb165966fabefa79b1925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
