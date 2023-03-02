@@ -16,6 +16,23 @@
       "message": "Thank you for the change Jia! It appears a similar fix for this issue was already added to the in-development Android U/14 branch, but not (yet) backported to Android T. I\u0027ll message the author of the fix in Android U/14 to see if they are able to backport to Android T. Marking as CR-1 until then, since I think this will cause merge conflicts if we try to land it here in AOSP.",
       "revId": "36c42d4b8c85b6a8ac7bb165966fabefa79b1925",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27a313a2_72dfb4c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060111
+      },
+      "writtenOn": "2023-03-02T21:48:30Z",
+      "side": 1,
+      "message": "Hi - thanks for your work on this.\nThis bug surfaced a few months ago (https://issuetracker.google.com/issues/258534826) and a fix has already been submitted for a future release, then back-ported to a QPR release for T. The fix is along the same lines as the one in this CL, but more comprehensive (we now avoid caching references directly in AnimationHandler, in addition to similar logic in ViewRootImpl).\nThe fix should be available in an upcoming Android T qpr update, with aosp source to follow after that.\n-2\u0027ing the CL since this implementation would conflict with the version it will soon merge with.",
+      "revId": "36c42d4b8c85b6a8ac7bb165966fabefa79b1925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
