@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ef1370_adb0321a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060522
+      },
+      "writtenOn": "2023-03-09T14:23:55Z",
+      "side": 1,
+      "message": "Thanks for this fix! I\u0027ve integrated this to the latest internal code so it\u0027ll be part of the next android releases.",
+      "revId": "25668de31fba402bde434c285fac5182ffbf1ed0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
