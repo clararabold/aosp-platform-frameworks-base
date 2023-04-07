@@ -33,6 +33,42 @@
       "message": "Some thought:\n1. Besides adding `@NonNull`, could you also adding a null check, and throw `IllegalArgumentException` if the callback to register is `null`\n2. Besides `Application`, we should do the same for `Activity`",
       "revId": "98eabeca3e387005fb80c56dc042a86178b6611e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5f174a3_64bfc3e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2000815
+      },
+      "writtenOn": "2023-04-07T17:17:42Z",
+      "side": 1,
+      "message": "A little unclear to which diff to refer to for 1st suggestion ?\nCan you please link me on how to do so, an example maybe ?\n\nalso where was this CL(full form please?) comment dropped, couldn\u0027t find.\n\nPS: I am new to gerrit interface.",
+      "parentUuid": "0e7b2f75_d2b48f08",
+      "revId": "98eabeca3e387005fb80c56dc042a86178b6611e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09b6400_03888efc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2000815
+      },
+      "writtenOn": "2023-04-07T17:17:42Z",
+      "side": 1,
+      "message": "1. Have added the requested null check and throw of IllegalArgumentException.\n2. which method signatures you are referring here ?",
+      "parentUuid": "2705a07b_b327b9ec",
+      "revId": "98eabeca3e387005fb80c56dc042a86178b6611e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
