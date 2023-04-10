@@ -105,6 +105,42 @@
       "parentUuid": "f09b6400_03888efc",
       "revId": "98eabeca3e387005fb80c56dc042a86178b6611e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e204c203_5f9b4513",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2000815
+      },
+      "writtenOn": "2023-04-10T15:56:06Z",
+      "side": 1,
+      "message": "Done as requested.",
+      "parentUuid": "7cd0525b_18212e89",
+      "revId": "98eabeca3e387005fb80c56dc042a86178b6611e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "100b1e54_e3924fbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2000815
+      },
+      "writtenOn": "2023-04-10T15:56:06Z",
+      "side": 1,
+      "message": "for above signatures in Activity.java, @NonNull is already there.",
+      "parentUuid": "2d9ca83e_b69cb8ab",
+      "revId": "98eabeca3e387005fb80c56dc042a86178b6611e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
