@@ -69,6 +69,42 @@
       "parentUuid": "2705a07b_b327b9ec",
       "revId": "98eabeca3e387005fb80c56dc042a86178b6611e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd0525b_18212e89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381453
+      },
+      "writtenOn": "2023-04-10T06:03:04Z",
+      "side": 1,
+      "message": "Sorry, let\u0027s remove the annotation because it changes the API, but the API was frozen in U.\nCould you remove the annotation and add comment below instead?\n```\n// TODO(b/272687382): Add @NonNull annotation\n```",
+      "parentUuid": "b5f174a3_64bfc3e7",
+      "revId": "98eabeca3e387005fb80c56dc042a86178b6611e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d9ca83e_b69cb8ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381453
+      },
+      "writtenOn": "2023-04-10T06:03:04Z",
+      "side": 1,
+      "message": "For 2, I believe there\u0027s\n```\nActivity#registerActivityLifecycleCallbacks(ActivityLifecycleCallbacks)\n```\nand\n```\nActivity#unregisterActivityLifecycleCallbacks(ActivityLifecycleCallbacks)\n```\nin `core/java/android/app/Activity.java`\n\nCould you do the same change as `Application.java` in `Activity.java`?",
+      "parentUuid": "f09b6400_03888efc",
+      "revId": "98eabeca3e387005fb80c56dc042a86178b6611e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
