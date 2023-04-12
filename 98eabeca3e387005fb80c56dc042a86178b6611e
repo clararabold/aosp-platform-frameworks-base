@@ -141,6 +141,24 @@
       "parentUuid": "2d9ca83e_b69cb8ab",
       "revId": "98eabeca3e387005fb80c56dc042a86178b6611e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "520289e0_c0af9b35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381453
+      },
+      "writtenOn": "2023-04-12T04:28:44Z",
+      "side": 1,
+      "message": "Yeah, but I think it\u0027s safer to also add checks in `Activity#registerActivityLifecycleCallbacks(ActivityLifecycleCallbacks)` and\n`Activity#unregisterActivityLifecycleCallbacks(ActivityLifecycleCallbacks)`.\n`@NonNull` is usually for documentation and lint checks.",
+      "parentUuid": "100b1e54_e3924fbb",
+      "revId": "98eabeca3e387005fb80c56dc042a86178b6611e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

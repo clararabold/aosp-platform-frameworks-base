@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45257318_39234d06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1381453
+      },
+      "writtenOn": "2023-04-12T04:28:44Z",
+      "side": 1,
+      "message": "nit: Please add the bug information as below:\n```\nBug: 273237355\nBug: 272687382\n```",
+      "revId": "6979d7432dd890d184a6384f0e48238eaaba5cfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
