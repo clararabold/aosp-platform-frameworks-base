@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a627cd50_62ed1dac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381453
+      },
+      "writtenOn": "2023-04-12T10:02:47Z",
+      "side": 1,
+      "message": "Thanks for your work. The CL LGTM!",
+      "revId": "79343bcf0da49940c587cd6ba3dea8e42b822b0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
