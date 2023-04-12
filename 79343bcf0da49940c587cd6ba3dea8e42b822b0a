@@ -16,6 +16,52 @@
       "message": "Thanks for your work. The CL LGTM!",
       "revId": "79343bcf0da49940c587cd6ba3dea8e42b822b0a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5729ad5b_737e66c8",
+        "filename": "core/java/android/app/Application.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1381446
+      },
+      "writtenOn": "2023-04-12T13:40:08Z",
+      "side": 1,
+      "message": "Change to 273237355 which we can follow it up internally",
+      "range": {
+        "startLine": 301,
+        "startChar": 14,
+        "endLine": 301,
+        "endChar": 23
+      },
+      "revId": "79343bcf0da49940c587cd6ba3dea8e42b822b0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c7965b6_51094c8e",
+        "filename": "core/java/android/app/Application.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1381446
+      },
+      "writtenOn": "2023-04-12T13:40:08Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 311,
+        "startChar": 14,
+        "endLine": 311,
+        "endChar": 23
+      },
+      "revId": "79343bcf0da49940c587cd6ba3dea8e42b822b0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
