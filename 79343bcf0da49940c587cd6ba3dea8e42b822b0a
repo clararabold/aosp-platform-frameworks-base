@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd5c94da_6bc0d6f5",
+        "filename": "core/java/android/app/Application.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1381453
+      },
+      "writtenOn": "2023-04-13T06:06:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23cbd048_dd42940c",
+      "range": {
+        "startLine": 301,
+        "startChar": 14,
+        "endLine": 301,
+        "endChar": 23
+      },
+      "revId": "79343bcf0da49940c587cd6ba3dea8e42b822b0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c7965b6_51094c8e",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "done as requested.",
       "parentUuid": "4c7965b6_51094c8e",
+      "range": {
+        "startLine": 311,
+        "startChar": 14,
+        "endLine": 311,
+        "endChar": 23
+      },
+      "revId": "79343bcf0da49940c587cd6ba3dea8e42b822b0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93c5830f_fce79c92",
+        "filename": "core/java/android/app/Application.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1381453
+      },
+      "writtenOn": "2023-04-13T06:06:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4b03ad3_553010fe",
       "range": {
         "startLine": 311,
         "startChar": 14,
