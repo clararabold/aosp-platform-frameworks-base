@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8905ccf_1c41940d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377034
+      },
+      "writtenOn": "2023-04-14T08:05:02Z",
+      "side": 1,
+      "message": "whitespace are removed now",
+      "parentUuid": "86cf4767_fddff7f8",
+      "revId": "551108b0bb06cdffc25db4fb06eda995746392ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8a6422b_52f4cac9",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-04-13T21:51:42Z",
       "side": 1,
       "message": "Please remove trailing whitespace",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 8
+      },
+      "revId": "551108b0bb06cdffc25db4fb06eda995746392ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b86492_dd29bec2",
+        "filename": "services/core/java/com/android/server/wm/TaskFpsCallbackController.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1377034
+      },
+      "writtenOn": "2023-04-14T08:05:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8a6422b_52f4cac9",
       "range": {
         "startLine": 64,
         "startChar": 0,
