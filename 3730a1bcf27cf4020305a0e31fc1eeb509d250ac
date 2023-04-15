@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ace7f6_5e1f8bde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351609
+      },
+      "writtenOn": "2023-04-15T03:34:02Z",
+      "side": 1,
+      "message": "(Helping author to submit since test failures are unrelated and fix is low-risk.)",
+      "revId": "3730a1bcf27cf4020305a0e31fc1eeb509d250ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
