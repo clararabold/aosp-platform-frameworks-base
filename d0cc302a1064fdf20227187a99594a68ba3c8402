@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fffb9dd7_6ad05edd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1097438
+      },
+      "writtenOn": "2023-04-15T00:31:39Z",
+      "side": 1,
+      "message": "Can this change cause application crashes if some existing application code is passing null somewhere? If so, to preserve application compatibility with the new platform releases, should we just ignore the null value instead of throwing an exception?",
+      "revId": "d0cc302a1064fdf20227187a99594a68ba3c8402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
