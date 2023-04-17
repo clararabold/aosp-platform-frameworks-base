@@ -34,6 +34,24 @@
       "parentUuid": "fffb9dd7_6ad05edd",
       "revId": "d0cc302a1064fdf20227187a99594a68ba3c8402",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6888724_9828d95a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381453
+      },
+      "writtenOn": "2023-04-17T05:53:36Z",
+      "side": 1,
+      "message": "As the current design, the app still crashes when an Activity has lifecycle state changes because of dispatcching of lifecycle callbacks if an app passes `null` lifecycle callback\n\nWhat do you think we start throwing exception for the next release with the documentation and early return with warnings log before android U?",
+      "parentUuid": "c2064527_39c5d8ae",
+      "revId": "d0cc302a1064fdf20227187a99594a68ba3c8402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
