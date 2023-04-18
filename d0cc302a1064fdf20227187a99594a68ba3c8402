@@ -70,6 +70,24 @@
       "parentUuid": "e6888724_9828d95a",
       "revId": "d0cc302a1064fdf20227187a99594a68ba3c8402",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7927af5_38157c05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1097438
+      },
+      "writtenOn": "2023-04-18T20:44:14Z",
+      "side": 1,
+      "message": "@charlesccchen@google.com I would suggest bringing this question up in an internal API council session. Normally for potentially breaking changes like this one we would also have to add a target SDK check.\n\nIs it possible that some application can register and unregister the null callback and not crash (if there are no lifecycle changes in between) ?",
+      "parentUuid": "d7897026_02418fd2",
+      "revId": "d0cc302a1064fdf20227187a99594a68ba3c8402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
