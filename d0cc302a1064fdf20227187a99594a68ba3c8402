@@ -88,6 +88,24 @@
       "parentUuid": "d7897026_02418fd2",
       "revId": "d0cc302a1064fdf20227187a99594a68ba3c8402",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869ec4c3_ebca09ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381453
+      },
+      "writtenOn": "2023-04-19T08:56:45Z",
+      "side": 1,
+      "message": "Hi, @akulian@google.com\nPer chatted with @roosa, he think it\u0027s fine to handle `null` callback by\n- no-op for app targeting API 34 and prior\n- throwing exceptions for app targeting API 35\n\nHi, Shabinder, do you mind if I take care the CL?",
+      "parentUuid": "d7927af5_38157c05",
+      "revId": "d0cc302a1064fdf20227187a99594a68ba3c8402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
