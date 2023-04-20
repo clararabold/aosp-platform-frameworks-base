@@ -160,6 +160,24 @@
       "parentUuid": "1b8c9385_00e26810",
       "revId": "d0cc302a1064fdf20227187a99594a68ba3c8402",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe24da31_76045231",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381453
+      },
+      "writtenOn": "2023-04-20T09:57:39Z",
+      "side": 1,
+      "message": "Yes, we\u0027ll add @NonNull annotation as well.",
+      "parentUuid": "4a131be6_e0f3fa16",
+      "revId": "d0cc302a1064fdf20227187a99594a68ba3c8402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
