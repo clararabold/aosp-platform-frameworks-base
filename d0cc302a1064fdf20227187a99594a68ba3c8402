@@ -142,6 +142,24 @@
       "parentUuid": "510616c9_6bab9348",
       "revId": "d0cc302a1064fdf20227187a99594a68ba3c8402",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a131be6_e0f3fa16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2000815
+      },
+      "writtenOn": "2023-04-20T09:06:10Z",
+      "side": 1,
+      "message": "Just a suggestion, for apps targeting 35 and so, should also have a NonNull annotation, if yes that would be gr8, so library writers don\u0027t misuse this as we have witnessed some doing now, leading to said crash.",
+      "parentUuid": "1b8c9385_00e26810",
+      "revId": "d0cc302a1064fdf20227187a99594a68ba3c8402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
