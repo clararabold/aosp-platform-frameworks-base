@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a8f165_75b7d250",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432539
+      },
+      "writtenOn": "2023-05-19T09:36:37Z",
+      "side": 1,
+      "message": "FYI: The original was based on ATV12 and tested against the TunerTest CTS test. This is an updated commit for AOSP master, but I have not tested it against master CTS.",
+      "revId": "69fc3d3075f5792e519b0b1c90b5dbb8261262e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
