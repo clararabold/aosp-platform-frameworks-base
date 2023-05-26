@@ -16,6 +16,46 @@
       "message": "FYI: The original was based on ATV12 and tested against the TunerTest CTS test. This is an updated commit for AOSP master, but I have not tested it against master CTS.",
       "revId": "69fc3d3075f5792e519b0b1c90b5dbb8261262e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e614a80_2ccbaf15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1735919
+      },
+      "writtenOn": "2023-05-26T02:24:05Z",
+      "side": 1,
+      "message": "Thank you for providing the fix. This look good to me except for one minor change. (please see my comment).\n\nAdditionally, there will be another changes related to this needed for Android T and above. We will follow up separately.",
+      "revId": "69fc3d3075f5792e519b0b1c90b5dbb8261262e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac25c9f_49994913",
+        "filename": "services/core/java/com/android/server/tv/tunerresourcemanager/TunerResourceManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1735919
+      },
+      "writtenOn": "2023-05-26T02:24:05Z",
+      "side": 1,
+      "message": "ClientProfile.INVALID_RESOURCE_ID",
+      "range": {
+        "startLine": 1017,
+        "startChar": 44,
+        "endLine": 1017,
+        "endChar": 63
+      },
+      "revId": "69fc3d3075f5792e519b0b1c90b5dbb8261262e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
