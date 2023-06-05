@@ -56,6 +56,30 @@
       },
       "revId": "69fc3d3075f5792e519b0b1c90b5dbb8261262e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ed93569_2f768bc5",
+        "filename": "services/core/java/com/android/server/tv/tunerresourcemanager/TunerResourceManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1432539
+      },
+      "writtenOn": "2023-06-05T08:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bac25c9f_49994913",
+      "range": {
+        "startLine": 1017,
+        "startChar": 44,
+        "endLine": 1017,
+        "endChar": 63
+      },
+      "revId": "69fc3d3075f5792e519b0b1c90b5dbb8261262e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
