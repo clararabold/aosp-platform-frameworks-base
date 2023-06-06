@@ -16,6 +16,23 @@
       "message": "adb shell am instrument -e class com.android.server.pm.PackageManagerServiceTest#testSetSplashScreenTheme_samePackage_succeeds -w com.android.server.pm.test.service.server/androidx.test.runner.AndroidJUnitRunner\n\n```\ncom.android.server.pm.PackageManagerServiceTest:\nError in testSetSplashScreenTheme_samePackage_succeeds(com.android.server.pm.PackageManagerServiceTest):\njava.lang.SecurityException: Calling uid 10306 does not own package com.android.frameworks.servicestests\n\tat android.os.Parcel.createExceptionOrNull(Parcel.java:3057)\n\tat android.os.Parcel.createException(Parcel.java:3041)\n\tat android.os.Parcel.readException(Parcel.java:3024)\n\tat android.os.Parcel.readException(Parcel.java:2966)\n\tat android.content.pm.IPackageManager$Stub$Proxy.setSplashScreenTheme(IPackageManager.java:8109)\n\tat com.android.server.pm.PackageManagerServiceTest.testSetSplashScreenTheme_samePackage_succeeds(PackageManagerServiceTest.java:597)\n\t... 34 trimmed\nCaused by: android.os.RemoteException: Remote stack trace:\n\tat com.android.server.pm.PackageManagerService.enforceOwnerRights(PackageManagerService.java:3662)\n\tat com.android.server.pm.PackageManagerService.-$$Nest$menforceOwnerRights(Unknown Source:0)\n\tat com.android.server.pm.PackageManagerService$IPackageManagerImpl.setSplashScreenTheme(PackageManagerService.java:6353)\n\tat android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4192)\n\tat com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6435)\n```",
       "revId": "219778359adc3094e79b578c9fdf006eb9ed9623",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5e34b39_c9e8886f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1480715
+      },
+      "writtenOn": "2023-06-06T17:09:53Z",
+      "side": 1,
+      "message": "This has been fixed internally with a different CL. I will cherry-pick to AOSP.",
+      "revId": "219778359adc3094e79b578c9fdf006eb9ed9623",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
