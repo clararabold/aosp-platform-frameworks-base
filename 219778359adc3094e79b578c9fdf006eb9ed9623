@@ -51,6 +51,24 @@
       "parentUuid": "b5e34b39_c9e8886f",
       "revId": "219778359adc3094e79b578c9fdf006eb9ed9623",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a708950_90c341d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1480715
+      },
+      "writtenOn": "2023-06-07T14:10:04Z",
+      "side": 1,
+      "message": "Please see https://android-review.git.corp.google.com/c/platform/frameworks/base/+/2617789\n\nIt was also merged in the internal U branch so you should see it in u-fs-release soon.",
+      "parentUuid": "e4587e8a_f5ad12b3",
+      "revId": "219778359adc3094e79b578c9fdf006eb9ed9623",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
