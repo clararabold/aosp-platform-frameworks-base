@@ -33,6 +33,24 @@
       "message": "This has been fixed internally with a different CL. I will cherry-pick to AOSP.",
       "revId": "219778359adc3094e79b578c9fdf006eb9ed9623",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4587e8a_f5ad12b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1092759
+      },
+      "writtenOn": "2023-06-07T01:26:42Z",
+      "side": 1,
+      "message": "Hi, I am working on u-fs-release branch, and encountered many failures in atest PackageManagerServiceTests recently. According to the survey, the issue is introduced by the CL which decoupling PackageManagerServiceTests from FrameworksServicesTests. Please release your internally fix CL ASAP, thanks.\n\n```\ncommit b8859a205529670a8a2cf94e5acf46f022bc939f\nAuthor: Alex Buynytskyy \u003calexbuy@google.com\u003e\nDate:   Sun Nov 20 22:01:24 2022 +0000\n\n    Moving PackageManagerServiceTests to their own suite.\n    \n    Bug: 238141698\n    Fixes: 238141698\n    Bug: 261478099\n    Test: atest PackageManagerServiceServerTests FrameworksServicesTests\n    \n    Change-Id: Iacc89c7525d8d9beec39c242bfc305ad08844580\n    Merged-In: Iacc89c7525d8d9beec39c242bfc305ad08844580\n```",
+      "parentUuid": "b5e34b39_c9e8886f",
+      "revId": "219778359adc3094e79b578c9fdf006eb9ed9623",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
