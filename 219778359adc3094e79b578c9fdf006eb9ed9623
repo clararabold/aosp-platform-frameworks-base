@@ -69,6 +69,24 @@
       "parentUuid": "e4587e8a_f5ad12b3",
       "revId": "219778359adc3094e79b578c9fdf006eb9ed9623",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e3273d_b05bb1b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1092759
+      },
+      "writtenOn": "2023-06-08T00:58:54Z",
+      "side": 1,
+      "message": "That\u0027s a great news!",
+      "parentUuid": "4a708950_90c341d5",
+      "revId": "219778359adc3094e79b578c9fdf006eb9ed9623",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
