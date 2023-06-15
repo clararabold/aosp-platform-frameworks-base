@@ -16,6 +16,24 @@
       "message": "You might also want to update media/jni/OWNERS as well for complete framework interface path.\n(http://cs/h/android/platform/frameworks/base/+/master:media/jni/OWNERS)",
       "revId": "0976c210ef5fcffb48041fed0a70c80784dc3cd8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7acd51c_226002bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1883512
+      },
+      "writtenOn": "2023-06-15T13:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7960cafc_6436caa1",
+      "revId": "0976c210ef5fcffb48041fed0a70c80784dc3cd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
