@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c792e8d_a1b149aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2023-06-16T10:04:47Z",
+      "side": 1,
+      "message": "Could you also remove marcone@google.com from those OWNERS file?",
+      "revId": "6e487f0c7fa3188e249a35c1601ef43012ff1011",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
