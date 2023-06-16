@@ -16,6 +16,24 @@
       "message": "Could you also remove marcone@google.com from those OWNERS file?",
       "revId": "6e487f0c7fa3188e249a35c1601ef43012ff1011",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "848a67a9_a838d42f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1883512
+      },
+      "writtenOn": "2023-06-16T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c792e8d_a1b149aa",
+      "revId": "6e487f0c7fa3188e249a35c1601ef43012ff1011",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
