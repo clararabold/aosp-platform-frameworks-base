@@ -2129,7 +2129,7 @@ public final class ProtoOutputStream extends ProtoStream {
             mBuffer.editRawFixed32(sizePos+4, 0);
         } else {
             // The object has no data.  Don't include it.
-            mBuffer.rewindWriteTo(sizePos - getTagSizeFromToken(token));
+//            mBuffer.rewindWriteTo(sizePos - getTagSizeFromToken(token));
         }
     }
 
