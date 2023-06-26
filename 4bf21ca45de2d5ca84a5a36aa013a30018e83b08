@@ -33,6 +33,23 @@
       "message": "Can you review and help to close ?",
       "revId": "4bf21ca45de2d5ca84a5a36aa013a30018e83b08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91fe5c15_174830b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2023-06-26T07:23:28Z",
+      "side": 1,
+      "message": "It contains compile errors. A smoke test is required.",
+      "revId": "4bf21ca45de2d5ca84a5a36aa013a30018e83b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
