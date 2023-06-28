@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3acc578_168c5548",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-28T15:43:08Z",
+      "side": 1,
+      "message": "+roosa for libs/WindowManager/Shell/Android.bp\n\n+jingwen for services/core/Android.bp",
+      "revId": "e135c4055f7c285255d015f21c77508a5f14a6dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
