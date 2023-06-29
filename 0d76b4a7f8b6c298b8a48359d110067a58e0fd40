@@ -16,6 +16,23 @@
       "message": "Please review this change",
       "revId": "0d76b4a7f8b6c298b8a48359d110067a58e0fd40",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0f2b17e_6a50f191",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1983010
+      },
+      "writtenOn": "2023-06-29T17:40:41Z",
+      "side": 1,
+      "message": "Please review this commit in relation chain too.",
+      "revId": "0d76b4a7f8b6c298b8a48359d110067a58e0fd40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
