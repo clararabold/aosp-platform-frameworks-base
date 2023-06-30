@@ -33,6 +33,207 @@
       "message": "Please review this commit in relation chain too.",
       "revId": "0d76b4a7f8b6c298b8a48359d110067a58e0fd40",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f136b02_4557d8b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-06-30T00:31:16Z",
+      "side": 1,
+      "message": "That\u0027s a very useful refactoring, should help to get the code smaller, thanks for starting it!",
+      "revId": "0d76b4a7f8b6c298b8a48359d110067a58e0fd40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2997d74d_0f01c1ff",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-06-30T00:31:16Z",
+      "side": 1,
+      "message": "I think, if we change the type of this argument to `ScopedLocalRef\u003cjobject\u003e*`, this will make call sites a lot more straightforward.",
+      "range": {
+        "startLine": 1029,
+        "startChar": 49,
+        "endLine": 1029,
+        "endChar": 75
+      },
+      "revId": "0d76b4a7f8b6c298b8a48359d110067a58e0fd40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91fdb96c_856f9e5f",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-06-30T00:31:16Z",
+      "side": 1,
+      "message": "Can this become `ScopedLocalRef` as well in order to avoid manual management?",
+      "range": {
+        "startLine": 1040,
+        "startChar": 8,
+        "endLine": 1040,
+        "endChar": 23
+      },
+      "revId": "0d76b4a7f8b6c298b8a48359d110067a58e0fd40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7093f794_a4261c8c",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-06-30T00:31:16Z",
+      "side": 1,
+      "message": "In the spirit of another CL, do we actually need to apply a conversion here?",
+      "range": {
+        "startLine": 1094,
+        "startChar": 23,
+        "endLine": 1094,
+        "endChar": 29
+      },
+      "revId": "0d76b4a7f8b6c298b8a48359d110067a58e0fd40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d6238a_8fc95fb1",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-06-30T00:31:16Z",
+      "side": 1,
+      "message": "Can also be managed by `ScopedLocalRef`, I presume.",
+      "range": {
+        "startLine": 1098,
+        "startChar": 12,
+        "endLine": 1098,
+        "endChar": 31
+      },
+      "revId": "0d76b4a7f8b6c298b8a48359d110067a58e0fd40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f253a8d_ac50e55a",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-06-30T00:31:16Z",
+      "side": 1,
+      "message": "Since after the refactoring this is the first time we use `jStatus` here, we can get rid of it completely.",
+      "range": {
+        "startLine": 1187,
+        "startChar": 0,
+        "endLine": 1187,
+        "endChar": 41
+      },
+      "revId": "0d76b4a7f8b6c298b8a48359d110067a58e0fd40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ab076d_ca64ebd9",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-06-30T00:31:16Z",
+      "side": 1,
+      "message": "BTW, since we are modernizing code, we can switch to using `std::size`: https://en.cppreference.com/w/cpp/iterator/size",
+      "range": {
+        "startLine": 1194,
+        "startChar": 0,
+        "endLine": 1198,
+        "endChar": 1
+      },
+      "revId": "0d76b4a7f8b6c298b8a48359d110067a58e0fd40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "646553ea_b901b690",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-06-30T00:31:16Z",
+      "side": 1,
+      "message": "This can also be changed to take a `ScopedLocalRef\u003cjobject\u003e*` and that will remove the need for manual reference management from call sites.",
+      "range": {
+        "startLine": 1301,
+        "startChar": 52,
+        "endLine": 1301,
+        "endChar": 72
+      },
+      "revId": "0d76b4a7f8b6c298b8a48359d110067a58e0fd40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b3dec39_29b99d13",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2124,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-06-30T00:31:16Z",
+      "side": 1,
+      "message": "Why not `return nativeToJavaStatus(...)` instead, and make `jstatus` local to the loop?",
+      "range": {
+        "startLine": 2124,
+        "startChar": 4,
+        "endLine": 2124,
+        "endChar": 19
+      },
+      "revId": "0d76b4a7f8b6c298b8a48359d110067a58e0fd40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
