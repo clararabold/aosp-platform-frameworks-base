@@ -33,6 +33,24 @@
       "message": "Sorry for the delay. Is there a more relevant reviewer than the platform build team for Android.bp files under frameworks/base, e.g. folks working directly on the module being changed?\n\n(c.f. go/android-eng-subteams/platform-build/code-reviews)",
       "revId": "e135c4055f7c285255d015f21c77508a5f14a6dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9457ef22_4be8b7d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-30T14:27:37Z",
+      "side": 1,
+      "message": "it looks like the person who did this originally left google.\n\n+other reviewers in OWNERS...",
+      "parentUuid": "f4390396_629311ab",
+      "revId": "e135c4055f7c285255d015f21c77508a5f14a6dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
