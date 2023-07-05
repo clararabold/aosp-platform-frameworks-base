@@ -68,6 +68,24 @@
       "message": "+Colin just to double check\nLooks like we\u0027re the only users of minigzip, but are there any other changes re. references in build/make/tools/releasetools/Android.bp as well?",
       "revId": "e135c4055f7c285255d015f21c77508a5f14a6dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e4474d_ed9e3c81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2023-07-05T18:06:55Z",
+      "side": 1,
+      "message": "That\u0027s covered by https://android-review.git.corp.google.com/c/platform/build/+/2632009/3/tools/releasetools/Android.bp",
+      "parentUuid": "2a8dea8d_47141bca",
+      "revId": "e135c4055f7c285255d015f21c77508a5f14a6dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
