@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d1ec7a9_8df38e8b",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1983010
+      },
+      "writtenOn": "2023-07-06T11:15:41Z",
+      "side": 1,
+      "message": "Agree. Type changed to ScopedLocalRef\u003cjobject\u003e* for jAudioPortConfig argument.",
+      "parentUuid": "3c9c5d4f_06769bd6",
+      "range": {
+        "startLine": 1029,
+        "startChar": 49,
+        "endLine": 1029,
+        "endChar": 75
+      },
+      "revId": "5d9e319e4089712b8269d386185659927ca596a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a0d97b5_6c277649",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-07-06T00:21:43Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Check Contents: Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nLines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.",
+      "range": {
+        "startLine": 1094,
+        "startChar": 0,
+        "endLine": 1094,
+        "endChar": 105
+      },
+      "revId": "5d9e319e4089712b8269d386185659927ca596a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1857090_ff8b4bba",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1983010
+      },
+      "writtenOn": "2023-07-06T11:15:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a0d97b5_6c277649",
       "range": {
         "startLine": 1094,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f53311a_907b2521",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1983010
+      },
+      "writtenOn": "2023-07-06T11:15:41Z",
+      "side": 1,
+      "message": "jStatus moved to loop here",
+      "parentUuid": "5325b93d_f2798dcc",
+      "range": {
+        "startLine": 1332,
+        "startChar": 0,
+        "endLine": 1335,
+        "endChar": 9
+      },
+      "revId": "5d9e319e4089712b8269d386185659927ca596a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b6f4bc9_bd018820",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-07-06T00:21:43Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Check Contents: Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nLines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.",
+      "range": {
+        "startLine": 1478,
+        "startChar": 0,
+        "endLine": 1478,
+        "endChar": 101
+      },
+      "revId": "5d9e319e4089712b8269d386185659927ca596a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9455297f_fa456f4f",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1983010
+      },
+      "writtenOn": "2023-07-06T11:15:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b6f4bc9_bd018820",
       "range": {
         "startLine": 1478,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf3d66dc_67251945",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1983010
+      },
+      "writtenOn": "2023-07-06T11:15:41Z",
+      "side": 1,
+      "message": "Rewritten as described above.",
+      "parentUuid": "ff7ea459_b9731996",
+      "range": {
+        "startLine": 1501,
+        "startChar": 0,
+        "endLine": 1503,
+        "endChar": 5
+      },
+      "revId": "5d9e319e4089712b8269d386185659927ca596a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1879a385_0d9d1f7e",
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc25aad_0b3b22bb",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1823,
+      "author": {
+        "id": 1983010
+      },
+      "writtenOn": "2023-07-06T11:15:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1879a385_0d9d1f7e",
+      "range": {
+        "startLine": 1823,
+        "startChar": 0,
+        "endLine": 1823,
+        "endChar": 107
+      },
+      "revId": "5d9e319e4089712b8269d386185659927ca596a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da00a957_9fd5551e",
@@ -169,6 +313,30 @@
       "writtenOn": "2023-07-06T00:21:43Z",
       "side": 1,
       "message": "nit: `jStatus` can be declared here, or even inside the condition of the `if` statement.",
+      "range": {
+        "startLine": 2099,
+        "startChar": 8,
+        "endLine": 2099,
+        "endChar": 15
+      },
+      "revId": "5d9e319e4089712b8269d386185659927ca596a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e24d7b14_49ea7b17",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2099,
+      "author": {
+        "id": 1983010
+      },
+      "writtenOn": "2023-07-06T11:15:41Z",
+      "side": 1,
+      "message": "jStatus moved inside the condition of the if statement",
+      "parentUuid": "da00a957_9fd5551e",
       "range": {
         "startLine": 2099,
         "startChar": 8,
