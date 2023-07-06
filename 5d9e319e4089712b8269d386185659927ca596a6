@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b765bd9_97e83352",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-07-06T00:21:43Z",
+      "side": 1,
+      "message": "Thanks, Anton! Just a couple of things I\u0027ve noticed after you have simplified the code. Also, please pay attention to lines length. Thanks!",
+      "revId": "5d9e319e4089712b8269d386185659927ca596a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c9c5d4f_06769bd6",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-07-06T00:21:43Z",
+      "side": 1,
+      "message": "Looking at call sites, this is another good candidate to use a `ScopedLocalRef\u003cjobject\u003e*`. This will also fix a problem that although this function assumes that the `jAudioPortConfig` passed in is a null, it does not assert that. This can lead to a leak if a non-null jobject is passed, because the function will not release it before overwriting the pointed-to jobject on the line 1169.",
+      "range": {
+        "startLine": 1029,
+        "startChar": 49,
+        "endLine": 1029,
+        "endChar": 75
+      },
+      "revId": "5d9e319e4089712b8269d386185659927ca596a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a0d97b5_6c277649",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-07-06T00:21:43Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nLines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.",
+      "range": {
+        "startLine": 1094,
+        "startChar": 0,
+        "endLine": 1094,
+        "endChar": 105
+      },
+      "revId": "5d9e319e4089712b8269d386185659927ca596a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5325b93d_f2798dcc",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-07-06T00:21:43Z",
+      "side": 1,
+      "message": "It seems that `jStatus` is never used past the loop, until it gets overwritten on the line 1498. Thus, we can use a variable scoped to the loop body here.",
+      "range": {
+        "startLine": 1332,
+        "startChar": 0,
+        "endLine": 1335,
+        "endChar": 9
+      },
+      "revId": "5d9e319e4089712b8269d386185659927ca596a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b6f4bc9_bd018820",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-07-06T00:21:43Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nLines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.",
+      "range": {
+        "startLine": 1478,
+        "startChar": 0,
+        "endLine": 1478,
+        "endChar": 101
+      },
+      "revId": "5d9e319e4089712b8269d386185659927ca596a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff7ea459_b9731996",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-07-06T00:21:43Z",
+      "side": 1,
+      "message": "After updating `convertAudioPortConfigFromNative` to use a scoped ref for the port config, we can make this `jStatus` local to the `if` statement: `if (int jStatus \u003d convert...; jStatus !\u003d SUCCESS) { return jStatus; }`. And the final return will become just `return AUDIO_JAVA_SUCCESS;`.",
+      "range": {
+        "startLine": 1501,
+        "startChar": 0,
+        "endLine": 1503,
+        "endChar": 5
+      },
+      "revId": "5d9e319e4089712b8269d386185659927ca596a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1879a385_0d9d1f7e",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1823,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-07-06T00:21:43Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nLines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.",
+      "range": {
+        "startLine": 1823,
+        "startChar": 0,
+        "endLine": 1823,
+        "endChar": 107
+      },
+      "revId": "5d9e319e4089712b8269d386185659927ca596a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da00a957_9fd5551e",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2099,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-07-06T00:21:43Z",
+      "side": 1,
+      "message": "nit: `jStatus` can be declared here, or even inside the condition of the `if` statement.",
+      "range": {
+        "startLine": 2099,
+        "startChar": 8,
+        "endLine": 2099,
+        "endChar": 15
+      },
+      "revId": "5d9e319e4089712b8269d386185659927ca596a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
