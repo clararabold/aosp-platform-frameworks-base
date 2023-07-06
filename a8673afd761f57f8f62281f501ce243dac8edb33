@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a211fe60_433ebc4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1983010
+      },
+      "writtenOn": "2023-07-06T14:36:38Z",
+      "side": 1,
+      "message": "In last patch set 4 I removed not needed jAudioPortConfigTmp, jSourceTmp, jSinkTmp variables.",
+      "revId": "a8673afd761f57f8f62281f501ce243dac8edb33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
