@@ -33,6 +33,24 @@
       "message": "Thanks for review!\nCould you please submit the patch, I don\u0027t have permissions?",
       "revId": "a8673afd761f57f8f62281f501ce243dac8edb33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc55bcb_15ba2c49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-07-12T18:16:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5d0aefe6_59787f6e",
+      "revId": "a8673afd761f57f8f62281f501ce243dac8edb33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
