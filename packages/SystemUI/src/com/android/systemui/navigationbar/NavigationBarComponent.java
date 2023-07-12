@@ -36,7 +36,7 @@ import dagger.Subcomponent;
 /**
  * Subcomponent for a NavigationBar.
  *
- * Generally creatd on a per-display basis.
+ * Generally created on a per-display basis.
  */
 @Subcomponent(modules = { NavigationBarModule.class })
 @NavigationBarComponent.NavigationBarScope
