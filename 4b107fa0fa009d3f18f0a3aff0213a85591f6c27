@@ -16,6 +16,23 @@
       "message": "Owner +1",
       "revId": "4b107fa0fa009d3f18f0a3aff0213a85591f6c27",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "142bf8a4_15215858",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2023-07-12T18:09:44Z",
+      "side": 1,
+      "message": "Andy, could you please grant CR+2, since I\u0027ve reuploaded the CL, my own +2 doesn\u0027t count anymore :)",
+      "revId": "4b107fa0fa009d3f18f0a3aff0213a85591f6c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
