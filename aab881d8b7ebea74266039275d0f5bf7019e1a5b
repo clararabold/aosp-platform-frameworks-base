@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "635d99b0_d7559d55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1039338
+      },
+      "writtenOn": "2023-07-14T08:02:23Z",
+      "side": 1,
+      "message": "Tested by comparing `current-api-xml` before and after this change and while it was rebuilt there were no differences.",
+      "revId": "aab881d8b7ebea74266039275d0f5bf7019e1a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
