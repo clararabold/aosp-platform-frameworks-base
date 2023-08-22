@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76541e10_019864a2",
+        "filename": "services/core/java/com/android/server/security/rkp/RemoteProvisioningShellCommand.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1139038
+      },
+      "writtenOn": "2023-08-22T21:01:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1efbfdad_ad48e9ff",
+      "range": {
+        "startLine": 92,
+        "startChar": 38,
+        "endLine": 92,
+        "endChar": 41
+      },
+      "revId": "bc0720f2e3d8e83eb201586f2e5a5efc7adb0ccd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e467575_7dba9aca",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebe5dc01_fab6b8b3",
+        "filename": "services/core/java/com/android/server/security/rkp/RemoteProvisioningShellCommand.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1139038
+      },
+      "writtenOn": "2023-08-22T21:01:05Z",
+      "side": 1,
+      "message": "Like how async/await lets you write a normal function instead of having to read through nested callbacks to see the control flow. Reworded to \"..future for use in synchronous code\"",
+      "parentUuid": "8e467575_7dba9aca",
+      "range": {
+        "startLine": 256,
+        "startChar": 49,
+        "endLine": 256,
+        "endChar": 60
+      },
+      "revId": "bc0720f2e3d8e83eb201586f2e5a5efc7adb0ccd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20aa877b_e98474e3",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-08-22T18:25:41Z",
       "side": 1,
       "message": "Shouldn\u0027t there be a test for `\"certify\"`?",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "bc0720f2e3d8e83eb201586f2e5a5efc7adb0ccd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d986a18_6cd17b64",
+        "filename": "services/tests/RemoteProvisioningServiceTests/src/com/android/server/security/rkp/RemoteProvisioningShellCommandTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1139038
+      },
+      "writtenOn": "2023-08-22T21:01:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20aa877b_e98474e3",
       "range": {
         "startLine": 53,
         "startChar": 13,
