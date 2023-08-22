@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1efbfdad_ad48e9ff",
+        "filename": "services/core/java/com/android/server/security/rkp/RemoteProvisioningShellCommand.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2023-08-22T18:25:41Z",
+      "side": 1,
+      "message": "nit: let\u0027s not use 444 for this, since 444 is already a special number for RKP.\n\n`444` is the HTTP status code that means \"this device is not registered\". So whenever I see that, my internal pattern-matcher links it with a failure to get certs (I bet others make this same link).",
+      "range": {
+        "startLine": 92,
+        "startChar": 38,
+        "endLine": 92,
+        "endChar": 41
+      },
+      "revId": "bc0720f2e3d8e83eb201586f2e5a5efc7adb0ccd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e467575_7dba9aca",
+        "filename": "services/core/java/com/android/server/security/rkp/RemoteProvisioningShellCommand.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2023-08-22T18:25:41Z",
+      "side": 1,
+      "message": "typos: should be \"straightline code that\", I think\n\nthough I\u0027m not sure what \"straightline code\" means so maybe the typo was for another word",
+      "range": {
+        "startLine": 256,
+        "startChar": 49,
+        "endLine": 256,
+        "endChar": 60
+      },
+      "revId": "bc0720f2e3d8e83eb201586f2e5a5efc7adb0ccd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20aa877b_e98474e3",
+        "filename": "services/tests/RemoteProvisioningServiceTests/src/com/android/server/security/rkp/RemoteProvisioningShellCommandTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2023-08-22T18:25:41Z",
+      "side": 1,
+      "message": "Shouldn\u0027t there be a test for `\"certify\"`?",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "bc0720f2e3d8e83eb201586f2e5a5efc7adb0ccd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
