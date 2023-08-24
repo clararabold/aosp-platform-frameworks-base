@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f85d76_f3324495",
+        "filename": "core/java/android/view/InsetsSourceConsumer.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1348425
+      },
+      "writtenOn": "2023-08-24T01:59:00Z",
+      "side": 1,
+      "message": "InsetsSourceConsumer should not get any invalid leash from the server. Do you know why the leash can be invalid here?",
+      "revId": "7e8c39329bc6a333eb207e6a584589abd7ffa549",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
