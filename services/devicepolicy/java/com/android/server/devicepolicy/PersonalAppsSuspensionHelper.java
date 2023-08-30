@@ -205,6 +205,7 @@ public final class PersonalAppsSuspensionHelper {
 
     void dump(IndentingPrintWriter pw) {
         pw.println("PersonalAppsSuspensionHelper");
+        pw.println("user ID: " + mContext.getUserId());
         pw.increaseIndent();
 
         DevicePolicyManagerService.dumpApps(pw, "critical packages", getCriticalPackages());
