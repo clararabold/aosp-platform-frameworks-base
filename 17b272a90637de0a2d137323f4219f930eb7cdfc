@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73fce2b8_635bdc21",
+        "filename": "core/java/android/app/KeyguardManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2023-09-15T18:25:51Z",
+      "side": 1,
+      "message": "even if that user has no LSKF?",
+      "range": {
+        "startLine": 637,
+        "startChar": 20,
+        "endLine": 637,
+        "endChar": 58
+      },
+      "revId": "17b272a90637de0a2d137323f4219f930eb7cdfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
