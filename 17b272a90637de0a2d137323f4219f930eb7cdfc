@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "436a613c_2319be08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1902365
+      },
+      "writtenOn": "2023-09-15T21:23:22Z",
+      "side": 1,
+      "message": "+2 on isKeyguardLocked() documentation. Thanks for updating the documentation! I remember a lot of confusion on this method.",
+      "revId": "17b272a90637de0a2d137323f4219f930eb7cdfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "73fce2b8_635bdc21",
         "filename": "core/java/android/app/KeyguardManager.java",
         "patchSetId": 5
