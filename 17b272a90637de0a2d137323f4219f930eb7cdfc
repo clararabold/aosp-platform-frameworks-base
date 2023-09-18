@@ -39,6 +39,30 @@
       },
       "revId": "17b272a90637de0a2d137323f4219f930eb7cdfc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d387fd_13fbcd29",
+        "filename": "core/java/android/app/KeyguardManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-09-18T17:02:27Z",
+      "side": 1,
+      "message": "Good catch, fixed now.",
+      "parentUuid": "73fce2b8_635bdc21",
+      "range": {
+        "startLine": 637,
+        "startChar": 20,
+        "endLine": 637,
+        "endChar": 58
+      },
+      "revId": "17b272a90637de0a2d137323f4219f930eb7cdfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
