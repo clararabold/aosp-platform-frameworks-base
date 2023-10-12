@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49dac59a_95aa87d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2023-10-12T15:38:39Z",
+      "side": 1,
+      "message": "We should submit CL to main branch. Let\u0027s review https://android-review.googlesource.com/c/platform/frameworks/base/+/2770361 instead.",
+      "revId": "051d57f892896e888ac0acb6c52fbc570f5cfc38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
