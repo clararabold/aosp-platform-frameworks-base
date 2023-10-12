@@ -22,6 +22,8 @@
 #include <gl/GrGLInterface.h>
 #include <gui/TraceUtils.h>
 #include <sys/resource.h>
+#include <stdlib.h>
+#include <string>
 #include <ui/FatVector.h>
 #include <utils/Condition.h>
 #include <utils/Log.h>
@@ -215,7 +217,8 @@ JVMAttachHook RenderThread::getOnStartHook() {
 RenderThread& RenderThread::getInstance() {
     [[clang::no_destroy]] static sp<RenderThread> sInstance = []() {
         sp<RenderThread> thread = sp<RenderThread>::make();
-        thread->start("RenderThread");
+        auto processName = std::string(getprogname());
+        thread->start(processName.c_str());
         return thread;
     }();
     gHasRenderThreadInstance = true;
@@ -442,7 +445,8 @@ bool RenderThread::threadLoop() {
     setpriority(PRIO_PROCESS, 0, PRIORITY_DISPLAY);
     Looper::setForThread(mLooper);
     if (gOnStartHook) {
-        gOnStartHook("RenderThread");
+        auto processName = std::string(getprogname());
+        gOnStartHook(processName.c_str());
     }
     initThreadLocals();
 
