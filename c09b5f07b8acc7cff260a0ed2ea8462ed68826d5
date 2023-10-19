@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abdbe34c_492f8506",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315793
+      },
+      "writtenOn": "2023-10-19T06:44:19Z",
+      "side": 1,
+      "message": "qq, are we going to submit aosp/2785479 in the master branch instead of main branch ?",
+      "revId": "c09b5f07b8acc7cff260a0ed2ea8462ed68826d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
