@@ -1185,6 +1185,9 @@ public final class InputMethodManager {
                                         return;
                                     }
                                 }
+                                if (currentViewRootImpl.getView() == null) {
+                                    return;
+                                }
                                 final View focusedView = currentViewRootImpl.getView().findFocus();
                                 onViewFocusChangedInternal(focusedView, focusedView != null);
                             });
