@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a76b08f3_c6a1ddb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932906
+      },
+      "writtenOn": "2023-10-25T13:20:54Z",
+      "side": 1,
+      "message": "1. When the status of Bluetooth is updated to AudioOn, bt will notify Audio setBluetoothScoOn \u003dtrue\n2. At the same time, bt received audio disconnected by remote and notified the audio to setBluetoothScoOn\u003dfalse\n3. Bt notify audio ACTION_AUDIO_STATE_CHANGED（12）occurred after the above event, so the wait time for mDeviceStateLock is longer，btHelper notify AudioDeviceBroker setBluetoothScoOn\u003dtrue\n\nUpdateAudioHalBluetoothState and postUpdateCommunicationRouteClient in setBluetoothscoOn() are not on the same thread, and mBtHelper.isBluetoothScoOn() will be evaluated in preferredCommunicationDevice, therefore updateCommunicationRoute is null. However, the updateAudioHalBluetoothState did not consider whether the bt app sco was on and directly notify hal BT_ Sco\u003dtrue and A2dpSuspended\u003dtrue. This causes the HAL layer devices and AV layer devices to be out of sync. the hal layer closed the earpiece.The AV layer doesn\u0027t need to do anything.\nThen bt_sco \u003d off, the hal layer closed the sco device，so the earpiece is silent.",
+      "revId": "04d795adec8e454e5960efe76510039518bb101a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
