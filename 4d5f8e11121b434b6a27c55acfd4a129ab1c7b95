@@ -16,6 +16,29 @@
       "message": "Can you help me review it again? Thank you.",
       "revId": "4d5f8e11121b434b6a27c55acfd4a129ab1c7b95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4256206_fb07827b",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceBroker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2023-10-25T09:48:35Z",
+      "side": 1,
+      "message": "we cannot add an additional condition here because of the condition at line 940 is only on mBluetoothScoOn.\n\nWe need to find another way to solve this problem.\nAccording to the analyses in the bug it looks like this is due to a long contention on a mutex. So we need to understand how to solve this",
+      "range": {
+        "startLine": 945,
+        "startChar": 0,
+        "endLine": 945,
+        "endChar": 66
+      },
+      "revId": "4d5f8e11121b434b6a27c55acfd4a129ab1c7b95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
