@@ -16,6 +16,29 @@
       "message": "Can you help me review again? Thank you.",
       "revId": "ae0f92cdaaec292d052001a3c0f5eb97e876b47c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7320f7d0_14c70797",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceBroker.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2023-10-26T08:51:40Z",
+      "side": 1,
+      "message": "Do you intend to skip or just log? If you intend to skip, then we miss a return statement.\nWe may want to skip if mBluetoothScoOn and mBtHelper.isBluetoothScoOn() are inocnsistent and do:\n if (mBluetoothScoOn !\u003d mBtHelper.isBluetoothScoOn()) {\n     return;\n }\n \nIf we do this, we need to make sure that updateAudioHalBluetoothState() is called each time a change can happen in mBluetoothScoOn or mBtHelper.isBluetoothScoOn()\n \nOr we could use the same evalidation logic as in preferredCommunicationDevice() instead:\n    boolean btSCoOn \u003d mBtHelper.isBluetoothScoOn();\n    synchronized (mBluetoothAudioStateLock) {\n        btSCoOn \u003d btSCoOn \u0026\u0026 mBluetoothScoOn;\n    }\n        \n     and use btSCoOn instead mBluetoothScoOn in the code below",
+      "range": {
+        "startLine": 941,
+        "startChar": 0,
+        "endLine": 941,
+        "endChar": 84
+      },
+      "revId": "ae0f92cdaaec292d052001a3c0f5eb97e876b47c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
