@@ -67,6 +67,29 @@
       "message": "Hi!Jean-Michel Trivi,can you help me to review? Thank you!\n   Two Google employees must approve the change. Uploading the change or voting positively on Code-Review count as approval.",
       "revId": "36ddc57ee6bc6fec8f7fba1d12d47f6e6bce7499",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02dd8faf_3fb661f1",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceBroker.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2023-11-02T10:53:23Z",
+      "side": 1,
+      "message": "I think the way to avoid the deadlock is to always make sure AudioDeviceBroker.mDeviceStateLock() is always acquired before mBluetoothAudioStateLock",
+      "range": {
+        "startLine": 940,
+        "startChar": 0,
+        "endLine": 940,
+        "endChar": 55
+      },
+      "revId": "36ddc57ee6bc6fec8f7fba1d12d47f6e6bce7499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
