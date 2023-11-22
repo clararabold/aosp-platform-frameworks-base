@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24e91e27_81a01746",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2023-11-22T08:07:36Z",
+      "side": 1,
+      "message": "LGTM, but as mentioned in person, we really need a better way to ensure that flags are only used by platform code, since that\u0027s the only code where they actually work.",
+      "revId": "e451eeaf99e083e0688e49721de5fbc611112e1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
