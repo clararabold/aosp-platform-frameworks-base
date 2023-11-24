@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95c3c75_f8e5011a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1018606
+      },
+      "writtenOn": "2023-11-24T22:18:54Z",
+      "side": 1,
+      "message": "I think it would make it easier to see the full picture if we merge aosp/2817882 into this CL.",
+      "revId": "3e8de5f4ec77d52ca49a0e21b1dd519948ea8690",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26a59549_c38d8193",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 2873,
+      "author": {
+        "id": 1018606
+      },
+      "writtenOn": "2023-11-24T22:18:54Z",
+      "side": 1,
+      "message": "nit: queueInputBuffers",
+      "range": {
+        "startLine": 2873,
+        "startChar": 63,
+        "endLine": 2873,
+        "endChar": 79
+      },
+      "revId": "3e8de5f4ec77d52ca49a0e21b1dd519948ea8690",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
