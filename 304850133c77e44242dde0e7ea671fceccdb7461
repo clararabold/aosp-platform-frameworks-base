@@ -16,6 +16,47 @@
       "message": "Please help to evaluate the feasibility of the change, if the voice/media playback is active, even when the screen is off, the fold/rotation state is also needed for some modules such as \"sound trigger\" or \"audio effect\" to run in a better state. Thank you!",
       "revId": "304850133c77e44242dde0e7ea671fceccdb7461",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe5a9fa_61804486",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2023-12-05T08:59:28Z",
+      "side": 1,
+      "message": "That\u0027s interesting be did you measure the impact on power consumption?",
+      "parentUuid": "0aa1e214_2c4ad7b2",
+      "revId": "304850133c77e44242dde0e7ea671fceccdb7461",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10994c68_678c83c3",
+        "filename": "services/core/java/com/android/server/audio/AudioService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4277,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2023-12-05T08:59:28Z",
+      "side": 1,
+      "message": "we could implement RotationHelper.isEnabled to replace this",
+      "range": {
+        "startLine": 4277,
+        "startChar": 36,
+        "endLine": 4277,
+        "endChar": 58
+      },
+      "revId": "304850133c77e44242dde0e7ea671fceccdb7461",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
