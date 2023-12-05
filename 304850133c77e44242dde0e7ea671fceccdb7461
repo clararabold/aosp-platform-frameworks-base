@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e5a82d_303f4027",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1673919
+      },
+      "writtenOn": "2023-12-05T09:38:11Z",
+      "side": 1,
+      "message": "The impact of these listeners on power consumption should be relatively little when there is an active playback.",
+      "parentUuid": "ffe5a9fa_61804486",
+      "revId": "304850133c77e44242dde0e7ea671fceccdb7461",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10994c68_678c83c3",
