@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa1e214_2c4ad7b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1673919
+      },
+      "writtenOn": "2023-12-05T03:08:04Z",
+      "side": 1,
+      "message": "Please help to evaluate the feasibility of the change, if the voice/media playback is active, even when the screen is off, the fold/rotation state is also needed for some modules such as \"sound trigger\" or \"audio effect\" to run in a better state. Thank you!",
+      "revId": "304850133c77e44242dde0e7ea671fceccdb7461",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
