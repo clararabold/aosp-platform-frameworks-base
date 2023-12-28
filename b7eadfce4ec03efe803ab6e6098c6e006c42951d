@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d240e89a_01ae1076",
+        "filename": "core/java/android/app/IActivityManager.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1561214
+      },
+      "writtenOn": "2023-12-28T23:48:07Z",
+      "side": 1,
+      "message": "I\u0027m wondering if the various permission checks in the implementation of these APIs would work",
+      "revId": "b7eadfce4ec03efe803ab6e6098c6e006c42951d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
