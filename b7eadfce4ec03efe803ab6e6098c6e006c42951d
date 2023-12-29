@@ -16,6 +16,24 @@
       "message": "I\u0027m wondering if the various permission checks in the implementation of these APIs would work",
       "revId": "b7eadfce4ec03efe803ab6e6098c6e006c42951d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6060b0f7_f1997840",
+        "filename": "core/java/android/app/IActivityManager.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1952023
+      },
+      "writtenOn": "2023-12-29T00:27:03Z",
+      "side": 1,
+      "message": "Tried this out in my local prototype and a native process is able to get the data for all running apps. Will need the following permissions added to platform.xml which I will send out separately: SET_ACTIVITY_WATCHER, INTERACT_ACROSS_USERS_FULL, REAL_GET_TASKS.",
+      "parentUuid": "d240e89a_01ae1076",
+      "revId": "b7eadfce4ec03efe803ab6e6098c6e006c42951d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
