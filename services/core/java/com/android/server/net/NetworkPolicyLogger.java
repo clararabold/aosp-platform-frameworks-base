@@ -42,7 +42,6 @@ import android.util.ArraySet;
 import android.util.Log;
 import android.util.Slog;
 
-import com.android.internal.annotations.Keep;
 import com.android.internal.util.IndentingPrintWriter;
 import com.android.internal.util.RingBuffer;
 import com.android.server.am.ProcessList;
@@ -414,7 +413,7 @@ public class NetworkPolicyLogger {
         private static final Date sDate = new Date();
 
         public LogBuffer(int capacity) {
-            super(Data.class, capacity);
+            super(Data::new, Data[]::new, capacity);
         }
 
         public void uidStateChanged(int uid, int procState, long procStateSeq,
@@ -694,7 +693,6 @@ public class NetworkPolicyLogger {
      * Note: This class needs to be public for RingBuffer class to be able to create
      * new instances of this.
      */
-    @Keep
     public static final class Data {
         public int type;
         public long timeStamp;
