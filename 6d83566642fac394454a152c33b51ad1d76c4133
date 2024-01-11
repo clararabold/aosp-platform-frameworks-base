@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "481e0bf6_83d9b909",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 2867,
+      "author": {
+        "id": 1021605
+      },
+      "writtenOn": "2024-01-11T18:38:12Z",
+      "side": 1,
+      "message": "javadoc? especially considering the ArrayDequeu. Is the expectation that that array will be \"eaten\" by this method?",
+      "range": {
+        "startLine": 2867,
+        "startChar": 0,
+        "endLine": 2867,
+        "endChar": 40
+      },
+      "revId": "6d83566642fac394454a152c33b51ad1d76c4133",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
