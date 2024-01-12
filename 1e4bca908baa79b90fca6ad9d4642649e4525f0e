@@ -50,6 +50,24 @@
       "message": "Can you give https://android-review.git.corp.google.com/c/platform/frameworks/base/+/2902667 a check to see if it solves the issue as well?",
       "revId": "1e4bca908baa79b90fca6ad9d4642649e4525f0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98167cdc_8dfc4d2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121771
+      },
+      "writtenOn": "2024-01-12T03:04:46Z",
+      "side": 1,
+      "message": "I don\u0027t have access to the link. Is there a way to make the patch public?",
+      "parentUuid": "01210e0e_0ddfe4de",
+      "revId": "1e4bca908baa79b90fca6ad9d4642649e4525f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
