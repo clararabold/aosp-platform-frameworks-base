@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f017637_828f64d1",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 21
+      },
+      "lineNbr": 1958,
+      "author": {
+        "id": 1951601
+      },
+      "writtenOn": "2024-01-19T19:43:08Z",
+      "side": 1,
+      "message": "nit: a space after switch",
+      "range": {
+        "startLine": 1958,
+        "startChar": 24,
+        "endLine": 1958,
+        "endChar": 31
+      },
+      "revId": "fb484d19413568c035dd2109a3b5d0d6e91ab4fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ad2c375_6690ada8",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 21
+      },
+      "lineNbr": 1964,
+      "author": {
+        "id": 1951601
+      },
+      "writtenOn": "2024-01-19T19:43:08Z",
+      "side": 1,
+      "message": "Current plan is to throw exception for this case too is it?",
+      "range": {
+        "startLine": 1964,
+        "startChar": 35,
+        "endLine": 1964,
+        "endChar": 39
+      },
+      "revId": "fb484d19413568c035dd2109a3b5d0d6e91ab4fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc458958_de613071",
+        "filename": "media/jni/android_media_MediaCodec.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 2048,
+      "author": {
+        "id": 1951601
+      },
+      "writtenOn": "2024-01-19T19:43:08Z",
+      "side": 1,
+      "message": "This is not being used here right? (If so, can be removed)",
+      "range": {
+        "startLine": 2048,
+        "startChar": 0,
+        "endLine": 2048,
+        "endChar": 47
+      },
+      "revId": "fb484d19413568c035dd2109a3b5d0d6e91ab4fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
