@@ -20,8 +20,11 @@ import android.telephony.SubscriptionInfo
 import android.telephony.TelephonyManager
 import com.android.systemui.log.table.TableLogBuffer
 import com.android.systemui.statusbar.pipeline.mobile.data.model.DataConnectionState
+import com.android.systemui.statusbar.pipeline.mobile.data.model.ImsCapabilities
+import com.android.systemui.statusbar.pipeline.mobile.data.model.ImsRegistrationState
 import com.android.systemui.statusbar.pipeline.mobile.data.model.NetworkNameModel
 import com.android.systemui.statusbar.pipeline.mobile.data.model.ResolvedNetworkType
+import com.android.systemui.statusbar.pipeline.mobile.data.model.TelephonyNetworkType
 import com.android.systemui.statusbar.pipeline.shared.data.model.DataActivityModel
 import kotlinx.coroutines.flow.StateFlow
 
@@ -131,6 +134,17 @@ interface MobileConnectionRepository {
      */
     val isAllowedDuringAirplaneMode: StateFlow<Boolean>
 
+    /** The voice network type of ServiceState. */
+    val voiceNetworkType: StateFlow<TelephonyNetworkType>
+
+    /** The actual network type the device is camped on. */
+    val actualNetworkType: StateFlow<TelephonyNetworkType>
+
+    /** State of the IMS network */
+    val imsRegistrationState: StateFlow<ImsRegistrationState>
+
+    /** The capabilities of the MmTelFeature*/
+    val imsCapabilities: StateFlow<ImsCapabilities>
     companion object {
         /** The default number of levels to use for [numberOfLevels]. */
         const val DEFAULT_NUM_LEVELS = 4

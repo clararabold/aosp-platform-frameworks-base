@@ -309,6 +309,59 @@ class FullMobileConnectionRepository(
                 activeRepo.value.isAllowedDuringAirplaneMode.value,
             )
 
+    override val voiceNetworkType =
+        activeRepo
+            .flatMapLatest { it.voiceNetworkType }
+            .logDiffsForTable(
+                tableLogBuffer,
+                columnPrefix = "voiceNetworkType",
+                initialValue = activeRepo.value.voiceNetworkType.value,
+            )
+            .stateIn(
+                scope,
+                SharingStarted.WhileSubscribed(),
+                activeRepo.value.voiceNetworkType.value,
+            )
+
+    override val actualNetworkType =
+        activeRepo.flatMapLatest { it.actualNetworkType }
+            .logDiffsForTable(
+                tableLogBuffer,
+                columnPrefix = "actualNetworkType",
+                initialValue = activeRepo.value.actualNetworkType.value,
+            )
+            .stateIn(
+                scope,
+                SharingStarted.WhileSubscribed(),
+                activeRepo.value.actualNetworkType.value,
+            )
+
+    override val imsCapabilities =
+        activeRepo.flatMapLatest { it.imsCapabilities }
+            .logDiffsForTable(
+                tableLogBuffer,
+                columnPrefix = "imsCapabilities",
+                initialValue = activeRepo.value.imsCapabilities.value,
+            )
+            .stateIn(
+                scope,
+                SharingStarted.WhileSubscribed(),
+                activeRepo.value.imsCapabilities.value,
+            )
+
+    override val imsRegistrationState =
+        activeRepo.flatMapLatest { it.imsRegistrationState }
+            .logDiffsForTable(
+                tableLogBuffer,
+                columnPrefix = "imsRegistrationState",
+                initialValue = activeRepo.value.imsRegistrationState.value,
+            )
+            .stateIn(
+                scope,
+                SharingStarted.WhileSubscribed(),
+                activeRepo.value.imsRegistrationState.value,
+            )
+
     class Factory
     @Inject
     constructor(

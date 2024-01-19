@@ -62,6 +62,7 @@ object MobileIconBinder {
         val roamingView = view.requireViewById<ImageView>(R.id.mobile_roaming)
         val roamingSpace = view.requireViewById<Space>(R.id.mobile_roaming_space)
         val dotView = view.requireViewById<StatusBarIconView>(R.id.status_bar_dot)
+        val volteView = view.requireViewById<ImageView>(R.id.mobile_volte)
 
         view.isVisible = viewModel.isVisible.value
         iconView.isVisible = true
@@ -172,10 +173,18 @@ object MobileIconBinder {
                             activityIn.imageTintList = tintList
                             activityOut.imageTintList = tintList
                             dotView.setDecorColor(tint)
+                            volteView.imageTintList = tintList
                         }
                     }
 
                     launch { decorTint.collect { tint -> dotView.setDecorColor(tint) } }
+
+                    launch {
+                        viewModel.volteIcon.distinctUntilChanged().collect { volteIcon ->
+                            volteIcon?.let { IconViewBinder.bind(volteIcon, volteView) }
+                            volteView.visibility = if (volteIcon != null) VISIBLE else GONE
+                        }
+                    }
 
                     try {
                         awaitCancellation()

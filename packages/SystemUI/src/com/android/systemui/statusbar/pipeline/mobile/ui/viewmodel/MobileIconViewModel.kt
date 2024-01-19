@@ -16,11 +16,14 @@
 
 package com.android.systemui.statusbar.pipeline.mobile.ui.viewmodel
 
+import android.telephony.TelephonyManager
 import com.android.settingslib.AccessibilityContentDescriptions.PHONE_SIGNAL_STRENGTH
 import com.android.systemui.common.shared.model.ContentDescription
 import com.android.systemui.common.shared.model.Icon
 import com.android.systemui.log.table.logDiffsForTable
+import com.android.systemui.R
 import com.android.systemui.statusbar.pipeline.airplane.domain.interactor.AirplaneModeInteractor
+import com.android.systemui.statusbar.pipeline.mobile.data.model.TelephonyNetworkType
 import com.android.systemui.statusbar.pipeline.mobile.domain.interactor.MobileIconInteractor
 import com.android.systemui.statusbar.pipeline.mobile.domain.interactor.MobileIconsInteractor
 import com.android.systemui.statusbar.pipeline.mobile.domain.model.SignalIconModel
@@ -50,6 +53,7 @@ interface MobileIconViewModelCommon {
     val activityInVisible: Flow<Boolean>
     val activityOutVisible: Flow<Boolean>
     val activityContainerVisible: Flow<Boolean>
+    val volteIcon: Flow<Icon.Resource?>
 }
 
 /**
@@ -161,6 +165,31 @@ constructor(
                 initialValue = false,
             )
             .stateIn(scope, SharingStarted.WhileSubscribed(), false)
+
+    override val volteIcon =
+        combine (
+            iconInteractor.actualNetworkType,
+            iconInteractor.voiceNetworkType,
+            iconInteractor.imsCapabilities,
+            iconInteractor.imsRegistrationState,
+        ) { actualNetworkType, voiceNetworkType, imsCapabilities, imsRegistrationState ->
+            if (!constants.shouldDisplayVolteConfig) {
+                return@combine null
+            }
+            if ((imsCapabilities.isVoiceCapable || imsCapabilities.isVideoCapable)
+                && imsRegistrationState.isImsRegistered) {
+                return@combine Icon.Resource(R.drawable.ic_volte, null)
+            } else if ((actualNetworkType == TelephonyNetworkType.LTE
+                        || actualNetworkType == TelephonyNetworkType.LTE_CA)
+                && voiceNetworkType  == TelephonyNetworkType.UNKNOWN) {
+                return@combine Icon.Resource(R.drawable.ic_volte_no_voice, null)
+            } else {
+                return@combine null
+            }
+        }
+            .distinctUntilChanged()
+            .stateIn(scope, SharingStarted.WhileSubscribed(), null)
+
 
     private val activity: Flow<DataActivityModel?> =
         if (!constants.shouldShowActivityConfig) {

@@ -28,6 +28,7 @@ import com.android.systemui.log.LogBuffer
 import com.android.systemui.log.core.LogLevel
 import com.android.systemui.statusbar.pipeline.dagger.MobileInputLog
 import javax.inject.Inject
+import com.google.errorprone.annotations.CompileTimeConstant
 
 /** Logs for inputs into the mobile pipeline. */
 @SysUISingleton
@@ -186,6 +187,11 @@ constructor(
             }
         )
     }
+
+    fun logException(ex: Exception, @CompileTimeConstant logMsg: String) {
+        buffer.log(TAG, LogLevel.ERROR, {}, { logMsg }, exception = ex)
+    }
+
 }
 
 private const val TAG = "MobileInputLog"

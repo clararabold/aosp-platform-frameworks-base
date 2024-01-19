@@ -23,6 +23,13 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.telephony.CellSignalStrength.SIGNAL_STRENGTH_NONE_OR_UNKNOWN
 import android.telephony.CellSignalStrengthCdma
+import android.telephony.ims.ImsException
+import android.telephony.ims.ImsMmTelManager
+import android.telephony.ims.ImsReasonInfo
+import android.telephony.ims.ImsRegistrationAttributes
+import android.telephony.ims.ImsStateCallback
+import android.telephony.ims.feature.MmTelFeature.MmTelCapabilities
+import android.telephony.ims.RegistrationManager
 import android.telephony.ServiceState
 import android.telephony.SignalStrength
 import android.telephony.SubscriptionManager.EXTRA_SUBSCRIPTION_INDEX
@@ -44,14 +51,18 @@ import com.android.systemui.dagger.qualifiers.Background
 import com.android.systemui.log.table.TableLogBuffer
 import com.android.systemui.statusbar.pipeline.mobile.data.MobileInputLogger
 import com.android.systemui.statusbar.pipeline.mobile.data.model.DataConnectionState.Disconnected
+import com.android.systemui.statusbar.pipeline.mobile.data.model.ImsCapabilities
+import com.android.systemui.statusbar.pipeline.mobile.data.model.ImsRegistrationState
 import com.android.systemui.statusbar.pipeline.mobile.data.model.NetworkNameModel
 import com.android.systemui.statusbar.pipeline.mobile.data.model.ResolvedNetworkType.DefaultNetworkType
 import com.android.systemui.statusbar.pipeline.mobile.data.model.ResolvedNetworkType.OverrideNetworkType
 import com.android.systemui.statusbar.pipeline.mobile.data.model.ResolvedNetworkType.UnknownNetworkType
 import com.android.systemui.statusbar.pipeline.mobile.data.model.SubscriptionModel
 import com.android.systemui.statusbar.pipeline.mobile.data.model.SystemUiCarrierConfig
+import com.android.systemui.statusbar.pipeline.mobile.data.model.TelephonyNetworkType
 import com.android.systemui.statusbar.pipeline.mobile.data.model.toDataConnectionType
 import com.android.systemui.statusbar.pipeline.mobile.data.model.toNetworkNameModel
+import com.android.systemui.statusbar.pipeline.mobile.data.model.toTelephonyNetworkType
 import com.android.systemui.statusbar.pipeline.mobile.data.repository.CarrierConfigRepository
 import com.android.systemui.statusbar.pipeline.mobile.data.repository.MobileConnectionRepository
 import com.android.systemui.statusbar.pipeline.mobile.data.repository.MobileConnectionRepository.Companion.DEFAULT_NUM_LEVELS
@@ -71,6 +82,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.mapNotNull
@@ -98,6 +111,7 @@ class MobileConnectionRepositoryImpl(
     logger: MobileInputLogger,
     override val tableLogBuffer: TableLogBuffer,
     scope: CoroutineScope,
+    private val imsMmTelManager: ImsMmTelManager,
 ) : MobileConnectionRepository {
     init {
         if (telephonyManager.subscriptionId != subId) {
@@ -107,7 +121,6 @@ class MobileConnectionRepositoryImpl(
             )
         }
     }
-
     /**
      * This flow defines the single shared connection to system_server via TelephonyCallback. Any
      * new callback should be added to this listener and funneled through callbackEvents via a data
@@ -179,7 +192,9 @@ class MobileConnectionRepositoryImpl(
                         }
                     }
                 telephonyManager.registerTelephonyCallback(bgDispatcher.asExecutor(), callback)
-                awaitClose { telephonyManager.unregisterTelephonyCallback(callback) }
+                awaitClose {
+                    telephonyManager.unregisterTelephonyCallback(callback)
+                }
             }
             .scan(initial = initial) { state, event -> state.applyEvent(event) }
             .stateIn(scope = scope, started = SharingStarted.WhileSubscribed(), initial)
@@ -371,6 +386,108 @@ class MobileConnectionRepositoryImpl(
     /** Typical mobile connections aren't available during airplane mode. */
     override val isAllowedDuringAirplaneMode = MutableStateFlow(false).asStateFlow()
 
+    private val imsState: Flow<Boolean> = conflatedCallbackFlow {
+        val imsStateCallback =
+            object : ImsStateCallback() {
+                override fun onAvailable() { trySend(true) }
+
+                override fun onUnavailable(reason: Int) { trySend(false) }
+
+                override fun onError() { trySend(false) }
+            }
+        try {
+            imsMmTelManager.registerImsStateCallback(context.mainExecutor, imsStateCallback)
+        } catch (e: ImsException) {
+            logger.logException(e, "failed to call registerImsStateCallback ")
+        }
+        awaitClose {
+            try {
+                imsMmTelManager.unregisterImsStateCallback(imsStateCallback)
+            } catch (e: RuntimeException) {
+                logger.logException(e, "failed to call unregisterImsStateCallback")
+            }
+        }
+    }.stateIn(scope, SharingStarted.WhileSubscribed(), false)
+
+    private val imsCapabilityEvents: Flow<ImsCapabilities> = conflatedCallbackFlow {
+        val capabilityCallback =
+            object : ImsMmTelManager.CapabilityCallback() {
+                override fun onCapabilitiesStatusChanged(config: MmTelCapabilities) {
+                    trySend(ImsCapabilities(
+                        isVoiceCapable = config.isCapable(MmTelCapabilities.CAPABILITY_TYPE_VOICE),
+                        isVideoCapable = config.isCapable(MmTelCapabilities.CAPABILITY_TYPE_VIDEO),
+                    ))
+                }
+            }
+        try {
+            imsMmTelManager.registerMmTelCapabilityCallback(context.mainExecutor, capabilityCallback)
+        } catch (e: ImsException) {
+            logger.logException(e, "failed to call registerMmTelCapabilityCallback")
+        }
+        awaitClose {
+            try {
+                imsMmTelManager.unregisterMmTelCapabilityCallback(capabilityCallback)
+            } catch (e: RuntimeException) {
+                logger.logException(e, "failed to call unregisterMmTelCapabilityCallback")
+            }
+        }
+    }
+
+    private val imsRegistrationEvents: Flow<ImsRegistrationState> = conflatedCallbackFlow {
+        val registrationCallback =
+            object : RegistrationManager.RegistrationCallback() {
+                override fun onRegistered(attributes: ImsRegistrationAttributes) {
+                    trySend(ImsRegistrationState(isImsRegistered = true))
+                }
+
+                override fun onUnregistered(info: ImsReasonInfo) {
+                    trySend(ImsRegistrationState(isImsRegistered = false))
+                }
+            }
+        try {
+            imsMmTelManager.registerImsRegistrationCallback(context.mainExecutor, registrationCallback)
+        } catch (e: ImsException) {
+            logger.logException(e, "failed to call registerImsRegistrationCallback")
+        }
+        awaitClose {
+            try {
+                imsMmTelManager.unregisterImsRegistrationCallback(registrationCallback)
+            } catch (e: RuntimeException) {
+                logger.logException(e, "failed to call unregisterImsRegistrationCallback")
+            }
+        }
+    }
+
+    override val imsRegistrationState =
+        imsState.flatMapLatest { available ->
+            if (available) {
+                imsRegistrationEvents
+            } else {
+                flowOf(ImsRegistrationState())
+            }
+        }.stateIn(scope, SharingStarted.WhileSubscribed(), ImsRegistrationState())
+
+    override val imsCapabilities =
+        imsState.flatMapLatest { available ->
+            if (available) {
+                imsCapabilityEvents
+            } else {
+                flowOf(ImsCapabilities())
+            }
+        }.stateIn(scope, SharingStarted.WhileSubscribed(), ImsCapabilities())
+
+    override val voiceNetworkType: StateFlow<TelephonyNetworkType> =
+        callbackEvents
+            .mapNotNull { it.onServiceStateChanged }
+            .map { it.serviceState.voiceNetworkType.toTelephonyNetworkType() }
+            .stateIn(scope, SharingStarted.WhileSubscribed(), TelephonyNetworkType.UNKNOWN)
+
+    override val actualNetworkType: StateFlow<TelephonyNetworkType> =
+        callbackEvents
+            .mapNotNull { it.onDisplayInfoChanged }
+            .map { it.telephonyDisplayInfo.networkType.toTelephonyNetworkType() }
+            .stateIn(scope, SharingStarted.WhileSubscribed(), TelephonyNetworkType.UNKNOWN)
+
     class Factory
     @Inject
     constructor(
@@ -404,6 +521,7 @@ class MobileConnectionRepositoryImpl(
                 logger,
                 mobileLogger,
                 scope,
+                ImsMmTelManager.createForSubscriptionId(subId),
             )
         }
     }

@@ -18,7 +18,10 @@ package com.android.systemui.statusbar.pipeline.mobile.domain.interactor
 
 import com.android.settingslib.mobile.TelephonyIcons
 import com.android.systemui.log.table.TableLogBuffer
+import com.android.systemui.statusbar.pipeline.mobile.data.model.ImsCapabilities
+import com.android.systemui.statusbar.pipeline.mobile.data.model.ImsRegistrationState
 import com.android.systemui.statusbar.pipeline.mobile.data.model.NetworkNameModel
+import com.android.systemui.statusbar.pipeline.mobile.data.model.TelephonyNetworkType
 import com.android.systemui.statusbar.pipeline.mobile.domain.model.NetworkTypeIconModel
 import com.android.systemui.statusbar.pipeline.mobile.domain.model.SignalIconModel
 import com.android.systemui.statusbar.pipeline.shared.data.model.DataActivityModel
@@ -74,6 +77,18 @@ class FakeMobileIconInteractor(
                 carrierNetworkChange = false,
             )
         )
+
+    private val _voiceNetworkType = MutableStateFlow(TelephonyNetworkType.UNKNOWN)
+    override val voiceNetworkType = _voiceNetworkType
+
+    private val _actualNetworkType = MutableStateFlow(TelephonyNetworkType.UNKNOWN)
+    override val actualNetworkType = _actualNetworkType
+
+    private val _imsCapabilities = MutableStateFlow(ImsCapabilities())
+    override val imsCapabilities = _imsCapabilities
+
+    private val _imsRegistrationState = MutableStateFlow(ImsRegistrationState())
+    override val imsRegistrationState = _imsRegistrationState
 
     fun setIsDataEnabled(enabled: Boolean) {
         _isDataEnabled.value = enabled

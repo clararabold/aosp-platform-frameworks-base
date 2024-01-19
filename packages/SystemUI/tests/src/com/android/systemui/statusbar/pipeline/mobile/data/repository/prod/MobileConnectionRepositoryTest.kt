@@ -54,6 +54,11 @@ import android.telephony.TelephonyManager.EXTRA_SPN
 import android.telephony.TelephonyManager.EXTRA_SUBSCRIPTION_ID
 import android.telephony.TelephonyManager.NETWORK_TYPE_LTE
 import android.telephony.TelephonyManager.NETWORK_TYPE_UNKNOWN
+import android.telephony.ims.ImsMmTelManager
+import android.telephony.ims.ImsRegistrationAttributes
+import android.telephony.ims.ImsStateCallback
+import android.telephony.ims.RegistrationManager
+import android.telephony.ims.feature.MmTelFeature.MmTelCapabilities
 import androidx.test.filters.SmallTest
 import com.android.settingslib.mobile.MobileMappings
 import com.android.systemui.SysuiTestCase
@@ -61,6 +66,8 @@ import com.android.systemui.coroutines.collectLastValue
 import com.android.systemui.log.table.TableLogBuffer
 import com.android.systemui.statusbar.pipeline.mobile.data.MobileInputLogger
 import com.android.systemui.statusbar.pipeline.mobile.data.model.DataConnectionState
+import com.android.systemui.statusbar.pipeline.mobile.data.model.ImsCapabilities
+import com.android.systemui.statusbar.pipeline.mobile.data.model.ImsRegistrationState
 import com.android.systemui.statusbar.pipeline.mobile.data.model.NetworkNameModel
 import com.android.systemui.statusbar.pipeline.mobile.data.model.ResolvedNetworkType
 import com.android.systemui.statusbar.pipeline.mobile.data.model.ResolvedNetworkType.DefaultNetworkType
@@ -70,6 +77,7 @@ import com.android.systemui.statusbar.pipeline.mobile.data.model.SubscriptionMod
 import com.android.systemui.statusbar.pipeline.mobile.data.model.SystemUiCarrierConfig
 import com.android.systemui.statusbar.pipeline.mobile.data.model.SystemUiCarrierConfigTest.Companion.configWithOverride
 import com.android.systemui.statusbar.pipeline.mobile.data.model.SystemUiCarrierConfigTest.Companion.createTestConfig
+import com.android.systemui.statusbar.pipeline.mobile.data.model.TelephonyNetworkType
 import com.android.systemui.statusbar.pipeline.mobile.data.model.toNetworkNameModel
 import com.android.systemui.statusbar.pipeline.mobile.data.repository.FakeMobileConnectionsRepository
 import com.android.systemui.statusbar.pipeline.mobile.data.repository.MobileConnectionRepository.Companion.DEFAULT_NUM_LEVELS
@@ -107,6 +115,7 @@ class MobileConnectionRepositoryTest : SysuiTestCase() {
     @Mock private lateinit var logger: MobileInputLogger
     @Mock private lateinit var tableLogger: TableLogBuffer
     @Mock private lateinit var context: Context
+    @Mock private lateinit var imsMmTelManager: ImsMmTelManager
 
     private val mobileMappings = FakeMobileMappingsProxy()
     private val systemUiCarrierConfig =
@@ -148,6 +157,7 @@ class MobileConnectionRepositoryTest : SysuiTestCase() {
                 logger,
                 tableLogger,
                 testScope.backgroundScope,
+                imsMmTelManager,
             )
     }
 
@@ -886,6 +896,93 @@ class MobileConnectionRepositoryTest : SysuiTestCase() {
             val latest by collectLastValue(underTest.isAllowedDuringAirplaneMode)
 
             assertThat(latest).isFalse()
+        }
+
+    @Test
+    fun imsCapabilities() =
+        testScope.runTest {
+            var latest: ImsCapabilities? = null
+            val job = underTest.imsCapabilities.onEach { latest = it }.launchIn(this)
+
+            val imsStateCallback = argumentCaptor<ImsStateCallback>()
+            verify(imsMmTelManager).registerImsStateCallback(
+                any(), imsStateCallback.capture())
+
+            val capabilities = MmTelCapabilities(MmTelCapabilities.CAPABILITY_TYPE_VOICE or
+                    MmTelCapabilities.CAPABILITY_TYPE_VIDEO)
+            val capabilityCallback = argumentCaptor<ImsMmTelManager.CapabilityCallback>()
+            verify(imsMmTelManager).registerMmTelCapabilityCallback(
+                any(), capabilityCallback.capture())
+
+            imsStateCallback.value!!.onAvailable()
+            capabilityCallback.value!!.onCapabilitiesStatusChanged(capabilities)
+
+            assertThat(latest).isEqualTo(ImsCapabilities(true, true))
+
+            imsStateCallback.value!!.onUnavailable(any())
+
+            assertThat(latest).isEqualTo(ImsCapabilities())
+
+            job.cancel()
+        }
+
+    @Test
+    fun imsRegistrationState() =
+        testScope.runTest {
+            var latest: ImsRegistrationState? = null
+            val job = underTest.imsRegistrationState.onEach { latest = it }.launchIn(this)
+
+            val imsStateCallback = argumentCaptor<ImsStateCallback>()
+            verify(imsMmTelManager).registerImsStateCallback(
+                any(), imsStateCallback.capture())
+
+            val registrationCallback = argumentCaptor<RegistrationManager.RegistrationCallback>()
+            verify(imsMmTelManager).registerImsRegistrationCallback(
+                any(), registrationCallback.capture())
+
+            imsStateCallback.value!!.onAvailable()
+            registrationCallback.value!!.onRegistered(any(ImsRegistrationAttributes::class.java))
+
+            assertThat(latest).isEqualTo(ImsRegistrationState(true))
+
+            imsStateCallback.value!!.onUnavailable(any())
+            assertThat(latest).isEqualTo(ImsRegistrationState())
+
+            job.cancel()
+        }
+
+    @Test
+    fun actualNetworkType() =
+        testScope.runTest {
+            var latest: TelephonyNetworkType? = null
+            val job = underTest.actualNetworkType.onEach { latest = it }.launchIn(this)
+
+            val callback = getTelephonyCallbackForType<TelephonyCallback.DisplayInfoListener>()
+            val overrideType = OVERRIDE_NETWORK_TYPE_LTE_CA
+            val type = NETWORK_TYPE_LTE
+            val ti = telephonyDisplayInfo(networkType = type, overrideNetworkType = overrideType)
+            callback.onDisplayInfoChanged(ti)
+
+            assertThat(latest).isEqualTo(TelephonyNetworkType.LTE)
+
+            job.cancel()
+        }
+
+    @Test
+    fun voiceNetworkType() =
+        testScope.runTest {
+            var latest: TelephonyNetworkType? = null
+            val job = underTest.voiceNetworkType.onEach { latest = it }.launchIn(this)
+
+            val serviceState: ServiceState = mock()
+            whenever(serviceState.voiceNetworkType).thenReturn(NETWORK_TYPE_LTE)
+
+            val callback = getTelephonyCallbackForType<ServiceStateListener>()
+            callback.onServiceStateChanged(serviceState)
+
+            assertThat(latest).isEqualTo(TelephonyNetworkType.LTE)
+
+            job.cancel()
         }
 
     private inline fun <reified T> getTelephonyCallbackForType(): T {

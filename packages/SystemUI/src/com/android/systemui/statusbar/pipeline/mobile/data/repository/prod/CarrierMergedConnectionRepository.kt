@@ -24,8 +24,11 @@ import com.android.systemui.dagger.SysUISingleton
 import com.android.systemui.dagger.qualifiers.Application
 import com.android.systemui.log.table.TableLogBuffer
 import com.android.systemui.statusbar.pipeline.mobile.data.model.DataConnectionState
+import com.android.systemui.statusbar.pipeline.mobile.data.model.ImsCapabilities
+import com.android.systemui.statusbar.pipeline.mobile.data.model.ImsRegistrationState
 import com.android.systemui.statusbar.pipeline.mobile.data.model.NetworkNameModel
 import com.android.systemui.statusbar.pipeline.mobile.data.model.ResolvedNetworkType
+import com.android.systemui.statusbar.pipeline.mobile.data.model.TelephonyNetworkType
 import com.android.systemui.statusbar.pipeline.mobile.data.repository.MobileConnectionRepository
 import com.android.systemui.statusbar.pipeline.mobile.data.repository.MobileConnectionRepository.Companion.DEFAULT_NUM_LEVELS
 import com.android.systemui.statusbar.pipeline.wifi.data.repository.WifiRepository
@@ -175,6 +178,10 @@ class CarrierMergedConnectionRepository(
     override val isAllowedDuringAirplaneMode = MutableStateFlow(true).asStateFlow()
 
     override val dataEnabled: StateFlow<Boolean> = wifiRepository.isWifiEnabled
+    override val voiceNetworkType = MutableStateFlow(TelephonyNetworkType.UNKNOWN)
+    override val actualNetworkType = MutableStateFlow(TelephonyNetworkType.UNKNOWN)
+    override val imsRegistrationState = MutableStateFlow(ImsRegistrationState())
+    override val imsCapabilities = MutableStateFlow(ImsCapabilities())
 
     companion object {
         // Carrier merged is never roaming

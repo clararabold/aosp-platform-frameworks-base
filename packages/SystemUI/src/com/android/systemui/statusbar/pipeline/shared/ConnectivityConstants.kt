@@ -48,10 +48,14 @@ constructor(
     /** True if we should show the activityIn/activityOut icons and false otherwise */
     val shouldShowActivityConfig = context.resources.getBoolean(R.bool.config_showActivity)
 
+    /** True if we should show the Volte icons and false otherwise */
+    val shouldDisplayVolteConfig = context.resources.getBoolean(R.bool.config_display_volte)
+
     override fun dump(pw: PrintWriter, args: Array<out String>) {
         pw.apply {
             println("hasDataCapabilities=$hasDataCapabilities")
             println("shouldShowActivityConfig=$shouldShowActivityConfig")
+            println("shouldDisplayVolteConfig=$shouldDisplayVolteConfig")
         }
     }
 }

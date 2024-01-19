@@ -16,6 +16,7 @@
 
 package com.android.systemui.statusbar.pipeline.mobile.data.repository.prod
 
+import android.telephony.ims.ImsMmTelManager
 import android.telephony.ServiceState
 import android.telephony.TelephonyCallback
 import android.telephony.TelephonyCallback.CarrierNetworkListener
@@ -137,6 +138,7 @@ class MobileConnectionTelephonySmokeTests : SysuiTestCase() {
                 logger,
                 tableLogger,
                 testScope.backgroundScope,
+                ImsMmTelManager.createForSubscriptionId(SUB_1_ID),
             )
     }
 

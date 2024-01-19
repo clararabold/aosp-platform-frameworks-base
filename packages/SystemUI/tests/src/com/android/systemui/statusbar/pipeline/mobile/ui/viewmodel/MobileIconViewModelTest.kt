@@ -23,6 +23,7 @@ import com.android.settingslib.mobile.MobileMappings
 import com.android.settingslib.mobile.TelephonyIcons.G
 import com.android.settingslib.mobile.TelephonyIcons.THREE_G
 import com.android.settingslib.mobile.TelephonyIcons.UNKNOWN
+import com.android.systemui.R
 import com.android.systemui.SysuiTestCase
 import com.android.systemui.common.shared.model.ContentDescription
 import com.android.systemui.common.shared.model.Icon
@@ -31,6 +32,9 @@ import com.android.systemui.statusbar.connectivity.MobileIconCarrierIdOverridesF
 import com.android.systemui.statusbar.pipeline.airplane.data.repository.FakeAirplaneModeRepository
 import com.android.systemui.statusbar.pipeline.airplane.domain.interactor.AirplaneModeInteractor
 import com.android.systemui.statusbar.pipeline.mobile.data.model.DataConnectionState
+import com.android.systemui.statusbar.pipeline.mobile.data.model.ImsCapabilities
+import com.android.systemui.statusbar.pipeline.mobile.data.model.ImsRegistrationState
+import com.android.systemui.statusbar.pipeline.mobile.data.model.TelephonyNetworkType
 import com.android.systemui.statusbar.pipeline.mobile.data.repository.FakeMobileConnectionRepository
 import com.android.systemui.statusbar.pipeline.mobile.data.repository.FakeMobileConnectionsRepository
 import com.android.systemui.statusbar.pipeline.mobile.data.repository.FakeUserSetupRepository
@@ -505,6 +509,59 @@ class MobileIconViewModelTest : SysuiTestCase() {
             repository.setAllRoaming(false)
 
             assertThat(latest).isFalse()
+
+            job.cancel()
+        }
+
+    @Test
+    fun volteIcon_null_when_config_off() =
+        testScope.runTest {
+            whenever(constants.shouldDisplayVolteConfig).thenReturn(false)
+            createAndSetViewModel()
+
+            var latest: Icon.Resource? = null
+            val job = underTest.volteIcon.onEach { latest = it }.launchIn(this)
+
+            repository.setImsRegistrationState(ImsRegistrationState(true))
+            repository.setImsCapabilities(ImsCapabilities(true, true))
+            repository.setActualNetworkType(TelephonyNetworkType.LTE)
+            repository.setVoiceNetworkType(TelephonyNetworkType.UNKNOWN)
+            assertThat(latest).isNull()
+
+            job.cancel()
+        }
+
+    @Test
+    fun volteIcon_config_on() =
+        testScope.runTest {
+            whenever(constants.shouldDisplayVolteConfig).thenReturn(true)
+            createAndSetViewModel()
+
+            var latest: Icon.Resource? = null
+            val job = underTest.volteIcon.onEach { latest = it }.launchIn(this)
+
+            repository.setImsRegistrationState(ImsRegistrationState(true))
+            repository.setImsCapabilities(ImsCapabilities(true, true))
+            repository.setActualNetworkType(TelephonyNetworkType.UNKNOWN)
+            repository.setVoiceNetworkType(TelephonyNetworkType.UNKNOWN)
+            assertThat(latest).isEqualTo(Icon.Resource(R.drawable.ic_volte, null))
+
+            repository.setImsRegistrationState(ImsRegistrationState(false))
+            assertThat(latest).isNull()
+
+            repository.setImsRegistrationState(ImsRegistrationState(true))
+            repository.setImsCapabilities(ImsCapabilities(false, false))
+            assertThat(latest).isNull()
+
+            repository.setActualNetworkType(TelephonyNetworkType.LTE)
+            assertThat(latest).isEqualTo(Icon.Resource(R.drawable.ic_volte_no_voice, null))
+
+            repository.setVoiceNetworkType(TelephonyNetworkType.NR)
+            assertThat(latest).isNull()
+
+            repository.setActualNetworkType(TelephonyNetworkType.NR)
+            repository.setVoiceNetworkType(TelephonyNetworkType.UNKNOWN)
+            assertThat(latest).isNull()
 
             job.cancel()
         }

@@ -25,8 +25,11 @@ import com.android.systemui.dagger.qualifiers.Application
 import com.android.systemui.log.table.TableLogBuffer
 import com.android.systemui.log.table.logDiffsForTable
 import com.android.systemui.statusbar.pipeline.mobile.data.model.DataConnectionState.Connected
+import com.android.systemui.statusbar.pipeline.mobile.data.model.ImsCapabilities
+import com.android.systemui.statusbar.pipeline.mobile.data.model.ImsRegistrationState
 import com.android.systemui.statusbar.pipeline.mobile.data.model.NetworkNameModel
 import com.android.systemui.statusbar.pipeline.mobile.data.model.ResolvedNetworkType
+import com.android.systemui.statusbar.pipeline.mobile.data.model.TelephonyNetworkType
 import com.android.systemui.statusbar.pipeline.mobile.data.repository.MobileConnectionRepository
 import com.android.systemui.statusbar.pipeline.mobile.domain.model.NetworkTypeIconModel
 import com.android.systemui.statusbar.pipeline.mobile.domain.model.NetworkTypeIconModel.DefaultIcon
@@ -117,6 +120,18 @@ interface MobileIconInteractor {
 
     /** True when in carrier network change mode */
     val carrierNetworkChangeActive: StateFlow<Boolean>
+
+    /** The voice network type of ServiceState. */
+    val voiceNetworkType: StateFlow<TelephonyNetworkType>
+
+    /** The actual network type the device is camped on. */
+    val actualNetworkType: StateFlow<TelephonyNetworkType>
+
+    /** The capabilities of the MmTelFeature*/
+    val imsCapabilities: StateFlow<ImsCapabilities>
+
+    /** State of the IMS network */
+    val imsRegistrationState: StateFlow<ImsRegistrationState>
 }
 
 /** Interactor for a single mobile connection. This connection _should_ have one subscription ID */
@@ -254,6 +269,14 @@ class MobileIconInteractorImpl(
                 }
             }
             .stateIn(scope, SharingStarted.WhileSubscribed(), false)
+
+    override val voiceNetworkType = connectionRepository.voiceNetworkType
+
+    override val actualNetworkType = connectionRepository.actualNetworkType
+
+    override val imsRegistrationState = connectionRepository.imsRegistrationState
+
+    override val imsCapabilities = connectionRepository.imsCapabilities
 
     private val level: StateFlow<Int> =
         combine(

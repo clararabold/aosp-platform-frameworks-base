@@ -19,8 +19,11 @@ package com.android.systemui.statusbar.pipeline.mobile.data.repository
 import android.telephony.TelephonyManager.UNKNOWN_CARRIER_ID
 import com.android.systemui.log.table.TableLogBuffer
 import com.android.systemui.statusbar.pipeline.mobile.data.model.DataConnectionState
+import com.android.systemui.statusbar.pipeline.mobile.data.model.ImsCapabilities
+import com.android.systemui.statusbar.pipeline.mobile.data.model.ImsRegistrationState
 import com.android.systemui.statusbar.pipeline.mobile.data.model.NetworkNameModel
 import com.android.systemui.statusbar.pipeline.mobile.data.model.ResolvedNetworkType
+import com.android.systemui.statusbar.pipeline.mobile.data.model.TelephonyNetworkType
 import com.android.systemui.statusbar.pipeline.mobile.data.repository.MobileConnectionRepository.Companion.DEFAULT_NUM_LEVELS
 import com.android.systemui.statusbar.pipeline.shared.data.model.DataActivityModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -60,6 +63,18 @@ class FakeMobileConnectionRepository(
 
     override val isAllowedDuringAirplaneMode = MutableStateFlow(false)
 
+    private val _voiceNetworkType = MutableStateFlow(TelephonyNetworkType.UNKNOWN)
+    override val voiceNetworkType = _voiceNetworkType
+
+    private val _actualNetworkType = MutableStateFlow(TelephonyNetworkType.UNKNOWN)
+    override val actualNetworkType = _actualNetworkType
+
+    private val _imsCapabilities = MutableStateFlow(ImsCapabilities())
+    override val imsCapabilities = _imsCapabilities
+
+    private val _imsRegistrationState = MutableStateFlow(ImsRegistrationState())
+    override val imsRegistrationState = _imsRegistrationState
+
     fun setDataEnabled(enabled: Boolean) {
         _dataEnabled.value = enabled
     }
@@ -86,6 +101,21 @@ class FakeMobileConnectionRepository(
         resolvedNetworkType.value = ResolvedNetworkType.DefaultNetworkType(key)
     }
 
+    fun setVoiceNetworkType(networkType: TelephonyNetworkType) {
+        _voiceNetworkType.value = networkType
+    }
+
+    fun setActualNetworkType(networkType: TelephonyNetworkType) {
+        _actualNetworkType.value = networkType
+    }
+
+    fun setImsCapabilities(imsCapabilities: ImsCapabilities) {
+        _imsCapabilities.value = imsCapabilities
+    }
+
+    fun setImsRegistrationState(imsRegistrationState: ImsRegistrationState) {
+        _imsRegistrationState.value = imsRegistrationState
+    }
     companion object {
         const val DEFAULT_NETWORK_NAME = "default name"
     }

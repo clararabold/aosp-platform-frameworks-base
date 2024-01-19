@@ -928,4 +928,6 @@
 
     <!-- Flag controlling whether visual query attention detection has been enabled. -->
     <bool name="config_enableVisualQueryAttentionDetection">false</bool>
+
+    <bool name="config_display_volte">true</bool>
 </resources>

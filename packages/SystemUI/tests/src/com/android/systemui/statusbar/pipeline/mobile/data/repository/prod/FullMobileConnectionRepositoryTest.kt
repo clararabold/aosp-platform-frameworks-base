@@ -18,6 +18,7 @@ package com.android.systemui.statusbar.pipeline.mobile.data.repository.prod
 
 import android.telephony.ServiceState
 import android.telephony.SignalStrength
+import android.telephony.ims.ImsMmTelManager
 import android.telephony.TelephonyCallback
 import android.telephony.TelephonyManager
 import androidx.test.filters.SmallTest
@@ -686,6 +687,7 @@ class FullMobileConnectionRepositoryTest : SysuiTestCase() {
                 logger = mock(),
                 tableLogBuffer,
                 testScope.backgroundScope,
+                ImsMmTelManager.createForSubscriptionId(SUB_ID),
             )
         whenever(
                 mobileFactory.build(
