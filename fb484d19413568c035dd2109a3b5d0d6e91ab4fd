@@ -73,6 +73,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9298be5_e09cb922",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 21
+      },
+      "lineNbr": 4149,
+      "author": {
+        "id": 1018606
+      },
+      "writtenOn": "2024-01-19T22:50:25Z",
+      "side": 1,
+      "message": "```suggestion\n        BufferInfo minInfo \u003d infoDeque.stream().min(\n                (info1, info2) -\u003e Integer.compare(info1.offset, info2.offset));\n        BufferInfo maxInfo \u003d infoDeque.stream().max(\n                (info1, info2) -\u003e Integer.compare(info1.offset, info2.offset));\n```",
+      "range": {
+        "startLine": 4139,
+        "startChar": 7,
+        "endLine": 4149,
+        "endChar": 9
+      },
+      "revId": "fb484d19413568c035dd2109a3b5d0d6e91ab4fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc458958_de613071",
         "filename": "media/jni/android_media_MediaCodec.cpp",
         "patchSetId": 21
@@ -89,6 +112,52 @@
         "startChar": 0,
         "endLine": 2048,
         "endChar": 47
+      },
+      "revId": "fb484d19413568c035dd2109a3b5d0d6e91ab4fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f61231_01a812c5",
+        "filename": "media/jni/android_media_MediaCodec.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 2049,
+      "author": {
+        "id": 1018606
+      },
+      "writtenOn": "2024-01-19T22:50:25Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 2049,
+        "startChar": 13,
+        "endLine": 2049,
+        "endChar": 16
+      },
+      "revId": "fb484d19413568c035dd2109a3b5d0d6e91ab4fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f2b0a8_5a9597b6",
+        "filename": "media/jni/android_media_MediaCodec.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 2057,
+      "author": {
+        "id": 1018606
+      },
+      "writtenOn": "2024-01-19T22:50:25Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 2057,
+        "startChar": 13,
+        "endLine": 2057,
+        "endChar": 16
       },
       "revId": "fb484d19413568c035dd2109a3b5d0d6e91ab4fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"

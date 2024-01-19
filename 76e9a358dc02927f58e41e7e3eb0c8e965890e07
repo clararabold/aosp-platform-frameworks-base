@@ -520,6 +520,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e951b745_6fe4a65a",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 17
+      },
+      "lineNbr": 2889,
+      "author": {
+        "id": 1018606
+      },
+      "writtenOn": "2024-01-19T22:50:25Z",
+      "side": 1,
+      "message": "maybe we should specify which exception is thrown in those cases. IllegalArgumentException?",
+      "parentUuid": "f23252aa_be23f0ee",
+      "range": {
+        "startLine": 2889,
+        "startChar": 8,
+        "endLine": 2889,
+        "endChar": 14
+      },
+      "revId": "76e9a358dc02927f58e41e7e3eb0c8e965890e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ad033c1_5edc9f6e",
         "filename": "media/java/android/media/MediaCodec.java",
         "patchSetId": 17
