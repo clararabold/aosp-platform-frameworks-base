@@ -542,6 +542,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b537376c_d924c94d",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 17
+      },
+      "lineNbr": 2889,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-01-20T22:53:32Z",
+      "side": 1,
+      "message": "yes. updated the comments",
+      "parentUuid": "e951b745_6fe4a65a",
+      "range": {
+        "startLine": 2889,
+        "startChar": 8,
+        "endLine": 2889,
+        "endChar": 14
+      },
+      "revId": "76e9a358dc02927f58e41e7e3eb0c8e965890e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ad033c1_5edc9f6e",
@@ -626,6 +650,30 @@
       "side": 1,
       "message": "The callee owns this object now and can make changes to it.",
       "parentUuid": "89dd5f5c_e1474735",
+      "range": {
+        "startLine": 5285,
+        "startChar": 24,
+        "endLine": 5285,
+        "endChar": 29
+      },
+      "revId": "76e9a358dc02927f58e41e7e3eb0c8e965890e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c09654da_7eee9ca8",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 17
+      },
+      "lineNbr": 5285,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-01-20T22:53:32Z",
+      "side": 1,
+      "message": "not sure if we need to use a cache and reuse the objects. But its not done that way for other APIs. So I think GC should be collecting these objects and not cause memory leak",
+      "parentUuid": "c299f7c7_9acb56ea",
       "range": {
         "startLine": 5285,
         "startChar": 24,
