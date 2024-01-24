@@ -285,6 +285,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7e1da81_a1f903fa",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 17
+      },
+      "lineNbr": 2875,
+      "author": {
+        "id": 1021605
+      },
+      "writtenOn": "2024-01-24T17:41:36Z",
+      "side": 1,
+      "message": "Can we say this clearly in the Javadoc?\n\nE.g. Access units must be laid out contiguously (without any gaps) and in order.",
+      "parentUuid": "c1c70a7a_b978434a",
+      "range": {
+        "startLine": 2875,
+        "startChar": 66,
+        "endLine": 2875,
+        "endChar": 78
+      },
+      "revId": "76e9a358dc02927f58e41e7e3eb0c8e965890e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "368f9a96_40d37db2",
         "filename": "media/java/android/media/MediaCodec.java",
         "patchSetId": 17
@@ -674,6 +698,30 @@
       "side": 1,
       "message": "not sure if we need to use a cache and reuse the objects. But its not done that way for other APIs. So I think GC should be collecting these objects and not cause memory leak",
       "parentUuid": "c299f7c7_9acb56ea",
+      "range": {
+        "startLine": 5285,
+        "startChar": 24,
+        "endLine": 5285,
+        "endChar": 29
+      },
+      "revId": "76e9a358dc02927f58e41e7e3eb0c8e965890e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c26063f_e064d694",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 17
+      },
+      "lineNbr": 5285,
+      "author": {
+        "id": 1021605
+      },
+      "writtenOn": "2024-01-24T17:41:36Z",
+      "side": 1,
+      "message": "Can we clarify all of this in the javadoc?\n\nOne way to reduce the # of BufferInfos is to not transfer ownership of the info objects that remain in the array at the end of this callback, so they can be recycled for subsequent callbacks.\n\nAlso, can an application assume that access units will be contiguous? It would be great if it could (and we should explicitly say that), so that it could call queueInputBuffers() without having to check and handle the case when that isn\u0027t the case.",
+      "parentUuid": "c09654da_7eee9ca8",
       "range": {
         "startLine": 5285,
         "startChar": 24,

@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99cd782c_b474e9d3",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 30
+      },
+      "lineNbr": 2878,
+      "author": {
+        "id": 1021605
+      },
+      "writtenOn": "2024-01-24T17:41:36Z",
+      "side": 1,
+      "message": "nit: codec is configured.\n\nI recommend raising this before line 2871. (Basically the first description) and state simply \"This method is supported only in asynchronous mode.\" (the \"codec being configured\" may be misleading as this decision has to happen before configure())",
+      "range": {
+        "startLine": 2878,
+        "startChar": 44,
+        "endLine": 2878,
+        "endChar": 60
+      },
+      "revId": "40baaf99d9cae7d3e3591387db4a0aab9cae1b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41b74f0_6252dc70",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 30
+      },
+      "lineNbr": 2883,
+      "author": {
+        "id": 1021605
+      },
+      "writtenOn": "2024-01-24T17:41:36Z",
+      "side": 1,
+      "message": "I think this is a bit unclear here (and above). E.g. an app may not know if they will receive single or multiple access units. They could be feeding multiple access units, but some may not produce any outcome. The expectation from an app would be that once they call this method, they would always get onOutputBuffersAvailable call.\n\nIn fact, even in the incorrect use above (where feature_multipleframes is not supported by the codec), it would make sense to call onOutputBuffersAvailable always with a single AU - so that apps do not need to implement both callbacks.\n\nWe could implement the base case for onOutputBuffersAvailable to call onOutputBufferAvailable when called with a single AU. This would automatically provide backward compatibility for calling onOutputBufferAvailable - so that both is technically correct.",
+      "range": {
+        "startLine": 2881,
+        "startChar": 64,
+        "endLine": 2883,
+        "endChar": 85
+      },
+      "revId": "40baaf99d9cae7d3e3591387db4a0aab9cae1b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd8e46b1_ddee5e22",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 30
+      },
+      "lineNbr": 2890,
+      "author": {
+        "id": 1021605
+      },
+      "writtenOn": "2024-01-24T17:41:36Z",
+      "side": 1,
+      "message": "can we clarify whether bufferInfos could be consumed by this call - e.g. to recycle them for the callbacks, or if this is read only.",
+      "range": {
+        "startLine": 2890,
+        "startChar": 14,
+        "endLine": 2890,
+        "endChar": 25
+      },
+      "revId": "40baaf99d9cae7d3e3591387db4a0aab9cae1b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bdc9398_f759113f",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 30
+      },
+      "lineNbr": 2895,
+      "author": {
+        "id": 1021605
+      },
+      "writtenOn": "2024-01-24T17:41:36Z",
+      "side": 1,
+      "message": "I think we need to be explicit here, e.g.\n\nin bufferInfos is empty, contains null, or if the access units are not contiguous.",
+      "range": {
+        "startLine": 2895,
+        "startChar": 45,
+        "endLine": 2895,
+        "endChar": 65
+      },
+      "revId": "40baaf99d9cae7d3e3591387db4a0aab9cae1b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
