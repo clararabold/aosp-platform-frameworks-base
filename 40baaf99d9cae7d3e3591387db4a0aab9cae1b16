@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b73d8d8d_87e67511",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 30
+      },
+      "lineNbr": 2883,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-01-24T20:37:10Z",
+      "side": 1,
+      "message": "The reason that is happening is because sometimes in the current framework, output may not always have buffers. An example is when EOS queued as separate work without buffer, these will come in the onOutputBufferAvailable(). But otherwise, all buffers(single AU or Multiple AUs) will come in onOutputBuffersAvailable(). Hence wanted to mention that both callbacks need to be implemented.",
+      "parentUuid": "b41b74f0_6252dc70",
+      "range": {
+        "startLine": 2881,
+        "startChar": 64,
+        "endLine": 2883,
+        "endChar": 85
+      },
+      "revId": "40baaf99d9cae7d3e3591387db4a0aab9cae1b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd8e46b1_ddee5e22",
         "filename": "media/java/android/media/MediaCodec.java",
         "patchSetId": 30
