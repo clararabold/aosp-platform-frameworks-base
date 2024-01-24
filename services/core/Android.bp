@@ -122,9 +122,6 @@ java_library_static {
         "java/com/android/server/am/EventLogTags.logtags",
         "java/com/android/server/wm/EventLogTags.logtags",
         "java/com/android/server/policy/EventLogTags.logtags",
-
-        // Java/AIDL sources to be moved out to CrashRecovery module
-        ":services-crashrecovery-sources",
     ],
 
     libs: [
@@ -136,6 +133,7 @@ java_library_static {
         "app-compat-annotations",
         "framework-tethering.stubs.module_lib",
         "service-art.stubs.system_server",
+        "service-crashrecovery.stubs.system_server",
         "service-permission.stubs.system_server",
         "service-rkp.stubs.system_server",
         "service-sdksandbox.stubs.system_server",

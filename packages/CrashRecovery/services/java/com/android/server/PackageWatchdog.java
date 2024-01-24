@@ -22,31 +22,34 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
 
 import android.annotation.IntDef;
 import android.annotation.Nullable;
+import android.annotation.SystemApi;
 import android.content.Context;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.VersionedPackage;
-import android.net.ConnectivityModuleConnector;
+// import android.net.ConnectivityModuleConnector;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Process;
 import android.os.SystemProperties;
 import android.provider.DeviceConfig;
+import android.system.Os;
 import android.text.TextUtils;
 import android.util.ArrayMap;
 import android.util.ArraySet;
 import android.util.AtomicFile;
 import android.util.LongArrayQueue;
-import android.util.MathUtils;
+// import android.util.MathUtils;
 import android.util.Slog;
-import android.util.Xml;
+import android.util.XmlUtils;
 
 import com.android.internal.annotations.GuardedBy;
 import com.android.internal.annotations.VisibleForTesting;
-import com.android.internal.os.BackgroundThread;
-import com.android.internal.util.IndentingPrintWriter;
-import com.android.internal.util.XmlUtils;
+import com.android.modules.utils.BackgroundThread; //import com.android.internal.os.BackgroundThread;
+// import com.android.internal.util.IndentingPrintWriter;
+import com.android.internal.util.FastXmlSerializer;
+
 import com.android.modules.utils.TypedXmlPullParser;
 import com.android.modules.utils.TypedXmlSerializer;
 
@@ -78,7 +81,9 @@ import java.util.concurrent.TimeUnit;
  * Monitors the health of packages on the system and notifies interested observers when packages
  * fail. On failure, the registered observer with the least user impacting mitigation will
  * be notified.
+ * @hide
  */
+@SystemApi(client = SystemApi.Client.SYSTEM_SERVER)
 public class PackageWatchdog {
     private static final String TAG = "PackageWatchdog";
 
@@ -176,7 +181,7 @@ public class PackageWatchdog {
     // File containing the XML data of monitored packages /data/system/package-watchdog.xml
     private final AtomicFile mPolicyFile;
     private final ExplicitHealthCheckController mHealthCheckController;
-    private final ConnectivityModuleConnector mConnectivityModuleConnector;
+    // private final ConnectivityModuleConnector mConnectivityModuleConnector;
     private final Runnable mSyncRequests = this::syncRequests;
     private final Runnable mSyncStateWithScheduledReason = this::syncStateWithScheduledReason;
     private final Runnable mSaveToFile = this::saveToFile;
@@ -218,7 +223,7 @@ public class PackageWatchdog {
                                 "package-watchdog.xml")),
                 new Handler(Looper.myLooper()), BackgroundThread.getHandler(),
                 new ExplicitHealthCheckController(context),
-                ConnectivityModuleConnector.getInstance(),
+                // ConnectivityModuleConnector.getInstance(),
                 android.os.SystemClock::uptimeMillis);
     }
 
@@ -228,13 +233,14 @@ public class PackageWatchdog {
     @VisibleForTesting
     PackageWatchdog(Context context, AtomicFile policyFile, Handler shortTaskHandler,
             Handler longTaskHandler, ExplicitHealthCheckController controller,
-            ConnectivityModuleConnector connectivityModuleConnector, SystemClock clock) {
+            // ConnectivityModuleConnector connectivityModuleConnector,
+        SystemClock clock) {
         mContext = context;
         mPolicyFile = policyFile;
         mShortTaskHandler = shortTaskHandler;
         mLongTaskHandler = longTaskHandler;
         mHealthCheckController = controller;
-        mConnectivityModuleConnector = connectivityModuleConnector;
+        // mConnectivityModuleConnector = connectivityModuleConnector;
         mSystemClock = clock;
         mNumberOfNativeCrashPollsRemaining = NUMBER_OF_NATIVE_CRASH_POLLS;
         mBootThreshold = new BootThreshold(DEFAULT_BOOT_LOOP_TRIGGER_COUNT,
@@ -265,7 +271,7 @@ public class PackageWatchdog {
                     this::onSyncRequestNotified);
             setPropertyChangedListenerLocked();
             updateConfigs();
-            registerConnectivityModuleHealthListener();
+            // registerConnectivityModuleHealthListener();
         }
     }
 
@@ -550,7 +556,7 @@ public class PackageWatchdog {
     private void checkAndMitigateNativeCrashes() {
         mNumberOfNativeCrashPollsRemaining--;
         // Check if native watchdog reported a crash
-        if ("1".equals(SystemProperties.get("sys.init.updatable_crashing"))) {
+        if (true) { //("1".equals(SystemProperties.get("sys.init.updatable_crashing"))) {
             // We rollback everything available when crash is unattributable
             onPackageFailure(Collections.EMPTY_LIST, FAILURE_REASON_NATIVE_CRASH);
             // we stop polling after an attempt to execute rollback, regardless of whether the
@@ -979,7 +985,7 @@ public class PackageWatchdog {
         mAllObservers.clear();
         try {
             infile = mPolicyFile.openRead();
-            final TypedXmlPullParser parser = Xml.resolvePullParser(infile);
+            final TypedXmlPullParser parser = XmlUtils.resolvePullParser(infile);
             XmlUtils.beginDocument(parser, TAG_PACKAGE_WATCHDOG);
             int outerDepth = parser.getDepth();
             while (XmlUtils.nextElementWithin(parser, outerDepth)) {
@@ -1049,21 +1055,21 @@ public class PackageWatchdog {
         }
     }
 
-    private void registerConnectivityModuleHealthListener() {
-        // TODO: have an internal method to trigger a rollback by reporting high severity errors,
-        // and rely on ActivityManager to inform the watchdog of severe network stack crashes
-        // instead of having this listener in parallel.
-        mConnectivityModuleConnector.registerHealthListener(
-                packageName -> {
-                    final VersionedPackage pkg = getVersionedPackage(packageName);
-                    if (pkg == null) {
-                        Slog.wtf(TAG, "NetworkStack failed but could not find its package");
-                        return;
-                    }
-                    final List<VersionedPackage> pkgList = Collections.singletonList(pkg);
-                    onPackageFailure(pkgList, FAILURE_REASON_EXPLICIT_HEALTH_CHECK);
-                });
-    }
+    // private void registerConnectivityModuleHealthListener() {
+    //     // TODO: have an internal method to trigger a rollback by reporting high severity errors,
+    //     // and rely on ActivityManager to inform the watchdog of severe network stack crashes
+    //     // instead of having this listener in parallel.
+    //     mConnectivityModuleConnector.registerHealthListener(
+    //             packageName -> {
+    //                 final VersionedPackage pkg = getVersionedPackage(packageName);
+    //                 if (pkg == null) {
+    //                     Slog.wtf(TAG, "NetworkStack failed but could not find its package");
+    //                     return;
+    //                 }
+    //                 final List<VersionedPackage> pkgList = Collections.singletonList(pkg);
+    //                 onPackageFailure(pkgList, FAILURE_REASON_EXPLICIT_HEALTH_CHECK);
+    //             });
+    // }
 
     /**
      * Persists mAllObservers to file. Threshold information is ignored.
@@ -1080,7 +1086,8 @@ public class PackageWatchdog {
             }
 
             try {
-                TypedXmlSerializer out = Xml.resolveSerializer(stream);
+                TypedXmlSerializer out = (TypedXmlSerializer) (new FastXmlSerializer());
+                //TypedXmlSerializer out = XmlUtils.resolveSerializer(stream);
                 out.startDocument(null, true);
                 out.startTag(null, TAG_PACKAGE_WATCHDOG);
                 out.attributeInt(null, ATTR_VERSION, DB_VERSION);
@@ -1134,20 +1141,20 @@ public class PackageWatchdog {
     }
 
 
-    /** Dump status of every observer in mAllObservers. */
-    public void dump(IndentingPrintWriter pw) {
-        pw.println("Package Watchdog status");
-        pw.increaseIndent();
-        synchronized (mLock) {
-            for (String observerName : mAllObservers.keySet()) {
-                pw.println("Observer name: " + observerName);
-                pw.increaseIndent();
-                ObserverInternal observerInternal = mAllObservers.get(observerName);
-                observerInternal.dump(pw);
-                pw.decreaseIndent();
-            }
-        }
-    }
+    // /** Dump status of every observer in mAllObservers. */
+    // public void dump(IndentingPrintWriter pw) {
+    //     pw.println("Package Watchdog status");
+    //     pw.increaseIndent();
+    //     synchronized (mLock) {
+    //         for (String observerName : mAllObservers.keySet()) {
+    //             pw.println("Observer name: " + observerName);
+    //             pw.increaseIndent();
+    //             ObserverInternal observerInternal = mAllObservers.get(observerName);
+    //             observerInternal.dump(pw);
+    //             pw.decreaseIndent();
+    //         }
+    //     }
+    // }
 
     /**
      * Represents an observer monitoring a set of packages along with the failure thresholds for
@@ -1327,21 +1334,21 @@ public class PackageWatchdog {
             return new ObserverInternal(observerName, packages);
         }
 
-        /** Dumps information about this observer and the packages it watches. */
-        public void dump(IndentingPrintWriter pw) {
-            boolean isPersistent = registeredObserver != null && registeredObserver.isPersistent();
-            pw.println("Persistent: " + isPersistent);
-            for (String packageName : mPackages.keySet()) {
-                MonitoredPackage p = getMonitoredPackage(packageName);
-                pw.println(packageName +  ": ");
-                pw.increaseIndent();
-                pw.println("# Failures: " + p.mFailureHistory.size());
-                pw.println("Monitoring duration remaining: " + p.mDurationMs + "ms");
-                pw.println("Explicit health check duration: " + p.mHealthCheckDurationMs + "ms");
-                pw.println("Health check state: " + p.toString(p.mHealthCheckState));
-                pw.decreaseIndent();
-            }
-        }
+        // /** Dumps information about this observer and the packages it watches. */
+        // public void dump(IndentingPrintWriter pw) {
+        //     boolean isPersistent = registeredObserver != null && registeredObserver.isPersistent();
+        //     pw.println("Persistent: " + isPersistent);
+        //     for (String packageName : mPackages.keySet()) {
+        //         MonitoredPackage p = getMonitoredPackage(packageName);
+        //         pw.println(packageName +  ": ");
+        //         pw.increaseIndent();
+        //         pw.println("# Failures: " + p.mFailureHistory.size());
+        //         pw.println("Monitoring duration remaining: " + p.mDurationMs + "ms");
+        //         pw.println("Explicit health check duration: " + p.mHealthCheckDurationMs + "ms");
+        //         pw.println("Health check state: " + p.toString(p.mHealthCheckState));
+        //         pw.decreaseIndent();
+        //     }
+        // }
     }
 
     @Retention(SOURCE)
@@ -1707,11 +1714,12 @@ public class PackageWatchdog {
         }
 
         private void setCount(int count) {
-            SystemProperties.set(PROP_RESCUE_BOOT_COUNT, Integer.toString(count));
+            // SystemProperties.set(PROP_RESCUE_BOOT_COUNT, Integer.toString(count));
         }
 
         public long getStart() {
-            return SystemProperties.getLong(PROP_RESCUE_BOOT_START, 0);
+            return 0;
+            // return SystemProperties.getLong(PROP_RESCUE_BOOT_START, 0);
         }
 
         public int getMitigationCount() {
@@ -1731,13 +1739,17 @@ public class PackageWatchdog {
         }
 
         public void setMitigationCount(int count) {
-            SystemProperties.set(PROP_BOOT_MITIGATION_COUNT, Integer.toString(count));
+            // SystemProperties.set(PROP_BOOT_MITIGATION_COUNT, Integer.toString(count));
+        }
+
+        private static long constrain(long amount, long low, long high) {
+            return amount < low ? low : (amount > high ? high : amount);
         }
 
         public void setPropertyStart(String property, long start) {
             final long now = mSystemClock.uptimeMillis();
-            final long newStart = MathUtils.constrain(start, 0, now);
-            SystemProperties.set(property, Long.toString(newStart));
+            final long newStart = constrain(start, 0, now);
+            // SystemProperties.set(property, Long.toString(newStart));
         }
 
         public void saveMitigationCountToMetadata() {

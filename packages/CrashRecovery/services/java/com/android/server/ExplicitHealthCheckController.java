@@ -363,8 +363,8 @@ class ExplicitHealthCheckController {
     @GuardedBy("mLock")
     @Nullable
     private ServiceInfo getServiceInfoLocked() {
-        final String packageName =
-                mContext.getPackageManager().getServicesSystemSharedLibraryPackageName();
+        final String packageName = null;
+                // mContext.getPackageManager().getServicesSystemSharedLibraryPackageName();
         if (packageName == null) {
             Slog.w(TAG, "no external services package!");
             return null;
@@ -389,11 +389,12 @@ class ExplicitHealthCheckController {
             return null;
         }
 
+        String BIND_EXPLICIT_HEALTH_CHECK_SERVICE = "tmp";
         final ComponentName name = new ComponentName(serviceInfo.packageName, serviceInfo.name);
-        if (!Manifest.permission.BIND_EXPLICIT_HEALTH_CHECK_SERVICE
+        if (!BIND_EXPLICIT_HEALTH_CHECK_SERVICE
                 .equals(serviceInfo.permission)) {
-            Slog.w(TAG, name.flattenToShortString() + " does not require permission "
-                    + Manifest.permission.BIND_EXPLICIT_HEALTH_CHECK_SERVICE);
+            Slog.w(TAG, name.flattenToShortString() + " does not require permission ");
+                    // + Manifest.permission.BIND_EXPLICIT_HEALTH_CHECK_SERVICE);
             return null;
         }
         return name;

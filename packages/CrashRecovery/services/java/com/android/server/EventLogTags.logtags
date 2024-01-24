@@ -1,0 +1,15 @@
+# See system/logging/logcat/event.logtags for a description of the format of this file.
+
+option java_package com.android.server
+
+# ---------------------------
+# PackageWatchdog.java
+# ---------------------------
+2900 rescue_note (uid|1),(count|1),(window|2)
+
+# ---------------------------
+# RescueParty.java
+# ---------------------------
+2901 rescue_level (level|1),(trigger_uid|1)
+2902 rescue_success (level|1)
+2903 rescue_failure (level|1),(msg|3)

@@ -412,7 +412,9 @@ public class Environment {
      * Returns the base directory for per-user system directory, device encrypted.
      * {@hide}
      */
-    public static File getDataSystemDeDirectory() {
+    @SuppressLint("UnflaggedApi")
+    @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
+    public static  @Nullable File getDataSystemDeDirectory() {
         return buildPath(getDataDirectory(), "system_de");
     }
 

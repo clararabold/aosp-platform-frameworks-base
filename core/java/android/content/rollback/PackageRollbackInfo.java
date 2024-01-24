@@ -17,6 +17,7 @@
 package android.content.rollback;
 
 import android.annotation.NonNull;
+import android.annotation.SuppressLint;
 import android.annotation.SystemApi;
 import android.content.pm.PackageManager;
 import android.content.pm.VersionedPackage;
@@ -146,6 +147,8 @@ public final class PackageRollbackInfo implements Parcelable {
     }
 
     /** @hide */
+    @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
+    @SuppressLint("UnflaggedApi")
     public boolean isApex() {
         return mIsApex;
     }
@@ -155,6 +158,8 @@ public final class PackageRollbackInfo implements Parcelable {
         return mRollbackDataPolicy;
     }
     /** @hide */
+    @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
+    @SuppressLint("UnflaggedApi")
     public boolean isApkInApex() {
         return mIsApkInApex;
     }

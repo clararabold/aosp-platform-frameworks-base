@@ -5,5 +5,8 @@ filegroup {
         "java/**/*.aidl",
     ],
     path: "java",
-    visibility: ["//frameworks/base:__subpackages__"],
+    visibility: [
+        "//frameworks/base:__subpackages__",
+        "//packages/modules/CrashRecovery/framework",
+    ],
 }

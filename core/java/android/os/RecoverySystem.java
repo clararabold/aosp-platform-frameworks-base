@@ -1156,7 +1156,9 @@ public class RecoverySystem {
     }
 
     /** {@hide} */
-    public static void rebootPromptAndWipeUserData(Context context, String reason)
+    @SystemApi
+    @SuppressLint("UnflaggedApi")
+    public static void rebootPromptAndWipeUserData(@Nullable Context context, @Nullable String reason)
             throws IOException {
         boolean checkpointing = false;
         boolean needReboot = false;

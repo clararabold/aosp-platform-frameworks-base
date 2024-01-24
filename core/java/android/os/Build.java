@@ -22,6 +22,7 @@ import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.annotation.RequiresPermission;
 import android.annotation.SuppressAutoDoc;
+import android.annotation.SuppressLint;
 import android.annotation.SystemApi;
 import android.annotation.TestApi;
 import android.app.ActivityThread;
@@ -1501,10 +1502,16 @@ public class Build {
     }
 
     /** {@hide} */
+    @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
+    @SuppressLint("UnflaggedApi")
     public static final boolean IS_ENG = "eng".equals(TYPE);
     /** {@hide} */
+    @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
+    @SuppressLint("UnflaggedApi")
     public static final boolean IS_USERDEBUG = "userdebug".equals(TYPE);
     /** {@hide} */
+    @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
+    @SuppressLint("UnflaggedApi")
     public static final boolean IS_USER = "user".equals(TYPE);
 
     /**

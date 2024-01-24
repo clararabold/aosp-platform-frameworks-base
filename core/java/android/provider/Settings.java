@@ -6629,6 +6629,8 @@ public final class Settings {
          *
          * @hide
          */
+        @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
+        @SuppressLint("UnflaggedApi")
         public static void resetToDefaultsAsUser(@NonNull ContentResolver resolver,
                 @Nullable String tag, @ResetMode int mode, @IntRange(from = 0) int userHandle) {
             try {
@@ -17056,6 +17058,8 @@ public final class Settings {
          *
          * @hide
          */
+        @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
+        @SuppressLint("UnflaggedApi")
         public static void resetToDefaultsAsUser(@NonNull ContentResolver resolver,
                 @Nullable String tag, @ResetMode int mode, @IntRange(from = 0) int userHandle) {
             try {
