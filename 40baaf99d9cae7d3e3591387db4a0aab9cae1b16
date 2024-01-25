@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d2b664_97b94e12",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 30
+      },
+      "lineNbr": 2878,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-01-25T19:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99cd782c_b474e9d3",
+      "range": {
+        "startLine": 2878,
+        "startChar": 44,
+        "endLine": 2878,
+        "endChar": 60
+      },
+      "revId": "40baaf99d9cae7d3e3591387db4a0aab9cae1b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b41b74f0_6252dc70",
@@ -107,6 +131,30 @@
       "writtenOn": "2024-01-24T17:41:36Z",
       "side": 1,
       "message": "I think we need to be explicit here, e.g.\n\nin bufferInfos is empty, contains null, or if the access units are not contiguous.",
+      "range": {
+        "startLine": 2895,
+        "startChar": 45,
+        "endLine": 2895,
+        "endChar": 65
+      },
+      "revId": "40baaf99d9cae7d3e3591387db4a0aab9cae1b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f9ec8af_0ce99b1d",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 30
+      },
+      "lineNbr": 2895,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-01-25T19:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bdc9398_f759113f",
       "range": {
         "startLine": 2895,
         "startChar": 45,
