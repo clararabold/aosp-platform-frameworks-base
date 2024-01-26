@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fc06735_cfde85c4",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 30
+      },
+      "lineNbr": 2883,
+      "author": {
+        "id": 1021605
+      },
+      "writtenOn": "2024-01-26T00:02:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "36d954fa_ed0b654f",
+      "range": {
+        "startLine": 2881,
+        "startChar": 64,
+        "endLine": 2883,
+        "endChar": 85
+      },
+      "revId": "40baaf99d9cae7d3e3591387db4a0aab9cae1b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd8e46b1_ddee5e22",
@@ -156,6 +180,30 @@
       "side": 1,
       "message": "Will update the javadoc in a later CL, if that is ok?",
       "parentUuid": "dd8e46b1_ddee5e22",
+      "range": {
+        "startLine": 2890,
+        "startChar": 14,
+        "endLine": 2890,
+        "endChar": 25
+      },
+      "revId": "40baaf99d9cae7d3e3591387db4a0aab9cae1b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4deb0456_9093120e",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 30
+      },
+      "lineNbr": 2890,
+      "author": {
+        "id": 1021605
+      },
+      "writtenOn": "2024-01-26T00:02:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e3fd8cca_8b9e52a5",
       "range": {
         "startLine": 2890,
         "startChar": 14,
