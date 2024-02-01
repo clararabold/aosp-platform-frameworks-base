@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a91ef61d_495c8c9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952023
+      },
+      "writtenOn": "2024-02-01T20:51:22Z",
+      "side": 1,
+      "message": "Added RunningAppProcessInfo.aidl per discussion on aosp/2892246. Please take another look.",
+      "revId": "db6c1c6881f9bd65f77a64817d334ba6f6263160",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
