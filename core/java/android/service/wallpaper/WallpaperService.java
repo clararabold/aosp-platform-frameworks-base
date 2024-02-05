@@ -1263,7 +1263,7 @@ public abstract class WallpaperService extends Service {
                             SurfaceControl.Transaction transaction =
                                     new SurfaceControl.Transaction();
                             transaction.setDefaultFrameRateCompatibility(mBbqSurfaceControl,
-                                Surface.FRAME_RATE_COMPATIBILITY_MIN).apply();
+                                Surface.FRAME_RATE_COMPATIBILITY_DEFAULT).apply();
                         }
                         // Propagate transform hint from WM, so we can use the right hint for the
                         // first frame.
