@@ -398,7 +398,7 @@ status_t ReportFile::startFilteringData(int writeFd, const IncidentReportArgs& a
     // Open data file.
     int dataFd = open(mDataFileName.c_str(), O_RDONLY | O_CLOEXEC);
     if (dataFd < 0) {
-        ALOGW("Error opening incident report '%s' %s", getDataFileName().c_str(), strerror(-errno));
+        ALOGW("Error opening incident report '%s' %s", getDataFileName().c_str(), strerror(errno));
         close(writeFd);
         close(dataFd);
         return -errno;
@@ -408,7 +408,7 @@ status_t ReportFile::startFilteringData(int writeFd, const IncidentReportArgs& a
     struct stat st;
     if (fstat(dataFd, &st) != 0) {
         ALOGW("Error running fstat incident report '%s' %s", getDataFileName().c_str(),
-              strerror(-errno));
+              strerror(errno));
         close(writeFd);
         close(dataFd);
         return -errno;
@@ -559,7 +559,7 @@ sp<ReportFile> WorkDirectory::createReportFile() {
 
     err = result->trySaveEnvelope();
     if (err != NO_ERROR) {
-        ALOGW("Can't save envelope file %s: %s", strerror(-errno), envelopeFileName.c_str());
+        ALOGW("Can't save envelope file %s: %s", envelopeFileName.c_str(), strerror(errno));
         return nullptr;
     }
 
