@@ -281,25 +281,15 @@ public final class AppExitInfoTracker {
     }
 
     void scheduleNoteProcessDied(final ProcessRecord app) {
-        if (app == null || app.info == null) {
-            return;
-        }
+        if (!mAppExitInfoLoaded.get() || app == null || app.info == null) return;
 
-        if (!mAppExitInfoLoaded.get()) {
-            return;
-        }
         mKillHandler.obtainMessage(KillHandler.MSG_PROC_DIED,
                 obtainRawRecord(app, System.currentTimeMillis())).sendToTarget();
     }
 
     void scheduleNoteAppKill(final ProcessRecord app, final @Reason int reason,
             final @SubReason int subReason, final String msg) {
-        if (!mAppExitInfoLoaded.get()) {
-            return;
-        }
-        if (app == null || app.info == null) {
-            return;
-        }
+        if (!mAppExitInfoLoaded.get() || app == null || app.info == null) return;
 
         ApplicationExitInfo raw = obtainRawRecord(app, System.currentTimeMillis());
         raw.setReason(reason);
@@ -320,9 +310,8 @@ public final class AppExitInfoTracker {
 
     void scheduleNoteAppKill(final int pid, final int uid, final @Reason int reason,
             final @SubReason int subReason, final String msg) {
-        if (!mAppExitInfoLoaded.get()) {
-            return;
-        }
+        if (!mAppExitInfoLoaded.get()) return;
+
         ProcessRecord app;
         synchronized (mService.mPidsSelfLocked) {
             app = mService.mPidsSelfLocked.get(pid);
@@ -332,9 +321,9 @@ public final class AppExitInfoTracker {
                 Slog.w(TAG, "Skipping saving the kill reason for pid " + pid
                         + "(uid=" + uid + ") since its process record is not found");
             }
-        } else {
-            scheduleNoteAppKill(app, reason, subReason, msg);
+            return;
         }
+        scheduleNoteAppKill(app, reason, subReason, msg);
     }
 
     interface LmkdKillListener {
@@ -378,34 +367,33 @@ public final class AppExitInfoTracker {
     @VisibleForTesting
     @GuardedBy("mLock")
     void handleNoteProcessDiedLocked(final ApplicationExitInfo raw) {
-        if (raw != null) {
-            if (DEBUG_PROCESSES) {
-                Slog.i(TAG, "Update process exit info for " + raw.getPackageName()
-                        + "(" + raw.getPid() + "/u" + raw.getRealUid() + ")");
-            }
+        if (raw == null) return;
+        if (DEBUG_PROCESSES) {
+            Slog.i(TAG, "Update process exit info for " + raw.getPackageName()
+                    + "(" + raw.getPid() + "/u" + raw.getRealUid() + ")");
+        }
 
-            ApplicationExitInfo info = getExitInfoLocked(raw.getPackageName(),
-                    raw.getPackageUid(), raw.getPid());
+        ApplicationExitInfo info = getExitInfoLocked(raw.getPackageName(),
+                raw.getPackageUid(), raw.getPid());
 
-            // query zygote and lmkd to get the exit info, and clear the saved info
-            Pair<Long, Object> zygote = mAppExitInfoSourceZygote.remove(
-                    raw.getPid(), raw.getRealUid());
-            Pair<Long, Object> lmkd = mAppExitInfoSourceLmkd.remove(
-                    raw.getPid(), raw.getRealUid());
-            mIsolatedUidRecords.removeIsolatedUidLocked(raw.getRealUid());
+        // query zygote and lmkd to get the exit info, and clear the saved info
+        Pair<Long, Object> zygote = mAppExitInfoSourceZygote.remove(
+                raw.getPid(), raw.getRealUid());
+        Pair<Long, Object> lmkd = mAppExitInfoSourceLmkd.remove(
+                raw.getPid(), raw.getRealUid());
+        mIsolatedUidRecords.removeIsolatedUidLocked(raw.getRealUid());
 
-            if (info == null) {
-                info = addExitInfoLocked(raw);
-            }
+        if (info == null) {
+            info = addExitInfoLocked(raw);
+        }
 
-            if (lmkd != null) {
-                updateExistingExitInfoRecordLocked(info, null,
-                        ApplicationExitInfo.REASON_LOW_MEMORY);
-            } else if (zygote != null) {
-                updateExistingExitInfoRecordLocked(info, (Integer) zygote.second, null);
-            } else {
-                scheduleLogToStatsdLocked(info, false);
-            }
+        if (lmkd != null) {
+            updateExistingExitInfoRecordLocked(info, null,
+                    ApplicationExitInfo.REASON_LOW_MEMORY);
+        } else if (zygote != null) {
+            updateExistingExitInfoRecordLocked(info, (Integer) zygote.second, null);
+        } else {
+            scheduleLogToStatsdLocked(info, false);
         }
     }
 
@@ -463,14 +451,14 @@ public final class AppExitInfoTracker {
                 uid = k;
             }
         }
-        for (int i = 0; i < packages.length; i++) {
-            addExitInfoInnerLocked(packages[i], uid, info, recoverable);
+        for (String pkg : packages) {
+            addExitInfoInnerLocked(pkg, uid, info, recoverable);
         }
 
         // SDK sandbox exits are stored under both real and package UID
         if (Process.isSdkSandboxUid(uid)) {
-            for (int i = 0; i < packages.length; i++) {
-                addExitInfoInnerLocked(packages[i], raw.getPackageUid(), info, recoverable);
+            for (String pkg : packages) {
+                addExitInfoInnerLocked(pkg, raw.getPackageUid(), info, recoverable);
             }
         }
 
@@ -485,10 +473,9 @@ public final class AppExitInfoTracker {
     @GuardedBy("mLock")
     private void updateExistingExitInfoRecordLocked(ApplicationExitInfo info,
             Integer status, Integer reason) {
-        if (info == null || !isFresh(info.getTimestamp())) {
-            // if the record is way outdated, don't update it then (because of potential pid reuse)
-            return;
-        }
+        // If the record is way outdated, don't update it then (because of potential pid reuse).
+        if (info == null || !isFresh(info.getTimestamp())) return;
+
         boolean immediateLog = false;
         if (status != null) {
             if (OsConstants.WIFEXITED(status)) {
@@ -531,14 +518,10 @@ public final class AppExitInfoTracker {
         final int targetUid = uid;
         forEachPackageLocked((packageName, records) -> {
             AppExitInfoContainer container = records.get(targetUid);
-            if (container == null) {
-                return FOREACH_ACTION_NONE;
-            }
+            if (container == null) return FOREACH_ACTION_NONE;
             tlist.clear();
             container.getExitInfoLocked(pid, 1, tlist);
-            if (tlist.size() == 0) {
-                return FOREACH_ACTION_NONE;
-            }
+            if (tlist.size() == 0) return FOREACH_ACTION_NONE;
             ApplicationExitInfo info = tlist.get(0);
             if (info.getRealUid() != targetUid) {
                 tlist.clear();
@@ -568,31 +551,32 @@ public final class AppExitInfoTracker {
                     if (container != null) {
                         container.getExitInfoLocked(filterPid, maxNum, results);
                     }
-                } else {
-                    // slow path
-                    final ArrayList<ApplicationExitInfo> list = mTmpInfoList2;
-                    list.clear();
-                    // get all packages
-                    forEachPackageLocked((name, records) -> {
-                        AppExitInfoContainer container = records.get(filterUid);
-                        if (container != null) {
-                            mTmpInfoList.clear();
-                            list.addAll(container.toListLocked(mTmpInfoList, filterPid));
-                        }
-                        return AppExitInfoTracker.FOREACH_ACTION_NONE;
-                    });
-
-                    Collections.sort(list,
-                            (a, b) -> Long.compare(b.getTimestamp(), a.getTimestamp()));
-                    int size = list.size();
-                    if (maxNum > 0) {
-                        size = Math.min(size, maxNum);
-                    }
-                    for (int i = 0; i < size; i++) {
-                        results.add(list.get(i));
-                    }
-                    list.clear();
+                    return;
                 }
+
+                // slow path
+                final ArrayList<ApplicationExitInfo> list = mTmpInfoList2;
+                list.clear();
+                // get all packages
+                forEachPackageLocked((name, records) -> {
+                    AppExitInfoContainer container = records.get(filterUid);
+                    if (container != null) {
+                        mTmpInfoList.clear();
+                        list.addAll(container.toListLocked(mTmpInfoList, filterPid));
+                    }
+                    return AppExitInfoTracker.FOREACH_ACTION_NONE;
+                });
+
+                Collections.sort(list,
+                        (a, b) -> Long.compare(b.getTimestamp(), a.getTimestamp()));
+                int size = list.size();
+                if (maxNum > 0) {
+                    size = Math.min(size, maxNum);
+                }
+                for (int i = 0; i < list.size() && i < size; i++) {
+                    results.add(list.get(i));
+                }
+                list.clear();
             }
         } finally {
             Binder.restoreCallingIdentity(identity);
@@ -628,19 +612,18 @@ public final class AppExitInfoTracker {
 
     @VisibleForTesting
     void onPackageRemoved(String packageName, int uid, boolean allUsers) {
-        if (packageName != null) {
-            final boolean removeUid = TextUtils.isEmpty(
-                    mService.mPackageManagerInt.getNameForUid(uid));
-            synchronized (mLock) {
-                if (removeUid) {
-                    mAppExitInfoSourceZygote.removeByUidLocked(uid, allUsers);
-                    mAppExitInfoSourceLmkd.removeByUidLocked(uid, allUsers);
-                    mIsolatedUidRecords.removeAppUid(uid, allUsers);
-                }
-                removePackageLocked(packageName, uid, removeUid,
-                        allUsers ? UserHandle.USER_ALL : UserHandle.getUserId(uid));
-                schedulePersistProcessExitInfo(true);
+        if (packageName == null) return;
+        final boolean removeUid = TextUtils.isEmpty(
+                mService.mPackageManagerInt.getNameForUid(uid));
+        synchronized (mLock) {
+            if (removeUid) {
+                mAppExitInfoSourceZygote.removeByUidLocked(uid, allUsers);
+                mAppExitInfoSourceLmkd.removeByUidLocked(uid, allUsers);
+                mIsolatedUidRecords.removeAppUid(uid, allUsers);
             }
+            removePackageLocked(packageName, uid, removeUid,
+                    allUsers ? UserHandle.USER_ALL : UserHandle.getUserId(uid));
+            schedulePersistProcessExitInfo(true);
         }
     }
 
@@ -666,9 +649,7 @@ public final class AppExitInfoTracker {
             public void onReceive(Context context, Intent intent) {
                 boolean replacing = intent.getBooleanExtra(
                         Intent.EXTRA_REPLACING, false);
-                if (replacing) {
-                    return;
-                }
+                if (replacing) return;
                 int uid = intent.getIntExtra(Intent.EXTRA_UID, UserHandle.USER_NULL);
                 boolean allUsers = intent.getBooleanExtra(
                         Intent.EXTRA_REMOVED_FOR_ALL_USERS, false);
@@ -789,14 +770,13 @@ public final class AppExitInfoTracker {
     @VisibleForTesting
     void schedulePersistProcessExitInfo(boolean immediately) {
         synchronized (mLock) {
-            if (mAppExitInfoPersistTask == null || immediately) {
-                if (mAppExitInfoPersistTask != null) {
-                    IoThread.getHandler().removeCallbacks(mAppExitInfoPersistTask);
-                }
-                mAppExitInfoPersistTask = this::persistProcessExitInfo;
-                IoThread.getHandler().postDelayed(mAppExitInfoPersistTask,
-                        immediately ? 0 : APP_EXIT_INFO_PERSIST_INTERVAL);
+            if (mAppExitInfoPersistTask != null && !immediately) return;
+            if (mAppExitInfoPersistTask != null) {
+                IoThread.getHandler().removeCallbacks(mAppExitInfoPersistTask);
             }
+            mAppExitInfoPersistTask = this::persistProcessExitInfo;
+            IoThread.getHandler().postDelayed(mAppExitInfoPersistTask,
+                    immediately ? 0 : APP_EXIT_INFO_PERSIST_INTERVAL);
         }
     }
 
@@ -870,8 +850,7 @@ public final class AppExitInfoTracker {
             String packageName, SparseArray<AppExitInfoContainer> array,
             SimpleDateFormat sdf) {
         pw.println(prefix + "package: " + packageName);
-        int size = array.size();
-        for (int i = 0; i < size; i++) {
+        for (int i = 0; i < array.size(); i++) {
             pw.println(prefix + "  Historical Process Exit for uid=" + array.keyAt(i));
             array.valueAt(i).dumpLocked(pw, prefix + "    ", sdf);
         }
@@ -902,9 +881,8 @@ public final class AppExitInfoTracker {
 
     @GuardedBy("mLock")
     private void scheduleLogToStatsdLocked(ApplicationExitInfo info, boolean immediate) {
-        if (info.isLoggedInStatsd()) {
-            return;
-        }
+        if (info.isLoggedInStatsd()) return;
+
         if (immediate) {
             mKillHandler.removeMessages(KillHandler.MSG_STATSD_LOG, info);
             performLogToStatsdLocked(info);
@@ -916,9 +894,8 @@ public final class AppExitInfoTracker {
 
     @GuardedBy("mLock")
     private void performLogToStatsdLocked(ApplicationExitInfo info) {
-        if (info.isLoggedInStatsd()) {
-            return;
-        }
+        if (info.isLoggedInStatsd()) return;
+
         info.setLoggedInStatsd(true);
         final String pkgName = info.getPackageName();
         String processName = info.getProcessName();
@@ -938,24 +915,23 @@ public final class AppExitInfoTracker {
     @GuardedBy("mLock")
     private void forEachPackageLocked(
             BiFunction<String, SparseArray<AppExitInfoContainer>, Integer> callback) {
-        if (callback != null) {
-            ArrayMap<String, SparseArray<AppExitInfoContainer>> map = mData.getMap();
-            for (int i = map.size() - 1; i >= 0; i--) {
-                switch (callback.apply(map.keyAt(i), map.valueAt(i))) {
-                    case FOREACH_ACTION_REMOVE_ITEM:
-                        final SparseArray<AppExitInfoContainer> records = map.valueAt(i);
-                        for (int j = records.size() - 1; j >= 0; j--) {
-                            records.valueAt(j).destroyLocked();
-                        }
-                        map.removeAt(i);
-                        break;
-                    case FOREACH_ACTION_STOP_ITERATION:
-                        i = 0;
-                        break;
-                    case FOREACH_ACTION_NONE:
-                    default:
-                        break;
-                }
+        if (callback == null) return;
+        ArrayMap<String, SparseArray<AppExitInfoContainer>> map = mData.getMap();
+        for (int i = map.size() - 1; i >= 0; i--) {
+            switch (callback.apply(map.keyAt(i), map.valueAt(i))) {
+                case FOREACH_ACTION_REMOVE_ITEM:
+                    final SparseArray<AppExitInfoContainer> records = map.valueAt(i);
+                    for (int j = records.size() - 1; j >= 0; j--) {
+                        records.valueAt(j).destroyLocked();
+                    }
+                    map.removeAt(i);
+                    break;
+                case FOREACH_ACTION_STOP_ITERATION:
+                    i = 0;
+                    break;
+                case FOREACH_ACTION_NONE:
+                default:
+                    break;
             }
         }
     }
@@ -975,25 +951,23 @@ public final class AppExitInfoTracker {
         }
         ArrayMap<String, SparseArray<AppExitInfoContainer>> map = mData.getMap();
         SparseArray<AppExitInfoContainer> array = map.get(packageName);
-        if (array == null) {
-            return;
-        }
+        if (array == null) return;
         if (userId == UserHandle.USER_ALL) {
             for (int i = array.size() - 1; i >= 0; i--) {
                 array.valueAt(i).destroyLocked();
             }
             mData.getMap().remove(packageName);
-        } else {
-            for (int i = array.size() - 1; i >= 0; i--) {
-                if (UserHandle.getUserId(array.keyAt(i)) == userId) {
-                    array.valueAt(i).destroyLocked();
-                    array.removeAt(i);
-                    break;
-                }
+            return;
+        }
+        for (int i = array.size() - 1; i >= 0; i--) {
+            if (UserHandle.getUserId(array.keyAt(i)) == userId) {
+                array.valueAt(i).destroyLocked();
+                array.removeAt(i);
+                break;
             }
-            if (array.size() == 0) {
-                map.remove(packageName);
-            }
+        }
+        if (array.size() == 0) {
+            map.remove(packageName);
         }
     }
 
@@ -1084,9 +1058,7 @@ public final class AppExitInfoTracker {
                 uid = k;
             }
             int index = mActiveAppStateSummary.indexOfKey(uid);
-            if (index < 0) {
-                return null;
-            }
+            if (index < 0) return null;
             return mActiveAppStateSummary.valueAt(index).get(pid);
         }
     }
@@ -1107,43 +1079,38 @@ public final class AppExitInfoTracker {
     @VisibleForTesting
     void handleLogAnrTrace(final int pid, int uid, final String[] packageList,
             final File traceFile, final long startOff, final long endOff) {
-        if (!traceFile.exists() || ArrayUtils.isEmpty(packageList)) {
-            return;
-        }
+        if (!traceFile.exists() || ArrayUtils.isEmpty(packageList)) return;
         final long size = traceFile.length();
         final long length = endOff - startOff;
-        if (startOff >= size || endOff > size || length <= 0) {
-            return;
-        }
+        if (startOff >= size || endOff > size || length <= 0) return;
 
         final File outFile = new File(mProcExitStoreDir, traceFile.getName()
                 + APP_TRACE_FILE_SUFFIX);
         // Copy & compress
-        if (copyToGzFile(traceFile, outFile, startOff, length)) {
-            // Wrote successfully.
-            synchronized (mLock) {
-                Integer k = mIsolatedUidRecords.getUidByIsolatedUid(uid);
-                if (k != null) {
-                    uid = k;
+        if (!copyToGzFile(traceFile, outFile, startOff, length)) return;
+        // Wrote successfully.
+        synchronized (mLock) {
+            Integer k = mIsolatedUidRecords.getUidByIsolatedUid(uid);
+            if (k != null) {
+                uid = k;
+            }
+            if (DEBUG_PROCESSES) {
+                Slog.i(TAG, "Stored ANR traces of " + pid + "/u" + uid + " in " + outFile);
+            }
+            boolean pending = true;
+            // Unlikely but possible: the app has died
+            for (int i = 0; i < packageList.length; i++) {
+                final AppExitInfoContainer container = mData.get(packageList[i], uid);
+                // Try to see if we could append this trace to an existing record
+                if (container != null && container.appendTraceIfNecessaryLocked(pid, outFile)) {
+                    // Okay someone took it
+                    pending = false;
                 }
-                if (DEBUG_PROCESSES) {
-                    Slog.i(TAG, "Stored ANR traces of " + pid + "/u" + uid + " in " + outFile);
-                }
-                boolean pending = true;
-                // Unlikely but possible: the app has died
-                for (int i = 0; i < packageList.length; i++) {
-                    final AppExitInfoContainer container = mData.get(packageList[i], uid);
-                    // Try to see if we could append this trace to an existing record
-                    if (container != null && container.appendTraceIfNecessaryLocked(pid, outFile)) {
-                        // Okay someone took it
-                        pending = false;
-                    }
-                }
-                if (pending) {
-                    // Save it into a temporary list for later use (when the app dies).
-                    putToSparse2dArray(mActiveAppTraces, uid, pid, outFile,
-                            SparseArray::new, (v) -> v.delete());
-                }
+            }
+            if (pending) {
+                // Save it into a temporary list for later use (when the app dies).
+                putToSparse2dArray(mActiveAppTraces, uid, pid, outFile,
+                        SparseArray::new, (v) -> v.delete());
             }
         }
     }
@@ -1198,9 +1165,7 @@ public final class AppExitInfoTracker {
             }
             return trace;
         });
-        if (ArrayUtils.isEmpty(files)) {
-            return;
-        }
+        if (ArrayUtils.isEmpty(files)) return;
         // Find out the owners from the existing records
         forEachPackageLocked((name, records) -> {
             for (int i = records.size() - 1; i >= 0; i--) {
@@ -1254,15 +1219,13 @@ public final class AppExitInfoTracker {
      */
     private static <T extends SparseArray<U>, U> void forEachSparse2dArray(
             final SparseArray<T> array, final Consumer<U> action) {
-        if (action != null) {
-            for (int i = array.size() - 1; i >= 0; i--) {
-                T innerArray = array.valueAt(i);
-                if (innerArray == null) {
-                    continue;
-                }
-                for (int j = innerArray.size() - 1; j >= 0; j--) {
-                    action.accept(innerArray.valueAt(j));
-                }
+        if (action == null) return;
+        for (int i = array.size() - 1; i >= 0; i--) {
+            T innerArray = array.valueAt(i);
+            if (innerArray == null) continue;
+
+            for (int j = innerArray.size() - 1; j >= 0; j--) {
+                action.accept(innerArray.valueAt(j));
             }
         }
     }
@@ -1274,22 +1237,20 @@ public final class AppExitInfoTracker {
             final SparseArray<T> array, final Predicate<Integer> outerPredicate,
             final Predicate<Integer> innerPredicate, final Consumer<U> action) {
         for (int i = array.size() - 1; i >= 0; i--) {
-            if (outerPredicate == null || outerPredicate.test(array.keyAt(i))) {
-                final T innerArray = array.valueAt(i);
-                if (innerArray == null) {
-                    continue;
-                }
-                for (int j = innerArray.size() - 1; j >= 0; j--) {
-                    if (innerPredicate == null || innerPredicate.test(innerArray.keyAt(j))) {
-                        if (action != null) {
-                            action.accept(innerArray.valueAt(j));
-                        }
-                        innerArray.removeAt(j);
+            if (outerPredicate != null && !outerPredicate.test(array.keyAt(i))) continue;
+            final T innerArray = array.valueAt(i);
+            if (innerArray == null) continue;
+
+            for (int j = innerArray.size() - 1; j >= 0; j--) {
+                if (innerPredicate == null || innerPredicate.test(innerArray.keyAt(j))) {
+                    if (action != null) {
+                        action.accept(innerArray.valueAt(j));
                     }
+                    innerArray.removeAt(j);
                 }
-                if (innerArray.size() == 0) {
-                    array.removeAt(i);
-                }
+            }
+            if (innerArray.size() == 0) {
+                array.removeAt(i);
             }
         }
     }
@@ -1300,20 +1261,18 @@ public final class AppExitInfoTracker {
     private static <T extends SparseArray<U>, U> U findAndRemoveFromSparse2dArray(
             final SparseArray<T> array, final int outerKey, final int innerKey) {
         final int idx = array.indexOfKey(outerKey);
-        if (idx >= 0) {
-            T p = array.valueAt(idx);
-            if (p == null) {
-                return null;
+        if (idx < 0) return null;
+        T p = array.valueAt(idx);
+        if (p == null) return null;
+
+        final int innerIdx = p.indexOfKey(innerKey);
+        if (innerIdx >= 0) {
+            final U ret = p.valueAt(innerIdx);
+            p.removeAt(innerIdx);
+            if (p.size() == 0) {
+                array.removeAt(idx);
             }
-            final int innerIdx = p.indexOfKey(innerKey);
-            if (innerIdx >= 0) {
-                final U ret = p.valueAt(innerIdx);
-                p.removeAt(innerIdx);
-                if (p.size() == 0) {
-                    array.removeAt(idx);
-                }
-                return ret;
-            }
+            return ret;
         }
         return null;
     }
@@ -1336,46 +1295,38 @@ public final class AppExitInfoTracker {
         @GuardedBy("mLock")
         void getInfosLocked(SparseArray<ApplicationExitInfo> map, final int filterPid,
                 final int maxNum, ArrayList<ApplicationExitInfo> results) {
+            if (map.size() == 0) return;
+
             if (filterPid > 0) {
                 ApplicationExitInfo r = map.get(filterPid);
                 if (r != null) {
                     results.add(r);
                 }
-            } else {
-                final int numRep = map.size();
-                if (maxNum <= 0 || numRep <= maxNum) {
-                    // Return all records.
-                    for (int i = 0; i < numRep; i++) {
-                        results.add(map.valueAt(i));
-                    }
-                    Collections.sort(results,
-                            (a, b) -> Long.compare(b.getTimestamp(), a.getTimestamp()));
-                } else {
-                    if (maxNum == 1) {
-                        // Most of the caller might be only interested with the most recent one
-                        ApplicationExitInfo r = map.valueAt(0);
-                        for (int i = 1; i < numRep; i++) {
-                            ApplicationExitInfo t = map.valueAt(i);
-                            if (r.getTimestamp() < t.getTimestamp()) {
-                                r = t;
-                            }
-                        }
-                        results.add(r);
-                    } else {
-                        // Huh, need to sort it out then.
-                        ArrayList<ApplicationExitInfo> list = mTmpInfoList2;
-                        list.clear();
-                        for (int i = 0; i < numRep; i++) {
-                            list.add(map.valueAt(i));
-                        }
-                        Collections.sort(list,
-                                (a, b) -> Long.compare(b.getTimestamp(), a.getTimestamp()));
-                        for (int i = 0; i < maxNum; i++) {
-                            results.add(list.get(i));
-                        }
-                        list.clear();
+                return;
+            }
+
+            if (maxNum == 1) {
+                // Most of the caller might be only interested with the most recent one
+                ApplicationExitInfo r = map.valueAt(0);
+                for (int i = 1; i < map.size(); i++) {
+                    ApplicationExitInfo t = map.valueAt(i);
+                    if (r.getTimestamp() < t.getTimestamp()) {
+                        r = t;
                     }
                 }
+                results.add(r);
+                return;
+            }
+
+            for (int i = 0; i < map.size(); i++) {
+                results.add(map.valueAt(i));
+            }
+            Collections.sort(results,
+                    (a, b) -> Long.compare(b.getTimestamp(), a.getTimestamp()));
+
+            if (maxNum <= 0 || maxNum >= results.size()) return;
+            for (int i = results.size() - 1; i >= maxNum; i--) {
+                results.remove(i);
             }
         }
 
@@ -1438,12 +1389,10 @@ public final class AppExitInfoTracker {
         @GuardedBy("mLock")
         boolean appendTraceIfNecessaryLocked(final int pid, final File traceFile) {
             final ApplicationExitInfo r = mInfos.get(pid);
-            if (r != null) {
-                r.setTraceFile(traceFile);
-                r.setAppTraceRetriever(mAppTraceRetriever);
-                return true;
-            }
-            return false;
+            if (r == null) return false;
+            r.setTraceFile(traceFile);
+            r.setAppTraceRetriever(mAppTraceRetriever);
+            return true;
         }
 
         @GuardedBy("mLock")
@@ -1664,13 +1613,9 @@ public final class AppExitInfoTracker {
 
         @GuardedBy("mLock")
         int removeIsolatedUidLocked(int isolatedUid) {
-            if (!UserHandle.isIsolated(isolatedUid)) {
-                return isolatedUid;
-            }
+            if (!UserHandle.isIsolated(isolatedUid)) return isolatedUid;
             int uid = mIsolatedUidToUidMap.get(isolatedUid, -1);
-            if (uid == -1) {
-                return isolatedUid;
-            }
+            if (uid == -1) return isolatedUid;
             mIsolatedUidToUidMap.remove(isolatedUid);
             ArraySet<Integer> set = mUidToIsolatedUidMap.get(uid);
             if (set != null) {
@@ -1861,16 +1806,16 @@ public final class AppExitInfoTracker {
                     uid = k;
                 }
             }
-
-            if (allUsers) {
-                uid = UserHandle.getAppId(uid);
-                for (int i = mData.size() - 1; i >= 0; i--) {
-                    if (UserHandle.getAppId(mData.keyAt(i)) == uid) {
-                        mData.removeAt(i);
-                    }
-                }
-            } else {
+            if (!allUsers) {
                 mData.remove(uid);
+                return;
+            }
+
+            uid = UserHandle.getAppId(uid);
+            for (int i = mData.size() - 1; i >= 0; i--) {
+                if (UserHandle.getAppId(mData.keyAt(i)) == uid) {
+                    mData.removeAt(i);
+                }
             }
         }
 
@@ -1886,9 +1831,7 @@ public final class AppExitInfoTracker {
                         + ", status=" + status);
             }
 
-            if (mService == null) {
-                return;
-            }
+            if (mService == null) return;
 
             // Unlikely but possible: the record has been created
             // Let's update it if we could find a ApplicationExitInfo record
@@ -1927,29 +1870,23 @@ public final class AppExitInfoTracker {
                     ALLOW_NON_FULL, "getTraceFileDescriptor", null);
             final int filterUid = mService.enforceDumpPermissionForPackage(packageName, userId,
                     callingUid, "getTraceFileDescriptor");
-            if (filterUid != Process.INVALID_UID) {
-                synchronized (mLock) {
-                    final ApplicationExitInfo info = getExitInfoLocked(packageName, filterUid, pid);
-                    if (info == null) {
-                        return null;
-                    }
-                    final File traceFile = info.getTraceFile();
-                    if (traceFile == null) {
-                        return null;
-                    }
-                    final long identity = Binder.clearCallingIdentity();
-                    try {
-                        // The fd will be closed after being written into Parcel
-                        return ParcelFileDescriptor.open(traceFile,
-                                ParcelFileDescriptor.MODE_READ_ONLY);
-                    } catch (FileNotFoundException e) {
-                        return null;
-                    } finally {
-                        Binder.restoreCallingIdentity(identity);
-                    }
+            if (filterUid == Process.INVALID_UID) return null;
+            synchronized (mLock) {
+                final ApplicationExitInfo info = getExitInfoLocked(packageName, filterUid, pid);
+                if (info == null) return null;
+                final File traceFile = info.getTraceFile();
+                if (traceFile == null) return null;
+                final long identity = Binder.clearCallingIdentity();
+                try {
+                    // The fd will be closed after being written into Parcel
+                    return ParcelFileDescriptor.open(traceFile,
+                            ParcelFileDescriptor.MODE_READ_ONLY);
+                } catch (FileNotFoundException e) {
+                    return null;
+                } finally {
+                    Binder.restoreCallingIdentity(identity);
                 }
             }
-            return null;
         }
     }
 }
