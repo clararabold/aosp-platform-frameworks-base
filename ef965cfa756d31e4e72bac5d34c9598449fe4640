@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb7d893_23901dd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937676
+      },
+      "writtenOn": "2024-02-15T22:43:44Z",
+      "side": 1,
+      "message": "FWIW, I\u0027ve validated this change on my device locally and passes the MicrodroidTests suite after a fastboot -w.",
+      "revId": "ef965cfa756d31e4e72bac5d34c9598449fe4640",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
