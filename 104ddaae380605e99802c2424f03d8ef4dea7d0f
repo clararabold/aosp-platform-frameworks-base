@@ -16,6 +16,166 @@
       "message": "Looks like the other reviewers I selected went OOO, over to Suprabh :)",
       "revId": "104ddaae380605e99802c2424f03d8ef4dea7d0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "446e8120_0958456b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101726
+      },
+      "writtenOn": "2024-02-20T22:04:00Z",
+      "side": 1,
+      "message": "It is a noble endeavour but the amount of code and history it touches feels a bit overkill.\n\nUpto you if you want to pursue it, but please be prepared for the fall-out...\nAlso it may take a day or two for me to be confident enough to approve.",
+      "revId": "104ddaae380605e99802c2424f03d8ef4dea7d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d2f2717_9d8dec6f",
+        "filename": "services/core/java/com/android/server/am/AppExitInfoTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1101726
+      },
+      "writtenOn": "2024-02-20T22:04:00Z",
+      "side": 1,
+      "message": "This should be at the end? Following the \"cheapest-check-first\" heuristic.",
+      "range": {
+        "startLine": 284,
+        "startChar": 13,
+        "endLine": 284,
+        "endChar": 37
+      },
+      "revId": "104ddaae380605e99802c2424f03d8ef4dea7d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7600b607_3b0e5c29",
+        "filename": "services/core/java/com/android/server/am/AppExitInfoTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1101726
+      },
+      "writtenOn": "2024-02-20T22:04:00Z",
+      "side": 1,
+      "message": "I\u0027d prefer an extra line break here.",
+      "revId": "104ddaae380605e99802c2424f03d8ef4dea7d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4a3699b_1035ed29",
+        "filename": "services/core/java/com/android/server/am/AppExitInfoTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1101726
+      },
+      "writtenOn": "2024-02-20T22:04:00Z",
+      "side": 1,
+      "message": "... to avoid ...\n```suggestion\n        // If the record is way outdated, don\u0027t update it to avoid potential pid reuse.\n```",
+      "range": {
+        "startLine": 476,
+        "startChar": 58,
+        "endLine": 476,
+        "endChar": 74
+      },
+      "revId": "104ddaae380605e99802c2424f03d8ef4dea7d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7981447_7fde3b69",
+        "filename": "services/core/java/com/android/server/am/AppExitInfoTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1101726
+      },
+      "writtenOn": "2024-02-20T22:04:00Z",
+      "side": 1,
+      "message": "Prefer an extra line break here",
+      "revId": "104ddaae380605e99802c2424f03d8ef4dea7d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90128309_2f1d71bd",
+        "filename": "services/core/java/com/android/server/am/AppExitInfoTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1101726
+      },
+      "writtenOn": "2024-02-20T22:04:00Z",
+      "side": 1,
+      "message": "I actually prefer the existing code for readability here.",
+      "revId": "104ddaae380605e99802c2424f03d8ef4dea7d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba386dc8_d208e433",
+        "filename": "services/core/java/com/android/server/am/AppExitInfoTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1101726
+      },
+      "writtenOn": "2024-02-20T22:04:00Z",
+      "side": 1,
+      "message": "Extra line break after hard-exits like this.",
+      "range": {
+        "startLine": 918,
+        "startChar": 36,
+        "endLine": 918,
+        "endChar": 37
+      },
+      "revId": "104ddaae380605e99802c2424f03d8ef4dea7d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b04017b8_82c98524",
+        "filename": "services/core/java/com/android/server/am/AppExitInfoTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1101726
+      },
+      "writtenOn": "2024-02-20T22:04:00Z",
+      "side": 1,
+      "message": "I\u0027d prefer it to remain within an if {} else {}. This is about userId being USER_ALL or something else.\n\nIt will be easier to add more logic (e.g. that has nothing to do with userId) below.",
+      "range": {
+        "startLine": 960,
+        "startChar": 12,
+        "endLine": 962,
+        "endChar": 11
+      },
+      "revId": "104ddaae380605e99802c2424f03d8ef4dea7d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
