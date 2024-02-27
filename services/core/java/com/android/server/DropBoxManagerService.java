@@ -188,6 +188,11 @@ public final class DropBoxManagerService extends SystemService {
         }
 
         @Override
+        public void moveFile(String tag, String filePath, int flags) {
+            DropBoxManagerService.this.moveFile(tag, filePath, flags);
+        }
+
+        @Override
         public boolean isTagEnabled(String tag) {
             return DropBoxManagerService.this.isTagEnabled(tag);
         }
@@ -460,6 +465,47 @@ public final class DropBoxManagerService extends SystemService {
 
         addEntry(tag, new ParcelFileDescriptor.AutoCloseInputStream(fd), stat.st_size, flags);
     }
+
+    // Method to get the UID of the file owner
+    private int getFileUid(String filePath) throws IOException {
+        File file = new File(filePath);
+        if (file.exists()) {
+            return (int) android.os.FileUtils.getUid(file.getAbsolutePath());
+        } else {
+            // File not found, return an invalid UID
+            return -1;
+        }
+    }
+
+    // Method to check file ownership based on UID
+    private boolean isFileOwnedByCaller(String filePath, int callerUid) throws IOException {
+        // Get the UID of the file owner
+        int fileUid = getFileUid(filePath);
+        // Compare the UID of the caller with the UID of the file owner
+        return callerUid == fileUid;
+    }
+
+    public void moveFile(String tag, String filePath, int flags) {
+        if (filePath == null || filePath.isEmpty()) {
+            // path isn't valid
+            Slog.w(TAG, "Invalid file path: " + filePath);
+            return;
+        }
+        int callerUid = Binder.getCallingUid();
+        try {
+            if (!isFileOwnedByCaller(filePath, callerUid)) {
+                Slog.w(TAG, "Unauthorized access attempt by caller with UID: " + callerUid);
+                return;
+            }
+
+            init();
+            trimToFit();
+            File file = new File(filePath);
+            createEntry(file, tag, flags);
+        } catch (IOException e) {
+            Slog.e(TAG, "Failed to move file into dropbox", e);
+        }
+   }
 
     public void addEntry(String tag, InputStream in, long length, int flags) {
         // If entry being added is large, and if it's not already compressed,
