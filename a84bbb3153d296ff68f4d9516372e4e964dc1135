@@ -39,6 +39,30 @@
       },
       "revId": "a84bbb3153d296ff68f4d9516372e4e964dc1135",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96658c25_59ceb69b",
+        "filename": "core/java/android/database/sqlite/SQLiteOpenHelper.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1623611
+      },
+      "writtenOn": "2024-02-28T18:26:16Z",
+      "side": 1,
+      "message": "Thanks!  Will fix.",
+      "parentUuid": "b433d31f_d20a1789",
+      "range": {
+        "startLine": 380,
+        "startChar": 54,
+        "endLine": 380,
+        "endChar": 55
+      },
+      "revId": "a84bbb3153d296ff68f4d9516372e4e964dc1135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
