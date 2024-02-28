@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6414c4d_ec67859f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1623611
+      },
+      "writtenOn": "2024-02-28T17:30:07Z",
+      "side": 1,
+      "message": "I only addressed the instances reported in the bug and one egregious information message (WAL log truncated).",
+      "revId": "a84bbb3153d296ff68f4d9516372e4e964dc1135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
