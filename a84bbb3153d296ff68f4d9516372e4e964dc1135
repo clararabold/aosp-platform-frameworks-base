@@ -16,6 +16,29 @@
       "message": "I only addressed the instances reported in the bug and one egregious information message (WAL log truncated).",
       "revId": "a84bbb3153d296ff68f4d9516372e4e964dc1135",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b433d31f_d20a1789",
+        "filename": "core/java/android/database/sqlite/SQLiteOpenHelper.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1059977
+      },
+      "writtenOn": "2024-02-28T17:55:08Z",
+      "side": 1,
+      "message": "Remove this space or the space in the subsequent string. Or maybe just merge the two lines.",
+      "range": {
+        "startLine": 380,
+        "startChar": 54,
+        "endLine": 380,
+        "endChar": 55
+      },
+      "revId": "a84bbb3153d296ff68f4d9516372e4e964dc1135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
