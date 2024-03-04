@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffcc1786_f553ad99",
+        "filename": "services/tests/mockingservicestests/src/com/android/server/rollback/AndroidTest.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1977615
+      },
+      "writtenOn": "2024-03-04T18:14:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d3d2050_eea4d800",
+      "revId": "8f5301083fd0830dd1cda9a073f7c2b651b7b640",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7152cb7b_474d3d6c",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-03-04T17:18:46Z",
       "side": 1,
       "message": "I think `RollbackPackageHealthObserverTests` would be better to avoid any confusion. Please update this everywhere.",
+      "revId": "8f5301083fd0830dd1cda9a073f7c2b651b7b640",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c063df_d9c68512",
+        "filename": "services/tests/mockingservicestests/src/com/android/server/rollback/TEST_MAPPING",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1977615
+      },
+      "writtenOn": "2024-03-04T18:14:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7152cb7b_474d3d6c",
       "revId": "8f5301083fd0830dd1cda9a073f7c2b651b7b640",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
