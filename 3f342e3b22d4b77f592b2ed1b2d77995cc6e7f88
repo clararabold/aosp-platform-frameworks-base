@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "028b5288_112375a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1977615
+      },
+      "writtenOn": "2024-03-04T16:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9613c3e5_dd743d07",
+      "revId": "3f342e3b22d4b77f592b2ed1b2d77995cc6e7f88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b20347e3_44039f42",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-03-04T16:41:05Z",
       "side": 1,
       "message": "Why do we need to exclude this? Can\u0027t the test be part of two targets ?\n\nNot exactly sure how is `FrameworksMockingServicesTests` is being used by OEMs, we might unknowingly break something by removing it from here.",
+      "revId": "3f342e3b22d4b77f592b2ed1b2d77995cc6e7f88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b6de66f_7a99b416",
+        "filename": "services/tests/mockingservicestests/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1977615
+      },
+      "writtenOn": "2024-03-04T16:56:11Z",
+      "side": 1,
+      "message": "makes sense.. removed the exclude",
+      "parentUuid": "b20347e3_44039f42",
       "revId": "3f342e3b22d4b77f592b2ed1b2d77995cc6e7f88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -58,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44923bd8_9011437f",
+        "filename": "services/tests/mockingservicestests/src/com/android/server/rollback/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1977615
+      },
+      "writtenOn": "2024-03-04T16:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67178a98_46ce662a",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "3f342e3b22d4b77f592b2ed1b2d77995cc6e7f88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc7cf138_a872cd80",
@@ -71,6 +131,24 @@
       "writtenOn": "2024-03-04T16:41:05Z",
       "side": 1,
       "message": "why 31? I think it should be latest one, `35`.",
+      "revId": "3f342e3b22d4b77f592b2ed1b2d77995cc6e7f88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba117cf4_c62db9c1",
+        "filename": "services/tests/mockingservicestests/src/com/android/server/rollback/AndroidManifest.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1977615
+      },
+      "writtenOn": "2024-03-04T16:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc7cf138_a872cd80",
       "revId": "3f342e3b22d4b77f592b2ed1b2d77995cc6e7f88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
