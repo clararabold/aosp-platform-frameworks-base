@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d3d2050_eea4d800",
+        "filename": "services/tests/mockingservicestests/src/com/android/server/rollback/AndroidTest.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1947766
+      },
+      "writtenOn": "2024-03-04T17:18:46Z",
+      "side": 1,
+      "message": "```suggestion\n\u003cconfiguration description\u003d\"Runs Rollback Package Health Observer Tests.\"\u003e\n```",
+      "revId": "8f5301083fd0830dd1cda9a073f7c2b651b7b640",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7152cb7b_474d3d6c",
+        "filename": "services/tests/mockingservicestests/src/com/android/server/rollback/TEST_MAPPING",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1947766
+      },
+      "writtenOn": "2024-03-04T17:18:46Z",
+      "side": 1,
+      "message": "I think `RollbackPackageHealthObserverTests` would be better to avoid any confusion. Please update this everywhere.",
+      "revId": "8f5301083fd0830dd1cda9a073f7c2b651b7b640",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
