@@ -29,14 +29,25 @@ fun main(args: Array<String>) {
         pkg.allClasses()
             .filter { it.methods().size > 0 }
             .forEach {
-                for (method in it.methods()) {
-                    val flagValue =
-                        method.modifiers
-                            .findAnnotation("android.annotation.FlaggedApi")
-                            ?.findAttribute("value")
-                            ?.value
-                            ?.value()
-                    if (flagValue != null && flagValue is String) {
+                val flagValue =
+                    it.modifiers
+                        .findAnnotation("android.annotation.FlaggedApi")
+                        ?.findAttribute("value")
+                        ?.value
+                        ?.value()
+                if (flagValue != null && flagValue is String) {
+                    for (ctor in it.constructors()) {
+                        var api =
+                            JavaMethod.newBuilder()
+                                .setPackageName(packageName)
+                                .setClassName(it.fullName())
+                                .setMethodName(ctor.name())
+                        for (param in ctor.parameters()) {
+                            api.addParameters(param.type().toTypeString())
+                        }
+                        addFlaggedApi(builder, api, flagValue)
+                    }
+                    for (method in it.methods()) {
                         var api =
                             JavaMethod.newBuilder()
                                 .setPackageName(packageName)
@@ -45,17 +56,45 @@ fun main(args: Array<String>) {
                         for (param in method.parameters()) {
                             api.addParameters(param.type().toTypeString())
                         }
-                        if (builder.containsFlagToApi(flagValue)) {
-                            var updatedApis =
-                                builder
-                                    .getFlagToApiOrThrow(flagValue)
-                                    .toBuilder()
-                                    .addJavaMethods(api)
-                                    .build()
-                            builder.putFlagToApi(flagValue, updatedApis)
-                        } else {
-                            var apis = FlaggedApis.newBuilder().addJavaMethods(api).build()
-                            builder.putFlagToApi(flagValue, apis)
+                        addFlaggedApi(builder, api, flagValue)
+                    }
+                } else {
+                    for (ctor in it.constructors()) {
+                        val flagValue =
+                            ctor.modifiers
+                                .findAnnotation("android.annotation.FlaggedApi")
+                                ?.findAttribute("value")
+                                ?.value
+                                ?.value()
+                        if (flagValue != null && flagValue is String) {
+                            var api =
+                                JavaMethod.newBuilder()
+                                    .setPackageName(packageName)
+                                    .setClassName(it.fullName())
+                                    .setMethodName(ctor.name())
+                            for (param in ctor.parameters()) {
+                                api.addParameters(param.type().toTypeString())
+                            }
+                            addFlaggedApi(builder, api, flagValue)
+                        }
+                    }
+                    for (method in it.methods()) {
+                        val flagValue =
+                            method.modifiers
+                                .findAnnotation("android.annotation.FlaggedApi")
+                                ?.findAttribute("value")
+                                ?.value
+                                ?.value()
+                        if (flagValue != null && flagValue is String) {
+                            var api =
+                                JavaMethod.newBuilder()
+                                    .setPackageName(packageName)
+                                    .setClassName(it.fullName())
+                                    .setMethodName(method.name())
+                            for (param in method.parameters()) {
+                                api.addParameters(param.type().toTypeString())
+                            }
+                            addFlaggedApi(builder, api, flagValue)
                         }
                     }
                 }
@@ -63,4 +102,15 @@ fun main(args: Array<String>) {
     }
     val flagApiMap = builder.build()
     FileWriter(args[1]).use { it.write(flagApiMap.toString()) }
+}
+
+fun addFlaggedApi(builder: FlagApiMap.Builder, api: JavaMethod, flagValue: String) {
+    if (builder.containsFlagToApi(flagValue)) {
+        var updatedApis =
+            builder.getFlagToApiOrThrow(flagValue).toBuilder().addJavaMethods(api).build()
+        builder.putFlagToApi(flagValue, updatedApis)
+    } else {
+        var apis = FlaggedApis.newBuilder().addJavaMethods(api).build()
+        builder.putFlagToApi(flagValue, apis)
+    }
 }
