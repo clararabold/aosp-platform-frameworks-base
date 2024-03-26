@@ -33,6 +33,24 @@
       "message": "Hi Sham, I don\u0027t see API which App can use to set whether challenger will be honer if challenger come from same process as holder.",
       "revId": "da0c9bfcde9540da3ae5de8ca50c0a4fb575a0ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fefe053_1346ed80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1986430
+      },
+      "writtenOn": "2024-03-26T14:52:54Z",
+      "side": 1,
+      "message": "Hi Henry, as setting resourceHolderRetain to false allows the Resource Challenger to win, as the Resource Holder cannot retain the resource. This is for Challenger win situation.",
+      "parentUuid": "9398f1b0_54dd4a83",
+      "revId": "da0c9bfcde9540da3ae5de8ca50c0a4fb575a0ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
