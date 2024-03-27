@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ad417083_39c28568",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-03-27T20:04:34Z",
+      "side": 1,
+      "message": "Oh you\u0027re right, good catch.",
+      "parentUuid": "f52bab31_b678c477",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "33bf272e708cf823a435d722c369a6ea9a9a5dd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "786bed5a_f2b554e6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -37,6 +61,23 @@
       "writtenOn": "2024-03-27T16:52:42Z",
       "side": 1,
       "message": "Separating the addition of the API flag into its own CL, as Eric suggested.",
+      "revId": "33bf272e708cf823a435d722c369a6ea9a9a5dd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "219eb5db_a46e0765",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-03-27T20:04:34Z",
+      "side": 1,
+      "message": "Thanks!",
       "revId": "33bf272e708cf823a435d722c369a6ea9a9a5dd9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -54,6 +95,30 @@
       "writtenOn": "2024-03-27T19:58:31Z",
       "side": 1,
       "message": "Likewise, this is a duplicate bug",
+      "range": {
+        "startLine": 47,
+        "startChar": 10,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "33bf272e708cf823a435d722c369a6ea9a9a5dd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a279a87_0c5f5874",
+        "filename": "core/java/android/security/flags.aconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-03-27T20:04:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c87c0e9_05f69cb6",
       "range": {
         "startLine": 47,
         "startChar": 10,
