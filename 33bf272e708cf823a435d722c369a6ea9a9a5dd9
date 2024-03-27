@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52bab31_b678c477",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-03-27T19:58:31Z",
+      "side": 1,
+      "message": "Should fix the bug ID.  This one is marked as a duplicate.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "33bf272e708cf823a435d722c369a6ea9a9a5dd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "786bed5a_f2b554e6",
@@ -14,6 +37,29 @@
       "writtenOn": "2024-03-27T16:52:42Z",
       "side": 1,
       "message": "Separating the addition of the API flag into its own CL, as Eric suggested.",
+      "revId": "33bf272e708cf823a435d722c369a6ea9a9a5dd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c87c0e9_05f69cb6",
+        "filename": "core/java/android/security/flags.aconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-03-27T19:58:31Z",
+      "side": 1,
+      "message": "Likewise, this is a duplicate bug",
+      "range": {
+        "startLine": 47,
+        "startChar": 10,
+        "endLine": 47,
+        "endChar": 19
+      },
       "revId": "33bf272e708cf823a435d722c369a6ea9a9a5dd9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
