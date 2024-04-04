@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b843bdef_4ec33241",
+        "filename": "keystore/java/android/security/KeyStoreAuthorization.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1078064
+      },
+      "writtenOn": "2024-04-04T17:34:15Z",
+      "side": 1,
+      "message": "Which feature flag? or any feature flag?",
+      "range": {
+        "startLine": 141,
+        "startChar": 41,
+        "endLine": 141,
+        "endChar": 53
+      },
+      "revId": "a5d7857df0ecccb33ce74a52def4fa4c12e36e9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
