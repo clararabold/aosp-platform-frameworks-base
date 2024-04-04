@@ -22,6 +22,30 @@
       },
       "revId": "a5d7857df0ecccb33ce74a52def4fa4c12e36e9b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e015a91_ce359f27",
+        "filename": "keystore/java/android/security/KeyStoreAuthorization.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-04T17:41:33Z",
+      "side": 1,
+      "message": "The flag that controls the availability of the `getLastAuthTime` API.  Looks like it\u0027s `android.hardware.biometrics.last_authentication_time`.\n\nSince this is an existing comment that I just moved from its original location (`BiometricService.java`), and feature flags are temporary anyway so this special case and its corresponding comment should eventually be deleted, I\u0027m just keeping this as-is.",
+      "parentUuid": "b843bdef_4ec33241",
+      "range": {
+        "startLine": 141,
+        "startChar": 41,
+        "endLine": 141,
+        "endChar": 53
+      },
+      "revId": "a5d7857df0ecccb33ce74a52def4fa4c12e36e9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
