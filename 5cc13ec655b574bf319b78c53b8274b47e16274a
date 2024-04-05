@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bdae244_900272f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1480715
+      },
+      "writtenOn": "2024-04-05T17:04:31Z",
+      "side": 1,
+      "message": "Thanks for the patch. We\u0027ve made some changes in this area in the upcoming Android release. Could you file a bug? We can follow up in the bug for more information.",
+      "revId": "5cc13ec655b574bf319b78c53b8274b47e16274a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
