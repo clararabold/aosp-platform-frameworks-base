@@ -51,6 +51,24 @@
       "parentUuid": "9398f1b0_54dd4a83",
       "revId": "da0c9bfcde9540da3ae5de8ca50c0a4fb575a0ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c38db381_3c824247",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1927725
+      },
+      "writtenOn": "2024-04-09T02:14:30Z",
+      "side": 1,
+      "message": "I think Henry is asking for the Tuner JAVA API and MediaCas JAVA API that allows application to call ClientProfile#setResourceHolderRetain()",
+      "parentUuid": "2fefe053_1346ed80",
+      "revId": "da0c9bfcde9540da3ae5de8ca50c0a4fb575a0ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
