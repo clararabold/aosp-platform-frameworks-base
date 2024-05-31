@@ -732,6 +732,9 @@ public class InsetsController implements WindowInsetsController, InsetsAnimation
                     if ((type & Type.systemBars()) == 0
                             || !source1.isVisible() || !source2.isVisible()
                             || source1.getFrame().equals(source2.getFrame())
+			    // Add for mirror rotate.
+                            || (source1.getFrame().width() == source2.getFrame().width()
+                            && source1.getFrame().height() == source2.getFrame().height())
                             || !(Rect.intersects(mFrame, source1.getFrame())
                                     || Rect.intersects(mFrame, source2.getFrame()))) {
                         return;
