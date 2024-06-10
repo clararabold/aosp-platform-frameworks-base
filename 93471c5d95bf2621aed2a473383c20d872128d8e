@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "559f1231_299410d7",
+        "filename": "core/java/android/inputmethodservice/InputMethodService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1072749
+      },
+      "writtenOn": "2024-06-10T18:07:07Z",
+      "side": 1,
+      "message": "if there is an ongoing handwriting session, `InkWindow` is non-null, so this should take care of it.",
+      "range": {
+        "startLine": 821,
+        "startChar": 16,
+        "endLine": 821,
+        "endChar": 39
+      },
+      "revId": "93471c5d95bf2621aed2a473383c20d872128d8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
