@@ -22,6 +22,30 @@
       },
       "revId": "93471c5d95bf2621aed2a473383c20d872128d8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c99fdac_68c2333f",
+        "filename": "core/java/android/inputmethodservice/InputMethodService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 2007917
+      },
+      "writtenOn": "2024-06-11T04:57:13Z",
+      "side": 1,
+      "message": "Sorry, I missed that part. This commit will fix the issue.\nhttps://cs.android.com/android/_/android/platform/frameworks/base/+/2bcf7edb8674b4aacf740dbf4f29aaf9ec596610.\nAbandoning the change.",
+      "parentUuid": "559f1231_299410d7",
+      "range": {
+        "startLine": 821,
+        "startChar": 16,
+        "endLine": 821,
+        "endChar": 39
+      },
+      "revId": "93471c5d95bf2621aed2a473383c20d872128d8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
