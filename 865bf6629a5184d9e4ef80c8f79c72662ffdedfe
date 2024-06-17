@@ -46,6 +46,30 @@
       },
       "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf971f2_7d9778a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1109308
+      },
+      "writtenOn": "2024-06-17T17:29:05Z",
+      "side": 1,
+      "message": "\u003e If I launch an activity in a task view scenario, the NEW_TASK flag is (automatically) used. This leads to the activity being launched to another task.\n\nCookies are used to associate listeners to tasks (and not activities), so I would say something else is not correct if the intended activity doesn\u0027t end up in the TaskView task as expected. This seems to be something that was made possible when Android Auto separated a part of TaskView to WM shell. So adding @gauravbhola@google.com and @erosky@google.com who are more familiar with the expected behaviors.\n\nIt doesn\u0027t seem correct to me simply because the intended activity goes to a different task, that the affected task should be managed as if it were the task in the TaskView.",
+      "parentUuid": "4c0100a7_e8a794bd",
+      "range": {
+        "startLine": 9,
+        "startChar": 150,
+        "endLine": 9,
+        "endChar": 277
+      },
+      "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
