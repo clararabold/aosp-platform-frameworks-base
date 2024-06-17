@@ -1632,7 +1632,8 @@ public abstract class Window {
      * @see View#findViewById(int)
      * @see Window#requireViewById(int)
      */
-    /* TODO(b/347672184): Re-add @Nullable */
+    @FlaggedApi(android.view.flags.Flags.FLAG_FIND_VIEW_BY_ID_NULLABLE)
+    @Nullable
     public <T extends View> T findViewById(@IdRes int id) {
         return getDecorView().findViewById(id);
     }
