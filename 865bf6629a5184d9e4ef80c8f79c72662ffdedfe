@@ -22,6 +22,30 @@
       },
       "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c0100a7_e8a794bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1986696
+      },
+      "writtenOn": "2024-06-17T17:04:58Z",
+      "side": 1,
+      "message": "First off, thanks for the review.\n\nForget the CLEAR_TASK. This is rather a detail. If I launch an activity in a task view scenario, the NEW_TASK flag is (automatically) used. This leads to the activity being launched to another task. If another task with that affinity exists, the activity will be launched into it. the ShellTaskOrganizer will not receive an onTaskAppeared for that launch afterwards, only an onTaskInfoChanged, if at all.\n\nThis leads to the listener only being associated with the task by cookie - which is since Android 13 a rather unstable association. For example a restart due to a configuration change will lead to the relaunched activity not holding the launch cookie anymore. The task will lose its cookie, and the ShellTaskOrganizer either finding no listener for that task anymore or the wrong one. Additionally, the pending launch cookie listener stays dangling in ShellTaskOrganizer until the end of time.\n\nOverall the mechanism seems to me slightly unrealiable since Android 13. You have a scenario where tasks have changing cookies, but you rely on an onTaskAppeared coming as first event for a task with a certain cookie. I don\u0027t even get why you would not try to move the listener from the launch cookie listeners container to the taskListener array on EVERY call of getListener. Maybe you could point out, what disadvantage my patch would have, as I see none.\n\n\nMaybe a possible solution would also be to find some Intent launch flag combination, which force creates a new task for every startActivity (while maybe killing any preexisting one) despite any singleTask/singleInstance launch modes which the activity may have set. I was not able to find one.",
+      "parentUuid": "59c93f10_21382865",
+      "range": {
+        "startLine": 9,
+        "startChar": 150,
+        "endLine": 9,
+        "endChar": 277
+      },
+      "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
