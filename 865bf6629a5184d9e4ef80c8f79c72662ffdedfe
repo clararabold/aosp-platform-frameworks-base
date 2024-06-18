@@ -70,6 +70,30 @@
       },
       "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46066a3e_88a00acf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1986696
+      },
+      "writtenOn": "2024-06-18T09:54:44Z",
+      "side": 1,
+      "message": "Well, I do launch a task by calling startActivity, and that is where I provide the launch cookies as well. Plus the taskInfo gets its launchCookie container by ActivityTaskSupervisor adding them from the activities. Maybe that is where my (mis)understanding comes from, that the cookie is a property of the activity.\n\nBefore Android 13 the launch cookie of the initially launched activity remained with the task(Info) permanently, making it more of a task property, after 13 it gets updated with changing activities.\n\nI noticed though, that there is a launchCookie property in Task as well. Maybe this is what you are referring to? How do you set that?\n\nI am very grateful for your time and your explanations, it will really help me improve my understanding of the system.",
+      "parentUuid": "8cf971f2_7d9778a1",
+      "range": {
+        "startLine": 9,
+        "startChar": 150,
+        "endLine": 9,
+        "endChar": 277
+      },
+      "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
