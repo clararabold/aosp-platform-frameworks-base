@@ -94,6 +94,30 @@
       },
       "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d40e1c_89533e59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1109308
+      },
+      "writtenOn": "2024-06-18T16:50:02Z",
+      "side": 1,
+      "message": "Well... The launch cookie in `ActivityOptions` was added before Android Auto\u0027s change, to specify the intended task the activity should go to. However, the task choice and launching behaviors in Android are fairly delicate, affected by numerous APIs and manifest properties accumulated over years. What you said is a good example: there is a conflict of launch cookies and task affinity in certain cases. Task affinity wins in the case, which led the launched activity going to a different task, managed by a different task listener.\n\nNot all priorities of those properties are well documented, but changing their behaviors is risky as we don\u0027t know how many things out there depend on them.\n\nUsually we\u0027d like to learn a bit more about your particular cases when that happens -- though this is not a great place to do it because it\u0027s visible to the general public, and I am sure there are business reasons not to disclose too many details to the public.\n\nI would hope either Evan or Winson can say something. I only put my understandings here, but they are the true owners. Gaurav is from Android Auto, so he may understand your cases better.",
+      "parentUuid": "46066a3e_88a00acf",
+      "range": {
+        "startLine": 9,
+        "startChar": 150,
+        "endLine": 9,
+        "endChar": 277
+      },
+      "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
