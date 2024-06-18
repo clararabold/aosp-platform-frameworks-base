@@ -159,6 +159,30 @@
       },
       "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b7e5cf4_5000b8b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1033561
+      },
+      "writtenOn": "2024-06-18T21:05:22Z",
+      "side": 1,
+      "message": "I didn\u0027t author the launch cookie usage originally so I am not quite certain the considerations that took place with it. There aren\u0027t any issues with it \u0026 bubbels that I know of. If transitions could drive the signal that could be good, I guess, but I don\u0027t think I am familiar enough with either area for a definitive answer in this comment thread. \n\nPerhaps in a similar vein -- we have had issues with core not really knowing what\u0027s in a TaskView and doing things \"incorrectly\", e.g. if something was in a bubble and then a launch from that app occurs from a source outside of the bubble, ActivityStarter would try to re-use the bubble\u0027d task for that launch \u0026 then nothing would happen. The fix for this was to skip matching tasks not originating from a bubble with tasks in a bubble. I wanted to do this for all TaskViews, but received push back so it is limited to bubbles only right now (sorry, internal link: ag/27554791; currently behind bugfix flag).\n\nIf we\u0027re thinking about changing how this works it\u0027d be nice to consider cases like that as well.",
+      "parentUuid": "fd3084d2_32a3afa5",
+      "range": {
+        "startLine": 9,
+        "startChar": 150,
+        "endLine": 9,
+        "endChar": 277
+      },
+      "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
