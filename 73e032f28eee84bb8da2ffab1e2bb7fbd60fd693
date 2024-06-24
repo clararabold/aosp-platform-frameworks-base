@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49786a8e_04843601",
+        "filename": "services/core/java/com/android/server/location/eventlog/LocationEventLog.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1146013
+      },
+      "writtenOn": "2024-06-24T16:12:10Z",
+      "side": 1,
+      "message": "This is an extremely inefficient way to retrieve the package. I would suggest either (1) do not log the package, just log the UID (which is trivially accessible instead) - or (2) pass the package name through from LocationManager to LocationManagerService through the AIDL interfaces (there are some existing examples in LocationManager on how to do this).",
+      "range": {
+        "startLine": 569,
+        "startChar": 23,
+        "endLine": 569,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2a5fcc45_add5fb10",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "services/core/java/com/android/server/location/eventlog/LocationEventLog.java",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "services/core/java/com/android/server/location/eventlog/LocationEventLog.java",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "services/core/java/com/android/server/location/eventlog/LocationEventLog.java",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "    public void logLocationEnabled(int userId, boolean enabled, @NonNull int uid) {\n        addLog(new LocationEnabledEvent(userId, enabled, uid));\n"
+            },
+            {
+              "path": "services/core/java/com/android/server/location/eventlog/LocationEventLog.java",
+              "range": {
+                "startLine": 559,
+                "startChar": 0,
+                "endLine": 561,
+                "endChar": 0
+              },
+              "replacement": "        private final int mUid;\n"
+            },
+            {
+              "path": "services/core/java/com/android/server/location/eventlog/LocationEventLog.java",
+              "range": {
+                "startLine": 562,
+                "startChar": 0,
+                "endLine": 563,
+                "endChar": 0
+              },
+              "replacement": "        LocationEnabledEvent(int userId, boolean enabled, int uid) {\n"
+            },
+            {
+              "path": "services/core/java/com/android/server/location/eventlog/LocationEventLog.java",
+              "range": {
+                "startLine": 565,
+                "startChar": 0,
+                "endLine": 580,
+                "endChar": 0
+              },
+              "replacement": "            mUid \u003d uid;\n"
+            },
+            {
+              "path": "services/core/java/com/android/server/location/eventlog/LocationEventLog.java",
+              "range": {
+                "startLine": 584,
+                "startChar": 0,
+                "endLine": 589,
+                "endChar": 0
+              },
+              "replacement": "            return \"location [u\" + mUserId + \"] \" + (mEnabled ? \"enabled\" : \"disabled\") + \" by uid \" + mUid;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "73e032f28eee84bb8da2ffab1e2bb7fbd60fd693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "210dc8ca_6aba062b",
+        "filename": "services/core/java/com/android/server/location/eventlog/LocationEventLog.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1146013
+      },
+      "writtenOn": "2024-06-24T16:12:10Z",
+      "side": 1,
+      "message": "You are overloading this log entry with multiple meanings - it now means both that:\n\n1) Some client X has asked for location to be toggled.\n2) Location has actually been toggled.\n\nWanting to log both of these is reasonable, but it seems like these should be two separate log types, and that the log text should distinguish between them so that it\u0027s clear what is actually happening.",
+      "range": {
+        "startLine": 584,
+        "startChar": 12,
+        "endLine": 588,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "476cd6c1_ca9ab0da",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "services/core/java/com/android/server/location/eventlog/LocationEventLog.java",
+              "range": {
+                "startLine": 584,
+                "startChar": 0,
+                "endLine": 589,
+                "endChar": 0
+              },
+              "replacement": "            return \"location [u\" + mUserId + \"] \" + (mEnabled ? \"enabled\" : \"disabled\") + \" by \" + getCallerPackageByPid();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "73e032f28eee84bb8da2ffab1e2bb7fbd60fd693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
