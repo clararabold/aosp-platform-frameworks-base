@@ -225,6 +225,30 @@
       },
       "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9b3a3e9_e6315597",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1897566
+      },
+      "writtenOn": "2024-06-24T20:27:34Z",
+      "side": 1,
+      "message": "Hi Carsten\n\nFrom what you described, it looks like a similar issue was resolved in Android 14 and then cherry-picked to `tm-car-dev` and `sc-car-dev`.\nPartner gerrit link to the sc-car-dev cherry-pick: https://partner-android.googlesource.com/platform/frameworks/base/+/7e9a0d859f9463ed6122fcd3903ddc588e130792\n\nCan you please try this change and see if you can still repro the issue?",
+      "parentUuid": "5aace212_0d4c5404",
+      "range": {
+        "startLine": 9,
+        "startChar": 150,
+        "endLine": 9,
+        "endChar": 277
+      },
+      "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
