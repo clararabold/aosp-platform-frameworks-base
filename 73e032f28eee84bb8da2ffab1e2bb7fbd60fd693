@@ -102,6 +102,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e9e0cc3_b1e8aec3",
+        "filename": "services/core/java/com/android/server/location/eventlog/LocationEventLog.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1999211
+      },
+      "writtenOn": "2024-06-25T09:28:13Z",
+      "side": 1,
+      "message": "I would suggest either (1) do not log the package, just log the UID (which is trivially accessible instead) - or (2) pass the package name through from LocationManager to LocationManagerService through the AIDL interfaces (there are some existing examples in LocationManager on how to do this).\n \n \n \n \n \n Dear, I have considered your first idea, which is to at least print the specific UID or even PID at this location, but I feel that the information obtained may be too little, so I did not do this. Well, Based on your opinion, I think some UID information can be printed here.\n\n\nI have also considered your second opinion, but it involves interface changes (just like GNSS measurement on Android U, it was improved on Android V in the way you said)\n\nBut I think it\u0027s a good way",
+      "parentUuid": "49786a8e_04843601",
+      "range": {
+        "startLine": 569,
+        "startChar": 23,
+        "endLine": 569,
+        "endChar": 44
+      },
+      "revId": "73e032f28eee84bb8da2ffab1e2bb7fbd60fd693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "210dc8ca_6aba062b",
@@ -139,6 +163,30 @@
           ]
         }
       ],
+      "revId": "73e032f28eee84bb8da2ffab1e2bb7fbd60fd693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bcbdf1d_c3037057",
+        "filename": "services/core/java/com/android/server/location/eventlog/LocationEventLog.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1999211
+      },
+      "writtenOn": "2024-06-25T09:28:13Z",
+      "side": 1,
+      "message": "After thinking about it carefully, your idea may be more thoughtful.",
+      "parentUuid": "210dc8ca_6aba062b",
+      "range": {
+        "startLine": 584,
+        "startChar": 12,
+        "endLine": 588,
+        "endChar": 13
+      },
       "revId": "73e032f28eee84bb8da2ffab1e2bb7fbd60fd693",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
