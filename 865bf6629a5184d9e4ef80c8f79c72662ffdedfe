@@ -273,6 +273,30 @@
       },
       "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a41ea596_42a1d0c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1897566
+      },
+      "writtenOn": "2024-06-25T17:17:41Z",
+      "side": 1,
+      "message": "There you go with the aosp link: https://android.googlesource.com/platform/frameworks/base/+/abf637157466926222713e6cb96cf0303abdcc64",
+      "parentUuid": "4118735d_79258f2c",
+      "range": {
+        "startLine": 9,
+        "startChar": 150,
+        "endLine": 9,
+        "endChar": 277
+      },
+      "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
