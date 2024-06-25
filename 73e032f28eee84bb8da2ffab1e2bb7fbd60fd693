@@ -126,6 +126,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc5f3ecd_9b4c5e6c",
+        "filename": "services/core/java/com/android/server/location/eventlog/LocationEventLog.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1999211
+      },
+      "writtenOn": "2024-06-25T09:30:56Z",
+      "side": 1,
+      "message": "So do you think we should print the corresponding information of uid or pid here? I think it would be better to print it out, My previous method seemed to be too cumbersome.",
+      "parentUuid": "1e9e0cc3_b1e8aec3",
+      "range": {
+        "startLine": 569,
+        "startChar": 23,
+        "endLine": 569,
+        "endChar": 44
+      },
+      "revId": "73e032f28eee84bb8da2ffab1e2bb7fbd60fd693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "210dc8ca_6aba062b",
@@ -181,6 +205,30 @@
       "side": 1,
       "message": "After thinking about it carefully, your idea may be more thoughtful.",
       "parentUuid": "210dc8ca_6aba062b",
+      "range": {
+        "startLine": 584,
+        "startChar": 12,
+        "endLine": 588,
+        "endChar": 13
+      },
+      "revId": "73e032f28eee84bb8da2ffab1e2bb7fbd60fd693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c56925f_3096e7a6",
+        "filename": "services/core/java/com/android/server/location/eventlog/LocationEventLog.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1999211
+      },
+      "writtenOn": "2024-06-25T09:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bcbdf1d_c3037057",
       "range": {
         "startLine": 584,
         "startChar": 12,
