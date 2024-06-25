@@ -297,6 +297,30 @@
       },
       "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5299107_3377669a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1897566
+      },
+      "writtenOn": "2024-06-25T17:23:12Z",
+      "side": 1,
+      "message": "Just realized that there was a fix forward that was done. So you need this one as well: https://android.googlesource.com/platform/frameworks/base/+/7673f3f876ce7566fc552fe28174812676203bf7",
+      "parentUuid": "a41ea596_42a1d0c2",
+      "range": {
+        "startLine": 9,
+        "startChar": 150,
+        "endLine": 9,
+        "endChar": 277
+      },
+      "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
