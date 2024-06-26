@@ -321,6 +321,30 @@
       },
       "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d8a2b55_cb76ac85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1986696
+      },
+      "writtenOn": "2024-06-26T06:03:54Z",
+      "side": 1,
+      "message": "Those are both interesting patches as they address another problem we have. Unfortunately the solution will only halfway work for us as we may launch multiple activities with the same bounds at the same time sometimes.\n\nBut they are not at all related to the problem I am trying to solve here. I need a robust mechanism to associate a task with a listener.",
+      "parentUuid": "d5299107_3377669a",
+      "range": {
+        "startLine": 9,
+        "startChar": 150,
+        "endLine": 9,
+        "endChar": 277
+      },
+      "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
