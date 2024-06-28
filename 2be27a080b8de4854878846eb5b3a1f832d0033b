@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e27f53_385646e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1039338
+      },
+      "writtenOn": "2024-06-28T00:10:36Z",
+      "side": 1,
+      "message": "This is the existing use of `signature-to-dex` that needed migrating.",
+      "revId": "2be27a080b8de4854878846eb5b3a1f832d0033b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
