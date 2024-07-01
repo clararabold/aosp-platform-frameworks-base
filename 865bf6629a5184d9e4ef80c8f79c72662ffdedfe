@@ -345,6 +345,30 @@
       },
       "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6bcf6e4_712bc182",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1897566
+      },
+      "writtenOn": "2024-07-01T22:59:38Z",
+      "side": 1,
+      "message": "@riddlehsu@google.com / madym@google.com do you have any suggestions here?\n\nMultiple launches with same bounds can still be coalesced into one regardless of the launch cookie. This effectively means that if we have 2 overlapping taskviews and activities are started on them around the same time, they would end up opening on just one.\n\nI guess the question is; should launchcookie be considered as a hard signal to not coalesce - regardless of the bounds?",
+      "parentUuid": "8d8a2b55_cb76ac85",
+      "range": {
+        "startLine": 9,
+        "startChar": 150,
+        "endLine": 9,
+        "endChar": 277
+      },
+      "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
