@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fccde7f4_bedac387",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1970380
+      },
+      "writtenOn": "2024-07-02T04:26:01Z",
+      "side": 1,
+      "message": "Hi Jeevan, please get Dr.No.Review and merge this change",
+      "revId": "15b8e4bf6d2c918f3358c86c4fa250f8182ce71a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
