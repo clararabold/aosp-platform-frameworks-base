@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e2e3d6b_711d4330",
+        "filename": "services/tests/servicestests/src/com/android/server/hdmi/HdmiCecNetworkTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1891398
+      },
+      "writtenOn": "2024-07-08T16:17:02Z",
+      "side": 1,
+      "message": "The unit test should always take only one path and I think the test should reflect one behavior. \n\n\nWould it be possible please to split this into 2 tests instead?",
+      "range": {
+        "startLine": 420,
+        "startChar": 8,
+        "endLine": 420,
+        "endChar": 55
+      },
+      "revId": "16665369232d27259534b2618bb404a9c901eb0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f476c5_14f2f29c",
+        "filename": "services/tests/servicestests/src/com/android/server/hdmi/HdmiCecNetworkTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1891398
+      },
+      "writtenOn": "2024-07-08T16:17:02Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 424,
+        "startChar": 91,
+        "endLine": 424,
+        "endChar": 92
+      },
+      "revId": "16665369232d27259534b2618bb404a9c901eb0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
