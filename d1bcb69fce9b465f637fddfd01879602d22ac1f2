@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17feb30_8652eee1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135528
+      },
+      "writtenOn": "2024-07-09T01:11:06Z",
+      "side": 1,
+      "message": "Thanks, Minkyoung, I think this makes sense to me. It might make some unexpected results if devs are trying to make a \"cutout\" text e.g by using DEST_OUT or SRC_ATOP or one of the other weird blend modes. \n\nJohn, Seigo what do you think?",
+      "revId": "d1bcb69fce9b465f637fddfd01879602d22ac1f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
