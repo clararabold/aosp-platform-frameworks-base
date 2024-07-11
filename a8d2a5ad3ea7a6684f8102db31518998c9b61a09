@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3072b8_8d6c57d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1963226
+      },
+      "writtenOn": "2024-07-11T04:48:56Z",
+      "side": 1,
+      "message": "ALREADY BROKEN: Every method which failed was already failing before applying the change",
+      "revId": "a8d2a5ad3ea7a6684f8102db31518998c9b61a09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
