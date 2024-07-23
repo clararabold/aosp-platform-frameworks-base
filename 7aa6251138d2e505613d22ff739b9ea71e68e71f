@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a35ea0_5237977e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2024-07-23T16:29:18Z",
+      "side": 1,
+      "message": "Is there a reason we need the above code?",
+      "range": {
+        "startLine": 24,
+        "startChar": 64,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "7aa6251138d2e505613d22ff739b9ea71e68e71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c8c6ca2_3296b9cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2024-07-23T16:29:18Z",
+      "side": 1,
+      "message": "Please add a bug id.",
+      "revId": "7aa6251138d2e505613d22ff739b9ea71e68e71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "52a55058_12bbc200",
@@ -14,6 +54,23 @@
       "writtenOn": "2024-07-22T23:42:05Z",
       "side": 1,
       "message": "John is OOTO. +more code owners for review. Thanks all for any help in reviewing here.",
+      "revId": "7aa6251138d2e505613d22ff739b9ea71e68e71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76673090_5b84f231",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2024-07-23T16:29:18Z",
+      "side": 1,
+      "message": "Why is this change being proposed in AOSP? We normally make changes internally in HWUI.",
       "revId": "7aa6251138d2e505613d22ff739b9ea71e68e71f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
