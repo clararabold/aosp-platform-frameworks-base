@@ -16,6 +16,67 @@
       "message": "John is OOTO. +more code owners for review. Thanks all for any help in reviewing here.",
       "revId": "7aa6251138d2e505613d22ff739b9ea71e68e71f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df26a52_adc10077",
+        "filename": "libs/hwui/jni/Bitmap.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1042828
+      },
+      "writtenOn": "2024-07-23T00:41:24Z",
+      "side": 1,
+      "message": "This presumably has a data race if called concurrently? And the AI-generated fix here looks fine to me. Same for the other changes here.",
+      "range": {
+        "startLine": 187,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "703ec3a0_2501159a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "libs/hwui/jni/Bitmap.cpp",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 191,
+                "endChar": 0
+              },
+              "replacement": "    static jmethodID gBitmap_reinitMethodID \u003d\n        GetMethodIDOrDie(env, gBitmap_class, \"reinit\", \"(IIZ)V\");\n"
+            },
+            {
+              "path": "libs/hwui/jni/Bitmap.cpp",
+              "range": {
+                "startLine": 203,
+                "startChar": 0,
+                "endLine": 208,
+                "endChar": 0
+              },
+              "replacement": "    static jmethodID gBitmap_constructorMethodID \u003d\n        GetMethodIDOrDie(env, gBitmap_class,\n                         \"\u003cinit\u003e\", \"(JIIIZ[BLandroid/graphics/NinePatch$InsetStruct;Z)V\");\n"
+            },
+            {
+              "path": "libs/hwui/jni/Bitmap.cpp",
+              "range": {
+                "startLine": 248,
+                "startChar": 0,
+                "endLine": 252,
+                "endChar": 0
+              },
+              "replacement": "    static jfieldID gBitmap_nativePtr \u003d\n        GetFieldIDOrDie(env, gBitmap_class, \"mNativePtr\", \"J\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7aa6251138d2e505613d22ff739b9ea71e68e71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
