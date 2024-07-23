@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8199d603_804c1239",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1850729
+      },
+      "writtenOn": "2024-07-23T23:00:28Z",
+      "side": 1,
+      "message": "This has something to do with having a proposal of having a static NativeAllocationRegistry for Bitmap, and to have a static NativeAllocationRegistry, we need nativeGetNativeFinalizer() to be available.",
+      "parentUuid": "78a35ea0_5237977e",
+      "range": {
+        "startLine": 24,
+        "startChar": 64,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "7aa6251138d2e505613d22ff739b9ea71e68e71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c8c6ca2_3296b9cb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -37,6 +61,24 @@
       "writtenOn": "2024-07-23T16:29:18Z",
       "side": 1,
       "message": "Please add a bug id.",
+      "revId": "7aa6251138d2e505613d22ff739b9ea71e68e71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b085273c_92bc0595",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1850729
+      },
+      "writtenOn": "2024-07-23T23:00:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7c8c6ca2_3296b9cb",
       "revId": "7aa6251138d2e505613d22ff739b9ea71e68e71f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -71,6 +113,24 @@
       "writtenOn": "2024-07-23T16:29:18Z",
       "side": 1,
       "message": "Why is this change being proposed in AOSP? We normally make changes internally in HWUI.",
+      "revId": "7aa6251138d2e505613d22ff739b9ea71e68e71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67490d9e_baa39a3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1850729
+      },
+      "writtenOn": "2024-07-23T23:00:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "76673090_5b84f231",
       "revId": "7aa6251138d2e505613d22ff739b9ea71e68e71f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
