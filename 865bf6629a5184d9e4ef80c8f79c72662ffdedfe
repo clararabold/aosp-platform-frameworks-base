@@ -393,6 +393,30 @@
       },
       "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b71899_1d3ee70e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1986696
+      },
+      "writtenOn": "2024-07-24T06:07:45Z",
+      "side": 1,
+      "message": "@gauravbhola@google.com\n\nWe are currently integrating Android 14 and it looks like launch cookies don\u0027t work anymore at all (onTaskAppeared comes back with a different binder than we put in the ActivityOptions). It looks to me that if you didn\u0027t notice this, you don\u0027t use launch cookies anymore. Can you confirm that?\nIf that is the case, could you confirm that the following is a valid/working/supported use case:\n\n1. ShellTaskOrganizer.createRootTask(display, windowingMode, taskListener)\n2. ShellTaskOrganizer.TaskListener.onTaskAppeared(taskInfo)\n3. Context.startActivity with ActivityOptions.setLaunchRootTask(taskId)\n\nOr do you have other suggestions?\nIf launchCookies are broken and unsupported in general I can abandon this patch.",
+      "parentUuid": "e99cd3ab_faa99d83",
+      "range": {
+        "startLine": 9,
+        "startChar": 150,
+        "endLine": 9,
+        "endChar": 277
+      },
+      "revId": "865bf6629a5184d9e4ef80c8f79c72662ffdedfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
