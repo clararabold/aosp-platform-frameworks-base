@@ -16,6 +16,47 @@
       "message": "Hi, PTAL",
       "revId": "a99abea7ea2a9a3ffe1ddac9669e23852c23e373",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6fc570d_404a1a03",
+        "filename": "core/java/android/os/ServiceManagerNative.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-07-25T20:16:53Z",
+      "side": 1,
+      "message": "do not add @UnsupportedAppUsage - it\u0027s a new API. No apps are using it, and no apps should start.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bb297803_0d845e86",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/java/android/os/ServiceManagerNative.java",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a99abea7ea2a9a3ffe1ddac9669e23852c23e373",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
