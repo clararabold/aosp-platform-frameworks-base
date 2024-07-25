@@ -81,6 +81,30 @@
       },
       "revId": "a99abea7ea2a9a3ffe1ddac9669e23852c23e373",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f328771a_8db8bd62",
+        "filename": "core/java/android/os/ServiceManagerNative.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-07-25T21:27:08Z",
+      "side": 1,
+      "message": "3p apps should not be using either of these APIs. Anything using these APIs is likely to be broken or have appcompat issues, even if we keep the API behavior the same. The API should not be used by apps, but some apps broke previous Android constraints and used it even thought they should not.",
+      "parentUuid": "e7108cf8_4af42f38",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "a99abea7ea2a9a3ffe1ddac9669e23852c23e373",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
