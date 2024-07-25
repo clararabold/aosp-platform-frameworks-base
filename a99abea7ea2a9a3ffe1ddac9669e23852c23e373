@@ -57,6 +57,30 @@
       ],
       "revId": "a99abea7ea2a9a3ffe1ddac9669e23852c23e373",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7108cf8_4af42f38",
+        "filename": "core/java/android/os/ServiceManagerNative.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1958315
+      },
+      "writtenOn": "2024-07-25T20:59:12Z",
+      "side": 1,
+      "message": "Can the 3p code still migrate to this new API without this annotation?",
+      "parentUuid": "f6fc570d_404a1a03",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "a99abea7ea2a9a3ffe1ddac9669e23852c23e373",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
