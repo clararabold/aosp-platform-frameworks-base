@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b04458f_84324998",
+        "filename": "services/core/java/com/android/server/tv/TvInputManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3257,
+      "author": {
+        "id": 1927725
+      },
+      "writtenOn": "2024-08-13T01:56:18Z",
+      "side": 1,
+      "message": "remove `android.os.`",
+      "revId": "fd1c6ca8fdb35709800234a1cd6037c879dbe9b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d530db3_35d9a020",
+        "filename": "services/core/java/com/android/server/tv/TvInputManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3264,
+      "author": {
+        "id": 1927725
+      },
+      "writtenOn": "2024-08-13T01:56:18Z",
+      "side": 1,
+      "message": "add a null check before removing",
+      "revId": "fd1c6ca8fdb35709800234a1cd6037c879dbe9b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
