@@ -39,6 +39,24 @@
       "message": "Do we have any tests for this?",
       "revId": "ffee79eadfd0afa10d3a933562dca18a84b395a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b1a7682_9072cc62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-08-15T01:34:06Z",
+      "side": 1,
+      "message": "This file is compiled as part of the build, and it\u0027s used to compile the platform. So, we have many tests for this file itself.\n\nI was hoping Colin could answer about testing the other thing I asked about in the other comment thread, but:\n- idk why there are so many frameworks/base/**/*.aidl \u0027parcelable X;\u0027 files. Maybe we could delete those and use this instead?\n- once this merges, you could delete the hacked version in androidx",
+      "parentUuid": "ce9386d4_080187b6",
+      "revId": "ffee79eadfd0afa10d3a933562dca18a84b395a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
