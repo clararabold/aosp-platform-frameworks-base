@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f08be339_3f3c1f53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2024-08-15T02:06:24Z",
+      "side": 1,
+      "message": "Maybe make it a command line argument, and set it in the bootclasspath genrules?  Then hopefully if someone copies the genrule they\u0027ll remove the flag.",
+      "parentUuid": "c7667afc_05b7e2f9",
+      "range": {
+        "startLine": 14,
+        "startChar": 12,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "ffee79eadfd0afa10d3a933562dca18a84b395a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce9386d4_080187b6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "This file is compiled as part of the build, and it\u0027s used to compile the platform. So, we have many tests for this file itself.\n\nI was hoping Colin could answer about testing the other thing I asked about in the other comment thread, but:\n- idk why there are so many frameworks/base/**/*.aidl \u0027parcelable X;\u0027 files. Maybe we could delete those and use this instead?\n- once this merges, you could delete the hacked version in androidx",
       "parentUuid": "ce9386d4_080187b6",
+      "revId": "ffee79eadfd0afa10d3a933562dca18a84b395a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d036108e_f1145c1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2024-08-15T02:06:24Z",
+      "side": 1,
+      "message": "There\u0027s some explanation in b/70046217.  I think you would hit circular dependency issues if you tried to use this for the private aidl files, it would have to parse framework.jar, but I believe the aidl files are a dependency of framework.jar.",
+      "parentUuid": "8b1a7682_9072cc62",
       "revId": "ffee79eadfd0afa10d3a933562dca18a84b395a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
