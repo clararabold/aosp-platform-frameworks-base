@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d5d156e_968416e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-08-21T16:52:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f08be339_3f3c1f53",
+      "range": {
+        "startLine": 14,
+        "startChar": 12,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "ffee79eadfd0afa10d3a933562dca18a84b395a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce9386d4_080187b6",
@@ -97,6 +121,24 @@
       "side": 1,
       "message": "There\u0027s some explanation in b/70046217.  I think you would hit circular dependency issues if you tried to use this for the private aidl files, it would have to parse framework.jar, but I believe the aidl files are a dependency of framework.jar.",
       "parentUuid": "8b1a7682_9072cc62",
+      "revId": "ffee79eadfd0afa10d3a933562dca18a84b395a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ee1787_06ec73d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-08-21T16:52:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d036108e_f1145c1c",
       "revId": "ffee79eadfd0afa10d3a933562dca18a84b395a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
