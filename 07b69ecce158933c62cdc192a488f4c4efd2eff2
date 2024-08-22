@@ -22,6 +22,30 @@
       },
       "revId": "07b69ecce158933c62cdc192a488f4c4efd2eff2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05002a62_1648ff57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-08-22T00:23:39Z",
+      "side": 1,
+      "message": "Yeah, I think that is what android_stubs_private_framework_aidl is, vs the SDK ones are in build/soong, though I\u0027m not 100% sure. Why do you ask? It should be okay to mark platform ones as stable.\n\nNote - with this topic, all users of sdkparcelables set this option. There is nothing that doesn\u0027t - it\u0027s only in case other rules using sdkparcelables are created in the future.",
+      "parentUuid": "2b189f1f_1b635742",
+      "range": {
+        "startLine": 10,
+        "startChar": 54,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "07b69ecce158933c62cdc192a488f4c4efd2eff2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
