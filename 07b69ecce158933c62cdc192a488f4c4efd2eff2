@@ -46,6 +46,30 @@
       },
       "revId": "07b69ecce158933c62cdc192a488f4c4efd2eff2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ecb9d61_8ea6529c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2024-08-22T01:04:47Z",
+      "side": 1,
+      "message": "The platform-only parcelables by defintion are not stable. We can add/remove fields without any restriction.",
+      "parentUuid": "05002a62_1648ff57",
+      "range": {
+        "startLine": 10,
+        "startChar": 54,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "07b69ecce158933c62cdc192a488f4c4efd2eff2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
