@@ -94,6 +94,30 @@
       },
       "revId": "07b69ecce158933c62cdc192a488f4c4efd2eff2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "142a0a83_71ad00ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-08-23T16:35:57Z",
+      "side": 1,
+      "message": "Yes, but because we only use one copy of them on the system, they are guaranteed to be stable because we don\u0027t mix multiple different versions of them (e.g. we never use one class definition from this year and another class definition from next year). We always have only one version of them.",
+      "parentUuid": "2ec6c084_d2a755af",
+      "range": {
+        "startLine": 10,
+        "startChar": 54,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "07b69ecce158933c62cdc192a488f4c4efd2eff2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
