@@ -70,6 +70,30 @@
       },
       "revId": "07b69ecce158933c62cdc192a488f4c4efd2eff2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec6c084_d2a755af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2024-08-23T06:43:38Z",
+      "side": 1,
+      "message": "\u003e though I\u0027m not 100% sure.\n\nI can confirm that by using [1]. It has private Parcelables like [2]. Isn\u0027t it wrong to mark those private ones as stable, because they actually aren\u0027t?\n\n[1] https://android-build.corp.google.com/artifact/submitted/12268566/sdk-trunk_staging-userdebug/latest/view/apistubs%2Fandroid%2Fprivate%2Fframework.aidl\n\n[2] frameworks/base/core/java/android/hardware/usb/ParcelableUsbPort.java",
+      "parentUuid": "3ecb9d61_8ea6529c",
+      "range": {
+        "startLine": 10,
+        "startChar": 54,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "07b69ecce158933c62cdc192a488f4c4efd2eff2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
