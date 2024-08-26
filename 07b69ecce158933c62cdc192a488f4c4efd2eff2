@@ -118,6 +118,30 @@
       },
       "revId": "07b69ecce158933c62cdc192a488f4c4efd2eff2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0149fd0_aa08f90d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2024-08-26T00:54:32Z",
+      "side": 1,
+      "message": "I see. So, here the \"stable\" means between apps running on the same OS.",
+      "parentUuid": "142a0a83_71ad00ec",
+      "range": {
+        "startLine": 10,
+        "startChar": 54,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "07b69ecce158933c62cdc192a488f4c4efd2eff2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
