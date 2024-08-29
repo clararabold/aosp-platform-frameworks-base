@@ -78,6 +78,7 @@ import static android.view.contentprotection.flags.Flags.createAccessibilityOver
 import static com.android.hardware.input.Flags.emojiAndScreenshotKeycodesAvailable;
 import static com.android.server.flags.Flags.newBugreportKeyboardShortcut;
 import static com.android.internal.config.sysui.SystemUiDeviceConfigFlags.SCREENSHOT_KEYCHORD_DELAY;
+import static com.android.internal.R.integer.config_defaultMinEmergencyGestureTapDurationMillis;
 import static com.android.server.policy.WindowManagerPolicy.WindowManagerFuncs.CAMERA_LENS_COVERED;
 import static com.android.server.policy.WindowManagerPolicy.WindowManagerFuncs.CAMERA_LENS_COVER_ABSENT;
 import static com.android.server.policy.WindowManagerPolicy.WindowManagerFuncs.CAMERA_LENS_UNCOVERED;
@@ -112,6 +113,7 @@ import android.app.IUiModeManager;
 import android.app.NotificationManager;
 import android.app.ProgressDialog;
 import android.app.SearchManager;
+import android.app.StatusBarManager;
 import android.app.UiModeManager;
 import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
@@ -177,7 +179,6 @@ import android.speech.RecognizerIntent;
 import android.telecom.TelecomManager;
 import android.util.Log;
 import android.util.MathUtils;
-import android.util.MutableBoolean;
 import android.util.PrintWriterPrinter;
 import android.util.Slog;
 import android.util.SparseArray;
@@ -318,6 +319,15 @@ public class PhoneWindowManager implements WindowManagerPolicy {
     static final int MULTI_PRESS_POWER_THEATER_MODE = 1;
     static final int MULTI_PRESS_POWER_BRIGHTNESS_BOOST = 2;
     static final int MULTI_PRESS_POWER_LAUNCH_TARGET_ACTIVITY = 3;
+
+    // must match: config_triplePressOnPowerBehavior in config.xml
+    static final int MULTI_PRESS_POWER_TOGGLE_ACCESSIBILITY = 4;
+
+    // Default code for Emergency Button
+    static final int MULTI_PRESS_POWER_TOGGLE_EMERGENCY = 5;
+
+    // Default code for Camera Button
+    static final int MULTI_PRESS_POWER_TOGGLE_CAMERA = 6;
 
     // must match: config_longPressOnBackBehavior in config.xml
     static final int LONG_PRESS_BACK_NOTHING = 0;
@@ -705,7 +715,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
     private int mPowerButtonSuppressionDelayMillis = POWER_BUTTON_SUPPRESSION_DELAY_DEFAULT_MILLIS;
 
     private KeyCombinationManager mKeyCombinationManager;
-    private SingleKeyGestureDetector mSingleKeyGestureDetector;
+    @VisibleForTesting SingleKeyGestureDetector mSingleKeyGestureDetector;
     private GestureLauncherService mGestureLauncherService;
     private ButtonOverridePermissionChecker mButtonOverridePermissionChecker;
 
@@ -1063,7 +1073,6 @@ public class PhoneWindowManager implements WindowManagerPolicy {
 
         // Inform the StatusBar; but do not allow it to consume the event.
         sendSystemKeyToStatusBarAsync(event);
-
         // If the power key has still not yet been handled, then detect short
         // press, long press, or multi press and decide what to do.
         mPowerKeyHandled = mPowerKeyHandled || hungUp
@@ -1104,7 +1113,8 @@ public class PhoneWindowManager implements WindowManagerPolicy {
         }
     }
 
-    private void powerPress(long eventTime, int count, int displayId) {
+    @VisibleForTesting
+    void powerPress(long eventTime, int count, int displayId) {
         // SideFPS still needs to know about suppressed power buttons, in case it needs to block
         // an auth attempt.
         if (count == 1) {
@@ -1130,10 +1140,20 @@ public class PhoneWindowManager implements WindowManagerPolicy {
                         + mShortPressOnPowerBehavior);
 
         if (count == 2) {
-            powerMultiPressAction(eventTime, interactive, mDoublePressOnPowerBehavior);
+            if (isUserSetupComplete() && mGestureLauncherService != null
+                    && mGestureLauncherService.getCameraDoubleTapPowerEnabled()) {
+                powerMultiPressAction(eventTime, interactive, MULTI_PRESS_POWER_TOGGLE_CAMERA);
+            } else {
+                powerMultiPressAction(eventTime, interactive, mDoublePressOnPowerBehavior);
+            }
         } else if (count == 3) {
             powerMultiPressAction(eventTime, interactive, mTriplePressOnPowerBehavior);
-        } else if (count > 3 && count <= getMaxMultiPressPowerCount()) {
+        } else if (count == 5) {
+            if (isUserSetupComplete() && mGestureLauncherService != null
+                    && mGestureLauncherService.getEmergencyGestureEnabled()) {
+                powerMultiPressAction(eventTime, interactive, MULTI_PRESS_POWER_TOGGLE_EMERGENCY);
+            }
+        } else if (count > 5) {
             Slog.d(TAG, "No behavior defined for power press count " + count);
         } else if (count == 1 && shouldHandleShortPressPowerAction(interactive, eventTime)) {
             switch (mShortPressOnPowerBehavior) {
@@ -1297,7 +1317,8 @@ public class PhoneWindowManager implements WindowManagerPolicy {
         }
     }
 
-    private void powerMultiPressAction(long eventTime, boolean interactive, int behavior) {
+    @VisibleForTesting
+    void powerMultiPressAction(long eventTime, boolean interactive, int behavior) {
         switch (behavior) {
             case MULTI_PRESS_POWER_NOTHING:
                 break;
@@ -1335,6 +1356,18 @@ public class PhoneWindowManager implements WindowManagerPolicy {
             case MULTI_PRESS_POWER_LAUNCH_TARGET_ACTIVITY:
                 launchTargetActivityOnMultiPressPower();
                 break;
+            case MULTI_PRESS_POWER_TOGGLE_ACCESSIBILITY:
+                if (mAccessibilityShortcutController
+                            .isAccessibilityShortcutAvailable(isKeyguardLocked())) {
+                    interceptAccessibilityShortcutChord();
+                }
+                break;
+            case MULTI_PRESS_POWER_TOGGLE_EMERGENCY:
+                launchEmergencyOnMultiPressPower(eventTime);
+                break;
+            case MULTI_PRESS_POWER_TOGGLE_CAMERA:
+                launchCameraOnMultiPressPower(eventTime);
+                break;
         }
     }
 
@@ -1365,20 +1398,67 @@ public class PhoneWindowManager implements WindowManagerPolicy {
         }
     }
 
+    @VisibleForTesting
+    boolean launchEmergencyOnMultiPressPower(long eventTime) {
+        long emergencyGestureSpentTime = eventTime - mSingleKeyGestureDetector.getFirstPowerDown();
+        long emergencyGestureTapDetectionMinTimeMs = Settings.Global.getLong(
+                mContext.getContentResolver(),
+                Settings.Global.EMERGENCY_GESTURE_TAP_DETECTION_MIN_TIME_MS,
+                mContext.getResources().getInteger(
+                                    config_defaultMinEmergencyGestureTapDurationMillis));
+
+        if (emergencyGestureSpentTime <= emergencyGestureTapDetectionMinTimeMs) {
+            Slog.i(TAG, "Emergency gesture detected but it's too fast. Gesture time: "
+                    + emergencyGestureSpentTime + " ms");
+            return false;
+        }
+
+        boolean emergencyLaunched = mGestureLauncherService.handleEmergencyGesture();
+
+        mGestureLauncherService.getUiEventLogger().log(
+                GestureLauncherService.GestureLauncherEvent.GESTURE_EMERGENCY_TAP_POWER);
+        mGestureLauncherService.getMetricsLogger().histogram(
+                "emergency_gesture_spent_time", (int) emergencyGestureSpentTime);
+
+        if (emergencyLaunched) {
+            mGestureLauncherService.updateLastEmergencyGestureTriggered(eventTime);
+        }
+
+        return emergencyLaunched;
+    }
+
+    @VisibleForTesting
+    boolean launchCameraOnMultiPressPower(long eventTime) {
+        long powerTapInterval = eventTime
+                - mSingleKeyGestureDetector.getFirstPowerDown();
+
+        boolean cameraLaunched = mGestureLauncherService.handleCameraGesture(
+                false /* useWakelock */,
+                StatusBarManager.CAMERA_LAUNCH_SOURCE_POWER_DOUBLE_TAP);
+        if (cameraLaunched) {
+            mGestureLauncherService.getMetricsLogger().action(
+                    MetricsProto.MetricsEvent.ACTION_DOUBLE_TAP_POWER_CAMERA_GESTURE,
+                    (int) powerTapInterval);
+            if (mRequestedOrSleepingDefaultDisplay) {
+                mCameraGestureTriggeredDuringGoingToSleep = true;
+                // Wake device up early to prevent display doing redundant turning off/on stuff.
+                mWindowWakeUpPolicy.wakeUpFromPowerKeyCameraGesture();
+            }
+        }
+        return cameraLaunched;
+    }
+
     private int getLidBehavior() {
         return Settings.Global.getInt(mContext.getContentResolver(),
                 Settings.Global.LID_BEHAVIOR, LID_BEHAVIOR_NONE);
     }
 
     private int getMaxMultiPressPowerCount() {
-        // The actual max power button press count is 5
-        // (EMERGENCY_GESTURE_POWER_TAP_COUNT_THRESHOLD), which is coming from
-        // GestureLauncherService.
+        // The actual max power button press count is 5.
         // To speed up the handling of single-press of power button inside SingleKeyGestureDetector,
         // however, we limit the max count to the number of button presses actually handled by the
-        // SingleKeyGestureDetector except for wearable devices, where we want to de-dup the double
-        // press gesture with the emergency gesture.
-        if (mHasFeatureWatch
+        // SingleKeyGestureDetector.
+        if ((mHasFeatureWatch || mGestureLauncherService != null)
                 && GestureLauncherService.isEmergencyGestureSettingEnabled(
                         mContext, ActivityManager.getCurrentUser())) {
             return 5;
@@ -1386,13 +1466,16 @@ public class PhoneWindowManager implements WindowManagerPolicy {
         if (mTriplePressOnPowerBehavior != MULTI_PRESS_POWER_NOTHING) {
             return 3;
         }
-        if (mDoublePressOnPowerBehavior != MULTI_PRESS_POWER_NOTHING) {
+        if ((!mHasFeatureWatch && mGestureLauncherService != null
+                && mGestureLauncherService.getCameraDoubleTapPowerEnabled())
+                || mDoublePressOnPowerBehavior != MULTI_PRESS_POWER_NOTHING) {
             return 2;
         }
         return 1;
     }
 
-    private void powerLongPress(long eventTime) {
+    @VisibleForTesting
+    void powerLongPress(long eventTime) {
         final int behavior = getResolvedLongPressOnPowerBehavior();
         Slog.d(TAG, "powerLongPress: eventTime=" + eventTime
                 + " mLongPressOnPowerBehavior=" + mLongPressOnPowerBehavior);
@@ -5115,40 +5198,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
         }
 
         if (event.getKeyCode() == KEYCODE_POWER && event.getAction() == KeyEvent.ACTION_DOWN) {
-            mPowerKeyHandled = handleCameraGesture(event, interactive);
-            if (mPowerKeyHandled) {
-                // handled by camera gesture.
-                mSingleKeyGestureDetector.reset();
-                return;
-            }
+            if (mGestureLauncherService.checkEmergencyCooldown(event)) return;
         }
 
         mSingleKeyGestureDetector.interceptKey(event, interactive, defaultDisplayOn);
-    }
-
-    // The camera gesture will be detected by GestureLauncherService.
-    private boolean handleCameraGesture(KeyEvent event, boolean interactive) {
-        // camera gesture.
-        if (mGestureLauncherService == null) {
-            return false;
-        }
-        mCameraGestureTriggered = false;
-        final MutableBoolean outLaunched = new MutableBoolean(false);
-        final boolean intercept =
-                mGestureLauncherService.interceptPowerKeyDown(event, interactive, outLaunched);
-        if (!outLaunched.value) {
-            // If GestureLauncherService intercepted the power key, but didn't launch camera app,
-            // we should still return the intercept result. This prevents the single key gesture
-            // detector from processing the power key later on.
-            return intercept;
-        }
-        mCameraGestureTriggered = true;
-        if (mRequestedOrSleepingDefaultDisplay) {
-            mCameraGestureTriggeredDuringGoingToSleep = true;
-            // Wake device up early to prevent display doing redundant turning off/on stuff.
-            mWindowWakeUpPolicy.wakeUpFromPowerKeyCameraGesture();
-        }
-        return true;
     }
 
     /**

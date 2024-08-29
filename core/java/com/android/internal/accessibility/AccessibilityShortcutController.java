@@ -123,6 +123,9 @@ public class AccessibilityShortcutController {
             .build();
     private static Map<ComponentName, FrameworkFeatureInfo> sFrameworkShortcutFeaturesMap;
 
+    // must match: config_triplePressOnPowerBehavior in config.xml
+    static final int MULTI_PRESS_POWER_TOGGLE_ACCESSIBILITY = 4;
+
     private final Context mContext;
     private final Handler mHandler;
     private final UserSetupCompleteObserver  mUserSetupCompleteObserver;
@@ -400,10 +403,15 @@ public class AccessibilityShortcutController {
     }
 
     private String getShortcutWarningMessage(List<AccessibilityTarget> targets) {
+        int mTriplePressOnPowerBehavior = mContext.getResources().getInteger(
+                com.android.internal.R.integer.config_triplePressOnPowerBehavior);
         if (targets.size() == 1) {
             return mContext.getString(
-                    R.string.accessibility_shortcut_single_service_warning,
-                    targets.get(0).getLabel());
+                mTriplePressOnPowerBehavior == MULTI_PRESS_POWER_TOGGLE_ACCESSIBILITY
+                        ? R.string.accessibility_triple_power_shortcut_single_service_warning
+                        : R.string.accessibility_shortcut_single_service_warning,
+                targets.get(0).getLabel()
+            );
         }
 
         final StringBuilder sb = new StringBuilder();
@@ -411,8 +419,12 @@ public class AccessibilityShortcutController {
             sb.append(mContext.getString(R.string.accessibility_shortcut_multiple_service_list,
                     target.getLabel()));
         }
-        return mContext.getString(R.string.accessibility_shortcut_multiple_service_warning,
-                sb.toString());
+        return mContext.getString(
+            mTriplePressOnPowerBehavior == MULTI_PRESS_POWER_TOGGLE_ACCESSIBILITY
+            ? R.string.accessibility_triple_power_shortcut_multiple_service_warning
+            : R.string.accessibility_shortcut_multiple_service_warning,
+                    sb.toString()
+        );
     }
 
     private AccessibilityServiceInfo getInfoForTargetService() {
@@ -591,8 +603,13 @@ public class AccessibilityShortcutController {
         private TextToSpeech mTts;
 
         TtsPrompt(String serviceName) {
-            mText = mContext.getString(R.string.accessibility_shortcut_spoken_feedback,
-                    serviceName);
+            int mTriplePressOnPowerBehavior = mContext.getResources().getInteger(
+                    com.android.internal.R.integer.config_triplePressOnPowerBehavior);
+            mText = mContext.getString(
+                mTriplePressOnPowerBehavior == MULTI_PRESS_POWER_TOGGLE_ACCESSIBILITY
+                ? R.string.accessibility_triple_power_shortcut_spoken_feedback
+                : R.string.accessibility_shortcut_spoken_feedback,
+                serviceName);
             mTts = mFrameworkObjectProvider.getTextToSpeech(mContext, this);
         }
 

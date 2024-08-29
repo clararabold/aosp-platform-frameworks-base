@@ -3666,8 +3666,10 @@
   <!-- Accessibility Shortcut -->
   <java-symbol type="string" name="accessibility_shortcut_single_service_warning_title" />
   <java-symbol type="string" name="accessibility_shortcut_single_service_warning" />
+  <java-symbol type="string" name="accessibility_triple_power_shortcut_single_service_warning" />
   <java-symbol type="string" name="accessibility_shortcut_multiple_service_warning_title" />
   <java-symbol type="string" name="accessibility_shortcut_multiple_service_warning" />
+  <java-symbol type="string" name="accessibility_triple_power_shortcut_multiple_service_warning" />
   <java-symbol type="string" name="accessibility_shortcut_multiple_service_list" />
   <java-symbol type="string" name="accessibility_shortcut_on" />
   <java-symbol type="string" name="accessibility_shortcut_off" />
@@ -3679,6 +3681,7 @@
   <java-symbol type="string" name="config_defaultAccessibilityService" />
   <java-symbol type="string" name="config_defaultAccessibilityNotificationSound" />
   <java-symbol type="string" name="accessibility_shortcut_spoken_feedback" />
+  <java-symbol type="string" name="accessibility_triple_power_shortcut_spoken_feedback" />
   <java-symbol type="array" name="config_trustedAccessibilityServices" />
 
   <java-symbol type="string" name="accessibility_select_shortcut_menu_title" />

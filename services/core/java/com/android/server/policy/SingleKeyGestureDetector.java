@@ -16,6 +16,8 @@
 
 package com.android.server.policy;
 
+import static android.view.KeyEvent.KEYCODE_POWER;
+
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
@@ -23,6 +25,9 @@ import android.os.Message;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.ViewConfiguration;
+
+import com.android.internal.annotations.VisibleForTesting;
+import com.android.internal.logging.MetricsLogger;
 
 import java.io.PrintWriter;
 import java.util.ArrayList;
@@ -53,9 +58,24 @@ public final class SingleKeyGestureDetector {
     private int mDownKeyCode = KeyEvent.KEYCODE_UNKNOWN;
     private boolean mHandledByLongPress = false;
     private final Handler mHandler;
+    private final MetricsLogger mMetricsLogger;
     private long mLastDownTime = 0;
+    private long mFirstPowerDown;
+    private long mCurrentKeyDownInterval = 0;
+    private int mPowerButtonSlowConsecutiveTaps = 0;
 
-    static final long MULTI_PRESS_TIMEOUT = ViewConfiguration.getMultiPressTimeout();
+    @VisibleForTesting static final long MULTI_PRESS_TIMEOUT =
+            ViewConfiguration.getMultiPressTimeout();
+
+    /**
+     * Interval in milliseconds in which the power button must be depressed in succession to be
+     * considered part of an extended sequence of taps. Note that this is a looser threshold than
+     * the MULTI_PRESS_TIMEOUT, because the purpose of this threshold is to measure the
+     * frequency of consecutive taps, for evaluation for future gestures.
+     */
+    static final long POWER_SHORT_TAP_SEQUENCE_MAX_INTERVAL_MS =
+            Math.min(MULTI_PRESS_TIMEOUT, 2 * MULTI_PRESS_TIMEOUT - 100);
+
     static long sDefaultLongPressTimeout;
     static long sDefaultVeryLongPressTimeout;
 
@@ -185,9 +205,13 @@ public final class SingleKeyGestureDetector {
     private record MessageObject(SingleKeyRule activeRule, int keyCode, int pressCount,
                                  int displayId) {
     }
-
     static SingleKeyGestureDetector get(Context context, Looper looper) {
-        SingleKeyGestureDetector detector = new SingleKeyGestureDetector(looper);
+        return get(context, looper, new MetricsLogger());
+    }
+
+    static SingleKeyGestureDetector get(Context context, Looper looper,
+            MetricsLogger metricsLogger) {
+        SingleKeyGestureDetector detector = new SingleKeyGestureDetector(looper, metricsLogger);
         sDefaultLongPressTimeout = context.getResources().getInteger(
                 com.android.internal.R.integer.config_globalActionsKeyTimeout);
         sDefaultVeryLongPressTimeout = context.getResources().getInteger(
@@ -195,8 +219,9 @@ public final class SingleKeyGestureDetector {
         return detector;
     }
 
-    private SingleKeyGestureDetector(Looper looper) {
+    private SingleKeyGestureDetector(Looper looper, MetricsLogger metricsLogger) {
         mHandler = new KeyHandler(looper);
+        mMetricsLogger = metricsLogger;
     }
 
     void addRule(SingleKeyRule rule) {
@@ -229,6 +254,7 @@ public final class SingleKeyGestureDetector {
         if (mDownKeyCode == keyCode) {
             if (mActiveRule != null && (event.getFlags() & KeyEvent.FLAG_LONG_PRESS) != 0
                     && mActiveRule.supportLongPress() && !mHandledByLongPress) {
+
                 if (DEBUG) {
                     Log.i(TAG, "Long press key " + KeyEvent.keyCodeToString(keyCode));
                 }
@@ -251,6 +277,7 @@ public final class SingleKeyGestureDetector {
                 Log.i(TAG, "Press another key " + KeyEvent.keyCodeToString(keyCode));
             }
             reset();
+            if (keyCode == KEYCODE_POWER) mFirstPowerDown = event.getEventTime();
         }
         mDownKeyCode = keyCode;
 
@@ -273,12 +300,22 @@ public final class SingleKeyGestureDetector {
             return;
         }
 
-        final long keyDownInterval = event.getDownTime() - mLastDownTime;
+        mCurrentKeyDownInterval = event.getDownTime() - mLastDownTime;
+
         mLastDownTime = event.getDownTime();
-        if (keyDownInterval >= MULTI_PRESS_TIMEOUT) {
+
+        if (mCurrentKeyDownInterval >= MULTI_PRESS_TIMEOUT) {
             mKeyPressCounter = 1;
+            if (keyCode == KEYCODE_POWER) {
+                if (mCurrentKeyDownInterval >= POWER_SHORT_TAP_SEQUENCE_MAX_INTERVAL_MS) {
+                    mPowerButtonSlowConsecutiveTaps = 1;
+                } else {
+                    mPowerButtonSlowConsecutiveTaps++;
+                }
+            }
         } else {
             mKeyPressCounter++;
+            if (keyCode == KEYCODE_POWER) mPowerButtonSlowConsecutiveTaps++;
         }
 
         if (mKeyPressCounter == 1) {
@@ -298,13 +335,16 @@ public final class SingleKeyGestureDetector {
                 mHandler.sendMessageDelayed(msg, mActiveRule.getVeryLongPressTimeoutMs());
             }
         } else {
+
             mHandler.removeMessages(MSG_KEY_LONG_PRESS);
             mHandler.removeMessages(MSG_KEY_VERY_LONG_PRESS);
             mHandler.removeMessages(MSG_KEY_DELAYED_PRESS);
 
+            int maxMultiPressCount = mActiveRule.getMaxMultiPressCount();
+
             // Trigger multi press immediately when reach max count.( > 1)
-            if (mActiveRule.getMaxMultiPressCount() > 1
-                    && mKeyPressCounter == mActiveRule.getMaxMultiPressCount()) {
+            if (maxMultiPressCount > 1
+                    && mKeyPressCounter == maxMultiPressCount) {
                 if (DEBUG) {
                     Log.i(TAG, "Trigger multi press " + mActiveRule.toString() + " for it"
                             + " reached the max count " + mKeyPressCounter);
@@ -355,6 +395,13 @@ public final class SingleKeyGestureDetector {
             Message msgKeyUp = mHandler.obtainMessage(MSG_KEY_UP, object);
             msgKeyUp.setAsynchronous(true);
             mHandler.sendMessage(msgKeyUp);
+
+            if (event.getKeyCode() == KEYCODE_POWER) {
+                mMetricsLogger.histogram("power_consecutive_short_tap_count",
+                        mPowerButtonSlowConsecutiveTaps);
+                mMetricsLogger.histogram("power_double_tap_interval",
+                        (int) mCurrentKeyDownInterval);
+            }
 
             // Directly trigger short press when max count is 1.
             if (mActiveRule.getMaxMultiPressCount() == 1) {
@@ -408,6 +455,7 @@ public final class SingleKeyGestureDetector {
 
         mHandledByLongPress = false;
         mDownKeyCode = KeyEvent.KEYCODE_UNKNOWN;
+        mPowerButtonSlowConsecutiveTaps = 0;
     }
 
     boolean isKeyIntercepted(int keyCode) {
@@ -420,6 +468,10 @@ public final class SingleKeyGestureDetector {
 
     boolean beganFromDefaultDisplayOn() {
         return mBeganFromDefaultDisplayOn;
+    }
+
+    public long getFirstPowerDown() {
+        return mFirstPowerDown;
     }
 
     void dump(String prefix, PrintWriter pw) {

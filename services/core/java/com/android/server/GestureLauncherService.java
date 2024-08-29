@@ -16,8 +16,7 @@
 
 package com.android.server;
 
-import static com.android.internal.R.integer.config_defaultMinEmergencyGestureTapDurationMillis;
-
+import android.annotation.NonNull;
 import android.app.ActivityManager;
 import android.app.StatusBarManager;
 import android.content.BroadcastReceiver;
@@ -41,7 +40,6 @@ import android.os.SystemProperties;
 import android.os.Trace;
 import android.os.UserHandle;
 import android.provider.Settings;
-import android.util.MutableBoolean;
 import android.util.Slog;
 import android.view.KeyEvent;
 
@@ -65,26 +63,6 @@ public class GestureLauncherService extends SystemService {
     private static final boolean DBG = false;
     private static final boolean DBG_CAMERA_LIFT = false;
     private static final String TAG = "GestureLauncherService";
-
-    /**
-     * Time in milliseconds in which the power button must be pressed twice so it will be considered
-     * as a camera launch.
-     */
-    @VisibleForTesting static final long CAMERA_POWER_DOUBLE_TAP_MAX_TIME_MS = 300;
-
-
-    /**
-     * Interval in milliseconds in which the power button must be depressed in succession to be
-     * considered part of an extended sequence of taps. Note that this is a looser threshold than
-     * the camera launch gesture, because the purpose of this threshold is to measure the
-     * frequency of consecutive taps, for evaluation for future gestures.
-     */
-    @VisibleForTesting static final long POWER_SHORT_TAP_SEQUENCE_MAX_INTERVAL_MS = 500;
-
-    /**
-     * Number of taps required to launch emergency gesture ui.
-     */
-    private static final int EMERGENCY_GESTURE_POWER_TAP_COUNT_THRESHOLD = 5;
 
     /**
      * Default value of the power button "cooldown" period after the Emergency gesture is triggered.
@@ -169,11 +147,7 @@ public class GestureLauncherService extends SystemService {
      */
     private int mEmergencyGesturePowerButtonCooldownPeriodMs;
 
-    private long mLastPowerDown;
-    private long mFirstPowerDown;
     private long mLastEmergencyGestureTriggered;
-    private int mPowerButtonConsecutiveTaps;
-    private int mPowerButtonSlowConsecutiveTaps;
     private final UiEventLogger mUiEventLogger;
 
     private boolean mHasFeatureWatch;
@@ -305,6 +279,33 @@ public class GestureLauncherService extends SystemService {
         synchronized (this) {
             mEmergencyGesturePowerButtonCooldownPeriodMs = cooldownPeriodMs;
         }
+    }
+
+    /**
+     * Updates the local variable for when the last emergency gesture was triggered.
+     */
+    public void updateLastEmergencyGestureTriggered(long eventTime) {
+        synchronized (this) {
+            mLastEmergencyGestureTriggered = eventTime;
+        }
+    }
+
+    @NonNull
+    public UiEventLogger getUiEventLogger() {
+        return mUiEventLogger;
+    }
+
+    @NonNull
+    public MetricsLogger getMetricsLogger() {
+        return mMetricsLogger;
+    }
+
+    public boolean getEmergencyGestureEnabled() {
+        return mEmergencyGestureEnabled;
+    }
+
+    public boolean getCameraDoubleTapPowerEnabled() {
+        return mCameraDoubleTapPowerEnabled;
     }
 
     private void unregisterCameraLaunchGesture() {
@@ -501,14 +502,9 @@ public class GestureLauncherService extends SystemService {
     }
 
     /**
-     * Attempts to intercept power key down event by detecting certain gesture patterns
-     *
-     * @param interactive true if the event's policy contains {@code FLAG_INTERACTIVE}
-     * @param outLaunched true if some action is taken as part of the key intercept (eg, app launch)
-     * @return true if the key down event is intercepted
+     * Return whether the Emergency Cooldown is triggered.
      */
-    public boolean interceptPowerKeyDown(KeyEvent event, boolean interactive,
-            MutableBoolean outLaunched) {
+    public boolean checkEmergencyCooldown(@NonNull KeyEvent event) {
         if (mEmergencyGestureEnabled && mEmergencyGesturePowerButtonCooldownPeriodMs >= 0
                 && event.getEventTime() - mLastEmergencyGestureTriggered
                 < mEmergencyGesturePowerButtonCooldownPeriodMs) {
@@ -518,121 +514,14 @@ public class GestureLauncherService extends SystemService {
                     mEmergencyGesturePowerButtonCooldownPeriodMs,
                     mLastEmergencyGestureTriggered,
                     mLastEmergencyGestureTriggered + mEmergencyGesturePowerButtonCooldownPeriodMs));
-            outLaunched.value = false;
             return true;
         }
-
-        if (event.isLongPress()) {
-            // Long presses are sent as a second key down. If the long press threshold is set lower
-            // than the double tap of sequence interval thresholds, this could cause false double
-            // taps or consecutive taps, so we want to ignore the long press event.
-            outLaunched.value = false;
-            return false;
-        }
-        boolean launchCamera = false;
-        boolean launchEmergencyGesture = false;
-        boolean intercept = false;
-        long powerTapInterval;
-        synchronized (this) {
-            powerTapInterval = event.getEventTime() - mLastPowerDown;
-            mLastPowerDown = event.getEventTime();
-            if (powerTapInterval >= POWER_SHORT_TAP_SEQUENCE_MAX_INTERVAL_MS) {
-                // Tap too slow, reset consecutive tap counts.
-                mFirstPowerDown  = event.getEventTime();
-                mPowerButtonConsecutiveTaps = 1;
-                mPowerButtonSlowConsecutiveTaps = 1;
-            } else if (powerTapInterval >= CAMERA_POWER_DOUBLE_TAP_MAX_TIME_MS) {
-                // Tap too slow for shortcuts
-                mFirstPowerDown  = event.getEventTime();
-                mPowerButtonConsecutiveTaps = 1;
-                mPowerButtonSlowConsecutiveTaps++;
-            } else {
-                // Fast consecutive tap
-                mPowerButtonConsecutiveTaps++;
-                mPowerButtonSlowConsecutiveTaps++;
-            }
-            // Check if we need to launch camera or emergency gesture flows
-            if (mEmergencyGestureEnabled) {
-                // Commit to intercepting the powerkey event after the second "quick" tap to avoid
-                // lockscreen changes between launching camera and the emergency gesture flow.
-                // Since watch doesn't have camera gesture, only intercept power key event after
-                // emergency gesture tap count.
-                if (mPowerButtonConsecutiveTaps
-                        > (mHasFeatureWatch ? EMERGENCY_GESTURE_POWER_TAP_COUNT_THRESHOLD : 1)) {
-                    intercept = interactive;
-                }
-                if (mPowerButtonConsecutiveTaps == EMERGENCY_GESTURE_POWER_TAP_COUNT_THRESHOLD) {
-                    long emergencyGestureSpentTime = event.getEventTime() - mFirstPowerDown;
-                    long emergencyGestureTapDetectionMinTimeMs = Settings.Global.getInt(
-                            mContext.getContentResolver(),
-                            Settings.Global.EMERGENCY_GESTURE_TAP_DETECTION_MIN_TIME_MS,
-                            mContext.getResources().getInteger(
-                                    config_defaultMinEmergencyGestureTapDurationMillis));
-                    if (emergencyGestureSpentTime <= emergencyGestureTapDetectionMinTimeMs) {
-                        Slog.i(TAG, "Emergency gesture detected but it's too fast. Gesture time: "
-                                + emergencyGestureSpentTime + " ms");
-                        // Reset consecutive tap counts.
-                        mFirstPowerDown = event.getEventTime();
-                        mPowerButtonConsecutiveTaps = 1;
-                        mPowerButtonSlowConsecutiveTaps = 1;
-                    } else {
-                        Slog.i(TAG, "Emergency gesture detected. Gesture time: "
-                                + emergencyGestureSpentTime + " ms");
-                        launchEmergencyGesture = true;
-                        mMetricsLogger.histogram("emergency_gesture_spent_time",
-                                (int) emergencyGestureSpentTime);
-
-                    }
-                }
-            }
-            if (mCameraDoubleTapPowerEnabled
-                    && powerTapInterval < CAMERA_POWER_DOUBLE_TAP_MAX_TIME_MS
-                    && mPowerButtonConsecutiveTaps == CAMERA_POWER_TAP_COUNT_THRESHOLD) {
-                launchCamera = true;
-                intercept = interactive;
-            }
-        }
-        if (mPowerButtonConsecutiveTaps > 1 || mPowerButtonSlowConsecutiveTaps > 1) {
-            Slog.i(TAG, Long.valueOf(mPowerButtonConsecutiveTaps)
-                    + " consecutive power button taps detected, "
-                    + Long.valueOf(mPowerButtonSlowConsecutiveTaps)
-                    + " consecutive slow power button taps detected");
-        }
-        if (launchCamera) {
-            Slog.i(TAG, "Power button double tap gesture detected, launching camera. Interval="
-                    + powerTapInterval + "ms");
-            launchCamera = handleCameraGesture(false /* useWakelock */,
-                    StatusBarManager.CAMERA_LAUNCH_SOURCE_POWER_DOUBLE_TAP);
-            if (launchCamera) {
-                mMetricsLogger.action(MetricsEvent.ACTION_DOUBLE_TAP_POWER_CAMERA_GESTURE,
-                        (int) powerTapInterval);
-                mUiEventLogger.log(GestureLauncherEvent.GESTURE_CAMERA_DOUBLE_TAP_POWER);
-            }
-        } else if (launchEmergencyGesture) {
-            Slog.i(TAG, "Emergency gesture detected, launching.");
-            launchEmergencyGesture = handleEmergencyGesture();
-            mUiEventLogger.log(GestureLauncherEvent.GESTURE_EMERGENCY_TAP_POWER);
-            // Record emergency trigger time if emergency UI was launched
-            if (launchEmergencyGesture) {
-                synchronized (this) {
-                    mLastEmergencyGestureTriggered = event.getEventTime();
-                }
-            }
-        }
-        mMetricsLogger.histogram("power_consecutive_short_tap_count",
-                mPowerButtonSlowConsecutiveTaps);
-        mMetricsLogger.histogram("power_double_tap_interval", (int) powerTapInterval);
-
-        outLaunched.value = launchCamera || launchEmergencyGesture;
-        // Intercept power key event if the press is part of a gesture (camera, eGesture) and the
-        // user has completed setup.
-        return intercept && isUserSetupComplete();
+        return false;
     }
     /**
      * @return true if camera was launched, false otherwise.
      */
-    @VisibleForTesting
-    boolean handleCameraGesture(boolean useWakelock, int source) {
+    public boolean handleCameraGesture(boolean useWakelock, int source) {
         Trace.traceBegin(Trace.TRACE_TAG_ACTIVITY_MANAGER, "GestureLauncher:handleCameraGesture");
         try {
             boolean userSetupComplete = isUserSetupComplete();
@@ -666,8 +555,7 @@ public class GestureLauncherService extends SystemService {
     /**
      * @return true if emergency gesture UI was launched, false otherwise.
      */
-    @VisibleForTesting
-    boolean handleEmergencyGesture() {
+    public boolean handleEmergencyGesture() {
         Trace.traceBegin(Trace.TRACE_TAG_ACTIVITY_MANAGER,
                 "GestureLauncher:handleEmergencyGesture");
         try {

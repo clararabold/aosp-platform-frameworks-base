@@ -23,10 +23,16 @@ import static android.view.KeyEvent.KEYCODE_POWER;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 
+import static com.android.dx.mockito.inline.extended.ExtendedMockito.eq;
+import static com.android.dx.mockito.inline.extended.ExtendedMockito.spy;
+import static com.android.dx.mockito.inline.extended.ExtendedMockito.times;
+import static com.android.server.policy.SingleKeyGestureDetector.POWER_SHORT_TAP_SEQUENCE_MAX_INTERVAL_MS;
+
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
+import static org.mockito.Mockito.verify;
 
 import android.app.Instrumentation;
 import android.content.Context;
@@ -37,13 +43,18 @@ import android.os.Process;
 import android.os.SystemClock;
 import android.view.KeyEvent;
 
+import com.android.internal.logging.MetricsLogger;
+
 import org.junit.Before;
 import org.junit.Test;
+import org.mockito.ArgumentCaptor;
 
+import java.util.List;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
+
 
 /**
  * Test class for {@link SingleKeyGestureDetector}.
@@ -53,6 +64,9 @@ import java.util.concurrent.TimeUnit;
  */
 public class SingleKeyGestureTests {
     private SingleKeyGestureDetector mDetector;
+    private MetricsLogger mMetricsLogger = spy(new MetricsLogger());
+
+    private static final long INITIAL_EVENT_TIME_MILLIS = 20000L;
 
     private int mMaxMultiPressCount = 3;
     private int mExpectedMultiPressCount = 2;
@@ -81,7 +95,8 @@ public class SingleKeyGestureTests {
     public void setUp() {
         mInstrumentation.runOnMainSync(
                 () -> {
-                    mDetector = SingleKeyGestureDetector.get(mContext, Looper.myLooper());
+                    mDetector = SingleKeyGestureDetector
+                            .get(mContext, Looper.myLooper(), mMetricsLogger);
                     initSingleKeyGestureRules();
                 });
 
@@ -198,16 +213,23 @@ public class SingleKeyGestureTests {
         }
     }
 
-    private void pressKey(int keyCode, long pressTime) {
-        pressKey(keyCode, pressTime, true /* interactive */);
+    private long pressKey(int keyCode, long pressTime) {
+        return pressKey(keyCode, pressTime, true /* interactive */);
     }
 
-    private void pressKey(int keyCode, long pressTime, boolean interactive) {
-        pressKey(keyCode, pressTime, interactive, false /* defaultDisplayOn */);
+    private long pressKey(int keyCode, long pressTime, boolean interactive) {
+        return pressKey(keyCode, pressTime, interactive,
+                false /* defaultDisplayOn */, SystemClock.uptimeMillis());
     }
 
-    private void pressKey(
-            int keyCode, long pressTime, boolean interactive, boolean defaultDisplayOn) {
+    private long pressTimedKey(int keyCode, long eventTime, long pressTime) {
+        return pressKey(keyCode, pressTime, true /* interactive */,
+                false /* defaultDisplayOn */, eventTime);
+    }
+
+    private long pressKey(
+            int keyCode, long pressTime, boolean interactive,
+            boolean defaultDisplayOn, long eventTime) {
         long eventTime = SystemClock.uptimeMillis();
         final KeyEvent keyDown =
                 new KeyEvent(
@@ -237,12 +259,15 @@ public class SingleKeyGestureTests {
                         0 /* metaState */);
 
         mDetector.interceptKey(keyUp, interactive, defaultDisplayOn);
+        return eventTime;
     }
 
     @Test
     public void testShortPress() throws InterruptedException {
-        pressKey(KEYCODE_POWER, 0 /* pressTime */);
+        long firstDown = pressKey(KEYCODE_POWER, 0 /* pressTime */);
         assertTrue(mShortPressed.await(mWaitTimeout, TimeUnit.MILLISECONDS));
+        verifyPowerShortTapCount(1);
+        verifyPowerTapIntervalMetrics(new int[]{(int) firstDown});
     }
 
     @Test
@@ -253,25 +278,63 @@ public class SingleKeyGestureTests {
 
     @Test
     public void testVeryLongPress() throws InterruptedException {
-        pressKey(KEYCODE_POWER, mVeryLongPressTime);
+        long firstDown =  pressKey(KEYCODE_POWER, mVeryLongPressTime);
         assertTrue(mVeryLongPressed.await(mWaitTimeout, TimeUnit.MILLISECONDS));
     }
 
     @Test
-    public void testMultiPress() throws InterruptedException {
+    public void testDoubleMultiPress() throws InterruptedException {
         // Double presses.
         mExpectedMultiPressCount = 2;
-        pressKey(KEYCODE_POWER, 0 /* pressTime */);
-        pressKey(KEYCODE_POWER, 0 /* pressTime */);
+        long firstDown = pressKey(KEYCODE_POWER, 0 /* pressTime */);
+        long secondDown = pressKey(KEYCODE_POWER, 0 /* pressTime */);
         assertTrue(mMultiPressed.await(mWaitTimeout, TimeUnit.MILLISECONDS));
+        verifyPowerShortTapCount(2);
 
-        // Triple presses.
+        verifyPowerTapIntervalMetrics(new int[]{(int) firstDown,
+                (int) secondDown - (int) firstDown});
+    }
+
+    @Test
+    public void testTripleMultiPress() throws InterruptedException {
         mExpectedMultiPressCount = 3;
         mMultiPressed = new CountDownLatch(1);
-        pressKey(KEYCODE_POWER, 0 /* pressTime */);
-        pressKey(KEYCODE_POWER, 0 /* pressTime */);
-        pressKey(KEYCODE_POWER, 0 /* pressTime */);
+        long firstDown = pressKey(KEYCODE_POWER, 0 /* pressTime */);
+        long secondDown = pressKey(KEYCODE_POWER, 0 /* pressTime */);
+        long thirdDown = pressKey(KEYCODE_POWER, 0 /* pressTime */);
         assertTrue(mMultiPressed.await(mWaitTimeout, TimeUnit.MILLISECONDS));
+
+        verifyPowerShortTapCount(3);
+        verifyPowerTapIntervalMetrics(new int[]{(int) firstDown,
+                (int) secondDown - (int) firstDown, (int) thirdDown - (int) secondDown});
+    }
+
+    @Test
+    public void testTwoPressLogs() throws InterruptedException {
+        // Two single presses.
+        mExpectedMultiPressCount = 2;
+        long eventTime = INITIAL_EVENT_TIME_MILLIS;
+        long firstDown = pressTimedKey(KEYCODE_POWER, eventTime, 0 /* pressTime */);
+        assertTrue(mShortPressed.await(mWaitTimeout, TimeUnit.MILLISECONDS));
+
+        eventTime += POWER_SHORT_TAP_SEQUENCE_MAX_INTERVAL_MS;
+        long secondDown = pressTimedKey(KEYCODE_POWER, eventTime, 0 /* pressTime */);
+        assertTrue(mShortPressed.await(mWaitTimeout, TimeUnit.MILLISECONDS));
+
+        // Metrics
+        final ArgumentCaptor<Integer> intervalCaptor = ArgumentCaptor.forClass(Integer.class);
+        verify(mMetricsLogger, times(2)).histogram(
+                eq("power_double_tap_interval"), intervalCaptor.capture());
+        List<Integer> intervals = intervalCaptor.getAllValues();
+        assertEquals((int) firstDown, intervals.get(0).intValue());
+        assertEquals((int) secondDown - firstDown, intervals.get(1).intValue());
+
+        final ArgumentCaptor<Integer> tapCountCaptor = ArgumentCaptor.forClass(Integer.class);
+        verify(mMetricsLogger, times(2)).histogram(
+                eq("power_consecutive_short_tap_count"), tapCountCaptor.capture());
+        List<Integer> tapCounts = tapCountCaptor.getAllValues();
+        assertEquals(1, tapCounts.get(0).intValue());
+        assertEquals(1, tapCounts.get(1).intValue());
     }
 
     @Test
@@ -423,4 +486,27 @@ public class SingleKeyGestureTests {
         assertEquals(mVeryLongPressed.getCount(), 1);
         assertEquals(mShortPressed.getCount(), 1);
     }
+
+    // General Power Metrics Related
+    void verifyPowerTapIntervalMetrics(int[] actualIntervals) {
+        final ArgumentCaptor<Integer> intervalCaptor = ArgumentCaptor.forClass(Integer.class);
+        verify(mMetricsLogger, times(actualIntervals.length)).histogram(
+                eq("power_double_tap_interval"), intervalCaptor.capture());
+        List<Integer> intervals = intervalCaptor.getAllValues();
+        assertEquals(actualIntervals.length, intervals.size());
+        for (int i = 0; i < intervals.size(); i++) {
+            assertEquals(actualIntervals[i], intervals.get(i).intValue());
+        }
+    }
+
+    void verifyPowerShortTapCount(int number) {
+        final ArgumentCaptor<Integer> tapCountCaptor = ArgumentCaptor.forClass(Integer.class);
+        verify(mMetricsLogger, times(number)).histogram(
+                eq("power_consecutive_short_tap_count"), tapCountCaptor.capture());
+        List<Integer> tapCounts = tapCountCaptor.getAllValues();
+        for (int i = 0; i < number; i++) {
+            assertEquals(i + 1, tapCounts.get(i).intValue());
+        }
+    }
+
 }

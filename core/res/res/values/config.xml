@@ -1230,6 +1230,9 @@
             0 - Nothing
             1 - Toggle theater mode setting
             2 - Brightness boost
+            3 - Unavailable 
+            4 - Launch Accessibility Service Shortcut if available
+            5 and 6 - Unavailable 
     -->
     <integer name="config_triplePressOnPowerBehavior">0</integer>
 

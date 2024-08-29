@@ -36,7 +36,6 @@ import static com.android.dx.mockito.inline.extended.ExtendedMockito.mockitoSess
 import static com.android.dx.mockito.inline.extended.ExtendedMockito.never;
 import static com.android.dx.mockito.inline.extended.ExtendedMockito.spy;
 import static com.android.dx.mockito.inline.extended.ExtendedMockito.spyOn;
-import static com.android.dx.mockito.inline.extended.ExtendedMockito.times;
 import static com.android.dx.mockito.inline.extended.ExtendedMockito.verify;
 import static com.android.server.policy.PhoneWindowManager.LONG_PRESS_POWER_ASSISTANT;
 import static com.android.server.policy.PhoneWindowManager.LONG_PRESS_POWER_GLOBAL_ACTIONS;
@@ -54,12 +53,14 @@ import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mockingDetails;
 import static org.mockito.Mockito.timeout;
 import static org.mockito.Mockito.withSettings;
+import static org.mockito.Mockito.when;
 
 import android.app.ActivityManagerInternal;
 import android.app.AppOpsManager;
 import android.app.IActivityManager;
 import android.app.NotificationManager;
 import android.app.SearchManager;
+import android.app.StatusBarManager;
 import android.app.role.RoleManager;
 import android.content.ComponentName;
 import android.content.Context;
@@ -93,6 +94,9 @@ import android.view.autofill.AutofillManagerInternal;
 
 import com.android.dx.mockito.inline.extended.StaticMockitoSession;
 import com.android.internal.accessibility.AccessibilityShortcutController;
+import com.android.internal.logging.MetricsLogger;
+import com.android.internal.logging.UiEventLogger;
+import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.internal.policy.KeyInterceptionInfo;
 import com.android.internal.util.FrameworkStatsLog;
 import com.android.server.GestureLauncherService;
@@ -124,6 +128,8 @@ import org.mockito.quality.Strictness;
 import java.util.function.Supplier;
 
 class TestPhoneWindowManager {
+    private static final long POWER_KEY_DELAY_MILLIS =
+            SingleKeyGestureDetector.MULTI_PRESS_TIMEOUT + 100;
     private static final long TEST_SINGLE_KEY_DELAY_MILLIS
             = SingleKeyGestureDetector.MULTI_PRESS_TIMEOUT + 1000L * HW_TIMEOUT_MULTIPLIER;
     private static final String TEST_BROWSER_ROLE_PACKAGE_NAME = "com.browser";
@@ -157,6 +163,8 @@ class TestPhoneWindowManager {
     @Mock private SearchManager mSearchManager;
     @Mock private RoleManager mRoleManager;
     @Mock private AccessibilityManager mAccessibilityManager;
+    @Mock private MetricsLogger mMetricsLogger;
+    @Mock private UiEventLogger mUiEventLogger;
 
     @Mock private Display mDisplay;
     @Mock private DisplayRotation mDisplayRotation;
@@ -271,6 +279,7 @@ class TestPhoneWindowManager {
         mMockitoSession = mockitoSession()
                 .mockStatic(LocalServices.class, spyStubOnly)
                 .mockStatic(FrameworkStatsLog.class)
+                .mockStatic(GestureLauncherService.class)
                 .strictness(Strictness.LENIENT)
                 .startMocking();
 
@@ -298,6 +307,9 @@ class TestPhoneWindowManager {
         doReturn(null).when(() -> LocalServices.getService(eq(AutofillManagerInternal.class)));
         LocalServices.removeServiceForTest(InputMethodManagerInternal.class);
         LocalServices.addService(InputMethodManagerInternal.class, mInputMethodManagerInternal);
+
+        when(mGestureLauncherService.getMetricsLogger()).thenReturn(mMetricsLogger);
+        when(mGestureLauncherService.getUiEventLogger()).thenReturn(mUiEventLogger);
 
         doReturn(mAppOpsManager).when(mContext).getSystemService(eq(AppOpsManager.class));
         doReturn(mDisplayManager).when(mContext).getSystemService(eq(DisplayManager.class));
@@ -668,17 +680,18 @@ class TestPhoneWindowManager {
 
     void assertDreamRequest() {
         mTestLooper.dispatchAll();
-        verify(mDreamManagerInternal).requestDream();
+        verify(mDreamManagerInternal, timeout(POWER_KEY_DELAY_MILLIS)).requestDream();
     }
 
     void assertPowerSleep() {
         mTestLooper.dispatchAll();
-        verify(mPowerManager).goToSleep(anyLong(), anyInt(), anyInt());
+        verify(mPowerManager, timeout(POWER_KEY_DELAY_MILLIS))
+                .goToSleep(anyLong(), anyInt(), anyInt());
     }
 
     void assertPowerWakeUp() {
         mTestLooper.dispatchAll();
-        verify(mWindowWakeUpPolicy)
+        verify(mWindowWakeUpPolicy, timeout(POWER_KEY_DELAY_MILLIS))
                 .wakeUpFromKey(anyLong(), eq(KeyEvent.KEYCODE_POWER), anyBoolean());
     }
 
@@ -687,11 +700,96 @@ class TestPhoneWindowManager {
         verify(mPowerManager, never()).goToSleep(anyLong(), anyInt(), anyInt());
     }
 
+    void verifyNoPowerPress() {
+        verify(mPhoneWindowManager, after(POWER_KEY_DELAY_MILLIS).never())
+                .powerPress(anyLong(), anyInt(), anyBoolean());
+    }
+
+    void verifyNoLongPress() {
+        verify(mPhoneWindowManager, after(POWER_KEY_DELAY_MILLIS).never())
+                .powerLongPress(anyLong());
+    }
+
     void assertCameraLaunch() {
         mTestLooper.dispatchAll();
-        // GestureLauncherService should receive interceptPowerKeyDown twice.
-        verify(mGestureLauncherService, times(2))
-                .interceptPowerKeyDown(any(), anyBoolean(), any());
+        verify(mPhoneWindowManager, timeout(POWER_KEY_DELAY_MILLIS))
+                .powerMultiPressAction(anyLong(), anyBoolean(),
+                eq(PhoneWindowManager.MULTI_PRESS_POWER_TOGGLE_CAMERA));
+        verify(mPhoneWindowManager, timeout(POWER_KEY_DELAY_MILLIS))
+                .launchCameraOnMultiPressPower(anyLong());
+    }
+
+    void assertCameraNoLaunch() {
+        waitForIdle();
+        verify(mPhoneWindowManager, after(POWER_KEY_DELAY_MILLIS).never())
+                .powerMultiPressAction(anyLong(), anyBoolean(),
+                eq(PhoneWindowManager.MULTI_PRESS_POWER_TOGGLE_CAMERA));
+        verify(mPhoneWindowManager, after(POWER_KEY_DELAY_MILLIS).never())
+                .launchCameraOnMultiPressPower(anyLong());
+    }
+
+    void enableCameraGesture(boolean enabled) {
+        when(mGestureLauncherService.getCameraDoubleTapPowerEnabled()).thenReturn(enabled);
+    }
+
+    void cameraLaunched(boolean launched) {
+        when(mGestureLauncherService.handleCameraGesture(
+                eq(false), eq(StatusBarManager.CAMERA_LAUNCH_SOURCE_POWER_DOUBLE_TAP)))
+                .thenReturn(launched);
+    }
+
+    void assertCameraLaunchedMetrics() {
+        verify(mMetricsLogger, timeout(POWER_KEY_DELAY_MILLIS))
+                .action(eq(MetricsEvent.ACTION_DOUBLE_TAP_POWER_CAMERA_GESTURE), anyInt());
+    }
+
+    void assertEmergencyLaunch() {
+        waitForIdle();
+        verify(mPhoneWindowManager, timeout(POWER_KEY_DELAY_MILLIS))
+                .powerPress(anyLong(), eq(5), anyBoolean());
+        verify(mPhoneWindowManager, timeout(POWER_KEY_DELAY_MILLIS))
+                .powerMultiPressAction(anyLong(), anyBoolean(),
+                eq(PhoneWindowManager.MULTI_PRESS_POWER_TOGGLE_EMERGENCY));
+        verify(mPhoneWindowManager, timeout(POWER_KEY_DELAY_MILLIS))
+                .launchEmergencyOnMultiPressPower(anyLong());
+        verify(mGestureLauncherService, timeout(POWER_KEY_DELAY_MILLIS))
+                .updateLastEmergencyGestureTriggered(anyLong());
+
+        verify(mUiEventLogger, timeout(POWER_KEY_DELAY_MILLIS)).log(
+                eq(GestureLauncherService.GestureLauncherEvent.GESTURE_EMERGENCY_TAP_POWER));
+        verify(mMetricsLogger, timeout(POWER_KEY_DELAY_MILLIS)).histogram(
+                eq("emergency_gesture_spent_time"), anyInt());
+    }
+
+    void assertNoEmergencyLaunch() {
+        waitForIdle();
+        verify(mPhoneWindowManager, after(POWER_KEY_DELAY_MILLIS).never())
+                .powerMultiPressAction(anyLong(), anyBoolean(),
+                eq(PhoneWindowManager.MULTI_PRESS_POWER_TOGGLE_EMERGENCY));
+        verify(mPhoneWindowManager, after(POWER_KEY_DELAY_MILLIS).never())
+                .launchEmergencyOnMultiPressPower(anyLong());
+        verify(mGestureLauncherService, after(POWER_KEY_DELAY_MILLIS).never())
+                .updateLastEmergencyGestureTriggered(anyLong());
+
+        verify(mUiEventLogger, after(POWER_KEY_DELAY_MILLIS).never()).log(
+                eq(GestureLauncherService.GestureLauncherEvent.GESTURE_EMERGENCY_TAP_POWER));
+        verify(mMetricsLogger, after(POWER_KEY_DELAY_MILLIS).never()).histogram(
+                eq("emergency_gesture_spent_time"), anyInt());
+    }
+
+    void enableEmergencyGesture(boolean enabled) {
+        when(mGestureLauncherService.getEmergencyGestureEnabled()).thenReturn(enabled);
+        doReturn(enabled).when(() ->
+                GestureLauncherService.isEmergencyGestureSettingEnabled(any(), anyInt()));
+    }
+
+    void emergencyLaunched(boolean launched) {
+        when(mGestureLauncherService.handleEmergencyGesture())
+                .thenReturn(launched);
+    }
+
+    void setEmergencyCooldown(boolean enabled) {
+        when(mGestureLauncherService.checkEmergencyCooldown(any())).thenReturn(enabled);
     }
 
     void assertSearchManagerLaunchAssist() {
