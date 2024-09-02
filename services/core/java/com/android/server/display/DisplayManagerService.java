@@ -365,7 +365,10 @@ public final class DisplayManagerService extends SystemService {
                     if (stateChanged) {
                         final int size = mDisplayStates.size();
                         for (int i = 0; i < size; i++) {
-                            final int displayState = i == index ? state : mDisplayStates.valueAt(i);
+                            int displayState = i == index ? state : mDisplayStates.valueAt(i);
+                            if(displayState == Display.STATE_UNKNOWN){
+                                displayState = state;
+                            }
                             if (displayState != Display.STATE_OFF) {
                                 allOff = false;
                             }
