@@ -33,6 +33,23 @@
       "message": "I think delaying the notification to audio HAL to disconnect Bluetooth devices is to prevent music leakage, but this operation may cause the device to select the speaker, which in turn leads to sound leakage. Therefore, I suggest removing this operation.",
       "revId": "dc08dd8b288fc70a06871a1801dc150bac82c805",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da48d065_fde731e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2024-09-06T12:39:52Z",
+      "side": 1,
+      "message": "suspending a2dp and LE as son as they become unavailable avoids problems with the audioHAL using the Bluetooth backend although  it has already been made unavailable by the BT stack",
+      "revId": "dc08dd8b288fc70a06871a1801dc150bac82c805",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
