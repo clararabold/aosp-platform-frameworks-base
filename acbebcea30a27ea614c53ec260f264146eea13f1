@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e478bf52_ad409ad1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1749723
+      },
+      "writtenOn": "2024-09-10T08:16:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "657d331f_33d60c2b",
+      "range": {
+        "startLine": 7,
+        "startChar": 41,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "acbebcea30a27ea614c53ec260f264146eea13f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62528e46_960868f5",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-10T04:05:58Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Check Contents: Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nLines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.",
+      "range": {
+        "startLine": 1135,
+        "startChar": 0,
+        "endLine": 1135,
+        "endChar": 121
+      },
+      "revId": "acbebcea30a27ea614c53ec260f264146eea13f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d408e4b9_94f7d337",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1749723
+      },
+      "writtenOn": "2024-09-10T08:16:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62528e46_960868f5",
       "range": {
         "startLine": 1135,
         "startChar": 0,
@@ -88,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a15087_afb0166a",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1749723
+      },
+      "writtenOn": "2024-09-10T08:16:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6397f104_c89c6487",
+      "range": {
+        "startLine": 1140,
+        "startChar": 21,
+        "endLine": 1140,
+        "endChar": 35
+      },
+      "revId": "acbebcea30a27ea614c53ec260f264146eea13f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b77de74_f1427330",
@@ -101,6 +173,30 @@
       "writtenOn": "2024-09-10T04:05:58Z",
       "side": 1,
       "message": "If the hdmi arc attributes is cached, when changing surround mode, how can the reported device capabilities be updated correctly. The reason of asking is that some of the device capabilities is reported via AudioDescriptor. Are those not affected?",
+      "range": {
+        "startLine": 1998,
+        "startChar": 16,
+        "endLine": 1998,
+        "endChar": 34
+      },
+      "revId": "acbebcea30a27ea614c53ec260f264146eea13f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6875d5f5_f7b95034",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1998,
+      "author": {
+        "id": 1749723
+      },
+      "writtenOn": "2024-09-10T08:16:28Z",
+      "side": 1,
+      "message": "Hi jiabin:\nWhen connecting to arc/earc, the AudioDescriptor information is saved in mHdmiArcAttributes. When toggling, mHdmiArcAttributes is used to connect. It is not used when actually connecting to arc. I think there is no problem with this, right?",
+      "parentUuid": "2b77de74_f1427330",
       "range": {
         "startLine": 1998,
         "startChar": 16,
