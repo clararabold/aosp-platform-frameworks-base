@@ -1,0 +1,114 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "657d331f_33d60c2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1102563
+      },
+      "writtenOn": "2024-09-10T04:05:58Z",
+      "side": 1,
+      "message": "surround",
+      "range": {
+        "startLine": 7,
+        "startChar": 41,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "acbebcea30a27ea614c53ec260f264146eea13f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62528e46_960868f5",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1102563
+      },
+      "writtenOn": "2024-09-10T04:05:58Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nLines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.",
+      "range": {
+        "startLine": 1135,
+        "startChar": 0,
+        "endLine": 1135,
+        "endChar": 121
+      },
+      "revId": "acbebcea30a27ea614c53ec260f264146eea13f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6397f104_c89c6487",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1102563
+      },
+      "writtenOn": "2024-09-10T04:05:58Z",
+      "side": 1,
+      "message": "It looks like the `onToggleHdmiTx` and `onToggleHdmiArc` can be in same method.",
+      "range": {
+        "startLine": 1140,
+        "startChar": 21,
+        "endLine": 1140,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8c983909_32bd650a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+              "range": {
+                "startLine": 382,
+                "startChar": 0,
+                "endLine": 382,
+                "endChar": 0
+              },
+              "replacement": "    */\n   @Nullable\n    @VisibleForTesting(visibility \u003d PACKAGE)\n    public AdiDeviceState findBtDeviceStateForAddress(String address, int deviceType) {\n        Set\u003cInteger\u003e deviceSet;\n        if (isBluetoothA2dpOutDevice(deviceType)) {\n            deviceSet \u003d DEVICE_OUT_ALL_A2DP_SET;\n        } else if (isBluetoothLeOutDevice(deviceType)) {\n            deviceSet \u003d DEVICE_OUT_ALL_BLE_SET;\n        } else if (isBluetoothScoOutDevice(deviceType)) {\n            deviceSet \u003d DEVICE_OUT_ALL_SCO_SET;\n        } else if (deviceType \u003d\u003d DEVICE_OUT_HEARING_AID) {\n            deviceSet \u003d new HashSet\u003c\u003e();\n            deviceSet.add(DEVICE_OUT_HEARING_AID);\n        } else {\n            return null;\n        }\n        synchronized (mDeviceInventoryLock) {\n            for (Integer internalType : deviceSet) {\n                AdiDeviceState deviceState \u003d mDeviceInventory.get(\n                        new Pair\u003c\u003e(internalType, address));\n                if (deviceState !\u003d null) {\n                    return deviceState;\n                }\n            }\n        }\n        return null;\n    }\n\n    /**\n     * Finds the device state that matches the passed {@link AudioDeviceAttributes} and device\n     * type. Note: currently this method only returns a valid device for A2DP and BLE devices.\n     *\n     * @param ada attributes of device to match\n     * @param canonicalDeviceType external device type to match\n     * @return the found {@link AdiDeviceState} matching a cached A2DP or BLE device or\n     *         {@code null} otherwise.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "acbebcea30a27ea614c53ec260f264146eea13f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b77de74_f1427330",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1998,
+      "author": {
+        "id": 1102563
+      },
+      "writtenOn": "2024-09-10T04:05:58Z",
+      "side": 1,
+      "message": "If the hdmi arc attributes is cached, when changing surround mode, how can the reported device capabilities be updated correctly. The reason of asking is that some of the device capabilities is reported via AudioDescriptor. Are those not affected?",
+      "range": {
+        "startLine": 1998,
+        "startChar": 16,
+        "endLine": 1998,
+        "endChar": 34
+      },
+      "revId": "acbebcea30a27ea614c53ec260f264146eea13f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
