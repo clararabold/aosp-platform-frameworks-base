@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab6e7fa9_e7f7e23b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040213
+      },
+      "writtenOn": "2024-09-14T02:24:37Z",
+      "side": 1,
+      "message": "Clean cherry-pick from internal ag/28239764.",
+      "revId": "55a95706f4f94b0b6e410bade795aa9bf18b465c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
