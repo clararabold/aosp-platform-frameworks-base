@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c93ea778_cce8a14f",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2024-09-18T09:16:42Z",
+      "side": 1,
+      "message": "I think it is better to loop first on mConnectedDevices, then if the internal device type matches one of the 3 types, we create an AudioDeviceAttributes from the type address and name and disconnect, reconnect it",
+      "range": {
+        "startLine": 1183,
+        "startChar": 0,
+        "endLine": 1183,
+        "endChar": 54
+      },
+      "revId": "2974ecdbe99103fd629c6dc379010de8c0bc1316",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef5bf0b3_acd0bee6",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2038,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2024-09-18T09:16:42Z",
+      "side": 1,
+      "message": "Which information in the AudioDeviceAttributes provided here is not currently stored in the corresponding DeviceInfo in mConnectedDevices?\nIf something is missing I prefer to add it in the DeviceInfo struct than using a separate member for this",
+      "range": {
+        "startLine": 2038,
+        "startChar": 0,
+        "endLine": 2038,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "99e6affc_0723415b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+              "range": {
+                "startLine": 2039,
+                "startChar": 0,
+                "endLine": 2039,
+                "endChar": 0
+              },
+              "replacement": "                // HDMI ARC is a virtual device, we need to update the device name\n                // to the name of the HDMI port\n                mConnectedDevices.get(key).mDeviceName \u003d attributes.getName();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2974ecdbe99103fd629c6dc379010de8c0bc1316",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
