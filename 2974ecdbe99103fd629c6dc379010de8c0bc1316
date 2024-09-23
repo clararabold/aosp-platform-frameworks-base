@@ -111,6 +111,30 @@
       },
       "revId": "2974ecdbe99103fd629c6dc379010de8c0bc1316",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3102825d_6413adbb",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2038,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2024-09-23T12:25:04Z",
+      "side": 1,
+      "message": "Why not add the AudioDescriptors in the DeviceInfo?",
+      "parentUuid": "f65a7344_05d87be4",
+      "range": {
+        "startLine": 2038,
+        "startChar": 0,
+        "endLine": 2038,
+        "endChar": 48
+      },
+      "revId": "2974ecdbe99103fd629c6dc379010de8c0bc1316",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
