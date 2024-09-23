@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3378e39b_f1863ed1",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1749723
+      },
+      "writtenOn": "2024-09-23T10:41:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c93ea778_cce8a14f",
+      "range": {
+        "startLine": 1183,
+        "startChar": 0,
+        "endLine": 1183,
+        "endChar": 54
+      },
+      "revId": "2974ecdbe99103fd629c6dc379010de8c0bc1316",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef5bf0b3_acd0bee6",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "2974ecdbe99103fd629c6dc379010de8c0bc1316",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f65a7344_05d87be4",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2038,
+      "author": {
+        "id": 1749723
+      },
+      "writtenOn": "2024-09-23T10:41:55Z",
+      "side": 1,
+      "message": "mConnectedDevices(DeviceInfo) does not save AudioDescriptor information. I think it is not appropriate to directly use DeviceInfo to construct AudioDeviceAttributes instances. This will cause the SAD information of ARC to be lost.\neg :\nhttps://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceTv.java;l\u003d923?q\u003dnotifyArcStatusToAudioService\u0026ss\u003dandroid",
+      "parentUuid": "ef5bf0b3_acd0bee6",
+      "range": {
+        "startLine": 2038,
+        "startChar": 0,
+        "endLine": 2038,
+        "endChar": 48
+      },
       "revId": "2974ecdbe99103fd629c6dc379010de8c0bc1316",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
