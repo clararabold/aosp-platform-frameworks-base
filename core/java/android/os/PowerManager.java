@@ -454,6 +454,9 @@ public final class PowerManager {
      * Go to sleep reason code: Going to sleep due to the lid switch being closed.
      * @hide
      */
+    @FlaggedApi(android.os.Flags.FLAG_GET_LAST_SLEEP_REASON_API)
+    @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
+    @TestApi
     public static final int GO_TO_SLEEP_REASON_LID_SWITCH = 3;
 
     /**
@@ -3008,6 +3011,9 @@ public final class PowerManager {
      *
      * @hide
      */
+    @FlaggedApi(android.os.Flags.FLAG_GET_LAST_SLEEP_REASON_API)
+    @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
+    @TestApi
     @GoToSleepReason
     public int getLastSleepReason() {
         try {
@@ -3026,9 +3032,6 @@ public final class PowerManager {
      * This method should only be used in very rare circumstances where the device is intended
      * to appear as completely off to the user and they have a well understood, reliable way of
      * re-enabling it.
-     * </p><p>
-     * Requires the {@link android.Manifest.permission#DEVICE_POWER} permission.
-     * </p>
      *
      * @return true on success, false otherwise.
      * @hide
