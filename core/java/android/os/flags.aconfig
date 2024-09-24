@@ -219,6 +219,14 @@ flag {
 }
 
 flag {
+    name: "get_last_sleep_reason_api"
+    is_exported: true
+    namespace: "backstage_power"
+    description: "Get last sleep reason."
+    bug: "327644045"
+}
+
+flag {
      name: "mainline_vcn_platform_api"
      namespace: "vcn"
      description: "Expose platform APIs to mainline VCN"
