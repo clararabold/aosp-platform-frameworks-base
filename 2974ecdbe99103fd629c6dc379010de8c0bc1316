@@ -135,6 +135,30 @@
       },
       "revId": "2974ecdbe99103fd629c6dc379010de8c0bc1316",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf64db03_64f21902",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2038,
+      "author": {
+        "id": 1749723
+      },
+      "writtenOn": "2024-09-25T09:45:39Z",
+      "side": 1,
+      "message": "I have added two member variables(mAudioProfiles,mAudioDescriptors), please review again, thank you",
+      "parentUuid": "3102825d_6413adbb",
+      "range": {
+        "startLine": 2038,
+        "startChar": 0,
+        "endLine": 2038,
+        "endChar": 48
+      },
+      "revId": "2974ecdbe99103fd629c6dc379010de8c0bc1316",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
