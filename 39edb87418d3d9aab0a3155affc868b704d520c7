@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e84e2831_d04c5b53",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 10599,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2024-09-25T20:09:49Z",
+      "side": 1,
+      "message": "Should this be a Set\u003c\u003e?",
+      "range": {
+        "startLine": 10599,
+        "startChar": 11,
+        "endLine": 10599,
+        "endChar": 15
+      },
+      "revId": "39edb87418d3d9aab0a3155affc868b704d520c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
