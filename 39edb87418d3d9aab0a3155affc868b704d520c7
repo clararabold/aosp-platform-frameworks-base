@@ -22,6 +22,30 @@
       },
       "revId": "39edb87418d3d9aab0a3155affc868b704d520c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab9dba4_ed409124",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 10599,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-09-25T21:37:27Z",
+      "side": 1,
+      "message": "My only concern is consistency since other methods return List. @breadley What\u0027s your thoughts?",
+      "parentUuid": "e84e2831_d04c5b53",
+      "range": {
+        "startLine": 10599,
+        "startChar": 11,
+        "endLine": 10599,
+        "endChar": 15
+      },
+      "revId": "39edb87418d3d9aab0a3155affc868b704d520c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
