@@ -46,6 +46,30 @@
       },
       "revId": "39edb87418d3d9aab0a3155affc868b704d520c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf16edf3_941b82e6",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 10599,
+      "author": {
+        "id": 1098053
+      },
+      "writtenOn": "2024-09-26T20:27:53Z",
+      "side": 1,
+      "message": "A set would be more correct semantically, since we do not care about ordering nor do we want duplicates (go/android-api-guidelines#type-semantics)",
+      "parentUuid": "bab9dba4_ed409124",
+      "range": {
+        "startLine": 10599,
+        "startChar": 11,
+        "endLine": 10599,
+        "endChar": 15
+      },
+      "revId": "39edb87418d3d9aab0a3155affc868b704d520c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
