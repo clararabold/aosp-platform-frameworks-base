@@ -70,6 +70,30 @@
       },
       "revId": "39edb87418d3d9aab0a3155affc868b704d520c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7259932e_29bc1341",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 10599,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-09-26T22:17:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf16edf3_941b82e6",
+      "range": {
+        "startLine": 10599,
+        "startChar": 11,
+        "endLine": 10599,
+        "endChar": 15
+      },
+      "revId": "39edb87418d3d9aab0a3155affc868b704d520c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
