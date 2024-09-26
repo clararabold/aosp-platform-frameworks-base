@@ -1,0 +1,6 @@
+-keep,allowoptimization class com.android.internal.testproguard.TestSystemFeatures {
+    public static void test(...);
+}
+-whyareyounotinlining class com.android.internal.testproguard.RoSystemFeatures {
+    *** hasFeature(...);
+}

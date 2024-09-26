@@ -174,6 +174,8 @@ object SystemFeaturesGenerator {
         } else {
             addFeatureMethodsToClass(classBuilder, features.values)
             addMaybeFeatureMethodToClass(classBuilder, features.values)
+            addHasFeatureMethodToClass(classBuilder, features.values)
+            addSimpleHasFeatureMethodToClass(classBuilder, features.values)
             addGetFeaturesMethodToClass(classBuilder, features.values)
         }
 
@@ -317,6 +319,60 @@ object SystemFeaturesGenerator {
             methodBuilder.endControlFlow()
         }
         methodBuilder.addStatement("return null")
+        builder.addMethod(methodBuilder.build())
+    }
+
+    private fun addHasFeatureMethodToClass(
+        builder: TypeSpec.Builder,
+        features: Collection<FeatureInfo>,
+    ) {
+        val methodBuilder =
+            MethodSpec.methodBuilder("hasFeature")
+                .addModifiers(Modifier.PUBLIC, Modifier.STATIC)
+                .addJavadoc("@hide")
+                .returns(Boolean::class.java)
+                .addParameter(CONTEXT_CLASS, "context")
+                .addParameter(String::class.java, "featureName")
+
+        methodBuilder.beginControlFlow("switch (featureName)")
+        for (feature in features) {
+            // We only return non-null results for queries against readonly-defined features.
+            if (!feature.readonly) {
+                continue
+            }
+            methodBuilder.addCode("case \$T.\$N: ", PACKAGEMANAGER_CLASS, feature.name)
+            val featureEnabled = compareValues(feature.version, 0) >= 0
+            methodBuilder.addStatement("return $featureEnabled")
+        }
+        methodBuilder.addCode("default: ")
+        methodBuilder.addStatement("return hasFeatureFallback(context, featureName)")
+        methodBuilder.endControlFlow()
+        builder.addMethod(methodBuilder.build())
+    }
+
+    private fun addSimpleHasFeatureMethodToClass(
+        builder: TypeSpec.Builder,
+        features: Collection<FeatureInfo>,
+    ) {
+        val methodBuilder =
+            MethodSpec.methodBuilder("hasFeatureNoContext")
+                .addModifiers(Modifier.PUBLIC, Modifier.STATIC)
+                .addJavadoc("@hide")
+                .returns(Boolean::class.java)
+                .addParameter(String::class.java, "featureName")
+
+        methodBuilder.beginControlFlow("switch (featureName)")
+        for (feature in features) {
+            // We only return non-null results for queries against readonly-defined features.
+            if (!feature.readonly) {
+                continue
+            }
+            methodBuilder.addCode("case \$T.\$N: ", PACKAGEMANAGER_CLASS, feature.name)
+            val featureEnabled = compareValues(feature.version, 0) >= 0
+            methodBuilder.addStatement("return $featureEnabled")
+        }
+        methodBuilder.addStatement("default: return false")
+        methodBuilder.endControlFlow()
         builder.addMethod(methodBuilder.build())
     }
 
