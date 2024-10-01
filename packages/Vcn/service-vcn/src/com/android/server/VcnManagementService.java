@@ -84,6 +84,7 @@ import com.android.internal.annotations.GuardedBy;
 import com.android.internal.annotations.VisibleForTesting;
 import com.android.internal.annotations.VisibleForTesting.Visibility;
 import com.android.net.module.util.BinderUtils;
+import com.android.net.module.util.HandlerUtils;
 import com.android.net.module.util.LocationPermissionChecker;
 import com.android.net.module.util.PermissionUtils;
 import com.android.server.vcn.TelephonySubscriptionTracker;
@@ -428,6 +429,7 @@ public class VcnManagementService extends IVcnManagementService.Stub {
     }
 
     /** Notifies the VcnManagementService that external dependencies can be set up. */
+    @Override
     public void systemReady() {
         mNetworkProvider.register();
         mContext.getSystemService(ConnectivityManager.class)
@@ -742,8 +744,7 @@ public class VcnManagementService extends IVcnManagementService.Stub {
         final VcnCallbackImpl vcnCallback = new VcnCallbackImpl(subscriptionGroup);
 
         final VcnContext vcnContext =
-                mDeps.newVcnContext(
-                        mContext, mLooper, mNetworkProvider, config.isTestModeProfile());
+                mDeps.newVcnContext(mContext, mLooper, mNetworkProvider, config.isTestMode());
         final Vcn newInstance =
                 mDeps.newVcn(vcnContext, subscriptionGroup, config, mLastSnapshot, vcnCallback);
         mVcns.put(subscriptionGroup, newInstance);
@@ -1105,8 +1106,8 @@ public class VcnManagementService extends IVcnManagementService.Stub {
                         isVcnManagedNetwork = true;
                     }
 
-                    final Set<Integer> restrictedTransports = mDeps.getRestrictedTransports(
-                            subGrp, mLastSnapshot, vcnConfig);
+                    final Set<Integer> restrictedTransports =
+                            mDeps.getRestrictedTransports(subGrp, mLastSnapshot, vcnConfig);
                     for (int restrictedTransport : restrictedTransports) {
                         if (ncCopy.hasTransport(restrictedTransport)) {
                             if (restrictedTransport == TRANSPORT_CELLULAR
@@ -1123,7 +1124,8 @@ public class VcnManagementService extends IVcnManagementService.Stub {
                 }
             }
 
-            final NetworkCapabilities.Builder ncBuilder = new NetworkCapabilities.Builder(ncCopy);
+            final NetworkCapabilities.Builder ncBuilder =
+                    new NetworkCapabilities.Builder(ncCopy);
 
             if (isVcnManagedNetwork) {
                 ncBuilder.removeCapability(
@@ -1138,13 +1140,20 @@ public class VcnManagementService extends IVcnManagementService.Stub {
             }
 
             final NetworkCapabilities result = ncBuilder.build();
-            final VcnUnderlyingNetworkPolicy policy = new VcnUnderlyingNetworkPolicy(
-                    mTrackingNetworkCallback
-                            .requiresRestartForImmutableCapabilityChanges(result, linkProperties),
-                    result);
+            final VcnUnderlyingNetworkPolicy policy =
+                    new VcnUnderlyingNetworkPolicy(
+                            mTrackingNetworkCallback
+                                    .requiresRestartForImmutableCapabilityChanges(
+                                            result, linkProperties),
+                            result);
 
-            logVdbg("getUnderlyingNetworkPolicy() called for caps: " + networkCapabilities
-                        + "; and lp: " + linkProperties + "; result = " + policy);
+            logVdbg(
+                    "getUnderlyingNetworkPolicy() called for caps: "
+                            + networkCapabilities
+                            + "; and lp: "
+                            + linkProperties
+                            + "; result = "
+                            + policy);
             return policy;
         });
     }
@@ -1332,7 +1341,7 @@ public class VcnManagementService extends IVcnManagementService.Stub {
         final IndentingPrintWriter pw = new IndentingPrintWriter(writer, "| ");
 
         // Post to handler thread to prevent ConcurrentModificationExceptions, and avoid lock-hell.
-        mHandler.runWithScissors(() -> {
+        HandlerUtils.runWithScissorsForDump(mHandler, () -> {
             mNetworkProvider.dump(pw);
             pw.println();
 
@@ -1346,8 +1355,10 @@ public class VcnManagementService extends IVcnManagementService.Stub {
                 pw.println("mConfigs:");
                 pw.increaseIndent();
                 for (Entry<ParcelUuid, VcnConfig> entry : mConfigs.entrySet()) {
-                    pw.println(entry.getKey() + ": "
-                            + entry.getValue().getProvisioningPackageName());
+                    pw.println(
+                            entry.getKey()
+                                    + ": "
+                                    + entry.getValue().getProvisioningPackageName());
                 }
                 pw.decreaseIndent();
                 pw.println();
