@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "609b7b0d_c34c9a31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1891746
+      },
+      "writtenOn": "2024-10-04T16:25:11Z",
+      "side": 1,
+      "message": "I created a fix here: aosp/3294451",
+      "revId": "1de843b5fb5f0114b9e33291a252469bcb9540e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
