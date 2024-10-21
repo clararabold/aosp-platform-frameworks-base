@@ -157,11 +157,14 @@ android_ravenwood_test {
     static_libs: [
         "androidx.annotation_annotation",
         "androidx.test.rules",
-        "services.core",
+//        "services.core",
+        "services.core.ravenwood",
         "flag-junit",
+        // "testing",
     ],
     srcs: [
         "src/com/android/server/uri/**/*.java",
+        "src/com/android/server/compat/**/*.java",
     ],
     auto_gen_config: true,
 }

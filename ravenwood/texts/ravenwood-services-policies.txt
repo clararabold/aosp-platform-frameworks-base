@@ -1,1 +1,18 @@
 # Ravenwood "policy" file for services.core.
+
+class com.android.server.compat.CompatChange keepclass
+class com.android.server.compat.CompatConfig keepclass
+class com.android.server.compat.OverrideValidatorImpl keepclass
+class com.android.server.compat.PlatformCompat keepclass
+class com.android.server.compat.PlatformCompatNative keepclass
+class com.android.server.compat.config.Change keepclass
+class com.android.server.compat.config.Config keepclass
+class com.android.server.compat.config.XmlParser keepclass
+class com.android.server.compat.overrides.AppCompatOverridesParser keepclass
+class com.android.server.compat.overrides.AppCompatOverridesService keepclass
+class com.android.server.compat.overrides.ChangeOverrides keepclass
+class com.android.server.compat.overrides.OverrideValue keepclass
+class com.android.server.compat.overrides.Overrides keepclass
+class com.android.server.compat.overrides.RawOverrideValue keepclass
+class com.android.server.compat.overrides.XmlParser keepclass
+class com.android.server.compat.overrides.XmlWriter keepclass

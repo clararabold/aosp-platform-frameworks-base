@@ -359,3 +359,5 @@ com.android.server.SystemService
 com.android.server.SystemServiceManager
 
 com.android.server.utils.TimingsTraceAndSlog
+
+com.android.server.compat.*

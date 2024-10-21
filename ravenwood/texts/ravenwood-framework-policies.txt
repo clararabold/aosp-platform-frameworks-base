@@ -61,3 +61,29 @@ class android.text.ClipboardManager keep
 # Just enough to allow ResourcesManager to run
 class android.hardware.display.DisplayManagerGlobal keep
     method getInstance ()Landroid/hardware/display/DisplayManagerGlobal; ignore
+
+class android.app.compat.ChangeIdStateCache keepclass
+class android.app.compat.ChangeIdStateQuery keepclass
+class android.app.compat.CompatChanges keepclass
+class android.app.compat.PackageOverride keepclass
+class com.android.internal.compat.AndroidBuildClassifier keepclass
+class com.android.internal.compat.ChangeReporter keepclass
+class com.android.internal.compat.CompatibilityChangeConfig keepclass
+class com.android.internal.compat.CompatibilityChangeInfo keepclass
+class com.android.internal.compat.CompatibilityOverrideConfig keepclass
+class com.android.internal.compat.CompatibilityOverridesByPackageConfig keepclass
+class com.android.internal.compat.CompatibilityOverridesToRemoveByPackageConfig keepclass
+class com.android.internal.compat.CompatibilityOverridesToRemoveConfig keepclass
+class com.android.internal.compat.IOverrideValidator keepclass
+class com.android.internal.compat.IPlatformCompat keepclass
+class com.android.internal.compat.IPlatformCompatNative keepclass
+class com.android.internal.compat.OverrideAllowedState keepclass
+
+class android.app.AppCompatCallbacks keepclass
+
+class android.app.PropertyInvalidatedCache keepclass
+class android.os.IpcDataCache keepclass
+
+class com.android.internal.util.FrameworkStatsLog keepclass
+
+class android.content.pm.PackageManager$NameNotFoundException keepclass

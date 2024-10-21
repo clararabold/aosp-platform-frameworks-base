@@ -16,8 +16,12 @@
 
 package android.platform.test.ravenwood;
 
+import android.app.AppCompatCallbacks;
 import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
 import android.hardware.SerialManager;
+import android.os.ServiceManager;
 import android.os.SystemClock;
 import android.ravenwood.example.BlueManager;
 import android.ravenwood.example.RedManager;
@@ -27,6 +31,8 @@ import android.util.ArraySet;
 import com.android.server.LocalServices;
 import com.android.server.SystemService;
 import com.android.server.SystemServiceManager;
+import com.android.server.compat.PlatformCompat;
+import com.android.server.compat.PlatformCompatNative;
 import com.android.server.utils.TimingsTraceAndSlog;
 
 import java.util.List;
@@ -65,6 +71,9 @@ public class RavenwoodSystemServer {
     private static SystemServiceManager sServiceManager;
 
     public static void init(RavenwoodConfig config) {
+        // Always start PlatformCompat, regardless of the requested services.
+        startPlatformCompat(config, config.mState.mSystemServerContext);
+
         // Avoid overhead if no services required
         if (config.mServicesRequired.isEmpty()) return;
 
@@ -82,6 +91,36 @@ public class RavenwoodSystemServer {
         // TODO: expand to include additional boot phases when relevant
         sServiceManager.startBootPhase(sTimings, SystemService.PHASE_SYSTEM_SERVICES_READY);
         sServiceManager.startBootPhase(sTimings, SystemService.PHASE_BOOT_COMPLETED);
+    }
+
+    private static void startPlatformCompat(RavenwoodConfig config, Context context) {
+        // Copied from SystemServer.java. TODO: Reuse the real code.
+        PlatformCompat platformCompat = new PlatformCompat(context);
+        ServiceManager.addService(Context.PLATFORM_COMPAT_SERVICE, platformCompat);
+
+// TODO: Do we need it?
+        ServiceManager.addService(Context.PLATFORM_COMPAT_NATIVE_SERVICE,
+                new PlatformCompatNative(platformCompat));
+
+// TODO: Move this part to client process initialization.
+
+// From ProcessList
+//        app.setDisabledCompatChanges(null);
+//        app.setLoggableCompatChanges(null);
+//        if (mPlatformCompat != null) {-
+//            app.setDisabledCompatChanges(mPlatformCompat.getDisabledChanges(app.info));
+//            app.setLoggableCompatChanges(mPlatformCompat.getLoggableChanges(app.info));
+//        }
+
+        // Compat framework only uses the package name and the target SDK level.
+        ApplicationInfo appInfo = new ApplicationInfo();
+        appInfo.packageName = config.mTargetPackageName;
+        appInfo.targetSdkVersion = config.mTargetSdkLevel;
+
+        var disabledChanges = platformCompat.getDisabledChanges(appInfo);
+        var loggableChanges = platformCompat.getLoggableChanges(appInfo);
+
+        AppCompatCallbacks.install(disabledChanges, loggableChanges);
     }
 
     public static void reset(RavenwoodConfig config) {
