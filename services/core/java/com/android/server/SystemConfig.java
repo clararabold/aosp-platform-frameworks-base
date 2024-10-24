@@ -670,6 +670,16 @@ public class SystemConfig {
     }
 
     private void readAllPermissions() {
+        readAllPermissionsFromXml();
+        readAllPermissionsFromEnvironment();
+
+        // Apply global feature removal last, after all features have been read.
+        for (String featureName : mUnavailableFeatures) {
+            removeFeature(featureName);
+        }
+    }
+
+    private void readAllPermissionsFromXml() {
         final XmlPullParser parser = Xml.newPullParser();
 
         // Read configuration from system
@@ -765,21 +775,20 @@ public class SystemConfig {
                 Environment.getSystemExtDirectory(), "etc", "permissions"), ALLOW_ALL);
 
         // Skip loading configuration from apex if it is not a system process.
-        if (!isSystemProcess()) {
-            return;
-        }
-        // Read configuration of features, libs and priv-app permissions from apex module.
-        int apexPermissionFlag = ALLOW_LIBS | ALLOW_FEATURES | ALLOW_PRIVAPP_PERMISSIONS;
-        if (android.permission.flags.Flags.apexSignaturePermissionAllowlistEnabled()) {
-            apexPermissionFlag |= ALLOW_SIGNATURE_PERMISSIONS;
-        }
-        // TODO: Use a solid way to filter apex module folders?
-        for (File f: FileUtils.listFilesOrEmpty(Environment.getApexDirectory())) {
-            if (f.isFile() || f.getPath().contains("@")) {
-                continue;
+        if (isSystemProcess()) {
+            // Read configuration of features, libs and priv-app permissions from apex module.
+            int apexPermissionFlag = ALLOW_LIBS | ALLOW_FEATURES | ALLOW_PRIVAPP_PERMISSIONS;
+            if (android.permission.flags.Flags.apexSignaturePermissionAllowlistEnabled()) {
+                apexPermissionFlag |= ALLOW_SIGNATURE_PERMISSIONS;
             }
-            readPermissions(parser, Environment.buildPath(f, "etc", "permissions"),
-                    apexPermissionFlag);
+            // TODO: Use a solid way to filter apex module folders?
+            for (File f: FileUtils.listFilesOrEmpty(Environment.getApexDirectory())) {
+                if (f.isFile() || f.getPath().contains("@")) {
+                    continue;
+                }
+                readPermissions(parser, Environment.buildPath(f, "etc", "permissions"),
+                        apexPermissionFlag);
+            }
         }
     }
 
@@ -1732,7 +1741,13 @@ public class SystemConfig {
         } finally {
             IoUtils.closeQuietly(permReader);
         }
+    }
 
+    // Add features or permission dependent on global system properties (as
+    // opposed to XML permission files).
+    // This only needs to be called once after all features have been parsed
+    // from various partition/apex sources.
+    private void readAllPermissionsFromEnvironment() {
         // Some devices can be field-converted to FBE, so offer to splice in
         // those features if not already defined by the static config
         if (StorageManager.isFileEncrypted()) {
@@ -1772,10 +1787,6 @@ public class SystemConfig {
             } else if (isKernelVersionAtLeast(4, 19)) {
                 addFeature(PackageManager.FEATURE_EROFS_LEGACY, 0);
             }
-        }
-
-        for (String featureName : mUnavailableFeatures) {
-            removeFeature(featureName);
         }
     }
 
