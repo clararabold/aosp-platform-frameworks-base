@@ -7,3 +7,10 @@ flag {
      description: "Feature flag to wait for internet connectivity before calling resume on reboot server."
      bug: "231660348"
 }
+
+flag {
+    name: "ignore_duplicate_wrong_guesses"
+    namespace: "hardware_backed_security"
+    description: "Ignore duplicate wrong guesses in LockSettingsService"
+    bug: "375688572"
+}
