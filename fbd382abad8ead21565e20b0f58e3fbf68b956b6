@@ -16,6 +16,24 @@
       "message": "Can you add the tracking bug in the commit - `Bug: `",
       "revId": "fbd382abad8ead21565e20b0f58e3fbf68b956b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b27fa13a_c5dcc23a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2024-11-06T09:48:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24e30f36_1ee91e8e",
+      "revId": "fbd382abad8ead21565e20b0f58e3fbf68b956b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
