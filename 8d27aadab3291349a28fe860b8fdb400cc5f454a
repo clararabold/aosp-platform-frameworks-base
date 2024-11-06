@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5765070_fee095f1",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1947190
+      },
+      "writtenOn": "2024-11-06T13:37:46Z",
+      "side": 1,
+      "message": "Here, the parameter groupId, peerAddress and peerIdentityAddress are not used at all. Can you refactor your code to remove this constructor and simply call the constructor inline as below?\n```\nDeviceInfo(deviceType, deviceName, address, identityAddress, codecFormat, BluetoothLeAudio.Group_ID_INVALID, null, null, new ArrayList\u003c\u003e(), new ArrayList\u003c\u003e())\n```",
+      "revId": "8d27aadab3291349a28fe860b8fdb400cc5f454a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
