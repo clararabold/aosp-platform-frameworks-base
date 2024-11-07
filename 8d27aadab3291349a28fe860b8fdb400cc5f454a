@@ -16,6 +16,24 @@
       "message": "Here, the parameter groupId, peerAddress and peerIdentityAddress are not used at all. Can you refactor your code to remove this constructor and simply call the constructor inline as below?\n```\nDeviceInfo(deviceType, deviceName, address, identityAddress, codecFormat, BluetoothLeAudio.Group_ID_INVALID, null, null, new ArrayList\u003c\u003e(), new ArrayList\u003c\u003e())\n```",
       "revId": "8d27aadab3291349a28fe860b8fdb400cc5f454a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67c3847a_cf908b30",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1749723
+      },
+      "writtenOn": "2024-11-07T04:33:50Z",
+      "side": 1,
+      "message": "Hi Ray,\nIt\u0027s my fault. I am really sorry. I didn\u0027t pass these two variables to the constructor. They were used in the makeLeAudioDeviceAvailable function. \nPlease review it again. Thanks.",
+      "parentUuid": "a5765070_fee095f1",
+      "revId": "8d27aadab3291349a28fe860b8fdb400cc5f454a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
