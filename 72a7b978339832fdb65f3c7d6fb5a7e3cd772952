@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b3a2172_c1597085",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1328424
+      },
+      "writtenOn": "2024-11-08T00:02:09Z",
+      "side": 1,
+      "message": "Re-running infra error\nINFRA ERROR: Test encountered an infra error for \u003cinternal-target\u003e\nINFRA ERROR: Test encountered an infra error for \u003cinternal-target\u003e",
+      "revId": "72a7b978339832fdb65f3c7d6fb5a7e3cd772952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
