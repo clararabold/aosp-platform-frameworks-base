@@ -52,6 +52,24 @@
       "parentUuid": "67c3847a_cf908b30",
       "revId": "8d27aadab3291349a28fe860b8fdb400cc5f454a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1284128d_3fcf0093",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1874917
+      },
+      "writtenOn": "2024-11-08T13:47:35Z",
+      "side": 1,
+      "message": "makeLeAudioDeviceAvailable",
+      "parentUuid": "a5765070_fee095f1",
+      "revId": "8d27aadab3291349a28fe860b8fdb400cc5f454a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
