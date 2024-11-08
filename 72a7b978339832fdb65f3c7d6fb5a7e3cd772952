@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7a85ee_1cc1f394",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2024-11-08T10:25:31Z",
+      "side": 1,
+      "message": "please describe what this CL does more precisely",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "72a7b978339832fdb65f3c7d6fb5a7e3cd772952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9b3a2172_c1597085",
@@ -31,6 +54,98 @@
       "writtenOn": "2024-11-08T03:21:13Z",
       "side": 1,
       "message": "Hi Eric/Jin, Can you PTAL? This is delayed since b/355167558#comment15 there were 2 CLs but this one is needed as well.",
+      "revId": "72a7b978339832fdb65f3c7d6fb5a7e3cd772952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e2636f2_93e42171",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2024-11-08T10:25:31Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 1197,
+        "startChar": 8,
+        "endLine": 1197,
+        "endChar": 11
+      },
+      "revId": "72a7b978339832fdb65f3c7d6fb5a7e3cd772952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f86fe9ef_72021fec",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2024-11-08T10:25:31Z",
+      "side": 1,
+      "message": "this must protect the for loop",
+      "range": {
+        "startLine": 1201,
+        "startChar": 0,
+        "endLine": 1201,
+        "endChar": 38
+      },
+      "revId": "72a7b978339832fdb65f3c7d6fb5a7e3cd772952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ee427e7_8e49fd80",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2024-11-08T10:25:31Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nLines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.",
+      "range": {
+        "startLine": 1208,
+        "startChar": 0,
+        "endLine": 1208,
+        "endChar": 108
+      },
+      "revId": "72a7b978339832fdb65f3c7d6fb5a7e3cd772952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "126d112a_60d49e7b",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2024-11-08T10:25:31Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nLines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.",
+      "range": {
+        "startLine": 1210,
+        "startChar": 0,
+        "endLine": 1210,
+        "endChar": 104
+      },
       "revId": "72a7b978339832fdb65f3c7d6fb5a7e3cd772952",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
