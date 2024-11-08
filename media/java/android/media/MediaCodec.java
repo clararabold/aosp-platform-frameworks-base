@@ -891,7 +891,7 @@ import java.util.function.Supplier;
  any start codes), and submit it as a <strong>regular</strong> input buffer.
  <p>
  You will receive an {@link #INFO_OUTPUT_FORMAT_CHANGED} return value from {@link
- #dequeueOutputBuffer dequeueOutputBuffer} or a {@link Callback#onOutputBufferAvailable
+ #dequeueOutputBuffer dequeueOutputBuffer} or a {@link Callback#onOutputFormatChanged
  onOutputFormatChanged} callback just after the picture-size change takes place and before any
  frames with the new size have been returned.
  <p class=note>
@@ -5713,15 +5713,14 @@ final public class MediaCodec {
          * <p>
          * This can happen when the codec is reconfigured after stop(), or
          * mid-stream e.g. if the video size changes. When this happens, the
-         * metrics for the previous subsession are finalized and flushed, and
-         * {@link MediaCodec#getMetrics} will return the ad-hoc metrics for the
-         * new subsession. However, at any point prior to that {@link MediaCodec#getMetrics}
-         * returned only ad-hoc metrics, so the finalized metrics could not be
-         * obtained. This callback is provided to capture those finalized metrics.
+         * metrics for the previous subsession are flushed, and
+         * {@link MediaCodec#getMetrics} will return the metrics for the
+         * new subsession. This happens just before the {@link Callback#onOutputFormatChanged}
+         * event, so this <b>optional</b> callback is provided to be able to
+         * capture the final metrics for the previous subsession.
          * <p>
          * Furthermore, {@link MediaCodec#getMetrics} can now be used after an
-         * error or stop() to capture the finalized metrics for the previous
-         * subsession.
+         * error to capture the metrics for the codec session prior to the error.
          *
          * @param codec The MediaCodec object.
          * @param metrics The flushed metrics for this codec.
