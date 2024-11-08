@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "db21b2f4_916f08f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1874917
+      },
+      "writtenOn": "2024-11-08T13:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d7a85ee_1cc1f394",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "72a7b978339832fdb65f3c7d6fb5a7e3cd772952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9b3a2172_c1597085",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 10
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af49792c_ff1725c0",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1874917
+      },
+      "writtenOn": "2024-11-08T13:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e2636f2_93e42171",
+      "range": {
+        "startLine": 1197,
+        "startChar": 8,
+        "endLine": 1197,
+        "endChar": 11
+      },
+      "revId": "72a7b978339832fdb65f3c7d6fb5a7e3cd772952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f86fe9ef_72021fec",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-11-08T10:25:31Z",
       "side": 1,
       "message": "this must protect the for loop",
+      "range": {
+        "startLine": 1201,
+        "startChar": 0,
+        "endLine": 1201,
+        "endChar": 38
+      },
+      "revId": "72a7b978339832fdb65f3c7d6fb5a7e3cd772952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc0d0056_289e09a8",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1874917
+      },
+      "writtenOn": "2024-11-08T13:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f86fe9ef_72021fec",
       "range": {
         "startLine": 1201,
         "startChar": 0,
@@ -127,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5fa7d4_fd034783",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1874917
+      },
+      "writtenOn": "2024-11-08T13:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ee427e7_8e49fd80",
+      "range": {
+        "startLine": 1208,
+        "startChar": 0,
+        "endLine": 1208,
+        "endChar": 108
+      },
+      "revId": "72a7b978339832fdb65f3c7d6fb5a7e3cd772952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "126d112a_60d49e7b",
@@ -140,6 +236,30 @@
       "writtenOn": "2024-11-08T10:25:31Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Check Contents: Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nLines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.",
+      "range": {
+        "startLine": 1210,
+        "startChar": 0,
+        "endLine": 1210,
+        "endChar": 104
+      },
+      "revId": "72a7b978339832fdb65f3c7d6fb5a7e3cd772952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "510de987_9ffa991a",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceInventory.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1874917
+      },
+      "writtenOn": "2024-11-08T13:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "126d112a_60d49e7b",
       "range": {
         "startLine": 1210,
         "startChar": 0,
