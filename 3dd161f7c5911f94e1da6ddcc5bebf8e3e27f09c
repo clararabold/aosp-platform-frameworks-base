@@ -16,6 +16,23 @@
       "message": "Thanks Eric for the review.",
       "revId": "3dd161f7c5911f94e1da6ddcc5bebf8e3e27f09c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f1a6e63_a0620b10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1328424
+      },
+      "writtenOn": "2024-11-10T00:11:35Z",
+      "side": 1,
+      "message": "3 presubmit failure are INFRA ERROR, and not related to this change. The culprit must be b/377809857\n\nI\u0027m running presubmit again.",
+      "revId": "3dd161f7c5911f94e1da6ddcc5bebf8e3e27f09c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
