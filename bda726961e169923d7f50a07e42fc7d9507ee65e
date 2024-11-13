@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df4a4937_82a79bf4",
+        "filename": "media/java/android/media/MediaCodecInfo.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1010050
+      },
+      "writtenOn": "2024-11-13T22:33:31Z",
+      "side": 1,
+      "message": "I\u0027d leave it in here, actually.",
+      "revId": "bda726961e169923d7f50a07e42fc7d9507ee65e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
