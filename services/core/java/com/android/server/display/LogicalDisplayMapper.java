@@ -19,11 +19,13 @@ package com.android.server.display;
 import static android.hardware.devicestate.DeviceState.PROPERTY_POWER_CONFIGURATION_TRIGGER_SLEEP;
 import static android.hardware.devicestate.DeviceState.PROPERTY_POWER_CONFIGURATION_TRIGGER_WAKE;
 import static android.hardware.devicestate.DeviceStateManager.INVALID_DEVICE_STATE;
+import static android.Manifest.permission.INTERNAL_SYSTEM_WINDOW;
 import static android.view.Display.DEFAULT_DISPLAY;
 
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.hardware.devicestate.DeviceState;
 import android.hardware.devicestate.DeviceStateManager;
 import android.hardware.devicestate.feature.flags.FeatureFlags;
@@ -55,6 +57,7 @@ import com.android.server.display.mode.SyntheticModeManager;
 import com.android.server.display.utils.DebugUtils;
 import com.android.server.policy.WindowManagerPolicy;
 import com.android.server.utils.FoldSettingProvider;
+import com.android.server.wm.ActivityTaskManagerService;
 
 import java.io.PrintWriter;
 import java.util.Arrays;
@@ -325,15 +328,19 @@ class LogicalDisplayMapper implements DisplayDeviceRepository.Listener {
         return null;
     }
 
-    public int[] getDisplayIdsLocked(int callingUid, boolean includeDisabled) {
+    public int[] getDisplayIdsLocked(int callingPid, int callingUid, boolean includeDisabled) {
         final int count = mLogicalDisplays.size();
         int[] displayIds = new int[count];
         int n = 0;
+        final boolean permissionGranted =
+                ActivityTaskManagerService.checkComponentPermission(INTERNAL_SYSTEM_WINDOW,
+                callingPid, callingUid, -1, true)
+                        == PackageManager.PERMISSION_GRANTED;
         for (int i = 0; i < count; i++) {
             LogicalDisplay display = mLogicalDisplays.valueAt(i);
             if (display.isEnabledLocked() || includeDisabled) {
                 DisplayInfo info = display.getDisplayInfoLocked();
-                if (info.hasAccess(callingUid)) {
+                if (info.hasAccess(callingUid) || permissionGranted) {
                     displayIds[n++] = mLogicalDisplays.keyAt(i);
                 }
             }

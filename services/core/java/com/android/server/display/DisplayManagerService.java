@@ -177,6 +177,7 @@ import com.android.server.display.utils.DebugUtils;
 import com.android.server.display.utils.SensorUtils;
 import com.android.server.input.InputManagerInternal;
 import com.android.server.utils.FoldSettingProvider;
+import com.android.server.wm.ActivityTaskManagerService;
 import com.android.server.wm.SurfaceAnimationThread;
 import com.android.server.wm.WindowManagerInternal;
 
@@ -1275,15 +1276,20 @@ public final class DisplayManagerService extends SystemService {
         return overriddenInfo;
     }
 
-    private DisplayInfo getDisplayInfoInternal(int displayId, int callingUid) {
+    private DisplayInfo getDisplayInfoInternal(int displayId, int callingPid, int callingUid) {
         synchronized (mSyncRoot) {
             final LogicalDisplay display = mLogicalDisplayMapper.getDisplayLocked(displayId);
             if (display != null) {
                 final DisplayInfo info =
                         getDisplayInfoForFrameRateOverride(display.getFrameRateOverrides(),
                                 display.getDisplayInfoLocked(), callingUid);
+                final boolean permissionGranted =
+                        ActivityTaskManagerService.checkComponentPermission(INTERNAL_SYSTEM_WINDOW,
+                        callingPid, callingUid, -1, true)
+                                == PackageManager.PERMISSION_GRANTED;
                 if (info.hasAccess(callingUid)
-                        || isUidPresentOnDisplayInternal(callingUid, displayId)) {
+                        || isUidPresentOnDisplayInternal(callingUid, displayId)
+                        || permissionGranted) {
                     return info;
                 }
             } else if (displayId == Display.DEFAULT_DISPLAY) {
@@ -3998,9 +4004,10 @@ public final class DisplayManagerService extends SystemService {
         @Override // Binder call
         public DisplayInfo getDisplayInfo(int displayId) {
             final int callingUid = Binder.getCallingUid();
+            final int callingPid = Binder.getCallingPid();
             final long token = Binder.clearCallingIdentity();
             try {
-                return getDisplayInfoInternal(displayId, callingUid);
+                return getDisplayInfoInternal(displayId, callingPid, callingUid);
             } finally {
                 Binder.restoreCallingIdentity(token);
             }
@@ -4012,10 +4019,12 @@ public final class DisplayManagerService extends SystemService {
         @Override // Binder call
         public int[] getDisplayIds(boolean includeDisabled) {
             final int callingUid = Binder.getCallingUid();
+            final int callingPid = Binder.getCallingPid();
             final long token = Binder.clearCallingIdentity();
             try {
                 synchronized (mSyncRoot) {
-                    return mLogicalDisplayMapper.getDisplayIdsLocked(callingUid, includeDisabled);
+                    return mLogicalDisplayMapper.getDisplayIdsLocked(callingPid, callingUid,
+                            includeDisabled);
                 }
             } finally {
                 Binder.restoreCallingIdentity(token);
@@ -4968,7 +4977,7 @@ public final class DisplayManagerService extends SystemService {
 
         @Override
         public DisplayInfo getDisplayInfo(int displayId) {
-            return getDisplayInfoInternal(displayId, Process.myUid());
+            return getDisplayInfoInternal(displayId, Process.myPid(), Process.myUid());
         }
 
         @Override
