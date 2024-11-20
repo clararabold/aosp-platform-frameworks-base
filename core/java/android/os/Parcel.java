@@ -892,6 +892,10 @@ public final class Parcel {
 
     /**
      * Report whether the parcel contains any marshalled file descriptors.
+     *
+     * WARNING: avoid depending on this on parcelables you do not define,
+     * especially for system parcelables, they may not have file descriptors,
+     * but may be added in future versions of Android.
      */
     public boolean hasFileDescriptors() {
         return nativeHasFileDescriptors(mNativePtr);
@@ -900,6 +904,10 @@ public final class Parcel {
     /**
      * Report whether the parcel contains any marshalled file descriptors in the range defined by
      * {@code offset} and {@code length}.
+     *
+     * WARNING: avoid depending on this on parcelables you do not define,
+     * especially for system parcelables, they may not have file descriptors,
+     * but may be added in future versions of Android.
      *
      * @param offset The offset from which the range starts. Should be between 0 and
      *     {@link #dataSize()}.
@@ -920,6 +928,10 @@ public final class Parcel {
      *
      * <p>For most cases, it will use the self-reported {@link Parcelable#describeContents()} method
      * for that.
+     *
+     * WARNING: avoid depending on this on parcelables you do not define,
+     * especially for system parcelables, they may not have file descriptors,
+     * but may be added in future versions of Android.
      *
      * @throws IllegalArgumentException if you provide any object not supported by above methods
      *     (including if the unsupported object is inside a nested container).
@@ -990,6 +1002,11 @@ public final class Parcel {
      *
      * @throws UnsupportedOperationException if binder kernel driver was disabled or if method was
      *                                       invoked in case of Binder RPC protocol.
+     *
+     * WARNING: avoid depending on this on parcelables you do not define,
+     * especially for system parcelables, they may not have binders,
+     * but may be added in future versions of Android.
+     *
      * @hide
      */
     public boolean hasBinders() {
@@ -999,6 +1016,10 @@ public final class Parcel {
     /**
      * Report whether the parcel contains any marshalled {@link IBinder} objects in the range
      * defined by {@code offset} and {@code length}.
+     *
+     * WARNING: avoid depending on this on parcelables you do not define,
+     * especially for system parcelables, they may not have binders,
+     * but may be added in future versions of Android.
      *
      * @param offset The offset from which the range starts. Should be between 0 and
      *               {@link #dataSize()}.
