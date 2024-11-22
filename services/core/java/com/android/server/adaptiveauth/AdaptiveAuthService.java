@@ -79,8 +79,8 @@ public class AdaptiveAuthService extends SystemService {
     @VisibleForTesting
     final SparseIntArray mFailedAttemptsForUser = new SparseIntArray();
     private final SparseLongArray mLastLockedTimestamp = new SparseLongArray();
-
     public AdaptiveAuthService(Context context) {
+
         this(context, new LockPatternUtils(context));
     }
 
