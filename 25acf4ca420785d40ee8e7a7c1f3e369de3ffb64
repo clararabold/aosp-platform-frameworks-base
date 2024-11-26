@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "221dbe28_67f52a95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2024-11-26T13:56:05Z",
+      "side": 1,
+      "message": "Can you explain in details how it  is possible that audio flinger service dies and audio policy service is still alive given they live in the same process? \nI want to make sure we address the root cause here.",
+      "revId": "25acf4ca420785d40ee8e7a7c1f3e369de3ffb64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
