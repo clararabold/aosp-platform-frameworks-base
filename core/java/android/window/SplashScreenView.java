@@ -425,8 +425,10 @@ public final class SplashScreenView extends FrameLayout {
         }
         // If we don't release the surface package, the surface will be reparented to this
         // surface view. So once it's copied into the client process, we release it.
-        mSurfacePackage.release();
-        mSurfacePackage = null;
+        if (mSurfacePackage != null) {
+            mSurfacePackage.release();
+            mSurfacePackage = null;
+        }
     }
 
     /** @hide **/
