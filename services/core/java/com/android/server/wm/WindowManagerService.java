@@ -9774,7 +9774,7 @@ public class WindowManagerService extends IWindowManager.Stub
     void generateDisplayHash(Session session, IWindow window, Rect boundsInWindow,
             String hashAlgorithm, RemoteCallback callback) {
         final SurfaceControl displaySurfaceControl;
-        final Rect boundsInDisplay = new Rect(boundsInWindow);
+        Rect boundsInDisplay = new Rect(boundsInWindow);
         synchronized (mGlobalLock) {
             final WindowState win = windowForClientLocked(session, window, false);
             if (win == null) {
