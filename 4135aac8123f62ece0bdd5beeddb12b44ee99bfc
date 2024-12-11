@@ -16,6 +16,29 @@
       "message": "ping @roosa@google.com @jdemeulenaere@google.com",
       "revId": "4135aac8123f62ece0bdd5beeddb12b44ee99bfc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2502f111_12d48bb0",
+        "filename": "PREUPLOAD_OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1390451
+      },
+      "writtenOn": "2024-12-11T09:48:37Z",
+      "side": 1,
+      "message": "I only updated this file to add the ktfmt hook, I don\u0027t think it really makes sense to me an owner of this file for that reason only.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 24
+      },
+      "revId": "4135aac8123f62ece0bdd5beeddb12b44ee99bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
