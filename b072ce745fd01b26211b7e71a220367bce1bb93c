@@ -16,6 +16,24 @@
       "message": "Is there a reason that this doesn\u0027t match exactly match ag/30621489?",
       "revId": "b072ce745fd01b26211b7e71a220367bce1bb93c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a4be033_b56d2391",
+        "filename": "PREUPLOAD_OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1075049
+      },
+      "writtenOn": "2024-12-11T14:57:54Z",
+      "side": 1,
+      "message": "@jdemeulenaere@google.com didn\u0027t feel the need to be added as owner. I\u0027ve updated that CL now as well.",
+      "parentUuid": "6912d299_ae4e5dd3",
+      "revId": "b072ce745fd01b26211b7e71a220367bce1bb93c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
