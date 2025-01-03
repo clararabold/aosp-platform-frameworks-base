@@ -140,6 +140,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
@@ -5126,7 +5127,11 @@ public class AccountManagerService
             }
             if (mResponse != null) {
                 // stop listening for response deaths
-                mResponse.asBinder().unlinkToDeath(this, 0 /* flags */);
+                try {
+                    mResponse.asBinder().unlinkToDeath(this, 0 /* flags */);
+                } catch (NoSuchElementException e) {
+                    Log.e(TAG, "unlinkToDeath failed", e);
+                }
 
                 // clear this so that we don't accidentally send any further results
                 mResponse = null;
