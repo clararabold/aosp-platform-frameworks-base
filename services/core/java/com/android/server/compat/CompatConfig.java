@@ -876,6 +876,9 @@ final class CompatConfig {
     }
 
     @Nullable
+    @android.ravenwood.annotation.RavenwoodReplace(
+            blockedBy = PackageManager.class,
+            reason = "PackageManager.getApplicationInfo() isn't supported yet")
     private Long getVersionCodeOrNull(String packageName) {
         try {
             ApplicationInfo applicationInfo = mContext.getPackageManager().getApplicationInfo(
@@ -884,6 +887,12 @@ final class CompatConfig {
         } catch (PackageManager.NameNotFoundException e) {
             return null;
         }
+    }
+
+    private Long getVersionCodeOrNull$ravenwood(String packageName) {
+        // For now, Ravenwood doesn't support the concept of "app updates", so let's
+        // just use a fixed version code for all packages.
+        return 1L;
     }
 
     void registerContentObserver() {
