@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab673359_69030c2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3809430
+      },
+      "writtenOn": "2025-01-07T13:20:53Z",
+      "side": 1,
+      "message": "The listener can be nullable, which causes a null pointer exception.",
+      "revId": "b10952ceb6a97d1516a721652d0a281be388be65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
