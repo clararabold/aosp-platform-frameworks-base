@@ -13,3 +13,5 @@ rule perfetto.protos.** android.internal.perfetto.protos.@1
 
 # For aconfig storage classes
 rule android.aconfig.storage.** android.internal.aconfig.storage.@1
+
+rule com.google.errorprone.annotations.** com.google.android.internal.errorprone.annotations.@1

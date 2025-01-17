@@ -308,7 +308,6 @@ filegroup {
     name: "framework-jobscheduler-shared-srcs",
     srcs: [
         ":modules-utils-preconditions-srcs",
-        "com/android/internal/util/ArrayUtils.java",
         "com/android/internal/util/BitUtils.java",
         "com/android/internal/util/CollectionUtils.java",
         "com/android/internal/util/ConcurrentUtils.java",
