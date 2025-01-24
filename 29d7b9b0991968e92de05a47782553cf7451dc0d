@@ -22,6 +22,23 @@
       },
       "revId": "29d7b9b0991968e92de05a47782553cf7451dc0d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b55710b_8d62c020",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1246512
+      },
+      "writtenOn": "2025-01-24T06:55:46Z",
+      "side": 1,
+      "message": "patb, gentle ping",
+      "revId": "29d7b9b0991968e92de05a47782553cf7451dc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
