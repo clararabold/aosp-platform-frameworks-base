@@ -39,6 +39,24 @@
       "message": "patb, gentle ping",
       "revId": "29d7b9b0991968e92de05a47782553cf7451dc0d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84353626_c9c7b877",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3836211
+      },
+      "writtenOn": "2025-01-24T07:02:53Z",
+      "side": 1,
+      "message": "El jue, 23 de ene de 2025, 11:55 p. m., Håkan Kvist (Gerrit) \u003cnoreply-gerritcodereview-x2JO9TE7SbRDw7kafb_Csg\u003d\u003d@\u003e escribió: google.com",
+      "tag": "mailMessageId\u003d\u003cCAE-JeJFRnGjHre50oFGR6LLir99q3VSziRrO326BRp+LxwoFNQ@mail.gmail.com\u003e",
+      "revId": "29d7b9b0991968e92de05a47782553cf7451dc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
