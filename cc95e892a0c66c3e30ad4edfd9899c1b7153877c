@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b76a956_f738abfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1623611
+      },
+      "writtenOn": "2025-01-29T23:12:17Z",
+      "side": 1,
+      "message": "This looks awesome!",
+      "revId": "cc95e892a0c66c3e30ad4edfd9899c1b7153877c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a3502c_2423f7ec",
+        "filename": "core/java/android/os/FreezeAwareBinder.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1623611
+      },
+      "writtenOn": "2025-01-29T23:12:17Z",
+      "side": 1,
+      "message": "Spelling: \"delivering\"",
+      "fixSuggestions": [
+        {
+          "fixId": "d35681df_4a0b5dd8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/java/android/os/FreezeAwareBinder.java",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": " * A {@code Reducer} is also responsible for delivering calls by invoking method(s) on the\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc95e892a0c66c3e30ad4edfd9899c1b7153877c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06459993_33edba3e",
+        "filename": "core/java/android/os/FreezeAwareBinder.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1623611
+      },
+      "writtenOn": "2025-01-29T23:12:17Z",
+      "side": 1,
+      "message": "This assumes that the client knows it has been unfrozen and must update its state.  Is that recommended practice now?",
+      "fixSuggestions": [
+        {
+          "fixId": "d8351535_8aaad447",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/java/android/os/FreezeAwareBinder.java",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": " * This could be useful in the case where the recipient wishes to react to calls only when the\n * recipient is not frozen. For example, certain network events are only worth responding to if the\n * response can be immediate. Another example is recipients having another way of getting the latest\n * state once it\u0027s unfrozen. Therefore there is no need to save calls that happened while the recipient\n * was frozen.\n *\n * Note that the recipient is responsible for knowing when it has been unfrozen and must update its\n * state.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc95e892a0c66c3e30ad4edfd9899c1b7153877c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0955bac4_c5965bc1",
+        "filename": "core/java/android/os/FreezeAwareBinder.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1623611
+      },
+      "writtenOn": "2025-01-29T23:12:17Z",
+      "side": 1,
+      "message": "How important is this?  Should we ensure that we unregister for frozen callbacks whenever the binder dies?  (Asking for DisplayServiceManager).",
+      "fixSuggestions": [
+        {
+          "fixId": "222ae64a_a4902e32",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/java/android/os/FreezeAwareBinder.java",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": " *                 (data) -\u0026gt; service.myMethod(data)), executor);\n"
+            },
+            {
+              "path": "core/java/android/os/FreezeAwareBinder.java",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": " *             (r) -\u0026gt; r.run()), executor);\n"
+            },
+            {
+              "path": "core/java/android/os/FreezeAwareBinder.java",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": " *             (data) -\u0026gt; service.myMethod(data)), executor);\n"
+            },
+            {
+              "path": "core/java/android/os/FreezeAwareBinder.java",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": " *         }, executor);\n"
+            },
+            {
+              "path": "core/java/android/os/FreezeAwareBinder.java",
+              "range": {
+                "startLine": 164,
+                "startChar": 0,
+                "endLine": 165,
+                "endChar": 0
+              },
+              "replacement": "    private final StateChangeListener mStateChangeListener;\n"
+            },
+            {
+              "path": "core/java/android/os/FreezeAwareBinder.java",
+              "range": {
+                "startLine": 285,
+                "startChar": 0,
+                "endLine": 285,
+                "endChar": 0
+              },
+              "replacement": "\n    /**\n     * Creates a {@code FreezeAwareBinder}.\n     *\n     * @param recipientInterface The interface of the recipient.\n     * @param reducer            The reducer to use.\n     * @param executor           The executor to use for callbacks.\n     * @throws RemoteException   If a remote exception occurs during registration.\n     */\n    public FreezeAwareBinder(@NonNull E recipientInterface, @NonNull Reducer\u003cD\u003e reducer,\n            @NonNull @CallbackExecutor Executor executor) throws RemoteException {\n        mExecutor \u003d executor;\n        mBinder \u003d recipientInterface.asBinder();\n        mRecipientInterface \u003d recipientInterface;\n        mReducer \u003d reducer;\n        mStateChangeListener \u003d new StateChangeListener();\n        mStateChangeListener.register();\n    }\n\n    /**\n     * Sends data to the binder.  If the binder is frozen, the data is held off and the reducer is\n     * used to determine how the data is handled.\n     *\n     * @param data The data to send.\n     * @throws RemoteException If a remote exception occurs or the binder has died.\n     */\n    public void call(@NonNull D data) throws RemoteException {\n        synchronized (mStateChangeListener) {\n            if (mBinderDied) {\n                throw new DeadObjectException();\n            }\n            if (!mInitialStateReceived) {\n                if (mQueuedData \u003d\u003d null) {\n                    mQueuedData \u003d new LinkedList();\n                }\n                mQueuedData.add(data);\n                return;\n            }\n            mReducer.add(data, mCurrentState);\n        }\n    }\n"
+            },
+            {
+              "path": "core/java/android/os/FreezeAwareBinder.java",
+              "range": {
+                "startLine": 334,
+                "startChar": 0,
+                "endLine": 376,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "cc95e892a0c66c3e30ad4edfd9899c1b7153877c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
