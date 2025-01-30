@@ -55,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "059dd598_711b78bc",
+        "filename": "core/java/android/os/FreezeAwareBinder.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1952023
+      },
+      "writtenOn": "2025-01-30T03:06:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9a3502c_2423f7ec",
+      "revId": "cc95e892a0c66c3e30ad4edfd9899c1b7153877c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "06459993_33edba3e",
         "filename": "core/java/android/os/FreezeAwareBinder.java",
         "patchSetId": 1
@@ -84,6 +102,24 @@
           ]
         }
       ],
+      "revId": "cc95e892a0c66c3e30ad4edfd9899c1b7153877c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be6be05f_5d9842d5",
+        "filename": "core/java/android/os/FreezeAwareBinder.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1952023
+      },
+      "writtenOn": "2025-01-30T03:06:06Z",
+      "side": 1,
+      "message": "Good catch. This example is invalid. Removed.",
+      "parentUuid": "06459993_33edba3e",
       "revId": "cc95e892a0c66c3e30ad4edfd9899c1b7153877c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -179,6 +215,24 @@
           ]
         }
       ],
+      "revId": "cc95e892a0c66c3e30ad4edfd9899c1b7153877c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acc15962_3bc2434e",
+        "filename": "core/java/android/os/FreezeAwareBinder.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1952023
+      },
+      "writtenOn": "2025-01-30T03:06:06Z",
+      "side": 1,
+      "message": "It\u0027s not actually required to remove the callback. Everything would be cleaned up after all relevant references are dropped.\n\nUpdated the code here to remove the call to removeFrozenStateChangeCallback.",
+      "parentUuid": "0955bac4_c5965bc1",
       "revId": "cc95e892a0c66c3e30ad4edfd9899c1b7153877c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
