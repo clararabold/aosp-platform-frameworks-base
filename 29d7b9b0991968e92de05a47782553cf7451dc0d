@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "62cd4a11_e96cd409",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2025-02-11T16:20:06Z",
+      "side": 1,
+      "message": "I think this won\u0027t work because there\u0027s no aconfig definition for the flag. But also, you won\u0027t be able to push the flag through lifecycle stages because the tool is internal.\n\nPatrick, is there a generic \"2024Q3/Q4 small changes flag\" for the framework that we can re-use here?",
+      "parentUuid": "9255c4ef_3f017e6a",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 57
+      },
+      "revId": "29d7b9b0991968e92de05a47782553cf7451dc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3b55710b_8d62c020",
