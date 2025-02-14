@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "36d7cbbe_893c9e7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1061144
+      },
+      "writtenOn": "2025-02-14T16:17:37Z",
+      "side": 1,
+      "message": "None I\u0027m aware of. David, Kelvin, if your team is accepting this patch, I recommend you create and promote the flag for it.",
+      "parentUuid": "62cd4a11_e96cd409",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 57
+      },
+      "revId": "29d7b9b0991968e92de05a47782553cf7451dc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3b55710b_8d62c020",
