@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b935df6d_4ec4d358",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1320563
+      },
+      "writtenOn": "2025-02-21T08:34:28Z",
+      "side": 1,
+      "message": "Could it be that the incoming backEvent is null?\nIf \"recycled\" means \"garbaged collected\", then it is impossible that the Runnable will keep a strong reference.",
+      "revId": "9c6aa6afb8935c172a51a2aa8bb7658583a5b667",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
