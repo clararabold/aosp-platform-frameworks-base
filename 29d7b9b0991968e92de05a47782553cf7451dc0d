@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e38f7923_4100db38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1246512
+      },
+      "writtenOn": "2025-02-21T09:18:17Z",
+      "side": 1,
+      "message": "dvander@Assigning this to you, David, as from Pat\u0027s comment it seems that to add flags I need access to internal Android tools.... Let me know if there is anything that I need to do.  Thanks for the support.",
+      "parentUuid": "36d7cbbe_893c9e7c",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 57
+      },
+      "revId": "29d7b9b0991968e92de05a47782553cf7451dc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3b55710b_8d62c020",
