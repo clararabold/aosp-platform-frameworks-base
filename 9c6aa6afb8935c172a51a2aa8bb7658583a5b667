@@ -16,6 +16,24 @@
       "message": "Could it be that the incoming backEvent is null?\nIf \"recycled\" means \"garbaged collected\", then it is impossible that the Runnable will keep a strong reference.",
       "revId": "9c6aa6afb8935c172a51a2aa8bb7658583a5b667",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a63b2d28_f21144e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3183690
+      },
+      "writtenOn": "2025-02-21T09:13:02Z",
+      "side": 1,
+      "message": "From the all aosp code ,we not find any place to send null backEvent.I will check again.",
+      "parentUuid": "b935df6d_4ec4d358",
+      "revId": "9c6aa6afb8935c172a51a2aa8bb7658583a5b667",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
