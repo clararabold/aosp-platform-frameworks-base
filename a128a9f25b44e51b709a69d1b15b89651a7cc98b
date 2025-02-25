@@ -50,6 +50,23 @@
       "message": "ping^2",
       "revId": "a128a9f25b44e51b709a69d1b15b89651a7cc98b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcc908cd_a84f63dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1995975
+      },
+      "writtenOn": "2025-02-25T11:33:29Z",
+      "side": 1,
+      "message": "This looks good to me, but Beth has the final call.",
+      "revId": "a128a9f25b44e51b709a69d1b15b89651a7cc98b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
