@@ -76,6 +76,12 @@ public class SystemEmergencyHelper extends EmergencyHelper {
                     try {
                         mIsInEmergencyCall = mTelephonyManager.isEmergencyNumber(
                                 intent.getStringExtra(Intent.EXTRA_PHONE_NUMBER));
+<<<<<<< HEAD   (971b08 Merge "Keep escrow data for test users" into main)
+||||||| BASE
+                        dispatchEmergencyStateChanged();
+=======
+                        dispatchEmergencyStateChanged();
+>>>>>>> BRANCH (5b67db Fix Telecom CTS crashes when checking for emergency/voicemai)
                     } catch (IllegalStateException | UnsupportedOperationException e) {
                         Log.w(TAG, "Failed to call TelephonyManager.isEmergencyNumber().", e);
                     }
