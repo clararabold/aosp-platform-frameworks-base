@@ -32,6 +32,7 @@ import android.content.Intent;
 import android.content.ServiceConnection;
 import android.os.IBinder;
 import android.os.RemoteException;
+import android.os.UserHandle;
 import android.util.Log;
 
 import java.util.HashMap;
@@ -172,12 +173,15 @@ public final class SEService {
      */
     public SEService(@NonNull Context context, @NonNull Executor executor,
             @NonNull OnConnectedListener listener) {
-
         if (context == null || listener == null || executor == null) {
             throw new NullPointerException("Arguments must not be null");
         }
-
         mContext = context;
+        if (UserHandle.myUserId() != 0) {
+            Log.w(TAG, "SEService is not supported for non-primary users");
+            return;
+        }
+
         mSEListener.mListener = listener;
         mSEListener.mExecutor = executor;
 
@@ -275,7 +279,9 @@ public final class SEService {
                 }
             }
             try {
-                mContext.unbindService(mConnection);
+                if (mConnection != null) {
+                    mContext.unbindService(mConnection);
+                }
             } catch (IllegalArgumentException e) {
                 // Do nothing and fail silently since an error here indicates
                 // that binding never succeeded in the first place.
