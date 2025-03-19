@@ -52,6 +52,24 @@
       "parentUuid": "e7e8d7ac_102163a8",
       "revId": "2b56f89de1cebc4220a14164a8539506c6c254d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6deca4e_838cef4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064003
+      },
+      "writtenOn": "2025-03-19T19:55:02Z",
+      "side": 1,
+      "message": "Tests working now, the issue was the static block on the mocked class. Moved it internally so JNI registration only happens in production (not test-only) paths.",
+      "parentUuid": "2531d5d4_5b655c6b",
+      "revId": "2b56f89de1cebc4220a14164a8539506c6c254d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
