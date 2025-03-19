@@ -16,6 +16,24 @@
       "message": "It looks like the R8 prebuilt drop in aosp/3547999 broke this code. Do we know why? Did it incorrectly conclude that the Vpn class is not used?",
       "revId": "2b56f89de1cebc4220a14164a8539506c6c254d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7e8d7ac_102163a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064003
+      },
+      "writtenOn": "2025-03-19T05:04:03Z",
+      "side": 1,
+      "message": "So Wear actually conditionally disables VpnManagerService (see https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/services/java/com/android/server/SystemServer.java;drc\u003dc5719c3015809f56d92cc3136d81b508cf2c3bdb;l\u003d2242). This in turn allows for R8 to strip the service entirely, and I\u0027m guessing there was some additional optimization in R8 that further enabled it to deduce that the `Vpn` class itself didn\u0027t need to be explicitly kept. However, all of our JNI registration code assumes that the referenced Java classes always exist (independent of R8).\n\nThis change decouples that, allowing for the unused `Vpn` class to be safely stripped as it doesn\u0027t appear to be referened anywhere else on Wear.",
+      "parentUuid": "d32bd831_ace41ac9",
+      "revId": "2b56f89de1cebc4220a14164a8539506c6c254d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
