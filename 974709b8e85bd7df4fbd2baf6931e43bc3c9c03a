@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09bcc82f_41405d0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561214
+      },
+      "writtenOn": "2025-03-24T21:24:00Z",
+      "side": 1,
+      "message": "Let\u0027s move this CL to the internal git.",
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cfb0b5a_132a2325",
