@@ -1,0 +1,672 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cfb0b5a_132a2325",
+        "filename": "core/java/android/app/ActivityManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 3442,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2025-03-24T06:39:26Z",
+      "side": 1,
+      "message": "Can we utilize http://go/gerrit-ifthisthenthat so that ayeaye will warn us if it changes? and/or Can we utilize tests to ensure these are kept in sync?",
+      "fixSuggestions": [
+        {
+          "fixId": "5ba5bb82_09cece64",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3434,
+                "startChar": 0,
+                "endLine": 3435,
+                "endChar": 0
+              },
+              "replacement": "        // LINT.IfChange\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3816,
+                "startChar": 0,
+                "endLine": 3816,
+                "endChar": 0
+              },
+              "replacement": "        // LINT.ThenChange(//frameworks/base/core/java/android/app/ActivityManager.java)\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ab61bc0_64a5c0ea",
+        "filename": "core/java/android/app/ActivityManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 3484,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2025-03-24T06:39:26Z",
+      "side": 1,
+      "message": "These are hidden fields anyway. Instead of hardcoding their values, I\u0027d just reference the ones from `android.app.RunningAppProcessInfo`.",
+      "range": {
+        "startLine": 3462,
+        "startChar": 8,
+        "endLine": 3484,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "629df48d_07c6ccda",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3462,
+                "startChar": 0,
+                "endLine": 3486,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3488,
+                "startChar": 0,
+                "endLine": 3489,
+                "endChar": 0
+              },
+              "replacement": "         * {@link android.app.RunningAppProcessInfo#FLAG_CANT_SAVE_STATE}.\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3517,
+                "startChar": 0,
+                "endLine": 3520,
+                "endChar": 0
+              },
+              "replacement": "         * See {@link android.app.RunningAppProcessInfo#IMPORTANCE_FOREGROUND}.\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3521,
+                "startChar": 0,
+                "endLine": 3522,
+                "endChar": 0
+              },
+              "replacement": "        public static final int IMPORTANCE_FOREGROUND \u003d\n                android.app.RunningAppProcessInfo.IMPORTANCE_FOREGROUND;\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3524,
+                "startChar": 0,
+                "endLine": 3528,
+                "endChar": 0
+              },
+              "replacement": "         * See {@link android.app.RunningAppProcessInfo#IMPORTANCE_FOREGROUND_SERVICE}.\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3529,
+                "startChar": 0,
+                "endLine": 3530,
+                "endChar": 0
+              },
+              "replacement": "        public static final int IMPORTANCE_FOREGROUND_SERVICE \u003d\n                android.app.RunningAppProcessInfo.IMPORTANCE_FOREGROUND_SERVICE;\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3532,
+                "startChar": 0,
+                "endLine": 3536,
+                "endChar": 0
+              },
+              "replacement": "         * See {@link android.app.RunningAppProcessInfo#IMPORTANCE_TOP_SLEEPING}.\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3537,
+                "startChar": 0,
+                "endLine": 3570,
+                "endChar": 0
+              },
+              "replacement": "        public static final int IMPORTANCE_TOP_SLEEPING \u003d\n                android.app.RunningAppProcessInfo.IMPORTANCE_TOP_SLEEPING;\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3572,
+                "startChar": 0,
+                "endLine": 3586,
+                "endChar": 0
+              },
+              "replacement": "         * See {@link android.app.RunningAppProcessInfo#IMPORTANCE_VISIBLE}.\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3587,
+                "startChar": 0,
+                "endLine": 3590,
+                "endChar": 0
+              },
+              "replacement": "        public static final int IMPORTANCE_VISIBLE \u003d\n                android.app.RunningAppProcessInfo.IMPORTANCE_VISIBLE;\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3592,
+                "startChar": 0,
+                "endLine": 3597,
+                "endChar": 0
+              },
+              "replacement": "         * See {@link android.app.RunningAppProcessInfo#IMPORTANCE_PERCEPTIBLE}.\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3598,
+                "startChar": 0,
+                "endLine": 3599,
+                "endChar": 0
+              },
+              "replacement": "        public static final int IMPORTANCE_PERCEPTIBLE \u003d\n                android.app.RunningAppProcessInfo.IMPORTANCE_PERCEPTIBLE;\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3601,
+                "startChar": 0,
+                "endLine": 3606,
+                "endChar": 0
+              },
+              "replacement": "         * See {@link android.app.RunningAppProcessInfo#IMPORTANCE_CANT_SAVE_STATE}.\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3607,
+                "startChar": 0,
+                "endLine": 3608,
+                "endChar": 0
+              },
+              "replacement": "        public static final int IMPORTANCE_CANT_SAVE_STATE \u003d\n                android.app.RunningAppProcessInfo.IMPORTANCE_CANT_SAVE_STATE;\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3610,
+                "startChar": 0,
+                "endLine": 3614,
+                "endChar": 0
+              },
+              "replacement": "         * See {@link android.app.RunningAppProcessInfo#IMPORTANCE_SERVICE}.\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3615,
+                "startChar": 0,
+                "endLine": 3616,
+                "endChar": 0
+              },
+              "replacement": "        public static final int IMPORTANCE_SERVICE \u003d\n                android.app.RunningAppProcessInfo.IMPORTANCE_SERVICE;\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3618,
+                "startChar": 0,
+                "endLine": 3621,
+                "endChar": 0
+              },
+              "replacement": "         * See {@link android.app.RunningAppProcessInfo#IMPORTANCE_CACHED}.\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3622,
+                "startChar": 0,
+                "endLine": 3623,
+                "endChar": 0
+              },
+              "replacement": "        public static final int IMPORTANCE_CACHED \u003d\n                android.app.RunningAppProcessInfo.IMPORTANCE_CACHED;\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3625,
+                "startChar": 0,
+                "endLine": 3626,
+                "endChar": 0
+              },
+              "replacement": "         * See {@link android.app.RunningAppProcessInfo#IMPORTANCE_BACKGROUND}.\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3627,
+                "startChar": 0,
+                "endLine": 3628,
+                "endChar": 0
+              },
+              "replacement": "        public static final int IMPORTANCE_BACKGROUND \u003d\n                android.app.RunningAppProcessInfo.IMPORTANCE_BACKGROUND;\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3630,
+                "startChar": 0,
+                "endLine": 3633,
+                "endChar": 0
+              },
+              "replacement": "         * See {@link android.app.RunningAppProcessInfo#IMPORTANCE_EMPTY}.\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3634,
+                "startChar": 0,
+                "endLine": 3636,
+                "endChar": 0
+              },
+              "replacement": "        public static final int IMPORTANCE_EMPTY \u003d\n                android.app.RunningAppProcessInfo.IMPORTANCE_EMPTY;\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3638,
+                "startChar": 0,
+                "endLine": 3639,
+                "endChar": 0
+              },
+              "replacement": "         * See {@link android.app.RunningAppProcessInfo#IMPORTANCE_GONE}.\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3640,
+                "startChar": 0,
+                "endLine": 3641,
+                "endChar": 0
+              },
+              "replacement": "        public static final int IMPORTANCE_GONE \u003d\n                android.app.RunningAppProcessInfo.IMPORTANCE_GONE;\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3695,
+                "startChar": 0,
+                "endLine": 3696,
+                "endChar": 0
+              },
+              "replacement": "                        return android.app.RunningAppProcessInfo.IMPORTANCE_PERCEPTIBLE_PRE_26;\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3697,
+                "startChar": 0,
+                "endLine": 3698,
+                "endChar": 0
+              },
+              "replacement": "                        return android.app.RunningAppProcessInfo.IMPORTANCE_TOP_SLEEPING_PRE_28;\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3699,
+                "startChar": 0,
+                "endLine": 3700,
+                "endChar": 0
+              },
+              "replacement": "                        return android.app.RunningAppProcessInfo.IMPORTANCE_CANT_SAVE_STATE_PRE_26;\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3721,
+                "startChar": 0,
+                "endLine": 3722,
+                "endChar": 0
+              },
+              "replacement": "            } else if (importance \u003e\u003d android.app.RunningAppProcessInfo.IMPORTANCE_TOP_SLEEPING_PRE_28) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb86aa4d_e5aafedc",
+        "filename": "core/java/android/app/ActivityManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 3837,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2025-03-24T06:39:26Z",
+      "side": 1,
+      "message": "nit: final",
+      "range": {
+        "startLine": 3837,
+        "startChar": 12,
+        "endLine": 3837,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e6e7aa64_98c4fd38",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3837,
+                "startChar": 0,
+                "endLine": 3838,
+                "endChar": 0
+              },
+              "replacement": "            final android.app.RunningAppProcessInfo info \u003d new android.app.RunningAppProcessInfo();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3df76ff_4347c77e",
+        "filename": "core/java/android/app/ActivityManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 3838,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2025-03-24T06:39:26Z",
+      "side": 1,
+      "message": "Could you clarify if there is a reason for not importing this package?",
+      "range": {
+        "startLine": 3838,
+        "startChar": 31,
+        "endLine": 3838,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "64531a93_310e03bd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3838,
+                "startChar": 0,
+                "endLine": 3839,
+                "endChar": 0
+              },
+              "replacement": "            info.processName \u003d TextUtils.emptyIfNull(processName);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8d0cca1_ef44a217",
+        "filename": "core/java/android/app/ActivityManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 3842,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2025-03-24T06:39:26Z",
+      "side": 1,
+      "message": "This seems odd. Previously, if the `pkgList` or `pkgDeps` are null, then after parceling and then unparceling this, they would still be null. But this is not the case anymore. The reason for changing this is not clear.",
+      "range": {
+        "startLine": 3841,
+        "startChar": 12,
+        "endLine": 3842,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ab4cdce3_8f2d38a9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3456,
+                "startChar": 0,
+                "endLine": 3462,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3841,
+                "startChar": 0,
+                "endLine": 3843,
+                "endChar": 0
+              },
+              "replacement": "            info.pkgList \u003d pkgList;\n"
+            },
+            {
+              "path": "core/java/android/app/ActivityManager.java",
+              "range": {
+                "startLine": 3867,
+                "startChar": 0,
+                "endLine": 3868,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ee5829_5aff0e61",
+        "filename": "core/java/android/app/ActivityManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 3861,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2025-03-24T06:39:26Z",
+      "side": 1,
+      "message": "nit: final",
+      "range": {
+        "startLine": 3861,
+        "startChar": 12,
+        "endLine": 3861,
+        "endChar": 19
+      },
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34bba364_eafeaefe",
+        "filename": "core/java/android/app/RunningAppProcessInfo.aidl",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2025-03-24T06:39:26Z",
+      "side": 1,
+      "message": "-\u003e 2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "44b6ef27_5ce4596e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/java/android/app/RunningAppProcessInfo.aidl",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": " * Copyright (C) 2025 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1dd0f5c_6d0c7bd8",
+        "filename": "core/java/android/app/RunningAppProcessInfo.aidl",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2025-03-24T06:39:26Z",
+      "side": 1,
+      "message": "Could you move this to a new line?",
+      "range": {
+        "startLine": 30,
+        "startChar": 11,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "093960e2_14195b78",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/java/android/app/RunningAppProcessInfo.aidl",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": " * {@hide}\n */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f92c75cf_b7637613",
+        "filename": "core/java/android/app/RunningAppProcessInfo.aidl",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2025-03-24T06:39:26Z",
+      "side": 1,
+      "message": "Can we keep the indentation same as other aidl files (+4 indentation instead of +8) for the sake of consistency?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 8
+      },
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "113aea69_71301854",
+        "filename": "core/java/android/app/RunningAppProcessInfo.aidl",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2025-03-24T06:39:26Z",
+      "side": 1,
+      "message": "We should not be annotating new code with `@UnsupportedAppUsage`.",
+      "range": {
+        "startLine": 149,
+        "startChar": 7,
+        "endLine": 149,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6c3df36a_a75c2b0d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/java/android/app/RunningAppProcessInfo.aidl",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
