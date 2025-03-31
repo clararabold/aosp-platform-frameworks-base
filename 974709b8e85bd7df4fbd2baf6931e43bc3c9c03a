@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ebd601_b2794c32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952023
+      },
+      "writtenOn": "2025-03-31T23:10:13Z",
+      "side": 1,
+      "message": "Addressed the comments. Latest change now moved to internal ag/32642252.",
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cfb0b5a_132a2325",
@@ -59,6 +76,24 @@
           ]
         }
       ],
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f6375b_dc809581",
+        "filename": "core/java/android/app/ActivityManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 3442,
+      "author": {
+        "id": 1952023
+      },
+      "writtenOn": "2025-03-31T23:10:13Z",
+      "side": 1,
+      "message": "Added ifthisthenthat.",
+      "parentUuid": "0cfb0b5a_132a2325",
       "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -374,6 +409,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89294ca2_95c3fa18",
+        "filename": "core/java/android/app/ActivityManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 3484,
+      "author": {
+        "id": 1952023
+      },
+      "writtenOn": "2025-03-31T23:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ab61bc0_64a5c0ea",
+      "range": {
+        "startLine": 3462,
+        "startChar": 8,
+        "endLine": 3484,
+        "endChar": 59
+      },
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb86aa4d_e5aafedc",
@@ -415,6 +474,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2201a914_dd3d7076",
+        "filename": "core/java/android/app/ActivityManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 3837,
+      "author": {
+        "id": 1952023
+      },
+      "writtenOn": "2025-03-31T23:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb86aa4d_e5aafedc",
+      "range": {
+        "startLine": 3837,
+        "startChar": 12,
+        "endLine": 3837,
+        "endChar": 19
+      },
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3df76ff_4347c77e",
@@ -452,6 +535,30 @@
           ]
         }
       ],
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac201f52_7117953c",
+        "filename": "core/java/android/app/ActivityManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 3838,
+      "author": {
+        "id": 1952023
+      },
+      "writtenOn": "2025-03-31T23:10:13Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "c3df76ff_4347c77e",
+      "range": {
+        "startLine": 3838,
+        "startChar": 31,
+        "endLine": 3838,
+        "endChar": 54
+      },
       "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -517,6 +624,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c870787e_f94239f3",
+        "filename": "core/java/android/app/ActivityManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 3842,
+      "author": {
+        "id": 1952023
+      },
+      "writtenOn": "2025-03-31T23:10:13Z",
+      "side": 1,
+      "message": "Changed to preserve the null behavior.",
+      "parentUuid": "c8d0cca1_ef44a217",
+      "range": {
+        "startLine": 3841,
+        "startChar": 12,
+        "endLine": 3842,
+        "endChar": 69
+      },
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56ee5829_5aff0e61",
@@ -530,6 +661,30 @@
       "writtenOn": "2025-03-24T06:39:26Z",
       "side": 1,
       "message": "nit: final",
+      "range": {
+        "startLine": 3861,
+        "startChar": 12,
+        "endLine": 3861,
+        "endChar": 19
+      },
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8321c866_aab87fd6",
+        "filename": "core/java/android/app/ActivityManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 3861,
+      "author": {
+        "id": 1952023
+      },
+      "writtenOn": "2025-03-31T23:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56ee5829_5aff0e61",
       "range": {
         "startLine": 3861,
         "startChar": 12,
@@ -581,6 +736,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "501733a6_9dbfa0d8",
+        "filename": "core/java/android/app/RunningAppProcessInfo.aidl",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1952023
+      },
+      "writtenOn": "2025-03-31T23:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34bba364_eafeaefe",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1dd0f5c_6d0c7bd8",
@@ -622,6 +801,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "250f8348_0235ad55",
+        "filename": "core/java/android/app/RunningAppProcessInfo.aidl",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1952023
+      },
+      "writtenOn": "2025-03-31T23:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1dd0f5c_6d0c7bd8",
+      "range": {
+        "startLine": 30,
+        "startChar": 11,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f92c75cf_b7637613",
@@ -635,6 +838,30 @@
       "writtenOn": "2025-03-24T06:39:26Z",
       "side": 1,
       "message": "Can we keep the indentation same as other aidl files (+4 indentation instead of +8) for the sake of consistency?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 8
+      },
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7e2a9a2_2bcf00a2",
+        "filename": "core/java/android/app/RunningAppProcessInfo.aidl",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1952023
+      },
+      "writtenOn": "2025-03-31T23:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f92c75cf_b7637613",
       "range": {
         "startLine": 32,
         "startChar": 0,
@@ -682,6 +909,30 @@
           ]
         }
       ],
+      "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "447b69a5_63f510d9",
+        "filename": "core/java/android/app/RunningAppProcessInfo.aidl",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1952023
+      },
+      "writtenOn": "2025-03-31T23:10:13Z",
+      "side": 1,
+      "message": "Removed the annotation. This whole struct is not visible to apps anyway.",
+      "parentUuid": "113aea69_71301854",
+      "range": {
+        "startLine": 149,
+        "startChar": 7,
+        "endLine": 149,
+        "endChar": 72
+      },
       "revId": "974709b8e85bd7df4fbd2baf6931e43bc3c9c03a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
