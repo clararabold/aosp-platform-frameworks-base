@@ -16,6 +16,23 @@
       "message": "This was introduced by ag/5017963... bug shouldn\u0027t have been closed, sorry about that.",
       "revId": "bc0df99ca78f6d8464d332d9978ed97fef23bccf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07681914_75bf7e2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1458882
+      },
+      "writtenOn": "2025-07-22T20:20:36Z",
+      "side": 1,
+      "message": "Thanks to Marcello for the visibility! I\u0027m just responding on behalf of him, without him wouldn\u0027t have noticed this went ignored.",
+      "revId": "bc0df99ca78f6d8464d332d9978ed97fef23bccf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
