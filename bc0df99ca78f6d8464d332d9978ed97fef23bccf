@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5adfae1f_e24ac445",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1458882
+      },
+      "writtenOn": "2025-07-22T20:10:27Z",
+      "side": 1,
+      "message": "This was introduced by ag/5017963... bug shouldn\u0027t have been closed, sorry about that.",
+      "revId": "bc0df99ca78f6d8464d332d9978ed97fef23bccf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
