@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e0f8aa7_26bd8874",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969763
+      },
+      "writtenOn": "2025-07-30T10:10:27Z",
+      "side": 1,
+      "message": "thanks, i am trying to cherry pick to internal main branch for review.\nwhat is the bug id?",
+      "revId": "97c307bb5893037d89508e0ab3ebf41a600cc08c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
