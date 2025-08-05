@@ -6270,7 +6270,10 @@ public class AudioManager {
      * The audio input device code for a BLE audio headset.
      */
     public static final int DEVICE_IN_BLE_HEADSET = AudioSystem.DEVICE_IN_BLE_HEADSET;
-
+    /** @hide
+     * The audio input device code for a BLE audio device.
+     */
+    public static final int DEVICE_IN_BLUETOOTH_BLE = AudioSystem.DEVICE_IN_BLUETOOTH_BLE;
     /**
      * Return true if the device code corresponds to an output device.
      * @hide
