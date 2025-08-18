@@ -603,7 +603,7 @@ public final class ActiveServices {
         for (int i = 0; i < N; i++) {
             final ServiceRecord r = smap.mServicesByInstanceName.valueAt(i);
             if (uid == r.serviceInfo.applicationInfo.uid
-                    || packageName.equals(r.serviceInfo.packageName)) {
+                    && packageName.equals(r.serviceInfo.packageName)) {
                 // If the FGS is started by temp allowlist of alarm-clock
                 // (REASON_ALARM_MANAGER_ALARM_CLOCK), allow it to continue and do not stop it,
                 // even the app is background-restricted.
