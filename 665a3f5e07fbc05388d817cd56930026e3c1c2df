@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90ad85fc_231f07f3",
+        "filename": "services/core/java/com/android/server/pm/PackageInstallerSession.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2459,
+      "author": {
+        "id": 1480715
+      },
+      "writtenOn": "2025-08-18T15:14:15Z",
+      "side": 1,
+      "message": "Directly calling Toast from system server is not a good practice because the system server doesn\u0027t have context on what\u0027s being displayed at the moment. The proper way do to it is for the installer to show a proper notification instead, after receiving this security exception.",
+      "range": {
+        "startLine": 2459,
+        "startChar": 16,
+        "endLine": 2459,
+        "endChar": 43
+      },
+      "revId": "665a3f5e07fbc05388d817cd56930026e3c1c2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
