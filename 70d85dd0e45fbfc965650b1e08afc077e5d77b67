@@ -22,6 +22,30 @@
       },
       "revId": "70d85dd0e45fbfc965650b1e08afc077e5d77b67",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd63dded_7b2ecc3a",
+        "filename": "core/jni/android_util_Binder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 4340515
+      },
+      "writtenOn": "2025-09-16T06:14:17Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right. I\u0027ve changed the return to abort().",
+      "parentUuid": "0cb7b6ff_b75572c0",
+      "range": {
+        "startLine": 1392,
+        "startChar": 0,
+        "endLine": 1392,
+        "endChar": 91
+      },
+      "revId": "70d85dd0e45fbfc965650b1e08afc077e5d77b67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
